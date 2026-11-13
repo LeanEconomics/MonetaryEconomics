@@ -38,7 +38,8 @@ pathwise by-parts form `wienerBP` (`wienerM`), is a continuous adapted martingal
 innovations `dπ_t = b(t) dW_t`, `dx_t = (λ^f/κ)b(t) dW_t` exists and is `L²`-bounded. Continuous
 loadings that are not `C¹` need the Itô integral as a continuous adapted process; they are
 treated in TidyR9StochWerningInnovations (`swinnov_loading_continuous`), with the equilibrium
-for the completed filtration. Non-vacuity on bmPath with `b = cos`:
+for the completed filtration, and measurable `L²_loc` loadings in
+TidyR10StochWerningLocLoading. Non-vacuity on bmPath with `b = cos`:
 `bmPath_loading_cos`.
 -/
 

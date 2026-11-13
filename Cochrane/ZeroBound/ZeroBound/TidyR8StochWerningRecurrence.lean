@@ -37,6 +37,9 @@ they have positive probability (`prob_ouProc_gt`: Chebyshev for `ζ_n` and the i
 * **`eqPi_unbounded`, `eqX_unbounded`, `eqPi_sup_inf`**: the equilibria with a non-zero
   innovation loading have almost surely unbounded paths on `[0, ∞)`, above and below.
 * Non-vacuity on bmPath at the book's calibration: `bmPath_eqPi_sup_inf`.
+
+Time-varying loadings (unboundedness, and bounded paths when the loading vanishes) are in the
+TidyR10StochWerningUnbounded modules.
 -/
 
 namespace Cochrane.ZeroBound.TidyR8StochWerningRecurrence

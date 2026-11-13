@@ -105,6 +105,8 @@ import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 import Mathlib.Analysis.Normed.Group.Bounded
 import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
+import Mathlib.MeasureTheory.Function.ContinuousMapDense
+import Mathlib.Analysis.SpecialFunctions.SmoothTransition
 set_option autoImplicit false
 
 /-
@@ -33911,8 +33913,9 @@ new-Keynesian choice of `π_T` (enforced by an active rule `i = i* + φ(π − �
   calibration, two different mean-square-bounded equilibria with `π_0 = 0` (innovation
   loadings `0` and `1`). Under uncertainty the fiscal selection must specify the inflation
   innovation at every date (the continuous-time analogue of `ΔE_{t+1}π_{t+1}` in discrete time,
-  p. 476), not only at time `0`; this is the one place where the deterministic statement needs
-  strengthening under uncertainty.
+  p. 476), not only at time `0`. The same freedom makes the no-jump multiplier hold
+  conditionally only when the innovations do not respond to `g`
+  (TidyR10StochWerningCondMult, `swcm_condMult_iff`, `bmPath_swcm_cex`).
 -/
 
 namespace Cochrane.ZeroBound.TidyR7StochWerningSelect
@@ -35413,7 +35416,8 @@ ZLBSelection and Multipliers prove the deterministic statements. In a stochastic
   `mean_piT_nj` (`Eπ_T = π_T^{nj}(g)`), `nj_mean_multiplier` (`E x_t(g) = E x_t(0) + g · multNJ_t`,
   with `−1 < multNJ_t < 0` during the trap, `nj_mean_multiplier_bounds`) and
   `nj_frictionless_stoch` (`E π_t → −u` on `(0, T)` and `→ 0` after `T` as `κ → ∞`: the smooth
-  square-wave limit), whatever the innovations;
+  square-wave limit), whatever the innovations; conditionally the no-jump multiplier holds
+  only when the innovations do not respond to `g` (TidyR10StochWerningCondMult);
 * conditional expectations follow the same family with `π_T` replaced by `E_sπ_T`
   (TidyR7StochWerningTrap.condExp_pi_eq_wPi, condExp_x_eq_wX).
 
@@ -36188,7 +36192,8 @@ pathwise by-parts form `wienerBP` (`wienerM`), is a continuous adapted martingal
 innovations `dπ_t = b(t) dW_t`, `dx_t = (λ^f/κ)b(t) dW_t` exists and is `L²`-bounded. Continuous
 loadings that are not `C¹` need the Itô integral as a continuous adapted process; they are
 treated in TidyR9StochWerningInnovations (`swinnov_loading_continuous`), with the equilibrium
-for the completed filtration. Non-vacuity on bmPath with `b = cos`:
+for the completed filtration, and measurable `L²_loc` loadings in
+TidyR10StochWerningLocLoading. Non-vacuity on bmPath with `b = cos`:
 `bmPath_loading_cos`.
 -/
 
@@ -36775,6 +36780,9 @@ combination is time varying:
   for a piecewise-`C¹` deterministic `c` (no Itô calculus: conditional Fubini and
   `E_sν_r = e^{−η(r−s)}ν_s`);
 * non-vacuity on bmPath at the book's calibration: `bmPath_track`.
+
+Added innovations, the martingale and `(c, H)` descriptions and `E_s x_t` for this model are in
+TidyR10StochWerningTrackMart.
 -/
 
 namespace Cochrane.ZeroBound.TidyR8StochWerningNaturalTrack
@@ -37649,6 +37657,9 @@ they have positive probability (`prob_ouProc_gt`: Chebyshev for `ζ_n` and the i
 * **`eqPi_unbounded`, `eqX_unbounded`, `eqPi_sup_inf`**: the equilibria with a non-zero
   innovation loading have almost surely unbounded paths on `[0, ∞)`, above and below.
 * Non-vacuity on bmPath at the book's calibration: `bmPath_eqPi_sup_inf`.
+
+Time-varying loadings (unboundedness, and bounded paths when the loading vanishes) are in the
+TidyR10StochWerningUnbounded modules.
 -/
 
 namespace Cochrane.ZeroBound.TidyR8StochWerningRecurrence
@@ -51541,6 +51552,2678 @@ theorem bmPath_swinnov_abs_sin :
 
 end Cochrane.ZeroBound.TidyR9StochWerningInnovations
 
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Conditional multipliers under the fiscal no-jump selection
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Chapter 20, §20.2.5, pp. 480–482
+(Figure 20.6: "the multiplier in the no-jump `π_0 = 0` equilibrium is small, and clustered
+around the frictionless value −1", p. 481), under uncertainty, with the expectational model
+(20.5)–(20.6) of p. 474.
+
+TidyR8StochWerningLimits proves that under the fiscal selection `π_0 = 0` the multiplier holds
+for the means (`TidyR8StochWerningLimits.nj_mean_multiplier`,
+`TidyR8StochWerningLimits.nj_mean_multiplier_bounds`) and that under the new-Keynesian selection
+`π_T = 0` it holds state by state (`TidyR8StochWerningLimits.nk_multiplier_stoch`). Here we work
+out the **conditional** multiplier `(E_s x_t(g) − E_s x_t(0))/g` at dates `s > 0`, and the
+multiplier state by state, under the fiscal selection.
+
+## Main results
+
+* `swcm_condExp_x_innov`, `swcm_condExp_pi_innov` (the innovation form): in every regular
+  `L¹`-bounded equilibrium, `E_s x_t = E x_t + (λ^f/κ)e^{−λ^b(t−s)}(π_s − Eπ_s)` and
+  `E_s π_t = Eπ_t + e^{−λ^b(t−s)}(π_s − Eπ_s)`.
+* **`swcm_condExp_mult`** (the exact conditional multiplier): for equilibria with disturbances
+  `g` and `0`, both with `π_0 = 0`,
+  `E_s x_t(g) − E_s x_t(0) = g·multNJ_t + (λ^f/κ)e^{−λ^b(t−s)}(ε_s(g) − ε_s(0))` almost surely,
+  `ε_s = π_s − Eπ_s` the accumulated inflation innovation; `swcm_state_mult` is the case
+  `s = t` (the multiplier state by state).
+* **`swcm_condMult_iff`** (where the conditional version fails): the conditional multiplier
+  equals the deterministic `multNJ_t` almost surely **iff** the two equilibria have the same
+  inflation innovations up to `s` (`ε_s(g) = ε_s(0)` a.s.); **`swcm_condMult_bounds`**: then it
+  lies in `(−1, 0)` almost surely during the trap (the precise conditional statement; p. 481
+  is about the deterministic, equivalently mean, multiplier).
+* **Counterexample** `bmPath_swcm_cex`: on bmPath at the book's calibration
+  (`ρ = 0.05`, `σ = κ = 1`, `T = 5`, `u_r = −2%`), with `g = 1`, the no-jump equilibrium with
+  unit innovation loading and the no-jump equilibrium with `g = 0` and no innovations have, at
+  `s = 1`, `t = 2` (inside the trap), a conditional multiplier that is `≥ 0` with positive
+  probability and `≤ −1` with positive probability, so it is not almost surely in `(−1, 0)` and
+  not almost surely the deterministic multiplier; the same holds state by state at `t = 1`. The
+  conditional multiplier depends on the realised state through `ε_s(g) − ε_s(0)`
+  (`swcm_ou_both_signs`).
+* **Comparison with the new-Keynesian selection** `swcm_nk_condExp_mult`: with `π_T = 0` the
+  conditional multiplier is `multNK_t` almost surely at every `s ≤ T`, whatever the
+  innovations, because `π_T = 0` leaves no innovation before `T`
+  (TidyR7StochWerningSelect.nk_selection).
+
+The economics: the fiscal selection `π_0 = 0` fixes the initial jump only. The multiplier
+question "how does `x_t` respond to `g`" has the no-jump answer state by state only if the
+fiscal innovations at later dates (the stable-direction innovations `dπ`, p. 476) do not respond
+to `g`; otherwise the response of output to the disturbance includes `λ^f/κ` times the
+difference in inflation innovations.
+-/
+
+namespace Cochrane.ZeroBound.TidyR10StochWerningCondMult
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.ZeroBound.ContinuousTimeNK Cochrane.ZeroBound.WerningModel
+open Cochrane.ZeroBound.TidyR7StochWerning Cochrane.ZeroBound.TidyR7StochWerningTrap
+open Cochrane.ZeroBound.TidyR7StochWerningExist Cochrane.ZeroBound.TidyR7StochWerningSelect
+open Cochrane.ZeroBound.TidyR8StochWerningLimits Cochrane.ZeroBound.Multipliers
+open Cochrane.ZeroBound.TidyR7OrnsteinUhlenbeck Cochrane.ZeroBound.TidyR7BrownianTools
+open scoped NNReal
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
+
+/-! ## The innovation form of conditional expectations -/
+
+/-- Cochrane (2023), (20.10), p. 475, and §20.2.5, p. 481, under uncertainty: **the innovation
+form of `E_s x_t`.** In every regular `L¹`-bounded equilibrium of the experiment,
+`E_s x_t = E x_t + (λ^f/κ)e^{−λ^b(t−s)}(π_s − Eπ_s)` almost surely, `0 ≤ s ≤ t`. -/
+theorem swcm_condExp_x_innov [IsProbabilityMeasure P] {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    {𝓕 : Filtration ℝ mΩ} {T u g : ℝ} {x π : ℝ → Ω → ℝ} (hx : Regular 𝓕 x) (hxb : BddL1 P x)
+    (hπ : Regular 𝓕 π) (hπb : BddL1 P π)
+    (h : IsStochEqm σ ρ κ P 𝓕 (fun _ => 0) (trapStep u T) (trapStep g T) (fun _ _ => 0) x π)
+    {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) :
+    P[x t | 𝓕 s] =ᵐ[P] fun ω => (∫ ω', x t ω' ∂P) + lamf ρ κ σ / κ *
+      (Real.exp (-(lamb ρ κ σ * (t - s))) * (π s ω - ∫ ω', π s ω' ∂P)) := by
+  have hc := condExp_x_eq hσ hκ hx hxb hπ hπb h hs hst
+  obtain ⟨Kπ, hKπ⟩ := hπb
+  have hπs := (hKπ s hs).1
+  have hmean : ∫ ω, x t ω ∂P = wX σ κ ρ T u g 0 t + lamf ρ κ σ / κ *
+      (Real.exp (-(lamb ρ κ σ * (t - s))) * ((∫ ω, π s ω ∂P) - wPi σ κ ρ T u g 0 s)) := by
+    have i1 : Integrable (fun ω => lamf ρ κ σ / κ * (Real.exp (-(lamb ρ κ σ * (t - s))) *
+        (π s ω - wPi σ κ ρ T u g 0 s))) P :=
+      ((hπs.sub (integrable_const _)).const_mul _).const_mul _
+    rw [← integral_condExp (𝓕.le s), integral_congr_ae hc, integral_add (integrable_const _) i1,
+      integral_const_mul, integral_const_mul, integral_sub hπs (integrable_const _),
+      integral_const, integral_const]
+    simp
+  filter_upwards [hc] with ω hω
+  rw [hω, hmean]
+  ring
+
+/-- Cochrane (2023), §20.2.2, pp. 474–475, under uncertainty: **the innovation form of
+`E_s π_t`.** In every regular `L¹`-bounded equilibrium of the experiment,
+`E_s π_t = Eπ_t + e^{−λ^b(t−s)}(π_s − Eπ_s)` almost surely, `0 ≤ s ≤ t`. -/
+theorem swcm_condExp_pi_innov [IsProbabilityMeasure P] {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    {𝓕 : Filtration ℝ mΩ} {T u g : ℝ} {x π : ℝ → Ω → ℝ} (hx : Regular 𝓕 x) (hxb : BddL1 P x)
+    (hπ : Regular 𝓕 π) (hπb : BddL1 P π)
+    (h : IsStochEqm σ ρ κ P 𝓕 (fun _ => 0) (trapStep u T) (trapStep g T) (fun _ _ => 0) x π)
+    {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) :
+    P[π t | 𝓕 s] =ᵐ[P] fun ω => (∫ ω', π t ω' ∂P) +
+      Real.exp (-(lamb ρ κ σ * (t - s))) * (π s ω - ∫ ω', π s ω' ∂P) := by
+  have hc := condExp_pi_eq hσ hκ hx hxb hπ hπb h hs hst
+  obtain ⟨Kπ, hKπ⟩ := hπb
+  have hπs := (hKπ s hs).1
+  have hmean : ∫ ω, π t ω ∂P = wPi σ κ ρ T u g 0 t +
+      Real.exp (-(lamb ρ κ σ * (t - s))) * ((∫ ω, π s ω ∂P) - wPi σ κ ρ T u g 0 s) := by
+    have i1 : Integrable (fun ω => Real.exp (-(lamb ρ κ σ * (t - s))) *
+        (π s ω - wPi σ κ ρ T u g 0 s)) P :=
+      (hπs.sub (integrable_const _)).const_mul _
+    rw [← integral_condExp (𝓕.le s), integral_congr_ae hc, integral_add (integrable_const _) i1,
+      integral_const_mul, integral_sub hπs (integrable_const _),
+      integral_const, integral_const]
+    simp
+  filter_upwards [hc] with ω hω
+  rw [hω, hmean]
+  ring
+
+/-! ## The conditional multiplier under the fiscal selection -/
+
+/-- **Cochrane (2023), §20.2.5, p. 481, under uncertainty: the exact conditional multiplier of
+the no-jump selection.** For regular `L¹`-bounded equilibria `(x, π)` with disturbance `g` and
+`(x⁰, π⁰)` with disturbance `0`, both with `π_0 = 0` almost surely, and `0 ≤ s ≤ t`:
+`E_s x_t − E_s x⁰_t = g·multNJ_t + (λ^f/κ)e^{−λ^b(t−s)}((π_s − Eπ_s) − (π⁰_s − Eπ⁰_s))` almost
+surely. The conditional multiplier is the deterministic one plus `λ^f/κ` times the discounted
+difference of the accumulated inflation innovations. -/
+theorem swcm_condExp_mult [IsProbabilityMeasure P] {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    {𝓕 : Filtration ℝ mΩ} {T u g : ℝ} (hT : 0 ≤ T) {x π x0 π0 : ℝ → Ω → ℝ}
+    (hx : Regular 𝓕 x) (hxb : BddL1 P x) (hπ : Regular 𝓕 π) (hπb : BddL1 P π)
+    (h : IsStochEqm σ ρ κ P 𝓕 (fun _ => 0) (trapStep u T) (trapStep g T) (fun _ _ => 0) x π)
+    (hπ0 : π 0 =ᵐ[P] fun _ => 0) (hx0 : Regular 𝓕 x0) (hxb0 : BddL1 P x0)
+    (hπ' : Regular 𝓕 π0) (hπb0 : BddL1 P π0)
+    (h0 : IsStochEqm σ ρ κ P 𝓕 (fun _ => 0) (trapStep u T) (trapStep 0 T) (fun _ _ => 0) x0 π0)
+    (hπ00 : π0 0 =ᵐ[P] fun _ => 0) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) :
+    (fun ω => P[x t | 𝓕 s] ω - P[x0 t | 𝓕 s] ω) =ᵐ[P] fun ω => g * multNJ σ κ ρ T t +
+      lamf ρ κ σ / κ * (Real.exp (-(lamb ρ κ σ * (t - s))) *
+        ((π s ω - ∫ ω', π s ω' ∂P) - (π0 s ω - ∫ ω', π0 s ω' ∂P))) := by
+  have e1 := (nj_mean_multiplier hσ hκ hT hx hxb hπ hπb h hπ0 (hs.trans hst)).2
+  have e0 := (nj_mean_multiplier hσ hκ hT hx0 hxb0 hπ' hπb0 h0 hπ00 (hs.trans hst)).2
+  filter_upwards [swcm_condExp_x_innov hσ hκ hx hxb hπ hπb h hs hst,
+    swcm_condExp_x_innov hσ hκ hx0 hxb0 hπ' hπb0 h0 hs hst] with ω h1 h2
+  rw [h1, h2, e1, e0]
+  ring
+
+/-- **Cochrane (2023), §20.2.5, p. 481, under uncertainty: the no-jump multiplier state by
+state.** Under the hypotheses of `swcm_condExp_mult`, at every `t ≥ 0`,
+`x_t − x⁰_t = g·multNJ_t + (λ^f/κ)((π_t − Eπ_t) − (π⁰_t − Eπ⁰_t))` almost surely. -/
+theorem swcm_state_mult [IsProbabilityMeasure P] {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    {𝓕 : Filtration ℝ mΩ} {T u g : ℝ} (hT : 0 ≤ T) {x π x0 π0 : ℝ → Ω → ℝ}
+    (hx : Regular 𝓕 x) (hxb : BddL1 P x) (hπ : Regular 𝓕 π) (hπb : BddL1 P π)
+    (h : IsStochEqm σ ρ κ P 𝓕 (fun _ => 0) (trapStep u T) (trapStep g T) (fun _ _ => 0) x π)
+    (hπ0 : π 0 =ᵐ[P] fun _ => 0) (hx0 : Regular 𝓕 x0) (hxb0 : BddL1 P x0)
+    (hπ' : Regular 𝓕 π0) (hπb0 : BddL1 P π0)
+    (h0 : IsStochEqm σ ρ κ P 𝓕 (fun _ => 0) (trapStep u T) (trapStep 0 T) (fun _ _ => 0) x0 π0)
+    (hπ00 : π0 0 =ᵐ[P] fun _ => 0) {t : ℝ} (ht : 0 ≤ t) :
+    (fun ω => x t ω - x0 t ω) =ᵐ[P] fun ω => g * multNJ σ κ ρ T t +
+      lamf ρ κ σ / κ * ((π t ω - ∫ ω', π t ω' ∂P) - (π0 t ω - ∫ ω', π0 t ω' ∂P)) := by
+  have hc := swcm_condExp_mult hσ hκ hT hx hxb hπ hπb h hπ0 hx0 hxb0 hπ' hπb0 h0 hπ00 ht le_rfl
+  obtain ⟨Kx, hKx⟩ := hxb
+  obtain ⟨Kx0, hKx0⟩ := hxb0
+  rw [condExp_of_stronglyMeasurable (𝓕.le t) (hx.2 t) (hKx t ht).1,
+    condExp_of_stronglyMeasurable (𝓕.le t) (hx0.2 t) (hKx0 t ht).1] at hc
+  filter_upwards [hc] with ω hω
+  rw [hω]
+  simp
+
+/-- **Cochrane (2023), §20.2.5, p. 481, under uncertainty: where the conditional version fails.**
+Under the hypotheses of `swcm_condExp_mult` and `g ≠ 0`, the conditional multiplier
+`(E_s x_t − E_s x⁰_t)/g` equals the deterministic no-jump multiplier `multNJ_t` almost surely
+**if and only if** the two equilibria have the same accumulated inflation innovations at `s`,
+`π_s − Eπ_s = π⁰_s − Eπ⁰_s` almost surely. -/
+theorem swcm_condMult_iff [IsProbabilityMeasure P] {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    {𝓕 : Filtration ℝ mΩ} {T u g : ℝ} (hT : 0 ≤ T) {x π x0 π0 : ℝ → Ω → ℝ}
+    (hx : Regular 𝓕 x) (hxb : BddL1 P x) (hπ : Regular 𝓕 π) (hπb : BddL1 P π)
+    (h : IsStochEqm σ ρ κ P 𝓕 (fun _ => 0) (trapStep u T) (trapStep g T) (fun _ _ => 0) x π)
+    (hπ0 : π 0 =ᵐ[P] fun _ => 0) (hx0 : Regular 𝓕 x0) (hxb0 : BddL1 P x0)
+    (hπ' : Regular 𝓕 π0) (hπb0 : BddL1 P π0)
+    (h0 : IsStochEqm σ ρ κ P 𝓕 (fun _ => 0) (trapStep u T) (trapStep 0 T) (fun _ _ => 0) x0 π0)
+    (hπ00 : π0 0 =ᵐ[P] fun _ => 0) (hg : g ≠ 0) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) :
+    (∀ᵐ ω ∂P, (P[x t | 𝓕 s] ω - P[x0 t | 𝓕 s] ω) / g = multNJ σ κ ρ T t) ↔
+      ∀ᵐ ω ∂P, π s ω - ∫ ω', π s ω' ∂P = π0 s ω - ∫ ω', π0 s ω' ∂P := by
+  have hc := swcm_condExp_mult hσ hκ hT hx hxb hπ hπb h hπ0 hx0 hxb0 hπ' hπb0 h0 hπ00 hs hst
+  have hk : 0 < lamf ρ κ σ / κ := div_pos (lamf_pos hκ hσ) hκ
+  constructor
+  · intro H
+    filter_upwards [hc, H] with ω h1 h2
+    rw [h1, div_eq_iff hg] at h2
+    have h3 : lamf ρ κ σ / κ * (Real.exp (-(lamb ρ κ σ * (t - s))) *
+        ((π s ω - ∫ ω', π s ω' ∂P) - (π0 s ω - ∫ ω', π0 s ω' ∂P))) = 0 := by linarith
+    rcases mul_eq_zero.1 h3 with h4 | h4
+    · exact absurd h4 hk.ne'
+    · rcases mul_eq_zero.1 h4 with h5 | h5
+      · exact absurd h5 (Real.exp_pos _).ne'
+      · linarith
+  · intro H
+    filter_upwards [hc, H] with ω h1 h2
+    rw [h1, h2, sub_self, mul_zero, mul_zero, add_zero, mul_div_cancel_left₀ _ hg]
+
+/-- **Cochrane (2023), §20.2.5, p. 481, under uncertainty: the precise conditional
+statement.** Under the hypotheses of `swcm_condExp_mult`, with `T > 0`, `g ≠ 0`,
+`0 ≤ s ≤ t ≤ T` and the same accumulated inflation innovations at `s`
+(`π_s − Eπ_s = π⁰_s − Eπ⁰_s` a.s.), the conditional multiplier lies in `(−1, 0)` almost surely:
+it is small, as in the deterministic Figure 20.6. -/
+theorem swcm_condMult_bounds [IsProbabilityMeasure P] {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    {𝓕 : Filtration ℝ mΩ} {T u g : ℝ} (hT : 0 < T) {x π x0 π0 : ℝ → Ω → ℝ}
+    (hx : Regular 𝓕 x) (hxb : BddL1 P x) (hπ : Regular 𝓕 π) (hπb : BddL1 P π)
+    (h : IsStochEqm σ ρ κ P 𝓕 (fun _ => 0) (trapStep u T) (trapStep g T) (fun _ _ => 0) x π)
+    (hπ0 : π 0 =ᵐ[P] fun _ => 0) (hx0 : Regular 𝓕 x0) (hxb0 : BddL1 P x0)
+    (hπ' : Regular 𝓕 π0) (hπb0 : BddL1 P π0)
+    (h0 : IsStochEqm σ ρ κ P 𝓕 (fun _ => 0) (trapStep u T) (trapStep 0 T) (fun _ _ => 0) x0 π0)
+    (hπ00 : π0 0 =ᵐ[P] fun _ => 0) (hg : g ≠ 0) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t)
+    (htT : t ≤ T)
+    (hinn : ∀ᵐ ω ∂P, π s ω - ∫ ω', π s ω' ∂P = π0 s ω - ∫ ω', π0 s ω' ∂P) :
+    ∀ᵐ ω ∂P, -1 < (P[x t | 𝓕 s] ω - P[x0 t | 𝓕 s] ω) / g ∧
+      (P[x t | 𝓕 s] ω - P[x0 t | 𝓕 s] ω) / g < 0 := by
+  have hm := (swcm_condMult_iff hσ hκ hT.le hx hxb hπ hπb h hπ0 hx0 hxb0 hπ' hπb0 h0 hπ00 hg hs
+    hst).2 hinn
+  have hb := multNJ_bounds (ρ := ρ) hσ hκ hT (hs.trans hst) htT
+  filter_upwards [hm] with ω hω
+  rw [hω]
+  exact hb
+
+/-! ## Comparison: the new-Keynesian selection -/
+
+/-- **Cochrane (2023), §20.2.5, p. 481, under uncertainty: the new-Keynesian conditional
+multiplier is deterministic.** For regular `L¹`-bounded equilibria with disturbances `g` and `0`
+and `π_T = 0` almost surely in both, at every `0 ≤ s ≤ T` and `t ≥ s`,
+`E_s x_t − E_s x⁰_t = g·multNK_t` almost surely, whatever the innovations (the selection
+`π_T = 0` leaves no innovation before `T`). Contrast `swcm_condMult_iff`. -/
+theorem swcm_nk_condExp_mult [IsProbabilityMeasure P] {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    {𝓕 : Filtration ℝ mΩ} {T u g : ℝ} {x π x0 π0 : ℝ → Ω → ℝ}
+    (hx : Regular 𝓕 x) (hxb : BddL1 P x) (hπ : Regular 𝓕 π) (hπb : BddL1 P π)
+    (h : IsStochEqm σ ρ κ P 𝓕 (fun _ => 0) (trapStep u T) (trapStep g T) (fun _ _ => 0) x π)
+    (hπT : π T =ᵐ[P] fun _ => 0) (hx0 : Regular 𝓕 x0) (hxb0 : BddL1 P x0)
+    (hπ' : Regular 𝓕 π0) (hπb0 : BddL1 P π0)
+    (h0 : IsStochEqm σ ρ κ P 𝓕 (fun _ => 0) (trapStep u T) (trapStep 0 T) (fun _ _ => 0) x0 π0)
+    (hπ0T : π0 T =ᵐ[P] fun _ => 0) {s t : ℝ} (hs : 0 ≤ s) (hsT : s ≤ T) (hst : s ≤ t) :
+    (fun ω => P[x t | 𝓕 s] ω - P[x0 t | 𝓕 s] ω) =ᵐ[P] fun _ => g * multNK σ κ ρ T t := by
+  have hc : P[π T | 𝓕 s] =ᵐ[P] fun _ => (0 : ℝ) := by
+    have := condExp_congr_ae (m := 𝓕 s) hπT
+    rw [condExp_const (𝓕.le s)] at this
+    exact this
+  have hc0 : P[π0 T | 𝓕 s] =ᵐ[P] fun _ => (0 : ℝ) := by
+    have := condExp_congr_ae (m := 𝓕 s) hπ0T
+    rw [condExp_const (𝓕.le s)] at this
+    exact this
+  have ha := xNK_affine (ρ := ρ) hσ hκ T u g t
+  unfold xNK at ha
+  filter_upwards [condExp_x_eq_wX hσ hκ hx hxb hπ hπb h hs hsT hst,
+    condExp_x_eq_wX hσ hκ hx0 hxb0 hπ' hπb0 h0 hs hsT hst, hc, hc0] with ω h1 h2 h3 h4
+  rw [h1, h2, h3, h4]
+  linarith
+
+/-! ## The counterexample -/
+
+variable {W : ℝ≥0 → Ω → ℝ}
+
+/-- Cochrane (2023), §20.2.5, p. 481 (tool): **an affine function of an OU innovation takes both
+signs.** If `D = a + c ζ_t` almost surely with `ζ = ouProc η 0 0 1 W` (`η > 0`, `t > 0`) and
+`c > 0`, then `D ≥ 0` and `D ≤ −1` both have positive probability. Uses
+`TidyR7OrnsteinUhlenbeck.ouProc_gt_pos`. -/
+theorem swcm_ou_both_signs (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (hcont : ∀ ω, Continuous fun t => W t ω) (hW0 : ∀ ω, W 0 ω = 0) {η : ℝ} (hη : 0 < η)
+    {t : ℝ} (ht : 0 < t) {D : Ω → ℝ} {a c : ℝ} (hc : 0 < c)
+    (hD : D =ᵐ[P] fun ω => a + c * ouProc η 0 0 1 W t ω) :
+    0 < P {ω | 0 ≤ D ω} ∧ 0 < P {ω | D ω ≤ -1} := by
+  refine ⟨?_, ?_⟩
+  · have hpos := ouProc_gt_pos hB hW hcont hW0 hη one_ne_zero 0 0 ht (-a / c)
+    refine hpos.trans_le (measure_mono_ae ?_)
+    filter_upwards [hD] with ω hω hmem
+    have h1 : -a / c < ouProc η 0 0 1 W t ω := hmem
+    have h2 := (div_lt_iff₀ hc).1 h1
+    change 0 ≤ D ω
+    rw [hω]
+    nlinarith
+  · have hpos := ouProc_gt_pos hB hW hcont hW0 hη (σ := -1) (by norm_num) 0 0 ht ((1 + a) / c)
+    refine hpos.trans_le (measure_mono_ae ?_)
+    filter_upwards [hD] with ω hω hmem
+    have h1 : (1 + a) / c < ouProc η 0 0 (-1) W t ω := hmem
+    rw [ouProc_loading] at h1
+    have h2 := (div_lt_iff₀ hc).1 h1
+    change D ω ≤ -1
+    rw [hω]
+    nlinarith
+
+open Cochrane.ZeroBound.TidyR7BrownianExist Cochrane.ZeroBound.TidyR7BrownianSchauder
+
+/-- Cochrane (2023), §20.2.5, p. 481 (non-vacuity, tool): on bmPath at the book's calibration
+(`ρ = 0.05`, `σ = κ = 1`, `T = 5`, `u_r = −2%`), the explicit equilibrium with disturbance `g`,
+end-of-trap inflation `π_T^{nj}(g)` and innovation loading `b` is a regular `L¹`-bounded
+equilibrium with `π_0 = 0` on every path. -/
+theorem bmPath_swcm_nj (g b : ℝ) :
+    Regular (bmFiltrationReal bmPath measurable_bmPath)
+        (eqX 1 1 (1 / 20) 5 (-2 / 100) g (piTnjg 1 1 (1 / 20) 5 (-2 / 100) g) b bmPath) ∧
+      BddL1 gaussSeq
+        (eqX 1 1 (1 / 20) 5 (-2 / 100) g (piTnjg 1 1 (1 / 20) 5 (-2 / 100) g) b bmPath) ∧
+      Regular (bmFiltrationReal bmPath measurable_bmPath)
+        (eqPi 1 1 (1 / 20) 5 (-2 / 100) g (piTnjg 1 1 (1 / 20) 5 (-2 / 100) g) b bmPath) ∧
+      BddL1 gaussSeq
+        (eqPi 1 1 (1 / 20) 5 (-2 / 100) g (piTnjg 1 1 (1 / 20) 5 (-2 / 100) g) b bmPath) ∧
+      IsStochEqm 1 (1 / 20) 1 gaussSeq (bmFiltrationReal bmPath measurable_bmPath) (fun _ => 0)
+        (trapStep (-2 / 100) 5) (trapStep g 5) (fun _ _ => 0)
+        (eqX 1 1 (1 / 20) 5 (-2 / 100) g (piTnjg 1 1 (1 / 20) 5 (-2 / 100) g) b bmPath)
+        (eqPi 1 1 (1 / 20) 5 (-2 / 100) g (piTnjg 1 1 (1 / 20) 5 (-2 / 100) g) b bmPath) ∧
+      ∀ ω, eqPi 1 1 (1 / 20) 5 (-2 / 100) g (piTnjg 1 1 (1 / 20) 5 (-2 / 100) g) b bmPath 0 ω
+        = 0 := by
+  have := isProbabilityMeasure_gaussSeq
+  refine ⟨regular_eqX measurable_bmPath continuous_bmPath one_pos one_pos _ _ _ _ _,
+    (bddL2_eqX isPreBrownianReal_bmPath measurable_bmPath continuous_bmPath bmPath_zero one_pos
+      one_pos _ _ _ _ _).bddL1,
+    regular_eqPi measurable_bmPath continuous_bmPath one_pos one_pos _ _ _ _ _,
+    (bddL2_eqPi isPreBrownianReal_bmPath measurable_bmPath continuous_bmPath bmPath_zero one_pos
+      one_pos _ _ _ _ _).bddL1,
+    isStochEqm_eq isPreBrownianReal_bmPath measurable_bmPath continuous_bmPath one_pos one_pos
+      _ _ _ _ _, fun ω => ?_⟩
+  simp only [eqPi, ouProc_zero bmPath_zero]
+  rw [nj_g_pi0 (by norm_num : (0 : ℝ) ≤ 5), add_zero]
+
+/-- **Cochrane (2023), §20.2.5, p. 481, under uncertainty: the conditional no-jump multiplier is
+not small state by state (counterexample).** On bmPath at the book's calibration (`ρ = 0.05`,
+`σ = κ = 1`, `T = 5`, `u_r = −2%`), take the no-jump (`π_0 = 0`) equilibria with disturbance
+`g = 1` and innovation loading `1`, and with `g = 0` and loading `0`. At `s = 1`, `t = 2`
+(inside the trap) the conditional multiplier `E_1x_2(1) − E_1x_2(0)` (divided by `g = 1`) is
+`≥ 0` with positive probability and `≤ −1` with positive probability; in particular it is not
+almost surely in `(−1, 0)` (compare `swcm_condMult_bounds`, `nj_mean_multiplier_bounds`). The
+same holds state by state for `x_1(1) − x_1(0)`. -/
+theorem bmPath_swcm_cex :
+    (0 < gaussSeq {ω | 0 ≤
+        gaussSeq[eqX 1 1 (1 / 20) 5 (-2 / 100) 1 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 1) 1 bmPath 2
+          | bmFiltrationReal bmPath measurable_bmPath 1] ω -
+        gaussSeq[eqX 1 1 (1 / 20) 5 (-2 / 100) 0 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 0) 0 bmPath 2
+          | bmFiltrationReal bmPath measurable_bmPath 1] ω} ∧
+      0 < gaussSeq {ω |
+        gaussSeq[eqX 1 1 (1 / 20) 5 (-2 / 100) 1 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 1) 1 bmPath 2
+          | bmFiltrationReal bmPath measurable_bmPath 1] ω -
+        gaussSeq[eqX 1 1 (1 / 20) 5 (-2 / 100) 0 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 0) 0 bmPath 2
+          | bmFiltrationReal bmPath measurable_bmPath 1] ω ≤ -1}) ∧
+    ¬ (∀ᵐ ω ∂gaussSeq, -1 <
+        gaussSeq[eqX 1 1 (1 / 20) 5 (-2 / 100) 1 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 1) 1 bmPath 2
+          | bmFiltrationReal bmPath measurable_bmPath 1] ω -
+        gaussSeq[eqX 1 1 (1 / 20) 5 (-2 / 100) 0 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 0) 0 bmPath 2
+          | bmFiltrationReal bmPath measurable_bmPath 1] ω ∧
+      gaussSeq[eqX 1 1 (1 / 20) 5 (-2 / 100) 1 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 1) 1 bmPath 2
+          | bmFiltrationReal bmPath measurable_bmPath 1] ω -
+        gaussSeq[eqX 1 1 (1 / 20) 5 (-2 / 100) 0 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 0) 0 bmPath 2
+          | bmFiltrationReal bmPath measurable_bmPath 1] ω < 0) ∧
+    0 < gaussSeq {ω | 0 ≤
+      eqX 1 1 (1 / 20) 5 (-2 / 100) 1 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 1) 1 bmPath 1 ω -
+        eqX 1 1 (1 / 20) 5 (-2 / 100) 0 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 0) 0 bmPath 1 ω} ∧
+    0 < gaussSeq {ω |
+      eqX 1 1 (1 / 20) 5 (-2 / 100) 1 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 1) 1 bmPath 1 ω -
+        eqX 1 1 (1 / 20) 5 (-2 / 100) 0 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 0) 0 bmPath 1 ω
+          ≤ -1} := by
+  have := isProbabilityMeasure_gaussSeq
+  have hB := isPreBrownianReal_bmPath
+  obtain ⟨rxA, bxA, rπA, bπA, hA, hA0⟩ := bmPath_swcm_nj 1 1
+  obtain ⟨rxB, bxB, rπB, bπB, hB', hB0⟩ := bmPath_swcm_nj 0 0
+  have hη : 0 < lamb (1 / 20) 1 1 := lamb_pos one_pos one_pos
+  have hf : 0 < lamf (1 / 20) 1 1 := lamf_pos one_pos one_pos
+  have hπB : ∀ t ω, eqPi 1 1 (1 / 20) 5 (-2 / 100) 0 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 0) 0
+      bmPath t ω = wPi 1 1 (1 / 20) 5 (-2 / 100) 0 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 0) t :=
+    fun t ω => by
+      simp only [eqPi]
+      rw [ouProc_loading, zero_mul, add_zero]
+  have hc0 : 0 < lamf (1 / 20) 1 1 / 1 * Real.exp (-(lamb (1 / 20) 1 1 * (2 - 1))) :=
+    mul_pos (div_pos hf one_pos) (Real.exp_pos _)
+  have hcond := swcm_condExp_mult (P := gaussSeq) one_pos one_pos (by norm_num : (0 : ℝ) ≤ 5)
+    rxA bxA rπA bπA hA (ae_of_all _ hA0) rxB bxB rπB bπB hB' (ae_of_all _ hB0)
+    (by norm_num : (0 : ℝ) ≤ 1) (by norm_num : (1 : ℝ) ≤ 2)
+  have hD : (fun ω =>
+      gaussSeq[eqX 1 1 (1 / 20) 5 (-2 / 100) 1 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 1) 1 bmPath 2
+        | bmFiltrationReal bmPath measurable_bmPath 1] ω -
+      gaussSeq[eqX 1 1 (1 / 20) 5 (-2 / 100) 0 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 0) 0 bmPath 2
+        | bmFiltrationReal bmPath measurable_bmPath 1] ω) =ᵐ[gaussSeq] fun ω =>
+      (1 * multNJ 1 1 (1 / 20) 5 2 + lamf (1 / 20) 1 1 / 1 *
+        Real.exp (-(lamb (1 / 20) 1 1 * (2 - 1))) * (wPi 1 1 (1 / 20) 5 (-2 / 100) 1
+          (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 1) 1 - ∫ ω', eqPi 1 1 (1 / 20) 5 (-2 / 100) 1
+            (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 1) 1 bmPath 1 ω' ∂gaussSeq)) +
+        lamf (1 / 20) 1 1 / 1 * Real.exp (-(lamb (1 / 20) 1 1 * (2 - 1))) *
+          ouProc (lamb (1 / 20) 1 1) 0 0 1 bmPath 1 ω :=
+    hcond.trans (Eventually.of_forall fun ω => by
+      simp only [hπB, integral_const, probReal_univ, one_smul, sub_self, sub_zero]
+      simp only [eqPi]
+      ring)
+  have hst := swcm_state_mult (P := gaussSeq) one_pos one_pos (by norm_num : (0 : ℝ) ≤ 5)
+    rxA bxA rπA bπA hA (ae_of_all _ hA0) rxB bxB rπB bπB hB' (ae_of_all _ hB0)
+    (by norm_num : (0 : ℝ) ≤ 1)
+  have hS : (fun ω =>
+      eqX 1 1 (1 / 20) 5 (-2 / 100) 1 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 1) 1 bmPath 1 ω -
+        eqX 1 1 (1 / 20) 5 (-2 / 100) 0 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 0) 0 bmPath 1 ω)
+      =ᵐ[gaussSeq] fun ω => (1 * multNJ 1 1 (1 / 20) 5 1 + lamf (1 / 20) 1 1 / 1 *
+        (wPi 1 1 (1 / 20) 5 (-2 / 100) 1 (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 1) 1 -
+          ∫ ω', eqPi 1 1 (1 / 20) 5 (-2 / 100) 1
+            (piTnjg 1 1 (1 / 20) 5 (-2 / 100) 1) 1 bmPath 1 ω' ∂gaussSeq)) +
+        lamf (1 / 20) 1 1 / 1 * ouProc (lamb (1 / 20) 1 1) 0 0 1 bmPath 1 ω :=
+    hst.trans (Eventually.of_forall fun ω => by
+      simp only [hπB, integral_const, probReal_univ, one_smul, sub_self, sub_zero]
+      simp only [eqPi]
+      ring)
+  obtain ⟨p1, p2⟩ := swcm_ou_both_signs hB measurable_bmPath continuous_bmPath bmPath_zero hη
+    one_pos hc0 hD
+  obtain ⟨q1, q2⟩ := swcm_ou_both_signs hB measurable_bmPath continuous_bmPath bmPath_zero hη
+    one_pos (div_pos hf one_pos) hS
+  refine ⟨⟨p1, p2⟩, fun hae => ?_, q1, q2⟩
+  refine p2.ne' (measure_mono_null (fun ω hω => ?_) (ae_iff.1 hae))
+  simp only [Set.mem_ofPred_eq] at hω ⊢
+  intro h
+  linarith [h.1]
+
+end Cochrane.ZeroBound.TidyR10StochWerningCondMult
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# The tracking model: stable innovations, martingales, `(c, H)`, and `E_s x_t`
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Chapter 20, §20.2.2, pp. 474–476 ("the
+equilibrium nominal interest rate is zero up to period `T`, and then rises back to the natural
+rate `i_t = u_{r,t}`, for `t ≥ T`", p. 474; "multiple forward-stable equilibrium inflation
+paths, indexed by the free constant `C`", p. 475), equations (20.5)–(20.10), with a random
+natural rate `u_r = trapStep u T + ν`, `E_t dν = −ην dt` (TidyR8StochWerningNaturalTrack,
+`TidyR8StochWerningNaturalTrack.IsStochEqmTrack`).
+
+TidyR8StochWerningNaturalTrack builds one family of tracking equilibria (`trackPi`, `trackX`,
+indexed by `π_T`, with no added stable innovation) and computes `E_sπ_t`. Here:
+
+* **Linearity** (`swtrack_sub_isStochEqm`, `swtrack_add_isStochEqm`): the difference of two
+  tracking equilibria with the same shock `ν` is an equilibrium of the unforced trap model
+  (`i = u = g = ν = 0`), and adding an unforced equilibrium to a tracking equilibrium gives a
+  tracking equilibrium. So the natural-rate shock is absorbed by one particular solution and the
+  remaining freedom is exactly that of the trap with `ν = 0`.
+* **Added stable innovations**: `swtrack_ou_loading` (constant loading `b`, on the
+  natural Brownian filtration; the equilibria with `b ≠ 0` differ from `b = 0`,
+  `bmPath_swtrack_loading`), `swtrack_loading` (`C¹` loadings), and on the completed filtration
+  every admissible loading process (`swtrack_eqm_of_integrand`), each bounded in mean square.
+* **The martingale description**: `swtrack_martingale_of_eqm` (on any filtration,
+  relative to any reference tracking equilibrium `(x', π')`, `M_t = e^{λ^b t}(π_t − π'_t)` is a
+  continuous adapted martingale with `e^{−λ^b t}M_t` bounded in `L¹`, `π = π' + e^{−λ^b t}M`,
+  `x = x' + (λ^f/κ)e^{−λ^b t}M`) and `swtrack_eqm_of_martingale` (the converse); this is
+  `TidyR8StochWerningMartingale.martingale_of_isStochEqm` / `isStochEqm_of_martingale` with
+  natural-rate shocks `ν ≠ 0`.
+* **The `(c, H)` description on the Brownian filtration**: `swtrack_eqm_rep` (every regular
+  `L¹`-bounded tracking equilibrium for `augment P (bmFiltrationReal W)` with `π_t ∈ L²` is
+  `π_t = trackPi(0)_t + e^{−λ^b t}(c + ∫_0^t H dW)`, `x` likewise, `c = E[π_0 − trackPi(0)_0]`)
+  and `swtrack_eqm_of_integrand` (every `(c, H)` with `E∫_0^t H² ≤ K e^{2λ^b t}` gives one,
+  bounded in mean square). Non-vacuity: `bmPath_swtrack_rep`, `bmPath_swtrack_window`.
+* **`E_s x_t` in the tracking model**: `swtrack_condExp_x`,
+  `E_s x_t = wX(0)_t + (λ^f/κ)(e^{−λ^b(t−s)}(π_s − wPi(0)_s) + K(s,t)ν_s)
+  − c(t)e^{−η(t−s)}ν_s/κ`, with `c(t)` the deterministic response `trackD` (not the constant `c`
+  of the `(c, H)` form).
+-/
+
+namespace Cochrane.ZeroBound.TidyR10StochWerningTrackMart
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.ZeroBound.ContinuousTimeNK Cochrane.ZeroBound.WerningModel
+open Cochrane.ZeroBound.TidyR7StochWerning Cochrane.ZeroBound.TidyR7StochWerningTrap
+open Cochrane.ZeroBound.TidyR7StochWerningExist Cochrane.ZeroBound.TidyR7StochWerningNaturalExist
+open Cochrane.ZeroBound.TidyR8StochWerningNaturalMean
+open Cochrane.ZeroBound.TidyR8StochWerningMartingale Cochrane.ZeroBound.TidyR8StochWerningActiveTrap
+open Cochrane.ZeroBound.TidyR8StochWerningNaturalTrack
+open Cochrane.ZeroBound.TidyR9StochWerningInnovations
+open Cochrane.ZeroBound.TidyR7OrnsteinUhlenbeck Cochrane.ZeroBound.TidyR7BrownianTools
+open Cochrane.ZeroBound.TidyR7BrownianQV Cochrane.ZeroBound.TidyR10DoobAugment
+open Cochrane.ZeroBound.TidyR13MRepIntegral
+open scoped NNReal
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
+
+/-! ## Tools -/
+
+/-- Cochrane (2023), §20.2.2, p. 475: the unforced family member `wPi(0)` of the trap with
+`u = g = 0` is zero. -/
+theorem swtrack_wPi_zero (σ κ ρ T t : ℝ) : wPi σ κ ρ T 0 0 0 t = 0 := by
+  unfold wPi trapPi
+  split_ifs <;> simp
+
+/-- Cochrane (2023), (20.10), p. 475: the unforced output path `wX(0)` with `u = g = 0` is
+zero. -/
+theorem swtrack_wX_zero (σ κ ρ T t : ℝ) : wX σ κ ρ T 0 0 0 t = 0 := by
+  unfold wX trapPi trapY
+  split_ifs <;> simp
+
+/-- Cochrane (2023), §20.2.2, p. 474: the zero trap step vanishes. -/
+theorem swtrack_trapStep_zero (T t : ℝ) : trapStep 0 T t = 0 := by
+  simp [trapStep]
+
+/-- Cochrane (2023), (20.5)–(20.6), p. 474 (tool): **`E_t dZ = D dt` is additive** when the
+drifts have interval-integrable paths. -/
+theorem swtrack_expDrift_add {𝓕 : Filtration ℝ mΩ} {Z D Z' D' : ℝ → Ω → ℝ}
+    (h : ExpDrift P 𝓕 Z D) (h' : ExpDrift P 𝓕 Z' D')
+    (hD : ∀ ω s t, IntervalIntegrable (fun r => D r ω) volume s t)
+    (hD' : ∀ ω s t, IntervalIntegrable (fun r => D' r ω) volume s t) :
+    ExpDrift P 𝓕 (fun t ω => Z t ω + Z' t ω) (fun r ω => D r ω + D' r ω) := by
+  intro s t hs hst
+  obtain ⟨i1, c1⟩ := h s t hs hst
+  obtain ⟨i2, c2⟩ := h' s t hs hst
+  have e : (fun ω => (Z t ω + Z' t ω) - (Z s ω + Z' s ω) - ∫ r in s..t, (D r ω + D' r ω)) =
+      (fun ω => Z t ω - Z s ω - ∫ r in s..t, D r ω) +
+        fun ω => Z' t ω - Z' s ω - ∫ r in s..t, D' r ω := by
+    funext ω
+    simp only [Pi.add_apply]
+    rw [intervalIntegral.integral_add (hD ω s t) (hD' ω s t)]
+    ring
+  rw [e]
+  refine ⟨i1.add i2, ?_⟩
+  filter_upwards [condExp_add i1 i2 (𝓕 s), c1, c2] with ω e1 e2 e3
+  rw [e1, Pi.add_apply, e2, e3]
+  simp
+
+/-- Cochrane (2023), (20.5)–(20.6), p. 474 (tool): **`E_t dZ = D dt` is subtractive** when the
+drifts have interval-integrable paths. -/
+theorem swtrack_expDrift_sub {𝓕 : Filtration ℝ mΩ} {Z D Z' D' : ℝ → Ω → ℝ}
+    (h : ExpDrift P 𝓕 Z D) (h' : ExpDrift P 𝓕 Z' D')
+    (hD : ∀ ω s t, IntervalIntegrable (fun r => D r ω) volume s t)
+    (hD' : ∀ ω s t, IntervalIntegrable (fun r => D' r ω) volume s t) :
+    ExpDrift P 𝓕 (fun t ω => Z t ω - Z' t ω) (fun r ω => D r ω - D' r ω) := by
+  intro s t hs hst
+  obtain ⟨i1, c1⟩ := h s t hs hst
+  obtain ⟨i2, c2⟩ := h' s t hs hst
+  have e : (fun ω => (Z t ω - Z' t ω) - (Z s ω - Z' s ω) - ∫ r in s..t, (D r ω - D' r ω)) =
+      (fun ω => Z t ω - Z s ω - ∫ r in s..t, D r ω) -
+        fun ω => Z' t ω - Z' s ω - ∫ r in s..t, D' r ω := by
+    funext ω
+    simp only [Pi.sub_apply]
+    rw [intervalIntegral.integral_sub (hD ω s t) (hD' ω s t)]
+    ring
+  rw [e]
+  refine ⟨i1.sub i2, ?_⟩
+  filter_upwards [condExp_sub i1 i2 (𝓕 s), c1, c2] with ω e1 e2 e3
+  rw [e1, Pi.sub_apply, e2, e3]
+  simp
+
+/-- Cochrane (2023), §20.2.2, p. 474 (tool): regular processes are closed under addition. -/
+theorem swtrack_regular_add {𝓕 : Filtration ℝ mΩ} {Z Z' : ℝ → Ω → ℝ} (h : Regular 𝓕 Z)
+    (h' : Regular 𝓕 Z') : Regular 𝓕 (fun t ω => Z t ω + Z' t ω) :=
+  ⟨fun ω => (h.1 ω).add (h'.1 ω), fun t => (h.2 t).add (h'.2 t)⟩
+
+/-- Cochrane (2023), §20.2.2, p. 474 (tool): regular processes are closed under subtraction. -/
+theorem swtrack_regular_sub {𝓕 : Filtration ℝ mΩ} {Z Z' : ℝ → Ω → ℝ} (h : Regular 𝓕 Z)
+    (h' : Regular 𝓕 Z') : Regular 𝓕 (fun t ω => Z t ω - Z' t ω) :=
+  ⟨fun ω => (h.1 ω).sub (h'.1 ω), fun t => (h.2 t).sub (h'.2 t)⟩
+
+/-- Cochrane (2023), §20.2.2, p. 474 (tool): `L¹`-bounded processes are closed under
+subtraction. -/
+theorem swtrack_bddL1_sub {Z Z' : ℝ → Ω → ℝ} (h : BddL1 P Z) (h' : BddL1 P Z') :
+    BddL1 P (fun t ω => Z t ω - Z' t ω) := by
+  obtain ⟨K, hK⟩ := h
+  obtain ⟨K', hK'⟩ := h'
+  refine ⟨K + K', fun t ht => ⟨(hK t ht).1.sub (hK' t ht).1, ?_⟩⟩
+  calc ∫ ω, |Z t ω - Z' t ω| ∂P ≤ ∫ ω, (|Z t ω| + |Z' t ω|) ∂P :=
+        integral_mono ((hK t ht).1.sub (hK' t ht).1).abs
+          ((hK t ht).1.abs.add (hK' t ht).1.abs) fun ω => abs_sub _ _
+    _ = ∫ ω, |Z t ω| ∂P + ∫ ω, |Z' t ω| ∂P :=
+        integral_add (hK t ht).1.abs (hK' t ht).1.abs
+    _ ≤ K + K' := add_le_add (hK t ht).2 (hK' t ht).2
+
+/-- Cochrane (2023), (20.5), p. 474 (tool): under the tracking rule the IS drift
+`σ(0 − z − (u + 1{t<T}ν))` of a continuous `z` has interval-integrable paths. -/
+theorem swtrack_intervalIntegrable_x {σ T u : ℝ} {ν z : ℝ → Ω → ℝ}
+    (hν : ∀ ω, Continuous fun t => ν t ω) (hz : ∀ ω, Continuous fun t => z t ω) (ω : Ω)
+    (s t : ℝ) :
+    IntervalIntegrable (fun r => σ * (0 - z r ω - (trapStep u T r + trapStep 1 T r * ν r ω)))
+      volume s t :=
+  (((intervalIntegrable_const (μ := volume)).sub ((hz ω).intervalIntegrable s t)).sub
+    ((trapStep_intervalIntegrable u T s t).add
+      ((trapStep_intervalIntegrable 1 T s t).mul_continuousOn
+        (hν ω).continuousOn))).const_mul σ
+
+/-- Cochrane (2023), (20.6), p. 474 (tool): the Phillips-curve drift `ρz − κ(y + g)` of
+continuous `y, z` has interval-integrable paths. -/
+theorem swtrack_intervalIntegrable_pi {ρ κ T g : ℝ} {y z : ℝ → Ω → ℝ}
+    (hy : ∀ ω, Continuous fun t => y t ω) (hz : ∀ ω, Continuous fun t => z t ω) (ω : Ω)
+    (s t : ℝ) :
+    IntervalIntegrable (fun r => ρ * z r ω - κ * (y r ω + trapStep g T r)) volume s t :=
+  (((hz ω).intervalIntegrable s t).const_mul ρ).sub
+    ((((hy ω).intervalIntegrable s t).add (trapStep_intervalIntegrable g T s t)).const_mul κ)
+
+/-! ## Linearity of the tracking model -/
+
+/-- **Cochrane (2023), (20.5)–(20.6), p. 474, under the tracking rule: the difference of two
+tracking equilibria is an unforced trap equilibrium.** If `(x, π)` and `(x', π')` are tracking
+equilibria (`IsStochEqmTrack`) with the same natural-rate shock `ν` and continuous paths, then
+`(x − x', π − π')` is a stochastic equilibrium with `i = 0`, `u = g = 0` and `ν = 0`. -/
+theorem swtrack_sub_isStochEqm {σ ρ κ : ℝ} {𝓕 : Filtration ℝ mΩ} {T u g : ℝ}
+    {ν x π x' π' : ℝ → Ω → ℝ} (hνc : ∀ ω, Continuous fun t => ν t ω)
+    (hxc : ∀ ω, Continuous fun t => x t ω) (hπc : ∀ ω, Continuous fun t => π t ω)
+    (hxc' : ∀ ω, Continuous fun t => x' t ω) (hπc' : ∀ ω, Continuous fun t => π' t ω)
+    (h : IsStochEqmTrack σ ρ κ P 𝓕 T u g ν x π)
+    (h' : IsStochEqmTrack σ ρ κ P 𝓕 T u g ν x' π') :
+    IsStochEqm σ ρ κ P 𝓕 (fun _ => 0) (trapStep 0 T) (trapStep 0 T) (fun _ _ => 0)
+      (fun t ω => x t ω - x' t ω) (fun t ω => π t ω - π' t ω) := by
+  refine ⟨expDrift_of_ae_eq (swtrack_expDrift_sub (expDrift_x_track h) (expDrift_x_track h')
+      (swtrack_intervalIntegrable_x hνc hπc) (swtrack_intervalIntegrable_x hνc hπc'))
+      (Eventually.of_forall fun ω r _ => ?_),
+    expDrift_of_ae_eq (swtrack_expDrift_sub h.2 h'.2 (swtrack_intervalIntegrable_pi hxc hπc)
+      (swtrack_intervalIntegrable_pi hxc' hπc')) (Eventually.of_forall fun ω r _ => ?_)⟩
+  · simp only [swtrack_trapStep_zero]
+    ring
+  · simp only [swtrack_trapStep_zero]
+    ring
+
+/-- **Cochrane (2023), (20.5)–(20.6), p. 474, under the tracking rule: adding an unforced trap
+equilibrium.** If `(x', π')` is a tracking equilibrium with shock `ν` and `(y, z)` is a
+stochastic equilibrium with `i = 0`, `u = g = 0`, `ν = 0` (all paths continuous), then
+`(x' + y, π' + z)` is a tracking equilibrium with shock `ν`. -/
+theorem swtrack_add_isStochEqm {σ ρ κ : ℝ} {𝓕 : Filtration ℝ mΩ} {T u g : ℝ}
+    {ν x' π' y z : ℝ → Ω → ℝ} (hνc : ∀ ω, Continuous fun t => ν t ω)
+    (hxc' : ∀ ω, Continuous fun t => x' t ω) (hπc' : ∀ ω, Continuous fun t => π' t ω)
+    (hyc : ∀ ω, Continuous fun t => y t ω) (hzc : ∀ ω, Continuous fun t => z t ω)
+    (h' : IsStochEqmTrack σ ρ κ P 𝓕 T u g ν x' π')
+    (h0 : IsStochEqm σ ρ κ P 𝓕 (fun _ => 0) (trapStep 0 T) (trapStep 0 T) (fun _ _ => 0) y z) :
+    IsStochEqmTrack σ ρ κ P 𝓕 T u g ν (fun t ω => x' t ω + y t ω)
+      (fun t ω => π' t ω + z t ω) := by
+  have i0x : ∀ ω s t, IntervalIntegrable
+      (fun r => σ * ((fun _ => (0 : ℝ)) r - z r ω - (trapStep 0 T r + (fun _ _ => (0 : ℝ)) r ω)))
+      volume s t := fun ω s t => by
+    simp only [swtrack_trapStep_zero, add_zero]
+    exact (((intervalIntegrable_const (μ := volume)).sub
+      ((hzc ω).intervalIntegrable s t)).sub (intervalIntegrable_const (μ := volume))).const_mul σ
+  have i0π : ∀ ω s t, IntervalIntegrable
+      (fun r => ρ * z r ω - κ * (y r ω + trapStep 0 T r)) volume s t :=
+    swtrack_intervalIntegrable_pi hyc hzc
+  refine ⟨expDrift_of_ae_eq (swtrack_expDrift_add (expDrift_x_track h') h0.1
+      (swtrack_intervalIntegrable_x hνc hπc') i0x) (Eventually.of_forall fun ω r _ => ?_),
+    expDrift_of_ae_eq (swtrack_expDrift_add h'.2 h0.2 (swtrack_intervalIntegrable_pi hxc' hπc')
+      i0π) (Eventually.of_forall fun ω r _ => ?_)⟩
+  · have e := trackRate_sub T u ν r ω
+    simp only [swtrack_trapStep_zero]
+    linear_combination (-σ) * e
+  · simp only [swtrack_trapStep_zero]
+    ring
+
+/-! ## The martingale description with natural-rate shocks -/
+
+/-- **Cochrane (2023), §20.2.2, pp. 474–476, under the tracking rule with natural-rate shocks:
+every tracking equilibrium is given by a martingale.** On any filtration, let `(x', π')` be a
+regular `L¹`-bounded tracking equilibrium with shock `ν` (continuous paths). In every regular
+`L¹`-bounded tracking equilibrium `(x, π)` with the same shock,
+`M_t = e^{λ^b t}(π_t − π'_t)` is a continuous adapted martingale on `[0, ∞)`, `e^{−λ^b t}M_t`
+is `L¹`-bounded, `π = π' + e^{−λ^b t}M` on every path and
+`x_t = x'_t + (λ^f/κ)e^{−λ^b t}M_t` almost surely at every date. The natural-rate version of
+`TidyR8StochWerningMartingale.martingale_of_isStochEqm`. -/
+theorem swtrack_martingale_of_eqm [IsProbabilityMeasure P] {σ ρ κ : ℝ} (hσ : 0 < σ)
+    (hκ : 0 < κ) {𝓕 : Filtration ℝ mΩ} {T u g : ℝ} {ν x π x' π' : ℝ → Ω → ℝ}
+    (hνc : ∀ ω, Continuous fun t => ν t ω) (hx : Regular 𝓕 x) (hxb : BddL1 P x)
+    (hπ : Regular 𝓕 π) (hπb : BddL1 P π) (h : IsStochEqmTrack σ ρ κ P 𝓕 T u g ν x π)
+    (hx' : Regular 𝓕 x') (hxb' : BddL1 P x') (hπ' : Regular 𝓕 π') (hπb' : BddL1 P π')
+    (h' : IsStochEqmTrack σ ρ κ P 𝓕 T u g ν x' π') :
+    (∀ ω, Continuous fun t => Real.exp (lamb ρ κ σ * t) * (π t ω - π' t ω)) ∧
+      (∀ t, StronglyMeasurable[𝓕 t] fun ω => Real.exp (lamb ρ κ σ * t) * (π t ω - π' t ω)) ∧
+      (∀ s t, 0 ≤ s → s ≤ t →
+        P[fun ω => Real.exp (lamb ρ κ σ * t) * (π t ω - π' t ω) | 𝓕 s] =ᵐ[P]
+          fun ω => Real.exp (lamb ρ κ σ * s) * (π s ω - π' s ω)) ∧
+      BddL1 P (fun t ω => Real.exp (-(lamb ρ κ σ * t)) *
+        (Real.exp (lamb ρ κ σ * t) * (π t ω - π' t ω))) ∧
+      (∀ t ω, π t ω = π' t ω + Real.exp (-(lamb ρ κ σ * t)) *
+        (Real.exp (lamb ρ κ σ * t) * (π t ω - π' t ω))) ∧
+      ∀ t, 0 ≤ t → x t =ᵐ[P] fun ω => x' t ω + lamf ρ κ σ / κ *
+        (Real.exp (-(lamb ρ κ σ * t)) * (Real.exp (lamb ρ κ σ * t) * (π t ω - π' t ω))) := by
+  have hD := swtrack_sub_isStochEqm hνc hx.1 hπ.1 hx'.1 hπ'.1 h h'
+  have hm := martingale_of_isStochEqm hσ hκ (swtrack_regular_sub hx hx')
+    (swtrack_bddL1_sub hxb hxb') (swtrack_regular_sub hπ hπ') (swtrack_bddL1_sub hπb hπb') hD
+  simp only [swtrack_wPi_zero, swtrack_wX_zero, sub_zero, zero_add] at hm
+  obtain ⟨h1, h2, h3, h4, -, h6⟩ := hm
+  refine ⟨h1, h2, h3, h4, fun t ω => ?_, fun t ht => ?_⟩
+  · have e : Real.exp (-(lamb ρ κ σ * t)) * Real.exp (lamb ρ κ σ * t) = 1 := by
+      rw [← Real.exp_add]; simp
+    linear_combination (-(π t ω - π' t ω)) * e
+  · filter_upwards [h6 t ht] with ω hω
+    linarith
+
+/-- **Cochrane (2023), §20.2.2, pp. 474–476, under the tracking rule with natural-rate shocks:
+every martingale gives a tracking equilibrium.** On any filtration, if `(x', π')` is a tracking
+equilibrium with shock `ν` (continuous paths) and `M` is a continuous adapted martingale on
+`[0, ∞)` with `e^{−λ^b t}M_t` bounded in `L¹`, then
+`(x' + (λ^f/κ)e^{−λ^b t}M, π' + e^{−λ^b t}M)` is a tracking equilibrium with shock `ν`; it is
+regular and `L¹`-bounded when `(x', π')` is. The natural-rate version of
+`TidyR8StochWerningMartingale.isStochEqm_of_martingale`. -/
+theorem swtrack_eqm_of_martingale [IsProbabilityMeasure P] {σ ρ κ : ℝ} (hσ : 0 < σ)
+    (hκ : 0 < κ) {𝓕 : Filtration ℝ mΩ} {T u g : ℝ} {ν x' π' M : ℝ → Ω → ℝ}
+    (hνc : ∀ ω, Continuous fun t => ν t ω) (hx' : Regular 𝓕 x') (hxb' : BddL1 P x')
+    (hπ' : Regular 𝓕 π') (hπb' : BddL1 P π') (h' : IsStochEqmTrack σ ρ κ P 𝓕 T u g ν x' π')
+    (hMc : ∀ ω, Continuous fun t => M t ω) (hMm : ∀ t, StronglyMeasurable[𝓕 t] (M t))
+    (hmart : ∀ s t, 0 ≤ s → s ≤ t → P[M t | 𝓕 s] =ᵐ[P] M s)
+    (hζb : BddL1 P (fun t ω => Real.exp (-(lamb ρ κ σ * t)) * M t ω)) :
+    IsStochEqmTrack σ ρ κ P 𝓕 T u g ν
+        (fun t ω => x' t ω + lamf ρ κ σ / κ * (Real.exp (-(lamb ρ κ σ * t)) * M t ω))
+        (fun t ω => π' t ω + Real.exp (-(lamb ρ κ σ * t)) * M t ω) ∧
+      Regular 𝓕 (fun t ω => x' t ω + lamf ρ κ σ / κ * (Real.exp (-(lamb ρ κ σ * t)) * M t ω)) ∧
+      Regular 𝓕 (fun t ω => π' t ω + Real.exp (-(lamb ρ κ σ * t)) * M t ω) ∧
+      BddL1 P (fun t ω => x' t ω + lamf ρ κ σ / κ * (Real.exp (-(lamb ρ κ σ * t)) * M t ω)) ∧
+      BddL1 P (fun t ω => π' t ω + Real.exp (-(lamb ρ κ σ * t)) * M t ω) := by
+  obtain ⟨heq, hrx, hrπ, hbx, hbπ⟩ := isStochEqm_of_martingale hσ hκ T 0 0 hMc hMm hmart hζb
+  have ex : zX σ κ ρ T 0 0 0 (fun t ω => Real.exp (-(lamb ρ κ σ * t)) * M t ω) =
+      fun t ω => lamf ρ κ σ / κ * (Real.exp (-(lamb ρ κ σ * t)) * M t ω) := by
+    funext t ω
+    simp [zX, swtrack_wX_zero]
+  have eπ : zPi σ κ ρ T 0 0 0 (fun t ω => Real.exp (-(lamb ρ κ σ * t)) * M t ω) =
+      fun t ω => Real.exp (-(lamb ρ κ σ * t)) * M t ω := by
+    funext t ω
+    simp [zPi, swtrack_wPi_zero]
+  simp only [ex, eπ] at heq hrx hrπ hbx hbπ
+  have hbadd : ∀ {Z Z' : ℝ → Ω → ℝ}, BddL1 P Z → BddL1 P Z' →
+      BddL1 P (fun t ω => Z t ω + Z' t ω) := by
+    intro Z Z' h1 h2
+    obtain ⟨K, hK⟩ := h1
+    obtain ⟨K', hK'⟩ := h2
+    refine ⟨K + K', fun t ht => ⟨(hK t ht).1.add (hK' t ht).1, ?_⟩⟩
+    calc ∫ ω, |Z t ω + Z' t ω| ∂P ≤ ∫ ω, (|Z t ω| + |Z' t ω|) ∂P :=
+          integral_mono ((hK t ht).1.add (hK' t ht).1).abs
+            ((hK t ht).1.abs.add (hK' t ht).1.abs) fun ω => abs_add_le _ _
+      _ = ∫ ω, |Z t ω| ∂P + ∫ ω, |Z' t ω| ∂P :=
+          integral_add (hK t ht).1.abs (hK' t ht).1.abs
+      _ ≤ K + K' := add_le_add (hK t ht).2 (hK' t ht).2
+  exact ⟨swtrack_add_isStochEqm hνc hx'.1 hπ'.1 hrx.1 hrπ.1 h' heq,
+    swtrack_regular_add hx' hrx, swtrack_regular_add hπ' hrπ, hbadd hxb' hbx, hbadd hπb' hbπ⟩
+
+/-! ## Added stable innovations on the Brownian filtration -/
+
+variable {W : ℝ≥0 → Ω → ℝ}
+
+/-- **Cochrane (2023), §20.2.2, p. 474, under the tracking rule: a constant stable-direction
+innovation loading.** On the natural Brownian filtration, for a regular `L²`-bounded shock `ν`
+with `E_t dν = −ην dt` (`η ≥ 0`), every `π_T` and every loading `b`, the processes
+`π = trackPi(π_T) + ζ^b`, `x = trackX(π_T) + (λ^f/κ)ζ^b`, with `ζ^b = ouProc λ^b 0 0 b W` (the
+innovation `dπ = b dW` beyond the natural-rate response), are a regular tracking equilibrium,
+bounded in mean square. -/
+theorem swtrack_ou_loading [IsProbabilityMeasure P] (hB : IsPreBrownianReal W P)
+    (hW : ∀ t, Measurable (W t)) (hcont : ∀ ω, Continuous fun t => W t ω)
+    (hW0 : ∀ ω, W 0 ω = 0) {σ ρ κ η : ℝ} (hσ : 0 < σ) (hκ : 0 < κ) (hη : 0 ≤ η)
+    (T u g πT b : ℝ) {ν : ℝ → Ω → ℝ} (hν : Regular (bmFiltrationReal W hW) ν)
+    (hνb : BddL2 P ν) (hνd : ExpDrift P (bmFiltrationReal W hW) ν (fun r ω => -(η * ν r ω))) :
+    IsStochEqmTrack σ ρ κ P (bmFiltrationReal W hW) T u g ν
+        (fun t ω => trackX σ κ ρ η T u g πT ν t ω +
+          lamf ρ κ σ / κ * ouProc (lamb ρ κ σ) 0 0 b W t ω)
+        (fun t ω => trackPi σ κ ρ η T u g πT ν t ω + ouProc (lamb ρ κ σ) 0 0 b W t ω) ∧
+      Regular (bmFiltrationReal W hW)
+        (fun t ω => trackPi σ κ ρ η T u g πT ν t ω + ouProc (lamb ρ κ σ) 0 0 b W t ω) ∧
+      Regular (bmFiltrationReal W hW)
+        (fun t ω => trackX σ κ ρ η T u g πT ν t ω +
+          lamf ρ κ σ / κ * ouProc (lamb ρ κ σ) 0 0 b W t ω) ∧
+      BddL2 P (fun t ω => trackPi σ κ ρ η T u g πT ν t ω + ouProc (lamb ρ κ σ) 0 0 b W t ω) ∧
+      BddL2 P (fun t ω => trackX σ κ ρ η T u g πT ν t ω +
+          lamf ρ κ σ / κ * ouProc (lamb ρ κ σ) 0 0 b W t ω) := by
+  have h0 := isStochEqm_eq (P := P) hB hW hcont hσ hκ (ρ := ρ) T 0 0 0 b
+  have ex : eqX σ κ ρ T 0 0 0 b W = fun t ω => lamf ρ κ σ / κ * ouProc (lamb ρ κ σ) 0 0 b W t ω :=
+    by funext t ω; simp [eqX, swtrack_wX_zero]
+  have eπ : eqPi σ κ ρ T 0 0 0 b W = ouProc (lamb ρ κ σ) 0 0 b W := by
+    funext t ω; simp [eqPi, swtrack_wPi_zero]
+  have rx := regular_eqX hW hcont hσ hκ (ρ := ρ) T 0 0 0 b
+  have rπ := regular_eqPi hW hcont hσ hκ (ρ := ρ) T 0 0 0 b
+  have bx := bddL2_eqX hB hW hcont hW0 hσ hκ (ρ := ρ) T 0 0 0 b
+  have bπ := bddL2_eqPi hB hW hcont hW0 hσ hκ (ρ := ρ) T 0 0 0 b
+  simp only [ex, eπ] at h0 rx bx rπ bπ
+  have ht := isStochEqmTrack_trackPi (P := P) (ρ := ρ) hσ hκ hη T u g πT hν hνb.bddL1 hνd
+  obtain ⟨tπ, tx, tbπ, tbx⟩ := regular_bddL2_track (P := P) (ρ := ρ) hW hσ hκ hη T u g πT hν hνb
+  exact ⟨swtrack_add_isStochEqm hν.1 tx.1 tπ.1 rx.1 rπ.1 ht h0, swtrack_regular_add tπ rπ,
+    swtrack_regular_add tx rx, BddL2.add tbπ bπ, BddL2.add tbx bx⟩
+
+/-- **Cochrane (2023), §20.2.2, p. 474, under the tracking rule: time-varying stable
+innovation loadings.** On the natural Brownian filtration, with `ν` as in `swtrack_ou_loading`,
+for a `C¹` loading `b` (derivative continuous, `|b| ≤ B` on `[0, ∞)`) and every `π_T`, the
+processes `trackPi(π_T) + ζ^b`, `trackX(π_T) + (λ^f/κ)ζ^b` (`ζ^b` the Wiener-integral innovation
+`TidyR8StochWerningMartingale.zetaB`) are a regular tracking equilibrium bounded in mean
+square. -/
+theorem swtrack_loading (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (hcont : ∀ ω, Continuous fun t => W t ω) {σ ρ κ η : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    (hη : 0 ≤ η) (T u g πT : ℝ) {b b' : ℝ → ℝ} (hb : ∀ x, HasDerivAt b (b' x) x)
+    (hb'c : Continuous b') {B : ℝ} (hbB : ∀ u, 0 ≤ u → |b u| ≤ B) {ν : ℝ → Ω → ℝ}
+    (hν : Regular (bmFiltrationReal W hW) ν) (hνb : BddL2 P ν)
+    (hνd : ExpDrift P (bmFiltrationReal W hW) ν (fun r ω => -(η * ν r ω))) :
+    IsStochEqmTrack σ ρ κ P (bmFiltrationReal W hW) T u g ν
+        (fun t ω => trackX σ κ ρ η T u g πT ν t ω +
+          lamf ρ κ σ / κ * zetaB (lamb ρ κ σ) b b' W t ω)
+        (fun t ω => trackPi σ κ ρ η T u g πT ν t ω + zetaB (lamb ρ κ σ) b b' W t ω) ∧
+      BddL2 P (fun t ω => trackPi σ κ ρ η T u g πT ν t ω + zetaB (lamb ρ κ σ) b b' W t ω) ∧
+      BddL2 P (fun t ω => trackX σ κ ρ η T u g πT ν t ω +
+          lamf ρ κ σ / κ * zetaB (lamb ρ κ σ) b b' W t ω) := by
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  obtain ⟨h0, rπ, rx, bπ, bx⟩ := isStochEqm_loading hB hW hcont hσ hκ (ρ := ρ) T 0 0 0 hb hb'c
+    hbB
+  have ex : zX σ κ ρ T 0 0 0 (zetaB (lamb ρ κ σ) b b' W) =
+      fun t ω => lamf ρ κ σ / κ * zetaB (lamb ρ κ σ) b b' W t ω := by
+    funext t ω; simp [zX, swtrack_wX_zero]
+  have eπ : zPi σ κ ρ T 0 0 0 (zetaB (lamb ρ κ σ) b b' W) = zetaB (lamb ρ κ σ) b b' W := by
+    funext t ω; simp [zPi, swtrack_wPi_zero]
+  simp only [ex, eπ] at h0 rx bx rπ bπ
+  have ht := isStochEqmTrack_trackPi (P := P) (ρ := ρ) hσ hκ hη T u g πT hν hνb.bddL1 hνd
+  obtain ⟨tπ, tx, tbπ, tbx⟩ := regular_bddL2_track (P := P) (ρ := ρ) hW hσ hκ hη T u g πT hν hνb
+  exact ⟨swtrack_add_isStochEqm hν.1 tx.1 tπ.1 rx.1 rπ.1 ht h0, BddL2.add tbπ bπ,
+    BddL2.add tbx bx⟩
+
+/-! ## `(c, H)` on the completed Brownian filtration -/
+
+/-- **Cochrane (2023), §20.2.2, pp. 474–476, under the tracking rule: which innovations occur.**
+Let `W` be pre-Brownian with measurable values and every path continuous,
+`𝓕 = bmFiltrationReal W`, `𝓖 = augment P 𝓕`, `σ, κ > 0`, `η ≥ 0`, and `ν` a regular
+(for `𝓕`) `L²`-bounded shock with `E_t dν = −ην dt` for `𝓕`. In every regular (for `𝓖`)
+`L¹`-bounded tracking equilibrium `(x, π)` for `𝓖` with `π_t ∈ L²` for every `t ≥ 0`,
+`π_t = trackPi(0)_t + e^{−λ^b t}(c + ∫_0^t H dW)` and
+`x_t = trackX(0)_t + (λ^f/κ)e^{−λ^b t}(c + ∫_0^t H dW)` a.s. for every `t ≥ 0`, with
+`c = E[π_0 − trackPi(0)_0]` and ONE `H` in the extended class on every `[0, T']`. The
+natural-rate version of `TidyR9StochWerningInnovations.swinnov_eqm_rep`. -/
+theorem swtrack_eqm_rep (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (hcont : ∀ ω, Continuous fun t => W t ω) {σ ρ κ η : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    (hη : 0 ≤ η) {T u g : ℝ} {ν x π : ℝ → Ω → ℝ} (hν : Regular (bmFiltrationReal W hW) ν)
+    (hνb : BddL2 P ν) (hνd : ExpDrift P (bmFiltrationReal W hW) ν (fun r ω => -(η * ν r ω)))
+    (hx : Regular (augment P (bmFiltrationReal W hW)) x) (hxb : BddL1 P x)
+    (hπ : Regular (augment P (bmFiltrationReal W hW)) π) (hπb : BddL1 P π)
+    (h : IsStochEqmTrack σ ρ κ P (augment P (bmFiltrationReal W hW)) T u g ν x π)
+    (hπ2 : ∀ t, 0 ≤ t → MemLp (π t) 2 P) :
+    ∃ H : ℝ → Ω → ℝ, (∀ T', MRepIntegrand P (bmFiltrationReal W hW) H 0 T') ∧
+      (∀ t, 0 ≤ t → π t =ᵐ[P] fun ω => trackPi σ κ ρ η T u g 0 ν t ω +
+        Real.exp (-(lamb ρ κ σ * t)) * ((∫ ω, (π 0 ω - trackPi σ κ ρ η T u g 0 ν 0 ω) ∂P)
+          + mrepInt P (bmFiltrationReal W hW) W H 0 t ω)) ∧
+      ∀ t, 0 ≤ t → x t =ᵐ[P] fun ω => trackX σ κ ρ η T u g 0 ν t ω + lamf ρ κ σ / κ *
+        (Real.exp (-(lamb ρ κ σ * t)) * ((∫ ω, (π 0 ω - trackPi σ κ ρ η T u g 0 ν 0 ω) ∂P)
+          + mrepInt P (bmFiltrationReal W hW) W H 0 t ω)) := by
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  obtain ⟨tπ, tx, tbπ, tbx⟩ := regular_bddL2_track (P := P) (ρ := ρ) hW hσ hκ hη T u g 0 hν hνb
+  have ht := isStochEqmTrack_trackPi (P := P) (ρ := ρ) (𝓕 := augment P (bmFiltrationReal W hW))
+    hσ hκ hη T u g 0 (swinnov_regular_augment hν) hνb.bddL1 (swinnov_expDrift_augment hνd)
+  have hD := swtrack_sub_isStochEqm hν.1 hx.1 hπ.1 tx.1 tπ.1 h ht
+  have hπ2d : ∀ t, 0 ≤ t → MemLp (fun ω => π t ω - trackPi σ κ ρ η T u g 0 ν t ω) 2 P :=
+    fun t ht' => (hπ2 t ht').sub ((Classical.choose_spec tbπ) t ht').1
+  obtain ⟨H, hH, hrπ, hrx⟩ := swinnov_eqm_rep hB hW hcont hσ hκ (T := T) (u := 0) (g := 0)
+    (swtrack_regular_sub hx (swinnov_regular_augment tx)) (swtrack_bddL1_sub hxb tbx.bddL1)
+    (swtrack_regular_sub hπ (swinnov_regular_augment tπ)) (swtrack_bddL1_sub hπb tbπ.bddL1) hD
+    hπ2d
+  simp only [swtrack_wPi_zero, swtrack_wX_zero, sub_zero, zero_add] at hrπ hrx
+  refine ⟨H, hH, fun t ht' => ?_, fun t ht' => ?_⟩
+  · filter_upwards [hrπ t ht'] with ω hω
+    linarith
+  · filter_upwards [hrx t ht'] with ω hω
+    linarith
+
+/-- **Cochrane (2023), §20.2.2, pp. 474–476, under the tracking rule: which innovations are
+allowed.** With `W`, `𝓕`, `𝓖` and `ν` as in `swtrack_eqm_rep`, for every constant `c` and every
+`H` in the extended class on every `[0, T']` with `E∫_0^t H² ≤ K e^{2λ^b t}` for `t ≥ 0`, there is
+`M` with every path continuous and `M_t = c + ∫_0^t H dW` a.s. for `t ≥ 0` such that
+`(trackX(π_T) + (λ^f/κ)e^{−λ^b t}M, trackPi(π_T) + e^{−λ^b t}M)` is a regular tracking
+equilibrium for `𝓖`, bounded in mean square. -/
+theorem swtrack_eqm_of_integrand (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (hcont : ∀ ω, Continuous fun t => W t ω) {σ ρ κ η : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    (hη : 0 ≤ η) (T u g πT c : ℝ) {ν : ℝ → Ω → ℝ} (hν : Regular (bmFiltrationReal W hW) ν)
+    (hνb : BddL2 P ν) (hνd : ExpDrift P (bmFiltrationReal W hW) ν (fun r ω => -(η * ν r ω)))
+    {H : ℝ → Ω → ℝ} (hH : ∀ T', MRepIntegrand P (bmFiltrationReal W hW) H 0 T') {K : ℝ}
+    (hK : ∀ t, 0 ≤ t → ∫ x, Function.uncurry H x ^ 2 ∂mrepMeasure P 0 t
+      ≤ K * Real.exp (2 * lamb ρ κ σ * t)) :
+    ∃ M : ℝ → Ω → ℝ,
+      (∀ t, 0 ≤ t → M t =ᵐ[P] fun ω => c + mrepInt P (bmFiltrationReal W hW) W H 0 t ω) ∧
+      (∀ ω, Continuous fun t => M t ω) ∧
+      IsStochEqmTrack σ ρ κ P (augment P (bmFiltrationReal W hW)) T u g ν
+        (fun t ω => trackX σ κ ρ η T u g πT ν t ω +
+          lamf ρ κ σ / κ * innovZeta (lamb ρ κ σ) M t ω)
+        (fun t ω => trackPi σ κ ρ η T u g πT ν t ω + innovZeta (lamb ρ κ σ) M t ω) ∧
+      Regular (augment P (bmFiltrationReal W hW))
+        (fun t ω => trackPi σ κ ρ η T u g πT ν t ω + innovZeta (lamb ρ κ σ) M t ω) ∧
+      Regular (augment P (bmFiltrationReal W hW))
+        (fun t ω => trackX σ κ ρ η T u g πT ν t ω +
+          lamf ρ κ σ / κ * innovZeta (lamb ρ κ σ) M t ω) ∧
+      BddL2 P (fun t ω => trackPi σ κ ρ η T u g πT ν t ω + innovZeta (lamb ρ κ σ) M t ω) ∧
+      BddL2 P (fun t ω => trackX σ κ ρ η T u g πT ν t ω +
+          lamf ρ κ σ / κ * innovZeta (lamb ρ κ σ) M t ω) := by
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  obtain ⟨M, hMI, hMc, h0, rx, rπ, bx, bπ⟩ := swinnov_eqm_of_integrand hB hW
+    (bmFiltrationReal_isBM hB hW) (ae_of_all _ hcont) hσ hκ (ρ := ρ) T 0 0 c hH hK
+  have ex : zX σ κ ρ T 0 0 0 (innovZeta (lamb ρ κ σ) M) =
+      fun t ω => lamf ρ κ σ / κ * innovZeta (lamb ρ κ σ) M t ω := by
+    funext t ω; simp [zX, swtrack_wX_zero]
+  have eπ : zPi σ κ ρ T 0 0 0 (innovZeta (lamb ρ κ σ) M) = innovZeta (lamb ρ κ σ) M := by
+    funext t ω; simp [zPi, swtrack_wPi_zero]
+  simp only [ex, eπ] at h0 rx bx rπ bπ
+  obtain ⟨tπ, tx, tbπ, tbx⟩ := regular_bddL2_track (P := P) (ρ := ρ) hW hσ hκ hη T u g πT hν hνb
+  have ht := isStochEqmTrack_trackPi (P := P) (ρ := ρ) (𝓕 := augment P (bmFiltrationReal W hW))
+    hσ hκ hη T u g πT (swinnov_regular_augment hν) hνb.bddL1 (swinnov_expDrift_augment hνd)
+  exact ⟨M, hMI, hMc, swtrack_add_isStochEqm hν.1 tx.1 tπ.1 rx.1 rπ.1 ht h0,
+    swtrack_regular_add (swinnov_regular_augment tπ) rπ,
+    swtrack_regular_add (swinnov_regular_augment tx) rx, BddL2.add tbπ bπ, BddL2.add tbx bx⟩
+
+/-! ## `E_s x_t` in the tracking model -/
+
+/-- Cochrane (2023), §20.2.2, p. 474 (tool): conditional expectation of an affine combination,
+`E[af + b + dg | m] = aE[f | m] + b + dE[g | m]` almost surely. -/
+theorem swtrack_condExp_affine [IsProbabilityMeasure P] {m : MeasurableSpace Ω} (hm : m ≤ mΩ)
+    {f g : Ω → ℝ} (hf : Integrable f P) (hg : Integrable g P) (a b d : ℝ) :
+    P[fun ω => a * f ω + b + d * g ω | m] =ᵐ[P]
+      fun ω => a * P[f | m] ω + b + d * P[g | m] ω := by
+  have h1 := condExp_add ((hf.const_mul a).add (integrable_const b)) (hg.const_mul d) m
+  have h2 := condExp_add (hf.const_mul a) (integrable_const b) m
+  have h3 := condExp_smul (μ := P) a f m
+  have h4 := condExp_smul (μ := P) d g m
+  have h5 : P[fun _ => b | m] = fun _ => b := condExp_const hm b
+  filter_upwards [h1, h2, h3, h4] with ω e1 e2 e3 e4
+  change P[(fun ω => a * f ω) + (fun _ => b) + (fun ω => d * g ω) | m] ω = _
+  rw [e1, Pi.add_apply, e2, Pi.add_apply, h5]
+  change P[a • f | m] ω + b + P[d • g | m] ω = _
+  rw [e3, e4]
+  simp [smul_eq_mul]
+
+/-- **Cochrane (2023), (20.10), p. 475, under the tracking rule: expected output.** In every
+regular `L¹`-bounded tracking equilibrium (shock regular, `L¹`-bounded, `E_t dν = −ην dt`,
+`η ≥ 0`), for `0 ≤ s ≤ t`,
+`E_s x_t = wX(0)_t + (λ^f/κ)(e^{−λ^b(t−s)}(π_s − wPi(0)_s) + K(s,t)ν_s) − c(t)e^{−η(t−s)}ν_s/κ`
+almost surely, with `K = trackK` and `c = trackD`. -/
+theorem swtrack_condExp_x [IsProbabilityMeasure P] {σ ρ κ η : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    (hη : 0 ≤ η) {𝓕 : Filtration ℝ mΩ} {T u g : ℝ} {ν x π : ℝ → Ω → ℝ} (hν : Regular 𝓕 ν)
+    (hνb : BddL1 P ν) (hνd : ExpDrift P 𝓕 ν (fun r ω => -(η * ν r ω))) (hx : Regular 𝓕 x)
+    (hxb : BddL1 P x) (hπ : Regular 𝓕 π) (hπb : BddL1 P π)
+    (h : IsStochEqmTrack σ ρ κ P 𝓕 T u g ν x π) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) :
+    P[x t | 𝓕 s] =ᵐ[P] fun ω => wX σ κ ρ T u g 0 t + lamf ρ κ σ / κ *
+      (Real.exp (-(lamb ρ κ σ * (t - s))) * (π s ω - wPi σ κ ρ T u g 0 s) +
+        trackK (lamb ρ κ σ) η (trackD σ κ ρ η T) s t * ν s ω) -
+      trackD σ κ ρ η T t * (Real.exp (-η * (t - s)) * ν s ω) / κ := by
+  have ht : 0 ≤ t := hs.trans hst
+  have hu := unstable_track hσ hκ hη hν hνb hνd hx hxb hπ hπb h ht
+  set L := lamf ρ κ σ * wPi σ κ ρ T u g 0 t - κ * wX σ κ ρ T u g 0 t with hL
+  set c := trackD σ κ ρ η T t with hc
+  have hxe : x t =ᵐ[P] fun ω => lamf ρ κ σ / κ * π t ω + (-L / κ) + (-c / κ) * ν t ω := by
+    filter_upwards [hu] with ω hω
+    field_simp
+    linarith
+  obtain ⟨Kπ, hKπ⟩ := hπb
+  obtain ⟨Kν, hKν⟩ := hνb
+  have hce := (condExp_congr_ae (m := 𝓕 s) hxe).trans
+    (swtrack_condExp_affine (𝓕.le s) (hKπ t ht).1 (hKν t ht).1 _ _ _)
+  filter_upwards [hce, condExp_pi_track hσ hκ hη hν ⟨Kν, hKν⟩ hνd hx hxb hπ ⟨Kπ, hKπ⟩ h hs hst,
+    condExp_nu hν ⟨Kν, hKν⟩ hνd hs hst] with ω e1 e2 e3
+  rw [e1, e2, e3, hL]
+  field_simp
+  ring
+
+/-! ## Non-vacuity on the constructed Brownian motion -/
+
+open Cochrane.ZeroBound.TidyR7BrownianExist Cochrane.ZeroBound.TidyR7BrownianSchauder
+
+/-- **Cochrane (2023), §20.2.2, p. 474 (non-vacuity): the tracking model with an added stable
+innovation.** On bmPath at the book's calibration (`ρ = 0.05`, `σ = κ = 1`, `T = 5`,
+`u_r = −2%`), with the OU natural-rate shock `ν = ouProc (1/2) 0 0 (1/100)` of
+TidyR8StochWerningNaturalTrack.bmPath_track, the processes with unit stable innovation loading
+are a regular tracking equilibrium bounded in mean square, they differ from the equilibrium
+without the added innovation, and `E_s x_t` is given by `swtrack_condExp_x`. -/
+theorem bmPath_swtrack_loading :
+    IsStochEqmTrack 1 (1 / 20) 1 gaussSeq (bmFiltrationReal bmPath measurable_bmPath) 5
+        (-2 / 100) 0 (ouProc (1 / 2) 0 0 (1 / 100) bmPath)
+        (fun t ω => trackX 1 1 (1 / 20) (1 / 2) 5 (-2 / 100) 0 0
+          (ouProc (1 / 2) 0 0 (1 / 100) bmPath) t ω +
+            lamf (1 / 20) 1 1 / 1 * ouProc (lamb (1 / 20) 1 1) 0 0 1 bmPath t ω)
+        (fun t ω => trackPi 1 1 (1 / 20) (1 / 2) 5 (-2 / 100) 0 0
+          (ouProc (1 / 2) 0 0 (1 / 100) bmPath) t ω +
+            ouProc (lamb (1 / 20) 1 1) 0 0 1 bmPath t ω) ∧
+      BddL2 gaussSeq (fun t ω => trackPi 1 1 (1 / 20) (1 / 2) 5 (-2 / 100) 0 0
+          (ouProc (1 / 2) 0 0 (1 / 100) bmPath) t ω +
+            ouProc (lamb (1 / 20) 1 1) 0 0 1 bmPath t ω) ∧
+      (¬ ∀ t, 0 ≤ t → (fun ω => trackPi 1 1 (1 / 20) (1 / 2) 5 (-2 / 100) 0 0
+          (ouProc (1 / 2) 0 0 (1 / 100) bmPath) t ω +
+            ouProc (lamb (1 / 20) 1 1) 0 0 1 bmPath t ω) =ᵐ[gaussSeq]
+          trackPi 1 1 (1 / 20) (1 / 2) 5 (-2 / 100) 0 0 (ouProc (1 / 2) 0 0 (1 / 100) bmPath)
+            t) ∧
+      ∀ s t, 0 ≤ s → s ≤ t →
+        gaussSeq[fun ω => trackX 1 1 (1 / 20) (1 / 2) 5 (-2 / 100) 0 0
+          (ouProc (1 / 2) 0 0 (1 / 100) bmPath) t ω +
+            lamf (1 / 20) 1 1 / 1 * ouProc (lamb (1 / 20) 1 1) 0 0 1 bmPath t ω |
+          bmFiltrationReal bmPath measurable_bmPath s] =ᵐ[gaussSeq] fun ω =>
+          wX 1 1 (1 / 20) 5 (-2 / 100) 0 0 t + lamf (1 / 20) 1 1 / 1 *
+            (Real.exp (-(lamb (1 / 20) 1 1 * (t - s))) *
+              ((trackPi 1 1 (1 / 20) (1 / 2) 5 (-2 / 100) 0 0
+                (ouProc (1 / 2) 0 0 (1 / 100) bmPath) s ω +
+                  ouProc (lamb (1 / 20) 1 1) 0 0 1 bmPath s ω) -
+                wPi 1 1 (1 / 20) 5 (-2 / 100) 0 0 s) +
+              trackK (lamb (1 / 20) 1 1) (1 / 2) (trackD 1 1 (1 / 20) (1 / 2) 5) s t *
+                ouProc (1 / 2) 0 0 (1 / 100) bmPath s ω) -
+          trackD 1 1 (1 / 20) (1 / 2) 5 t * (Real.exp (-(1 / 2) * (t - s)) *
+            ouProc (1 / 2) 0 0 (1 / 100) bmPath s ω) / 1 := by
+  have := isProbabilityMeasure_gaussSeq
+  have hB := isPreBrownianReal_bmPath
+  have hη : (0 : ℝ) < 1 / 2 := by norm_num
+  have hν := regular_ouProc measurable_bmPath continuous_bmPath (1 / 2) 0 0 (1 / 100)
+  have hν2 := bddL2_ou hB measurable_bmPath continuous_bmPath bmPath_zero hη (1 / 100)
+  have hνd := expDrift_ou hB measurable_bmPath continuous_bmPath (1 / 2) (1 / 100)
+  obtain ⟨heq, rπ, rx, bπ, bx⟩ := swtrack_ou_loading hB measurable_bmPath continuous_bmPath
+    bmPath_zero one_pos one_pos hη.le (ρ := 1 / 20) 5 (-2 / 100) 0 0 1 hν hν2 hνd
+  refine ⟨heq, bπ, fun hall => ?_, fun s t hs hst =>
+    swtrack_condExp_x one_pos one_pos hη.le hν hν2.bddL1 hνd rx bx.bddL1 rπ bπ.bddL1 heq hs hst⟩
+  have hpos := ouProc_gt_pos hB measurable_bmPath continuous_bmPath bmPath_zero
+    (lamb_pos (ρ := 1 / 20) one_pos one_pos) one_ne_zero 0 0 one_pos 0
+  have hae : ∀ᵐ ω ∂gaussSeq, ¬ (0 < ouProc (lamb (1 / 20) 1 1) 0 0 1 bmPath 1 ω) := by
+    filter_upwards [hall 1 zero_le_one] with ω hω
+    have : ouProc (lamb (1 / 20) 1 1) 0 0 1 bmPath 1 ω = 0 := by linarith
+    rw [this]
+    exact lt_irrefl 0
+  exact hpos.ne' (by simpa using ae_iff.1 hae)
+
+/-- **Cochrane (2023), §20.2.2, pp. 474–476 (non-vacuity): the `(c, H)` description of a tracking
+equilibrium.** On bmPath at the book's calibration with the OU natural-rate shock, the tracking
+equilibrium with unit stable innovation loading has
+`π_t = trackPi(0)_t + e^{−λ^b t}(c + ∫_0^t H dW)` a.s. for every `t ≥ 0`, with one `H` in the
+extended class on every horizon. -/
+theorem bmPath_swtrack_rep :
+    ∃ H : ℝ → (ℕ → ℝ) → ℝ,
+      (∀ T', MRepIntegrand gaussSeq (bmFiltrationReal bmPath measurable_bmPath) H 0 T') ∧
+      ∀ t, 0 ≤ t → (fun ω => trackPi 1 1 (1 / 20) (1 / 2) 5 (-2 / 100) 0 0
+          (ouProc (1 / 2) 0 0 (1 / 100) bmPath) t ω +
+            ouProc (lamb (1 / 20) 1 1) 0 0 1 bmPath t ω) =ᵐ[gaussSeq] fun ω =>
+        trackPi 1 1 (1 / 20) (1 / 2) 5 (-2 / 100) 0 0 (ouProc (1 / 2) 0 0 (1 / 100) bmPath) t ω +
+          Real.exp (-(lamb (1 / 20) 1 1 * t)) *
+            ((∫ ω, ((trackPi 1 1 (1 / 20) (1 / 2) 5 (-2 / 100) 0 0
+              (ouProc (1 / 2) 0 0 (1 / 100) bmPath) 0 ω +
+                ouProc (lamb (1 / 20) 1 1) 0 0 1 bmPath 0 ω) -
+              trackPi 1 1 (1 / 20) (1 / 2) 5 (-2 / 100) 0 0
+                (ouProc (1 / 2) 0 0 (1 / 100) bmPath) 0 ω) ∂gaussSeq)
+            + mrepInt gaussSeq (bmFiltrationReal bmPath measurable_bmPath) bmPath H 0 t ω) := by
+  have := isProbabilityMeasure_gaussSeq
+  have hB := isPreBrownianReal_bmPath
+  have hη : (0 : ℝ) < 1 / 2 := by norm_num
+  have hν := regular_ouProc measurable_bmPath continuous_bmPath (1 / 2) 0 0 (1 / 100)
+  have hν2 := bddL2_ou hB measurable_bmPath continuous_bmPath bmPath_zero hη (1 / 100)
+  have hνd := expDrift_ou hB measurable_bmPath continuous_bmPath (1 / 2) (1 / 100)
+  obtain ⟨heq, rπ, rx, bπ, bx⟩ := swtrack_ou_loading hB measurable_bmPath continuous_bmPath
+    bmPath_zero one_pos one_pos hη.le (ρ := 1 / 20) 5 (-2 / 100) 0 0 1 hν hν2 hνd
+  have heq' : IsStochEqmTrack 1 (1 / 20) 1 gaussSeq
+      (augment gaussSeq (bmFiltrationReal bmPath measurable_bmPath)) 5 (-2 / 100) 0
+      (ouProc (1 / 2) 0 0 (1 / 100) bmPath) _ _ :=
+    ⟨swinnov_expDrift_augment heq.1, swinnov_expDrift_augment heq.2⟩
+  obtain ⟨H, hH, hrπ, -⟩ := swtrack_eqm_rep hB measurable_bmPath continuous_bmPath one_pos
+    one_pos hη.le hν hν2 hνd (swinnov_regular_augment rx) bx.bddL1 (swinnov_regular_augment rπ)
+    bπ.bddL1 heq' (fun t ht => ((Classical.choose_spec bπ) t ht).1)
+  exact ⟨H, hH, hrπ⟩
+
+/-- **Cochrane (2023), §20.2.2, pp. 474–476 (non-vacuity): news in a window in the tracking
+model.** On bmPath at the book's calibration with the OU natural-rate shock, the innovation
+loading `H = 1_{(1,2]}` (news only between dates `1` and `2`, not mean-square continuous) with
+`M_0 = c` gives, for every `c`, a regular tracking equilibrium for the completed filtration,
+bounded in mean square, with `M_t = c + ∫_0^t 1_{(1,2]} dW` a.s. -/
+theorem bmPath_swtrack_window (c : ℝ) :
+    ∃ M : ℝ → (ℕ → ℝ) → ℝ, (∀ t, 0 ≤ t → M t =ᵐ[gaussSeq] fun ω => c + mrepInt gaussSeq
+        (bmFiltrationReal bmPath measurable_bmPath) bmPath
+          (TidyR13MRepCutoff.mrepCut 1 2 fun _ _ => (1 : ℝ)) 0 t ω) ∧
+      IsStochEqmTrack 1 (1 / 20) 1 gaussSeq
+        (augment gaussSeq (bmFiltrationReal bmPath measurable_bmPath)) 5 (-2 / 100) 0
+        (ouProc (1 / 2) 0 0 (1 / 100) bmPath)
+        (fun t ω => trackX 1 1 (1 / 20) (1 / 2) 5 (-2 / 100) 0 0
+          (ouProc (1 / 2) 0 0 (1 / 100) bmPath) t ω +
+            lamf (1 / 20) 1 1 / 1 * innovZeta (lamb (1 / 20) 1 1) M t ω)
+        (fun t ω => trackPi 1 1 (1 / 20) (1 / 2) 5 (-2 / 100) 0 0
+          (ouProc (1 / 2) 0 0 (1 / 100) bmPath) t ω + innovZeta (lamb (1 / 20) 1 1) M t ω) ∧
+      BddL2 gaussSeq (fun t ω => trackPi 1 1 (1 / 20) (1 / 2) 5 (-2 / 100) 0 0
+          (ouProc (1 / 2) 0 0 (1 / 100) bmPath) t ω + innovZeta (lamb (1 / 20) 1 1) M t ω) := by
+  have := isProbabilityMeasure_gaussSeq
+  have hB := isPreBrownianReal_bmPath
+  have hη : (0 : ℝ) < 1 / 2 := by norm_num
+  have hν := regular_ouProc measurable_bmPath continuous_bmPath (1 / 2) 0 0 (1 / 100)
+  have hν2 := bddL2_ou hB measurable_bmPath continuous_bmPath bmPath_zero hη (1 / 100)
+  have hνd := expDrift_ou hB measurable_bmPath continuous_bmPath (1 / 2) (1 / 100)
+  have hC : ∀ (u : ℝ) (ω : ℕ → ℝ),
+      |TidyR13MRepCutoff.mrepCut 1 2 (fun _ _ => (1 : ℝ)) u ω| ≤ (1 : ℝ) := fun u ω => by
+    by_cases h : u ∈ Set.Ioc (1 : ℝ) 2 <;> simp [TidyR13MRepCutoff.mrepCut, h]
+  obtain ⟨M, hMI, -, heq, -, -, bπ, -⟩ := swtrack_eqm_of_integrand hB measurable_bmPath
+    continuous_bmPath one_pos one_pos hη.le (ρ := 1 / 20) 5 (-2 / 100) 0 0 c hν hν2 hνd
+    bmPath_window_integrand
+    (swinnov_growth_of_bdd (lamb_pos one_pos one_pos) bmPath_window_integrand hC)
+  exact ⟨M, hMI, heq, bπ⟩
+
+end Cochrane.ZeroBound.TidyR10StochWerningTrackMart
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Deterministic innovation loadings that are only locally square integrable
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Chapter 20, §20.2.2, pp. 474–476
+(equations (20.5)–(20.6), "the fiscal innovation", p. 476), under uncertainty.
+
+TidyR8StochWerningMartingale (`isStochEqm_loading`) builds the equilibria with innovation
+`dπ_t = b(t) dW_t` for `C¹` loadings and TidyR9StochWerningInnovations
+(`swinnov_loading_continuous`) for continuous bounded ones. Here the loading `b` is any
+measurable deterministic function with `∫_0^t b² < ∞` for every `t` (`L²_loc`), e.g. a step
+`b = 1_{[1,2)}` that switches on at a news date.
+
+## Main results
+
+* **`swloc_mrepIntegrand_det`**: a measurable deterministic `h ∈ L²((s, t])` is in the extended
+  integrand class `TidyR13MRepIntegral.MRepIntegrand` on `[s, t]` — bounded continuous functions
+  are dense in `L²` (Mathlib `MemLp.exists_boundedContinuous_integral_rpow_sub_le`), and a
+  continuous deterministic integrand is mean-square continuous
+  (`TidyR9StochWerningInnovations.swinnov_msIntegrand_det`).
+* `swloc_integral_sq`: `E∫_0^t h² = ∫_0^t h²` for deterministic `h`;
+  `swloc_memLp_loadH`: `e^{λu}b(u)` is in `L²((0, t])` when `b` is.
+* **`swloc_loading`**: for every measurable `b ∈ L²_loc` with the growth condition
+  `∫_0^t e^{2λ^b u}b(u)² du ≤ K e^{2λ^b t}`, the innovation `M_t = ∫_0^t e^{λ^b u}b(u) dW_u`
+  (continuous version) gives a regular mean-square bounded equilibrium of the trap experiment for
+  the completed filtration, with `E[(π_t − wPi(0)_t)²] = e^{−2λ^b t}∫_0^t e^{2λ^b u}b(u)² du`;
+  **`swloc_loading_bdd`**: every bounded measurable `b` satisfies the growth condition.
+* `swloc_track_loading`: the same loadings in the tracking model (natural-rate shocks).
+* Non-vacuity: `swloc_step_not_continuousAt` (the step `1_{[1,2)}` jumps at the news date `1`)
+  and `bmPath_swloc_step` (its equilibrium on bmPath at the book's calibration).
+-/
+
+namespace Cochrane.ZeroBound.TidyR10StochWerningLocLoading
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.ZeroBound.ContinuousTimeNK Cochrane.ZeroBound.WerningModel
+open Cochrane.ZeroBound.TidyR7StochWerning Cochrane.ZeroBound.TidyR7StochWerningTrap
+open Cochrane.ZeroBound.TidyR8StochWerningNaturalMean
+open Cochrane.ZeroBound.TidyR8StochWerningMartingale
+open Cochrane.ZeroBound.TidyR8StochWerningNaturalTrack
+open Cochrane.ZeroBound.TidyR9StochWerningInnovations
+open Cochrane.ZeroBound.TidyR10StochWerningTrackMart
+open Cochrane.ZeroBound.TidyR7BrownianTools Cochrane.ZeroBound.TidyR7BrownianQV
+  Cochrane.ZeroBound.TidyR10DoobAugment Cochrane.ZeroBound.TidyR13MRepIntegral
+open scoped NNReal BoundedContinuousFunction
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {W : ℝ≥0 → Ω → ℝ}
+
+/-! ## Deterministic `L²` integrands are in the extended class -/
+
+/-- Cochrane (2023), §20.2.2, p. 475 (tool): for a deterministic integrand,
+`∫ h² d(dt × dP)` on `(s, t]` is `∫_{(s,t]} h²`. -/
+theorem swloc_integral_sq [IsProbabilityMeasure P] (h : ℝ → ℝ) (s t : ℝ) :
+    ∫ x, Function.uncurry (fun (u : ℝ) (_ : Ω) => h u) x ^ 2 ∂mrepMeasure P s t =
+      ∫ u in Set.Ioc s t, h u ^ 2 := by
+  have e := integral_fun_fst (μ := volume.restrict (Set.Ioc s t)) (ν := P) (fun u => h u ^ 2)
+  rw [probReal_univ, one_smul] at e
+  exact e
+
+/-- **Cochrane (2023), §20.2.2, p. 475: deterministic locally square-integrable loadings are
+admissible integrands.** On a probability space, for any filtration, a measurable deterministic
+`h` with `h ∈ L²((s, t])` lies in the extended integrand class on `[s, t]` (the
+`L²(dt × dP)`-closure of the mean-square continuous integrands): bounded continuous functions
+are dense in `L²((s, t])`. -/
+theorem swloc_mrepIntegrand_det [IsProbabilityMeasure P] (𝓕 : Filtration ℝ mΩ) {h : ℝ → ℝ}
+    {s t : ℝ} (hL : MemLp h 2 (volume.restrict (Set.Ioc s t))) :
+    MRepIntegrand P 𝓕 (fun u _ => h u) s t := by
+  have hL' : MemLp h (ENNReal.ofReal 2) (volume.restrict (Set.Ioc s t)) := by
+    rwa [ENNReal.ofReal_ofNat]
+  have hex : ∀ n : ℕ, ∃ g : ℝ →ᵇ ℝ,
+      (∫ x, ‖h x - g x‖ ^ (2 : ℝ) ∂(volume.restrict (Set.Ioc s t))) ≤ 1 / ((n : ℝ) + 1) ∧
+        MemLp g (ENNReal.ofReal 2) (volume.restrict (Set.Ioc s t)) :=
+    fun n => hL'.exists_boundedContinuous_integral_rpow_sub_le two_pos (by positivity)
+  choose g hg using hex
+  have hms : ∀ n, TidyR7ItoUnbounded.MSIntegrand P 𝓕 (fun u _ => g n u) s t := fun n =>
+    swinnov_msIntegrand_det 𝓕 (g n).continuous s t
+  have hmeas : ∀ n, Measurable (Function.uncurry fun (u : ℝ) (_ : Ω) => g n u) := fun n =>
+    (g n).continuous.measurable.comp measurable_fst
+  refine ⟨fun n u _ => g n u, hms, hmeas, fun n => mrep_memLp_uncurry (hms n) (hmeas n),
+    hL.comp_measurePreserving (measurePreserving_fst (μ := volume.restrict (Set.Ioc s t))
+      (ν := P)), ?_⟩
+  have e : ∀ n, ∫ x, (Function.uncurry (fun (u : ℝ) (_ : Ω) => g n u) x -
+      Function.uncurry (fun (u : ℝ) (_ : Ω) => h u) x) ^ 2 ∂mrepMeasure P s t =
+      ∫ x, ‖h x - g n x‖ ^ (2 : ℝ) ∂(volume.restrict (Set.Ioc s t)) := fun n => by
+    have e0 := integral_fun_fst (μ := volume.restrict (Set.Ioc s t)) (ν := P)
+      (fun u => (g n u - h u) ^ 2)
+    rw [probReal_univ, one_smul] at e0
+    refine e0.trans (integral_congr_ae (Eventually.of_forall fun u => ?_))
+    simp only [Real.rpow_two, Real.norm_eq_abs, sq_abs]
+    ring
+  simp only [e]
+  refine tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds
+    tendsto_one_div_add_atTop_nhds_zero_nat (fun n => integral_nonneg fun _ => by positivity)
+    fun n => (hg n).1
+
+/-- Cochrane (2023), §20.2.2, p. 475 (tool): if `b ∈ L²((0, t])` is measurable then so is the
+Wiener-integral integrand `e^{λu}b(u)` (`λ ≥ 0`). -/
+theorem swloc_memLp_loadH {lam : ℝ} (hlam : 0 ≤ lam) {b : ℝ → ℝ} (hbm : Measurable b) {t : ℝ}
+    (hb : MemLp b 2 (volume.restrict (Set.Ioc 0 t))) :
+    MemLp (loadH lam b) 2 (volume.restrict (Set.Ioc 0 t)) := by
+  refine hb.of_le_mul (c := Real.exp (lam * t))
+    (((by fun_prop : Continuous fun u => Real.exp (lam * u)).measurable.mul
+      hbm).aestronglyMeasurable) ?_
+  refine (ae_restrict_iff' measurableSet_Ioc).2 (Eventually.of_forall fun u hu => ?_)
+  simp only [loadH, norm_mul, Real.norm_eq_abs, Real.abs_exp]
+  exact mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hu.2 hlam))
+    (abs_nonneg _)
+
+/-! ## Equilibria with `L²_loc` loadings -/
+
+/-- **Cochrane (2023), (20.5)–(20.6), p. 474: equilibria with locally square-integrable
+deterministic innovation loadings.** Let `W` be pre-Brownian with measurable values and a.s.
+continuous paths, `𝓕` admissible, `σ, κ > 0`, and `b` measurable with `b ∈ L²((0, t])` for every
+`t` and `∫_0^t e^{2λ^b u}b(u)² du ≤ K e^{2λ^b t}` for `t ≥ 0`. There is `M` with every path
+continuous and `M_t = ∫_0^t e^{λ^b u}b(u) dW_u` a.s. (the extended integral) such that
+`π = wPi(0) + e^{−λ^b t}M`, `x = wX(0) + (λ^f/κ)e^{−λ^b t}M` (innovation `dπ_t = b(t)dW_t`) is a
+stochastic equilibrium of the trap experiment for the completed filtration, regular and bounded
+in mean square, with `E[(e^{−λ^b t}M_t)²] = e^{−2λ^b t}∫_0^t e^{2λ^b u}b(u)² du`. Extends
+`TidyR9StochWerningInnovations.swinnov_loading_continuous` (continuous bounded loadings). -/
+theorem swloc_loading (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    {𝓕 : Filtration ℝ mΩ} (h𝓕 : BMFiltration P W 𝓕)
+    (hcont : ∀ᵐ ω ∂P, Continuous fun t => W t ω) {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    (T u g : ℝ) {b : ℝ → ℝ} (hbm : Measurable b)
+    (hbL : ∀ t, MemLp b 2 (volume.restrict (Set.Ioc 0 t))) {K : ℝ}
+    (hK : ∀ t, 0 ≤ t → ∫ v in (0 : ℝ)..t, loadH (lamb ρ κ σ) b v ^ 2
+      ≤ K * Real.exp (2 * lamb ρ κ σ * t)) :
+    ∃ M : ℝ → Ω → ℝ, (∀ t, 0 ≤ t → M t =ᵐ[P]
+        mrepInt P 𝓕 W (fun v _ => loadH (lamb ρ κ σ) b v) 0 t) ∧
+      (∀ ω, Continuous fun t => M t ω) ∧
+      IsStochEqm σ ρ κ P (augment P 𝓕) (fun _ => 0) (trapStep u T) (trapStep g T)
+        (fun _ _ => 0) (zX σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M))
+        (zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M)) ∧
+      Regular (augment P 𝓕) (zX σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M)) ∧
+      Regular (augment P 𝓕) (zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M)) ∧
+      BddL2 P (zX σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M)) ∧
+      BddL2 P (zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M)) ∧
+      ∀ t, 0 ≤ t → ∫ ω, innovZeta (lamb ρ κ σ) M t ω ^ 2 ∂P =
+        Real.exp (-(lamb ρ κ σ * t)) ^ 2 * ∫ v in (0 : ℝ)..t, loadH (lamb ρ κ σ) b v ^ 2 := by
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  set lam := lamb ρ κ σ with hlam
+  have hlam0 : 0 < lam := lamb_pos hκ hσ
+  have hH : ∀ T', MRepIntegrand P 𝓕 (fun v _ => loadH lam b v) 0 T' := fun T' =>
+    swloc_mrepIntegrand_det 𝓕 (swloc_memLp_loadH hlam0.le hbm (hbL T'))
+  have hsq : ∀ t, 0 ≤ t → ∫ x, Function.uncurry (fun (v : ℝ) (_ : Ω) => loadH lam b v) x ^ 2
+      ∂mrepMeasure P 0 t = ∫ v in (0 : ℝ)..t, loadH lam b v ^ 2 := fun t ht => by
+    rw [swloc_integral_sq, intervalIntegral.integral_of_le ht]
+  obtain ⟨M, hMI, hMc, heq, hrx, hrπ, hbx, hbπ⟩ := swinnov_eqm_of_integrand hB hW h𝓕 hcont hσ hκ
+    T u g 0 hH (K := K) fun t ht => by rw [hsq t ht]; exact hK t ht
+  refine ⟨M, fun t ht => ?_, hMc, heq, hrx, hrπ, hbx, hbπ, fun t ht => ?_⟩
+  · filter_upwards [hMI t ht] with ω hω
+    rw [hω, zero_add]
+  · have hz : (fun ω => innovZeta lam M t ω ^ 2) =ᵐ[P] fun ω =>
+        Real.exp (-(lam * t)) ^ 2 * mrepInt P 𝓕 W (fun v _ => loadH lam b v) 0 t ω ^ 2 := by
+      filter_upwards [hMI t ht] with ω hω
+      simp only [innovZeta, hω, zero_add]
+      ring
+    rw [integral_congr_ae hz, integral_const_mul, mrep_isometry hB hW h𝓕 le_rfl (hH t),
+      hsq t ht]
+
+/-- **Cochrane (2023), (20.5)–(20.6), p. 474: bounded measurable loadings.** Under the
+hypotheses of `swloc_loading` on `W` and `𝓕`, every measurable loading `b` with `|b(u)| ≤ B` for
+`u ≥ 0` satisfies `b ∈ L²_loc` and the growth condition with `K = B²/(2λ^b)`, so it gives a
+regular mean-square bounded equilibrium for the completed filtration with
+`M_t = ∫_0^t e^{λ^b u}b(u) dW_u` a.s. -/
+theorem swloc_loading_bdd (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    {𝓕 : Filtration ℝ mΩ} (h𝓕 : BMFiltration P W 𝓕)
+    (hcont : ∀ᵐ ω ∂P, Continuous fun t => W t ω) {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    (T u g : ℝ) {b : ℝ → ℝ} (hbm : Measurable b) {B : ℝ} (hbB : ∀ v, 0 ≤ v → |b v| ≤ B) :
+    (∀ t, MemLp b 2 (volume.restrict (Set.Ioc 0 t))) ∧
+    (∀ t, 0 ≤ t → ∫ v in (0 : ℝ)..t, loadH (lamb ρ κ σ) b v ^ 2
+      ≤ B ^ 2 / (2 * lamb ρ κ σ) * Real.exp (2 * lamb ρ κ σ * t)) ∧
+    ∃ M : ℝ → Ω → ℝ, (∀ t, 0 ≤ t → M t =ᵐ[P]
+        mrepInt P 𝓕 W (fun v _ => loadH (lamb ρ κ σ) b v) 0 t) ∧
+      IsStochEqm σ ρ κ P (augment P 𝓕) (fun _ => 0) (trapStep u T) (trapStep g T)
+        (fun _ _ => 0) (zX σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M))
+        (zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M)) ∧
+      Regular (augment P 𝓕) (zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M)) ∧
+      BddL2 P (zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M)) := by
+  set lam := lamb ρ κ σ with hlam
+  have hlam0 : 0 < lam := lamb_pos hκ hσ
+  have hbL : ∀ t, MemLp b 2 (volume.restrict (Set.Ioc 0 t)) := fun t =>
+    MemLp.of_bound hbm.aestronglyMeasurable B ((ae_restrict_iff' measurableSet_Ioc).2
+      (Eventually.of_forall fun v hv => by rw [Real.norm_eq_abs]; exact hbB v hv.1.le))
+  have hK : ∀ t, 0 ≤ t → ∫ v in (0 : ℝ)..t, loadH lam b v ^ 2
+      ≤ B ^ 2 / (2 * lam) * Real.exp (2 * lam * t) := by
+    intro t ht
+    have hi : IntervalIntegrable (fun v => loadH lam b v ^ 2) volume 0 t := by
+      rw [intervalIntegrable_iff_integrableOn_Ioc_of_le ht]
+      exact (swloc_memLp_loadH hlam0.le hbm (hbL t)).integrable_sq
+    have e2 : ∫ v in (0 : ℝ)..t, loadH lam b v ^ 2 ≤
+        ∫ v in (0 : ℝ)..t, B ^ 2 * Real.exp (lam * v) ^ 2 := by
+      refine intervalIntegral.integral_mono_ae_restrict ht hi
+        ((by fun_prop : Continuous fun v => B ^ 2 * Real.exp (lam * v) ^ 2).intervalIntegrable
+          0 t) ?_
+      refine (ae_restrict_iff' measurableSet_Icc).2 (Eventually.of_forall fun v hv => ?_)
+      simp only [loadH, mul_pow]
+      rw [mul_comm]
+      have : b v ^ 2 ≤ B ^ 2 := by
+        have := hbB v hv.1
+        nlinarith [abs_nonneg (b v), sq_abs (b v)]
+      exact mul_le_mul_of_nonneg_right this (sq_nonneg _)
+    rw [intervalIntegral.integral_const_mul,
+      Cochrane.ZeroBound.TidyR7OrnsteinUhlenbeck.integral_exp_sq hlam0.ne', mul_zero,
+      Real.exp_zero] at e2
+    calc ∫ v in (0 : ℝ)..t, loadH lam b v ^ 2
+        ≤ B ^ 2 * ((Real.exp (2 * lam * t) - 1) / (2 * lam)) := e2
+      _ ≤ B ^ 2 / (2 * lam) * Real.exp (2 * lam * t) := by
+          rw [show B ^ 2 * ((Real.exp (2 * lam * t) - 1) / (2 * lam)) =
+            B ^ 2 / (2 * lam) * Real.exp (2 * lam * t) - B ^ 2 / (2 * lam) by ring]
+          have : 0 ≤ B ^ 2 / (2 * lam) := by positivity
+          linarith
+  obtain ⟨M, hMI, -, heq, -, hrπ, -, hbπ, -⟩ := swloc_loading hB hW h𝓕 hcont hσ hκ T u g hbm
+    hbL hK
+  exact ⟨hbL, hK, M, hMI, heq, hrπ, hbπ⟩
+
+/-- **Cochrane (2023), §20.2.2, p. 474, under the tracking rule: locally square-integrable
+stable innovation loadings.** On the completed Brownian filtration, with a regular `L²`-bounded
+natural-rate shock `ν` (`E_t dν = −ην dt`, `η ≥ 0`) and a measurable `b ∈ L²_loc` with the
+growth condition of `swloc_loading`, the processes `trackPi(π_T) + e^{−λ^b t}M`,
+`trackX(π_T) + (λ^f/κ)e^{−λ^b t}M`, `M_t = ∫_0^t e^{λ^b u}b(u) dW_u`, are a regular tracking
+equilibrium bounded in mean square. -/
+theorem swloc_track_loading (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (hcont : ∀ ω, Continuous fun t => W t ω) {σ ρ κ η : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    (hη : 0 ≤ η) (T u g πT : ℝ) {ν : ℝ → Ω → ℝ} (hν : Regular (bmFiltrationReal W hW) ν)
+    (hνb : BddL2 P ν) (hνd : ExpDrift P (bmFiltrationReal W hW) ν (fun r ω => -(η * ν r ω)))
+    {b : ℝ → ℝ} (hbm : Measurable b) (hbL : ∀ t, MemLp b 2 (volume.restrict (Set.Ioc 0 t)))
+    {K : ℝ} (hK : ∀ t, 0 ≤ t → ∫ v in (0 : ℝ)..t, loadH (lamb ρ κ σ) b v ^ 2
+      ≤ K * Real.exp (2 * lamb ρ κ σ * t)) :
+    ∃ M : ℝ → Ω → ℝ, (∀ t, 0 ≤ t → M t =ᵐ[P]
+        mrepInt P (bmFiltrationReal W hW) W (fun v _ => loadH (lamb ρ κ σ) b v) 0 t) ∧
+      IsStochEqmTrack σ ρ κ P (augment P (bmFiltrationReal W hW)) T u g ν
+        (fun t ω => trackX σ κ ρ η T u g πT ν t ω +
+          lamf ρ κ σ / κ * innovZeta (lamb ρ κ σ) M t ω)
+        (fun t ω => trackPi σ κ ρ η T u g πT ν t ω + innovZeta (lamb ρ κ σ) M t ω) ∧
+      BddL2 P (fun t ω => trackPi σ κ ρ η T u g πT ν t ω + innovZeta (lamb ρ κ σ) M t ω) ∧
+      BddL2 P (fun t ω => trackX σ κ ρ η T u g πT ν t ω +
+          lamf ρ κ σ / κ * innovZeta (lamb ρ κ σ) M t ω) := by
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  have hlam0 : 0 < lamb ρ κ σ := lamb_pos hκ hσ
+  have hH : ∀ T', MRepIntegrand P (bmFiltrationReal W hW)
+      (fun v _ => loadH (lamb ρ κ σ) b v) 0 T' := fun T' =>
+    swloc_mrepIntegrand_det _ (swloc_memLp_loadH hlam0.le hbm (hbL T'))
+  obtain ⟨M, hMI, -, heq, -, -, bπ, bx⟩ := swtrack_eqm_of_integrand hB hW hcont hσ hκ hη T u g
+    πT 0 hν hνb hνd hH (K := K) fun t ht => by
+      rw [swloc_integral_sq, ← intervalIntegral.integral_of_le ht]
+      exact hK t ht
+  refine ⟨M, fun t ht => ?_, heq, bπ, bx⟩
+  filter_upwards [hMI t ht] with ω hω
+  rw [hω, zero_add]
+
+/-! ## Non-vacuity: a loading that switches on at a news date -/
+
+/-- Cochrane (2023), §20.2.2, p. 476 (non-vacuity, tool): the step loading `1_{[1,2)}` (news
+from date `1` to date `2`) jumps at the news date `1`, so it is not continuous and is not
+covered by `TidyR9StochWerningInnovations.swinnov_loading_continuous`. -/
+theorem swloc_step_not_continuousAt :
+    ¬ ContinuousAt (Set.indicator (Set.Ico (1 : ℝ) 2) fun _ => (1 : ℝ)) 1 := by
+  intro h
+  have h1 : Tendsto (Set.indicator (Set.Ico (1 : ℝ) 2) fun _ => (1 : ℝ)) (𝓝[<] 1) (𝓝 1) := by
+    have := h.tendsto.mono_left (nhdsWithin_le_nhds (s := Set.Iio 1))
+    rwa [Set.indicator_of_mem (show (1 : ℝ) ∈ Set.Ico 1 2 by norm_num)] at this
+  have h0 : Tendsto (Set.indicator (Set.Ico (1 : ℝ) 2) fun _ => (1 : ℝ)) (𝓝[<] 1) (𝓝 0) := by
+    refine tendsto_const_nhds.congr' ?_
+    filter_upwards [self_mem_nhdsWithin] with x hx
+    have hx' : x ∉ Set.Ico (1 : ℝ) 2 := fun hm => absurd hm.1 (not_le.2 hx)
+    simp only [Set.indicator, hx', ↓reduceIte]
+  exact one_ne_zero (tendsto_nhds_unique h1 h0)
+
+open Cochrane.ZeroBound.TidyR7BrownianExist Cochrane.ZeroBound.TidyR7BrownianSchauder
+
+/-- **Cochrane (2023), (20.5)–(20.6), p. 474, and p. 476 (non-vacuity): news that switches on at
+a date.** On bmPath at the book's calibration (`ρ = 0.05`, `σ = κ = 1`, `T = 5`, `u_r = −2%`,
+`g = 0`), the step loading `b = 1_{[1,2)}` (innovation `dπ_t = dW_t` for `1 ≤ t < 2` only;
+not continuous, `swloc_step_not_continuousAt`) gives a regular mean-square bounded equilibrium
+for the completed filtration, with `M_t = ∫_0^t e^{λ^b u}1_{[1,2)}(u) dW_u` a.s. -/
+theorem bmPath_swloc_step :
+    ∃ M : ℝ → (ℕ → ℝ) → ℝ, (∀ t, 0 ≤ t → M t =ᵐ[gaussSeq]
+        mrepInt gaussSeq (bmFiltrationReal bmPath measurable_bmPath) bmPath
+          (fun v _ => loadH (lamb (1 / 20) 1 1)
+            (Set.indicator (Set.Ico (1 : ℝ) 2) fun _ => (1 : ℝ)) v) 0 t) ∧
+      IsStochEqm 1 (1 / 20) 1 gaussSeq (augment gaussSeq
+          (bmFiltrationReal bmPath measurable_bmPath)) (fun _ => 0) (trapStep (-2 / 100) 5)
+        (trapStep 0 5) (fun _ _ => 0)
+        (zX 1 1 (1 / 20) 5 (-2 / 100) 0 0 (innovZeta (lamb (1 / 20) 1 1) M))
+        (zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0 (innovZeta (lamb (1 / 20) 1 1) M)) ∧
+      Regular (augment gaussSeq (bmFiltrationReal bmPath measurable_bmPath))
+        (zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0 (innovZeta (lamb (1 / 20) 1 1) M)) ∧
+      BddL2 gaussSeq (zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0 (innovZeta (lamb (1 / 20) 1 1) M)) := by
+  have := isProbabilityMeasure_gaussSeq
+  have hB := isPreBrownianReal_bmPath
+  have h𝓕 := bmFiltrationReal_isBM hB measurable_bmPath
+  obtain ⟨-, -, hM⟩ := swloc_loading_bdd hB measurable_bmPath h𝓕
+    (ae_of_all _ continuous_bmPath) one_pos one_pos (ρ := 1 / 20) 5 (-2 / 100) 0
+    (b := Set.indicator (Set.Ico (1 : ℝ) 2) fun _ => (1 : ℝ))
+    (measurable_const.indicator measurableSet_Ico) (B := 1) fun v _ => by
+      by_cases hv : v ∈ Set.Ico (1 : ℝ) 2 <;> simp [Set.indicator, hv]
+  exact hM
+
+end Cochrane.ZeroBound.TidyR10StochWerningLocLoading
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Recurrence of an AR(1) with independent, NOT identically distributed innovations
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Chapter 20, §20.2.2, p. 474 ("do not
+explode as time increases"), under uncertainty, with time-varying innovation loadings.
+
+TidyR8StochWerningRecurrence proves that the sampled Ornstein–Uhlenbeck process (constant
+loading) exceeds every level infinitely often. With a time-varying deterministic loading `b(u)`
+the innovation `ζ_t = e^{−λt}∫_0^t e^{λu}b(u)dW_u` sampled at the integers is still an AR(1),
+`ζ_{n+1} = e^{−λ}ζ_n + ε_n`, with independent centred Gaussian `ε_n`, but the variances of
+`ε_n` now differ with `n`. This module isolates the probabilistic core, for an arbitrary
+coefficient `|a| < 1` and arbitrary independent innovations `δ_n`:
+
+* `swubSeq a δ`: the AR(1) `x_0 = 0`, `x_{n+1} = a x_n + δ_n`, path by path;
+* `swubSeq_shift`: `x_{N+k} = a^k x_N + (the same recursion restarted at N)`;
+* **`swub_frequently_gt`, `swub_frequently_lt`** (Kolmogorov 0-1 law): if the innovations are
+  independent and `P(x_{n+1} > M) ≥ q(M) > 0` (resp. `P(x_{n+1} < M) ≥ q(M) > 0`) uniformly in
+  `n`, then almost surely `x_n > M` (resp. `x_n < M`) for infinitely many `n`, for every `M`;
+* **`swub_gauss_tail`**: the uniform bound for Gaussians: if `X ~ N(0, v)` and `s²v ≥ v₀ > 0`
+  then `P(sX > M) ≥ q(M, v₀) > 0`, a bound depending only on `M` and `v₀`
+  (`swub_gauss_tail_ne_zero`). So a lower bound on the variances suffices.
+-/
+
+namespace Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.ZeroBound.TidyR8StochWerningRecurrence Cochrane.ZeroBound.TidyR7OrnsteinUhlenbeck
+open scoped NNReal ENNReal
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
+
+/-- Cochrane (2023), §20.2.2, p. 474: the AR(1) driven by the innovations `δ`,
+`x_0 = 0`, `x_{n+1} = a x_n + δ_n` (the sampled stable-direction innovation `ζ_n`, with
+`a = e^{−λ^b}`). -/
+noncomputable def swubSeq (a : ℝ) (δ : ℕ → Ω → ℝ) : ℕ → Ω → ℝ
+  | 0 => fun _ => 0
+  | n + 1 => fun ω => a * swubSeq a δ n ω + δ n ω
+
+/-- Cochrane (2023), §20.2.2, p. 474: the recursion `x_{n+1} = a x_n + δ_n`. -/
+theorem swubSeq_succ (a : ℝ) (δ : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
+    swubSeq a δ (n + 1) ω = a * swubSeq a δ n ω + δ n ω := rfl
+
+/-- Cochrane (2023), §20.2.2, p. 474: restarting at `N`,
+`x_{N+k} = a^k x_N + w_k` with `w` the same recursion driven by `δ_N, δ_{N+1}, …`. -/
+theorem swubSeq_shift (a : ℝ) (δ : ℕ → Ω → ℝ) (N : ℕ) (ω : Ω) :
+    ∀ k : ℕ, swubSeq a δ (N + k) ω =
+      a ^ k * swubSeq a δ N ω + swubSeq a (fun i => δ (N + i)) k ω := by
+  intro k
+  induction k with
+  | zero => simp [swubSeq]
+  | succ k ih =>
+    rw [← add_assoc, swubSeq_succ, ih, swubSeq_succ]
+    ring
+
+/-- Cochrane (2023), §20.2.2, p. 474: `x_n` is measurable when the innovations are. -/
+theorem measurable_swubSeq {a : ℝ} {δ : ℕ → Ω → ℝ} (hδ : ∀ n, Measurable (δ n)) :
+    ∀ n, Measurable (swubSeq a δ n) := by
+  intro n
+  induction n with
+  | zero => exact measurable_const
+  | succ n ih => exact (ih.const_mul a).add (hδ n)
+
+/-- Cochrane (2023), §20.2.2, p. 474: the restarted recursion depends only on the innovations
+from date `N` on. -/
+theorem measurable_swubSeq_tail (a : ℝ) (δ : ℕ → Ω → ℝ) (N : ℕ) :
+    ∀ k, Measurable[⨆ i ≥ N, MeasurableSpace.comap (δ i) inferInstance]
+      (swubSeq a (fun i => δ (N + i)) k) := by
+  intro k
+  induction k with
+  | zero => exact measurable_const
+  | succ k ih =>
+    refine (ih.const_mul a).add ?_
+    exact (comap_measurable (δ (N + k))).mono
+      (le_iSup₂ (f := fun i (_ : i ≥ N) => MeasurableSpace.comap (δ i) inferInstance) (N + k)
+        (by omega)) le_rfl
+
+/-- **Cochrane (2023), §20.2.2, p. 474: an AR(1) with independent innovations that exceeds
+every level with probability bounded away from zero exceeds it infinitely often, almost
+surely.** For `|a| < 1`, measurable independent `δ_n`, and, for every `M`, some `q ≠ 0` with
+`q ≤ P(x_{n+1} > M)` for all `n`: almost surely `x_n > M` for infinitely many `n`, for every
+`M`. The innovations need not be identically distributed. The events are tail events of the
+innovations (`swubSeq_shift`, the effect of `x_N` decays like `a^k`) of positive probability,
+hence of probability one (Kolmogorov's 0-1 law). -/
+theorem swub_frequently_gt [IsProbabilityMeasure P] {a : ℝ} (ha : |a| < 1) {δ : ℕ → Ω → ℝ}
+    (hδ : ∀ n, Measurable (δ n)) (hind : iIndepFun δ P)
+    (hq : ∀ M : ℝ, ∃ q : ℝ≥0∞, q ≠ 0 ∧ ∀ n : ℕ, q ≤ P {ω | M < swubSeq a δ (n + 1) ω}) :
+    ∀ᵐ ω ∂P, ∀ M : ℝ, ∃ᶠ n : ℕ in atTop, M < swubSeq a δ n ω := by
+  set x : ℕ → Ω → ℝ := swubSeq a δ with hx
+  set S : ℕ → MeasurableSpace Ω := fun n => MeasurableSpace.comap (δ n) inferInstance with hS
+  have hSle : ∀ n, S n ≤ mΩ := fun n => (hδ n).comap_le
+  have hSind : iIndep S P := (iIndepFun_iff_iIndep _ _ _).1 hind
+  set E : ℝ → Set Ω := fun c =>
+    {ω | ∀ m : ℕ, ∃ᶠ t in atTop, c - 1 / ((m : ℝ) + 1) < x t ω} with hE
+  have htail : ∀ c, MeasurableSet[limsup S atTop] (E c) := by
+    intro c
+    rw [limsup_eq_iInf_iSup_of_nat, MeasurableSpace.measurableSet_iInf]
+    intro N
+    set y : ℕ → Ω → ℝ := fun k => swubSeq a (fun i => δ (N + i)) k with hy
+    have heq : E c = {ω | ∀ m : ℕ, ∃ᶠ k in atTop, c - 1 / ((m : ℝ) + 1) < y k ω} := by
+      ext ω
+      simp only [hE, Set.mem_ofPred_eq]
+      have hshift : ∀ m : ℕ, (∃ᶠ t in atTop, c - 1 / ((m : ℝ) + 1) < x t ω) ↔
+          ∃ᶠ k in atTop, c - 1 / ((m : ℝ) + 1) < x (N + k) ω :=
+        fun m => frequently_shift_iff N
+      simp only [hshift]
+      have hdiff : Tendsto (fun k => x (N + k) ω - y k ω) atTop (𝓝 0) := by
+        have h1 := (tendsto_pow_atTop_nhds_zero_of_abs_lt_one ha).mul_const (x N ω)
+        rw [zero_mul] at h1
+        refine h1.congr fun k => ?_
+        simp only [hx, hy]
+        rw [swubSeq_shift a δ N ω k]
+        ring
+      have hdiff' : Tendsto (fun k => y k ω - x (N + k) ω) atTop (𝓝 0) := by
+        have := hdiff.neg
+        rw [neg_zero] at this
+        refine this.congr fun k => ?_
+        ring
+      exact ⟨fun h m => frequently_near_of_tendsto hdiff h m,
+        fun h m => frequently_near_of_tendsto hdiff' h m⟩
+    rw [heq]
+    exact measurableSet_frequently_near (measurable_swubSeq_tail a δ N) c
+  have hpos : ∀ c, P (E c) ≠ 0 := by
+    intro c
+    obtain ⟨q, hq0, hqn⟩ := hq c
+    have hfreq := le_measure_frequently (μ := P) (A := fun t => {ω | c < x t ω})
+      (fun t => measurableSet_lt measurable_const (measurable_swubSeq hδ t))
+      (fun t => hqn (t + 1))
+    have hsub : {ω | ∃ᶠ t in atTop, ω ∈ {ω' | c < x t ω'}} ⊆ E c := by
+      intro ω hω m
+      refine hω.mono fun t ht => ?_
+      have : 0 < 1 / ((m : ℝ) + 1) := by positivity
+      simp only [Set.mem_ofPred_eq] at ht
+      linarith
+    intro h0
+    exact hq0 (nonpos_iff_eq_zero.1 ((hfreq.trans (measure_mono hsub)).trans_eq h0))
+  have hone : ∀ n : ℕ, ∀ᵐ ω ∂P, ω ∈ E n := by
+    intro n
+    rcases measure_zero_or_one_of_measurableSet_limsup_atTop hSle hSind (htail n) with h | h
+    · exact absurd h (hpos n)
+    · have hm : MeasurableSet (E n) :=
+        (limsup_le_iSup.trans (iSup_le hSle)) _ (htail n)
+      rw [ae_iff]
+      have := (prob_compl_eq_zero_iff hm).2 h
+      simpa [Set.compl_def] using this
+  filter_upwards [ae_all_iff.2 hone] with ω hω M
+  obtain ⟨n, hn⟩ := exists_nat_gt (M + 1)
+  refine (hω n 0).mono fun t ht => ?_
+  simp only [CharP.cast_eq_zero, zero_add, div_one] at ht
+  linarith
+
+/-- Cochrane (2023), §20.2.2, p. 474: the recursion is odd in the innovations,
+`x(−δ) = −x(δ)`. -/
+theorem swubSeq_neg (a : ℝ) (δ : ℕ → Ω → ℝ) :
+    ∀ n ω, swubSeq a (fun k ω => -δ k ω) n ω = -swubSeq a δ n ω := by
+  intro n
+  induction n with
+  | zero => intro ω; simp [swubSeq]
+  | succ n ih => intro ω; rw [swubSeq_succ, swubSeq_succ, ih]; ring
+
+/-- **Cochrane (2023), §20.2.2, p. 474: the same AR(1) falls below every level infinitely
+often**, almost surely, when `P(x_{n+1} < M) ≥ q(M) > 0` uniformly in `n`
+(`swub_frequently_gt` for `−δ`). -/
+theorem swub_frequently_lt [IsProbabilityMeasure P] {a : ℝ} (ha : |a| < 1) {δ : ℕ → Ω → ℝ}
+    (hδ : ∀ n, Measurable (δ n)) (hind : iIndepFun δ P)
+    (hq : ∀ M : ℝ, ∃ q : ℝ≥0∞, q ≠ 0 ∧ ∀ n : ℕ, q ≤ P {ω | swubSeq a δ (n + 1) ω < M}) :
+    ∀ᵐ ω ∂P, ∀ M : ℝ, ∃ᶠ n : ℕ in atTop, swubSeq a δ n ω < M := by
+  have hind' : iIndepFun (fun k ω => -δ k ω) P :=
+    hind.comp (fun _ y => -y) (fun _ => measurable_neg)
+  have hq' : ∀ M : ℝ, ∃ q : ℝ≥0∞, q ≠ 0 ∧
+      ∀ n : ℕ, q ≤ P {ω | M < swubSeq a (fun k ω => -δ k ω) (n + 1) ω} := by
+    intro M
+    obtain ⟨q, hq0, hqn⟩ := hq (-M)
+    refine ⟨q, hq0, fun n => (hqn n).trans (measure_mono fun ω hω => ?_)⟩
+    simp only [Set.mem_ofPred_eq, swubSeq_neg] at hω ⊢
+    linarith
+  filter_upwards [swub_frequently_gt ha (fun n => (hδ n).neg) hind' hq'] with ω hω M
+  refine (hω (-M)).mono fun n hn => ?_
+  have h2 : swubSeq a (fun n => -δ n) n ω = -swubSeq a δ n ω := swubSeq_neg a δ n ω
+  linarith
+
+/-! ## A uniform Gaussian tail bound -/
+
+/-- Cochrane (2023), §20.2.2, p. 474: the uniform lower bound
+`q(M, v₀) = min(P(Z > c), P(Z < −c))`, `Z ~ N(0, 1)`, `c = max(M, 0)/√v₀`. -/
+noncomputable def swubTail (M v0 : ℝ) : ℝ≥0∞ :=
+  min (gaussianReal 0 1 (Set.Ioi (max M 0 / Real.sqrt v0)))
+    (gaussianReal 0 1 (Set.Iio (-(max M 0 / Real.sqrt v0))))
+
+/-- Cochrane (2023), §20.2.2, p. 474: the bound is positive. -/
+theorem swub_gauss_tail_ne_zero (M v0 : ℝ) : swubTail M v0 ≠ 0 := by
+  have h1 := gaussianReal_open_pos 0 (one_ne_zero (α := ℝ≥0)) isOpen_Ioi
+    (Set.nonempty_Ioi (a := max M 0 / Real.sqrt v0))
+  have h2 := gaussianReal_open_pos 0 (one_ne_zero (α := ℝ≥0)) isOpen_Iio
+    (Set.nonempty_Iio (a := -(max M 0 / Real.sqrt v0)))
+  exact (lt_min h1 h2).ne'
+
+/-- **Cochrane (2023), §20.2.2, p. 474 (tool): a uniform Gaussian tail bound.** If
+`X ~ N(0, v)` and `s²v ≥ v₀ > 0`, then `P(sX > M) ≥ q(M, v₀)`, a bound that does not depend on
+`s` or `v`. -/
+theorem swub_gauss_tail {X : Ω → ℝ} (hX : AEMeasurable X P) {v : ℝ≥0}
+    (hlaw : P.map X = gaussianReal 0 v) {s v0 : ℝ} (hv0 : 0 < v0) (hsv : v0 ≤ s ^ 2 * v)
+    (M : ℝ) : swubTail M v0 ≤ P {ω | M < s * X ω} := by
+  set c := max M 0 / Real.sqrt v0 with hc
+  have hsq0 : 0 < Real.sqrt v0 := Real.sqrt_pos.2 hv0
+  have hc0 : 0 ≤ c := div_nonneg (le_max_right M 0) hsq0.le
+  have hcM : M ≤ Real.sqrt v0 * c := by
+    rw [hc, mul_div_cancel₀ _ hsq0.ne']
+    exact le_max_left M 0
+  have hv : (gaussianReal 0 v) = (gaussianReal 0 1).map (fun z => Real.sqrt v * z) := by
+    rw [gaussianReal_map_const_mul, mul_zero, mul_one]
+    congr 1
+    ext
+    simp
+  have hmeas : MeasurableSet {y : ℝ | M < s * y} :=
+    measurableSet_lt measurable_const (measurable_const.mul measurable_id)
+  rw [show {ω | M < s * X ω} = X ⁻¹' {y : ℝ | M < s * y} from rfl,
+    ← Measure.map_apply_of_aemeasurable hX hmeas, hlaw, hv,
+    Measure.map_apply (by fun_prop : Measurable fun z : ℝ => Real.sqrt v * z) hmeas]
+  have hkey : Real.sqrt v0 ≤ |s| * Real.sqrt v := by
+    rw [← Real.sqrt_sq_eq_abs, ← Real.sqrt_mul (sq_nonneg s)]
+    exact Real.sqrt_le_sqrt hsv
+  rcases le_or_gt 0 s with hs | hs
+  · refine (min_le_left _ _).trans (measure_mono fun z hz => ?_)
+    simp only [Set.mem_Ioi] at hz
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq]
+    rw [abs_of_nonneg hs] at hkey
+    have hz0 : 0 < z := hc0.trans_lt hz
+    calc M ≤ Real.sqrt v0 * c := hcM
+      _ < Real.sqrt v0 * z := mul_lt_mul_of_pos_left hz hsq0
+      _ ≤ s * Real.sqrt v * z := mul_le_mul_of_nonneg_right hkey hz0.le
+      _ = s * (Real.sqrt v * z) := by ring
+  · refine (min_le_right _ _).trans (measure_mono fun z hz => ?_)
+    simp only [Set.mem_Iio] at hz
+    simp only [Set.mem_preimage, Set.mem_ofPred_eq]
+    rw [abs_of_neg hs] at hkey
+    have hz0 : 0 < -z := by linarith
+    calc M ≤ Real.sqrt v0 * c := hcM
+      _ < Real.sqrt v0 * (-z) := mul_lt_mul_of_pos_left (by linarith) hsq0
+      _ ≤ -s * Real.sqrt v * (-z) := mul_le_mul_of_nonneg_right hkey hz0.le
+      _ = s * (Real.sqrt v * z) := by ring
+
+end Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Wiener integrals of continuous deterministic integrands are jointly Gaussian
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Chapter 20, §20.2.2, p. 474 ("do not
+explode as time increases"), under uncertainty: the tools for the innovations of the
+equilibria with a time-varying deterministic loading `b(u)`.
+
+TidyR7WienerGaussian proves that Wiener integrals `∫_s^t h dW` of `C¹` integrands are Gaussian
+(through their pathwise by-parts form). Here the integrand `h` is only continuous and the
+integral is the Itô integral `TidyR7ItoIntegral.itoInt` for any admissible filtration. The
+dyadic left-point sums of a deterministic integrand are finite linear combinations of values of
+`W`, hence centred Gaussian; they converge in mean square, hence almost surely along a
+subsequence; and an almost-sure limit of centred Gaussians is centred Gaussian
+(`TidyR7WienerGaussian.exists_gaussianReal_of_tendsto`).
+
+## Main results
+
+* `swub_exists_map_sum`: every finite linear combination `Σ c_i ∫_{s_i}^{t_i} h_i dW` of Wiener
+  integrals of continuous `h_i` is centred Gaussian;
+* `swub_map_itoInt`: `∫_s^t h dW ~ N(0, ∫_s^t h²)`;
+* `swub_integral_mul_innov`: the unit-interval integrals `ε_n = ∫_n^{n+1} h dW` are
+  uncorrelated;
+* **`swub_iIndepFun_innov`**: the `ε_n` are independent (jointly Gaussian and uncorrelated).
+-/
+
+namespace Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.ZeroBound.TidyR7StieltjesSums Cochrane.ZeroBound.TidyR7BrownianTools
+open Cochrane.ZeroBound.TidyR7BrownianQV Cochrane.ZeroBound.TidyR7ItoL2
+open Cochrane.ZeroBound.TidyR7ItoSums Cochrane.ZeroBound.TidyR7ItoIntegral
+open Cochrane.ZeroBound.TidyR7ItoBridge Cochrane.ZeroBound.TidyR7WienerGaussian
+open scoped ENNReal NNReal
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {W : ℝ≥0 → Ω → ℝ}
+  {𝓕 : Filtration ℝ mΩ}
+
+/-- Cochrane (2023), §20.2.2, p. 474 (tool): a continuous deterministic integrand is admissible
+on every interval, with some bound. -/
+theorem swub_itoIntegrand_det {h : ℝ → ℝ} (hc : Continuous h) (s t : ℝ) :
+    ∃ C, ItoIntegrand P 𝓕 (fun u _ => h u) s t C := by
+  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Set.Icc s t) hc.continuousOn
+  exact ⟨C, itoIntegrand_deterministic hc.continuousOn fun u hu => by
+    simpa [Real.norm_eq_abs] using hC u hu⟩
+
+/-- Cochrane (2023), §20.2.2, p. 474 (tool): the dyadic left-point sums of a finite linear
+combination of Wiener integrals converge to it in mean square. -/
+theorem swub_L2Tendsto_sum (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration P W 𝓕) {ι : Type*} (I : Finset ι) (c : ι → ℝ) {h : ι → ℝ → ℝ}
+    (hc : ∀ i, Continuous (h i)) {s t : ι → ℝ} (hs : ∀ i, 0 ≤ s i) (hst : ∀ i, s i < t i) :
+    L2Tendsto P (fun k ω => ∑ i ∈ I, c i * itoSum W (fun u _ => h i u) (dyadic (hst i) k) ω)
+      (fun ω => ∑ i ∈ I, c i * itoInt P 𝓕 W (fun u _ => h i u) (s i) (t i) ω) := by
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  classical
+  choose C hC using fun i => swub_itoIntegrand_det (P := P) (𝓕 := 𝓕) (hc i) (s i) (t i)
+  induction I using Finset.induction_on with
+  | empty =>
+    simp only [Finset.sum_empty]
+    exact ⟨fun _ => memLp_const 0, memLp_const 0, by simp⟩
+  | insert a I ha ih =>
+    simp only [Finset.sum_insert ha]
+    exact ((L2Tendsto_dyadic hB hW h𝓕 (hs a) (hst a) (hC a)).const_mul (c a)).add ih
+
+/-- **Cochrane (2023), §20.2.2, p. 474 (tool): finite linear combinations of Wiener integrals
+of continuous deterministic integrands are centred Gaussian.** For continuous `h_i` and
+`0 ≤ s_i < t_i`, `Σ_i c_i ∫_{s_i}^{t_i} h_i dW ~ N(0, v)` for some `v`. Generalises
+`TidyR7WienerGaussian.exists_map_sum_wienerBP` (`C¹` integrands). -/
+theorem swub_exists_map_sum (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration P W 𝓕) {ι : Type*} (I : Finset ι) (c : ι → ℝ) {h : ι → ℝ → ℝ}
+    (hc : ∀ i, Continuous (h i)) {s t : ι → ℝ} (hs : ∀ i, 0 ≤ s i) (hst : ∀ i, s i < t i) :
+    ∃ v : ℝ≥0, P.map (fun ω => ∑ i ∈ I, c i * itoInt P 𝓕 W (fun u _ => h i u) (s i) (t i) ω)
+      = gaussianReal 0 v := by
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  set X : ℕ → Ω → ℝ := fun k ω =>
+    ∑ i ∈ I, c i * itoSum W (fun u _ => h i u) (dyadic (hst i) k) ω with hX
+  have hL := swub_L2Tendsto_sum hB hW h𝓕 I c hc hs hst
+  have hmeasure := tendstoInMeasure_of_tendsto_eLpNorm (p := 2) two_ne_zero hL.tendsto_eLpNorm
+  obtain ⟨ns, -, hns⟩ := hmeasure.exists_seq_tendsto_ae
+  have hlin : ∀ k, IsLinW W (X k) := by
+    intro k
+    have e : X k = ∑ i ∈ I, c i • itoSum W (fun u _ => h i u) (dyadic (hst i) k) := by
+      funext ω
+      simp [X, Finset.sum_apply]
+    rw [e]
+    exact Submodule.sum_mem _ fun i _ => Submodule.smul_mem _ _ (isLinW_itoSum _ _)
+  choose v hv using fun k => (hlin (ns k)).exists_map_eq hB
+  have hmeas : ∀ k, AEMeasurable (X (ns k)) P := by
+    intro k
+    refine (Finset.measurable_sum _ fun i _ => ?_).aemeasurable
+    refine (Finset.measurable_sum _ fun j _ => ?_).const_mul _
+    exact measurable_const.mul ((hW _).sub (hW _))
+  exact exists_gaussianReal_of_tendsto hmeas hv hns
+
+/-- **Cochrane (2023), §20.2.2, p. 474 (tool): the Wiener integral of a continuous deterministic
+integrand is Gaussian**, `∫_s^t h dW ~ N(0, ∫_s^t h²)` for `0 ≤ s < t`. Generalises
+`TidyR7WienerGaussian.map_wienerBP`. -/
+theorem swub_map_itoInt (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration P W 𝓕) {h : ℝ → ℝ} (hc : Continuous h) {s t : ℝ} (hs : 0 ≤ s)
+    (hst : s < t) :
+    P.map (itoInt P 𝓕 W (fun u _ => h u) s t) =
+      gaussianReal 0 (∫ u in s..t, h u ^ 2).toNNReal := by
+  obtain ⟨v, hv⟩ := swub_exists_map_sum (P := P) hB hW h𝓕 {()} (fun _ => 1) (h := fun _ => h)
+    (fun _ => hc) (s := fun _ => s) (t := fun _ => t) (fun _ => hs) (fun _ => hst)
+  simp only [Finset.sum_singleton, one_mul] at hv
+  obtain ⟨C, hC⟩ := swub_itoIntegrand_det (P := P) (𝓕 := 𝓕) hc s t
+  have hY : AEMeasurable (itoInt P 𝓕 W (fun u _ => h u) s t) P :=
+    (memLp_itoInt hB hW h𝓕 hs hC).aestronglyMeasurable.aemeasurable
+  have hsq : ∫ ω, itoInt P 𝓕 W (fun u _ => h u) s t ω ^ 2 ∂P = v := by
+    rw [← integral_sq_gaussianReal v, ← hv, integral_map hY (by fun_prop)]
+  obtain ⟨C', hC'⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Set.Icc s t)
+    hc.continuousOn
+  have e : (∫ u in s..t, h u ^ 2) = v := by
+    rw [← integral_itoInt_deterministic_sq hB hW h𝓕 hs hst.le hc.continuousOn
+      (fun u hu => by simpa [Real.norm_eq_abs] using hC' u hu), hsq]
+  rw [hv, e, Real.toNNReal_coe]
+
+/-! ## The unit-interval innovations -/
+
+/-- Cochrane (2023), §20.2.2, p. 474: the innovation `ε_n = ∫_n^{n+1} h dW` over the `n`-th unit
+interval. -/
+noncomputable def swubInnov (P : Measure Ω) (𝓕 : Filtration ℝ mΩ) (W : ℝ≥0 → Ω → ℝ)
+    (h : ℝ → ℝ) (n : ℕ) : Ω → ℝ :=
+  itoInt P 𝓕 W (fun u _ => h u) n ((n : ℝ) + 1)
+
+/-- Cochrane (2023), §20.2.2, p. 474: the innovations are measurable. -/
+theorem measurable_swubInnov (h : ℝ → ℝ) (n : ℕ) : Measurable (swubInnov P 𝓕 W h n) :=
+  (stronglyMeasurable_itoInt.mono (𝓕.le _)).measurable
+
+/-- Cochrane (2023), §20.2.2, p. 474: the innovations are square integrable. -/
+theorem memLp_swubInnov (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration P W 𝓕) {h : ℝ → ℝ} (hc : Continuous h) (n : ℕ) :
+    MemLp (swubInnov P 𝓕 W h n) 2 P := by
+  obtain ⟨C, hC⟩ := swub_itoIntegrand_det (P := P) (𝓕 := 𝓕) hc (n : ℝ) ((n : ℝ) + 1)
+  exact memLp_itoInt hB hW h𝓕 (Nat.cast_nonneg n) hC
+
+/-- Cochrane (2023), §20.2.2, p. 474: the innovations have mean zero. -/
+theorem integral_swubInnov (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration P W 𝓕) {h : ℝ → ℝ} (hc : Continuous h) (n : ℕ) :
+    ∫ ω, swubInnov P 𝓕 W h n ω ∂P = 0 := by
+  obtain ⟨C, hC⟩ := swub_itoIntegrand_det (P := P) (𝓕 := 𝓕) hc (n : ℝ) ((n : ℝ) + 1)
+  exact integral_itoInt hB hW h𝓕 (Nat.cast_nonneg n) hC
+
+/-- **Cochrane (2023), §20.2.2, p. 474: innovations over non-overlapping unit intervals are
+uncorrelated**: `E[ε_m ε_n] = 0` for `m < n` (`ε_n` has conditional mean zero given `𝓕_n`). -/
+theorem swub_integral_mul_innov (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration P W 𝓕) {h : ℝ → ℝ} (hc : Continuous h) {m n : ℕ} (hmn : m < n) :
+    ∫ ω, swubInnov P 𝓕 W h m ω * swubInnov P 𝓕 W h n ω ∂P = 0 := by
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  obtain ⟨C, hC⟩ := swub_itoIntegrand_det (P := P) (𝓕 := 𝓕) hc (n : ℝ) ((n : ℝ) + 1)
+  set X := swubInnov P 𝓕 W h m
+  set Y := swubInnov P 𝓕 W h n
+  have hX2 : MemLp X 2 P := memLp_swubInnov hB hW h𝓕 hc m
+  have hY2 : MemLp Y 2 P := memLp_swubInnov hB hW h𝓕 hc n
+  have hXY : Integrable (X * Y) P := hX2.integrable_mul hY2
+  have hmn' : (m : ℝ) + 1 ≤ n := by exact_mod_cast hmn
+  have hXm : StronglyMeasurable[𝓕 n] X :=
+    (stronglyMeasurable_itoInt (P := P) (W := W) (H := fun u _ => h u) (s := (m : ℝ))).mono
+      (𝓕.mono hmn')
+  have hce : P[Y | 𝓕 n] =ᵐ[P] 0 := by
+    have := condExp_itoInt hB hW h𝓕 (Nat.cast_nonneg n) le_rfl (by linarith) hC
+    rwa [itoInt_of_le le_rfl] at this
+  have hpull := condExp_mul_of_stronglyMeasurable_left hXm hXY (hY2.integrable one_le_two)
+  have h0 : ∫ ω, (X * Y) ω ∂P = 0 := by
+    rw [← integral_condExp (𝓕.le n)]
+    refine (integral_congr_ae (hpull.trans ?_)).trans (integral_zero _ _)
+    filter_upwards [hce] with ω hω
+    simp [hω]
+  exact h0
+
+/-- **Cochrane (2023), §20.2.2, p. 474: the innovations are jointly Gaussian**
+(`swub_exists_map_sum`). -/
+theorem swub_isGaussianProcess_innov (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration P W 𝓕) {h : ℝ → ℝ} (hc : Continuous h) :
+    IsGaussianProcess (fun (p : (_ : ℕ) × Unit) ω => swubInnov P 𝓕 W h p.1 ω) P where
+  hasGaussianLaw I := by
+    have hV : AEMeasurable
+        (fun ω => I.restrict (fun p : (_ : ℕ) × Unit => swubInnov P 𝓕 W h p.1 ω)) P :=
+      AEMeasurable.of_eval fun i => (measurable_swubInnov h i.1.1).aemeasurable
+    refine ⟨hV, isGaussian_of_map_eq_gaussianReal fun L => ?_⟩
+    rw [AEMeasurable.map_map_of_aemeasurable L.continuous.measurable.aemeasurable hV]
+    set d : I → ℝ := fun i => L (fun j => if i = j then 1 else 0)
+    obtain ⟨v, hv⟩ := swub_exists_map_sum (P := P) hB hW h𝓕 Finset.univ d
+      (h := fun _ => h) (fun _ => hc)
+      (s := fun i => ((i : (_ : ℕ) × Unit).1 : ℝ)) (t := fun i => ((i : (_ : ℕ) × Unit).1 : ℝ) + 1)
+      (fun _ => Nat.cast_nonneg _) (fun _ => by linarith)
+    refine ⟨0, v, ?_⟩
+    rw [← hv]
+    congr 1
+    funext ω
+    simp only [Function.comp_apply]
+    rw [show L (I.restrict fun p : (_ : ℕ) × Unit => swubInnov P 𝓕 W h p.1 ω)
+      = L.toLinearMap (I.restrict fun p : (_ : ℕ) × Unit => swubInnov P 𝓕 W h p.1 ω) from rfl,
+      LinearMap.pi_apply_eq_sum_univ]
+    refine Finset.sum_congr rfl fun i _ => ?_
+    simp only [Finset.restrict, smul_eq_mul, d, swubInnov, ContinuousLinearMap.coe_coe]
+    ring
+
+/-- **Cochrane (2023), §20.2.2, p. 474: the unit-interval innovations `∫_n^{n+1} h dW` of a
+continuous deterministic integrand are independent.** Jointly Gaussian and uncorrelated
+(`ProbabilityTheory.IsGaussianProcess.iIndepFun_of_covariance_eq_zero`). Generalises
+`TidyR7OUSampled.iIndepFun_ouInnov` (`h(u) = e^{ηu}`). -/
+theorem swub_iIndepFun_innov (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration P W 𝓕) {h : ℝ → ℝ} (hc : Continuous h) :
+    iIndepFun (fun n => swubInnov P 𝓕 W h n) P := by
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  have hcov : ∀ m n : ℕ, m ≠ n →
+      cov[swubInnov P 𝓕 W h m, swubInnov P 𝓕 W h n; P] = 0 := by
+    intro m n hmn
+    rw [covariance_eq_sub (memLp_swubInnov hB hW h𝓕 hc m) (memLp_swubInnov hB hW h𝓕 hc n),
+      integral_swubInnov hB hW h𝓕 hc m, integral_swubInnov hB hW h𝓕 hc n, mul_zero, sub_zero]
+    rcases lt_or_gt_of_ne hmn with hlt | hlt
+    · exact swub_integral_mul_innov hB hW h𝓕 hc hlt
+    · have := swub_integral_mul_innov hB hW h𝓕 hc hlt
+      simp_rw [mul_comm (swubInnov P 𝓕 W h n _)] at this
+      exact this
+  have h := IsGaussianProcess.iIndepFun_of_covariance_eq_zero
+    (X := fun (n : ℕ) (_ : Unit) ω => swubInnov P 𝓕 W h n ω)
+    (swub_isGaussianProcess_innov hB hW h𝓕 hc)
+    (fun n _ => (measurable_swubInnov h n).aemeasurable)
+    (fun m n hmn _ _ => hcov m n hmn)
+  exact h.comp (fun _ f => f ()) (fun _ => measurable_pi_apply ())
+
+end Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Almost-sure unboundedness with time-varying innovation loadings
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Chapter 20, §20.2.2, p. 474 ("do not
+explode as time increases") and p. 475 (Figure 20.4), under uncertainty.
+
+TidyR8StochWerningRecurrence proves that the equilibria with a CONSTANT innovation loading
+`b ≠ 0` have `sup_t π_t = +∞` and `inf_t π_t = −∞` almost surely. Here the loading is a
+deterministic function `b(u)`, only continuous, with the innovation `dπ_t = b(t)dW_t`:
+`π_t = wPi_t + ζ_t`, `ζ_t = e^{−λ^b t}M_t`, `M_t = ∫_0^t e^{λ^b u}b(u)dW_u`. The condition is
+that news keeps arriving: **`∫_n^{n+1} b² ≥ c > 0` for every `n`** (e.g. `|b| ≥ c₀ > 0`,
+`swub_unit_lower`). No upper bound on `b` is needed for the unboundedness; it is needed only for
+the equilibrium to exist (`TidyR8StochWerningMartingale.isStochEqm_loading`,
+`TidyR9StochWerningInnovations.swinnov_loading_continuous`). Without the condition the result
+fails: a loading that vanishes after a date gives bounded paths
+(TidyR10StochWerningUnboundedVanish).
+
+The argument: sampled at the integers, `ζ_{n+1} = e^{−λ}ζ_n + ε_n` with
+`ε_n = e^{−λ(n+1)}∫_n^{n+1} e^{λu}b(u)dW_u` independent centred Gaussians
+(`TidyR10StochWerningUnboundedGauss.swub_iIndepFun_innov`) with different variances;
+`ζ_{n+1} ~ N(0, V_{n+1})` with `V_{n+1} ≥ e^{−2λ}c` (`swub_var_lower`), so `P(ζ_{n+1} > K)` is
+bounded below uniformly (`TidyR10StochWerningUnboundedAR.swub_gauss_tail`), and the 0-1 law
+(`TidyR10StochWerningUnboundedAR.swub_frequently_gt`) does the rest.
+
+## Main results
+
+* **`swub_zeta_frequently`**: for every process `M` with `M_n = ∫_0^n e^{λu}b(u)dW_u` a.s. at
+  the integers, almost surely `e^{−λn}M_n > K` and `< K` for infinitely many `n`, every `K`;
+* **`swub_zPi_sup_inf`, `swub_zX_sup_inf`**: hence `sup_{t ≥ 0} π_t = +∞`, `inf π_t = −∞`, and the
+  same for `x`, almost surely;
+* **`swub_loading_C1_sup_inf`**: the `C¹`-loading equilibria of
+  `TidyR8StochWerningMartingale.isStochEqm_loading` (natural filtration) are unbounded;
+* **`swub_loading_continuous_sup_inf`**: the continuous-loading equilibria of
+  `TidyR9StochWerningInnovations.swinnov_loading_continuous` (completed filtration) are;
+* non-vacuity on bmPath: `bmPath_swub_two_add_sin` (`b = 2 + sin`, `C¹`) and
+  `bmPath_swub_one_add_abs_sin` (`b = 1 + |sin|`, continuous, not differentiable at `0`:
+  `swub_not_differentiableAt_one_add_abs_sin`).
+-/
+
+namespace Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.ZeroBound.ContinuousTimeNK Cochrane.ZeroBound.WerningModel
+open Cochrane.ZeroBound.TidyR7StochWerning Cochrane.ZeroBound.TidyR7StochWerningTrap
+open Cochrane.ZeroBound.TidyR7StochWerningExist
+open Cochrane.ZeroBound.TidyR8StochWerningMartingale
+open Cochrane.ZeroBound.TidyR9StochWerningInnovations
+open Cochrane.ZeroBound.TidyR7BrownianTools Cochrane.ZeroBound.TidyR7BrownianQV
+  Cochrane.ZeroBound.TidyR7ItoIntegral Cochrane.ZeroBound.TidyR10DoobAugment
+  Cochrane.ZeroBound.TidyR7WienerGaussian
+open Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR
+  Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss
+open scoped NNReal ENNReal
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {W : ℝ≥0 → Ω → ℝ}
+  {𝓕 : Filtration ℝ mΩ}
+
+/-! ## The variance bound -/
+
+/-- Cochrane (2023), §20.2.2, p. 474: a loading bounded away from zero, `|b(u)| ≥ c₀ ≥ 0` for
+`u ≥ 0`, keeps news arriving: `∫_n^{n+1} b² ≥ c₀²` for every `n`. -/
+theorem swub_unit_lower {b : ℝ → ℝ} (hb : Continuous b) {c0 : ℝ} (hc0 : 0 ≤ c0)
+    (hlow : ∀ u, 0 ≤ u → c0 ≤ |b u|) (n : ℕ) :
+    c0 ^ 2 ≤ ∫ u in (n : ℝ)..((n : ℝ) + 1), b u ^ 2 := by
+  have h := intervalIntegral.integral_mono_on (by linarith : (n : ℝ) ≤ (n : ℝ) + 1)
+    ((continuous_const (y := c0 ^ 2)).intervalIntegrable (μ := volume) _ _)
+    ((by fun_prop : Continuous fun u => b u ^ 2).intervalIntegrable (μ := volume) _ _)
+    fun u hu => by
+      have h1 := hlow u ((Nat.cast_nonneg n).trans hu.1)
+      rw [← sq_abs (b u)]
+      exact pow_le_pow_left₀ hc0 h1 2
+  simpa using h
+
+/-- Cochrane (2023), §20.2.2, p. 474: **the variance of `ζ_{n+1}` is bounded below**: with
+`h(u) = e^{λu}b(u)`, `λ ≥ 0` and `∫_n^{n+1} b² ≥ c`,
+`e^{−2λ}c ≤ e^{−2λ(n+1)}∫_0^{n+1} h²`. -/
+theorem swub_var_lower {lam : ℝ} (hlam : 0 ≤ lam) {b : ℝ → ℝ} (hb : Continuous b) {c : ℝ}
+    (hbc : ∀ n : ℕ, c ≤ ∫ u in (n : ℝ)..((n : ℝ) + 1), b u ^ 2) (n : ℕ) :
+    Real.exp (-lam) ^ 2 * c ≤ Real.exp (-(lam * ((n : ℝ) + 1))) ^ 2 *
+      ∫ u in (0 : ℝ)..((n : ℝ) + 1), loadH lam b u ^ 2 := by
+  have hn : (0 : ℝ) ≤ n := Nat.cast_nonneg n
+  have hhc : Continuous fun u => loadH lam b u ^ 2 := by unfold loadH; fun_prop
+  have hsplit := intervalIntegral.integral_add_adjacent_intervals (a := 0) (b := (n : ℝ))
+    (c := (n : ℝ) + 1) (hhc.intervalIntegrable (μ := volume) _ _)
+    (hhc.intervalIntegrable (μ := volume) _ _)
+  have h0 : 0 ≤ ∫ u in (0 : ℝ)..(n : ℝ), loadH lam b u ^ 2 :=
+    intervalIntegral.integral_nonneg hn fun u _ => sq_nonneg _
+  have h1 : Real.exp (lam * n) ^ 2 * ∫ u in (n : ℝ)..((n : ℝ) + 1), b u ^ 2 ≤
+      ∫ u in (n : ℝ)..((n : ℝ) + 1), loadH lam b u ^ 2 := by
+    rw [← intervalIntegral.integral_const_mul]
+    refine intervalIntegral.integral_mono_on (by linarith)
+      ((by fun_prop : Continuous fun u => Real.exp (lam * n) ^ 2 * b u ^ 2).intervalIntegrable
+        _ _) (hhc.intervalIntegrable _ _) fun u hu => ?_
+    simp only [loadH, mul_pow]
+    refine mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
+    exact pow_le_pow_left₀ (Real.exp_pos _).le
+      (Real.exp_le_exp.2 (mul_le_mul_of_nonneg_left hu.1 hlam)) 2
+  have he : Real.exp (-(lam * ((n : ℝ) + 1))) ^ 2 * Real.exp (lam * n) ^ 2 =
+      Real.exp (-lam) ^ 2 := by
+    rw [← mul_pow, ← Real.exp_add]
+    congr 2
+    ring
+  have hc1 := hbc n
+  have hpos : 0 ≤ Real.exp (-(lam * ((n : ℝ) + 1))) ^ 2 := sq_nonneg _
+  have hpos' : 0 ≤ Real.exp (lam * n) ^ 2 := sq_nonneg _
+  calc Real.exp (-lam) ^ 2 * c
+      = Real.exp (-(lam * ((n : ℝ) + 1))) ^ 2 * (Real.exp (lam * n) ^ 2 * c) := by
+        rw [← he]; ring
+    _ ≤ Real.exp (-(lam * ((n : ℝ) + 1))) ^ 2 *
+        (Real.exp (lam * n) ^ 2 * ∫ u in (n : ℝ)..((n : ℝ) + 1), b u ^ 2) :=
+        mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left hc1 hpos') hpos
+    _ ≤ Real.exp (-(lam * ((n : ℝ) + 1))) ^ 2 *
+        ∫ u in (0 : ℝ)..((n : ℝ) + 1), loadH lam b u ^ 2 := by
+        refine mul_le_mul_of_nonneg_left ?_ hpos
+        rw [← hsplit]
+        linarith
+
+/-! ## Recurrence of the sampled innovation -/
+
+/-- **Cochrane (2023), §20.2.2, p. 474: with a time-varying loading that keeps delivering news,
+the stable-direction innovation is almost surely unbounded above and below.** Let `W` be
+pre-Brownian with measurable values, `𝓕` admissible, `λ > 0`, `b` continuous with
+`∫_n^{n+1} b² ≥ c > 0` for every `n`, and `M` any process with
+`M_n = ∫_0^n e^{λu}b(u)dW_u` a.s. at every integer `n`. Then almost surely, for every `K`,
+`e^{−λn}M_n > K` for infinitely many `n` and `e^{−λn}M_n < K` for infinitely many `n`. -/
+theorem swub_zeta_frequently (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration P W 𝓕) {lam : ℝ} (hlam : 0 < lam) {b : ℝ → ℝ} (hb : Continuous b)
+    {c : ℝ} (hc : 0 < c) (hbc : ∀ n : ℕ, c ≤ ∫ u in (n : ℝ)..((n : ℝ) + 1), b u ^ 2)
+    {M : ℝ → Ω → ℝ}
+    (hM : ∀ n : ℕ, M n =ᵐ[P] itoInt P 𝓕 W (fun u _ => loadH lam b u) 0 n) :
+    ∀ᵐ ω ∂P, ∀ K : ℝ, (∃ᶠ n : ℕ in atTop, K < innovZeta lam M n ω) ∧
+      ∃ᶠ n : ℕ in atTop, innovZeta lam M n ω < K := by
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  set h : ℝ → ℝ := loadH lam b with hh
+  have hhc : Continuous h := by rw [hh]; unfold loadH; fun_prop
+  set a : ℝ := Real.exp (-lam) with ha
+  set e : ℕ → ℝ := fun n => Real.exp (-(lam * ((n : ℝ) + 1))) with he
+  set δ : ℕ → Ω → ℝ := fun n ω => e n * swubInnov P 𝓕 W h n ω with hδ
+  set I : ℝ → Ω → ℝ := fun t => itoInt P 𝓕 W (fun u _ => h u) 0 t with hI
+  set x := swubSeq a δ with hx
+  have ha1 : |a| < 1 := by
+    rw [abs_of_pos (Real.exp_pos _)]
+    exact Real.exp_lt_one_iff.2 (by linarith)
+  have hδm : ∀ n, Measurable (δ n) := fun n => (measurable_swubInnov h n).const_mul _
+  have hind : iIndepFun δ P :=
+    (swub_iIndepFun_innov hB hW h𝓕 hhc).comp (fun n y => e n * y)
+      (fun _ => measurable_const.mul measurable_id)
+  have hxI : ∀ n : ℕ, x n =ᵐ[P] fun ω => Real.exp (-(lam * n)) * I n ω := by
+    intro n
+    induction n with
+    | zero =>
+      refine ae_of_all _ fun ω => ?_
+      simp [hx, swubSeq, hI, itoInt_of_le]
+    | succ n ih =>
+      obtain ⟨C, hC⟩ := swub_itoIntegrand_det (P := P) (𝓕 := 𝓕) hhc 0 ((n : ℝ) + 1)
+      have hadd := itoInt_add_itoInt hB hW h𝓕 le_rfl (Nat.cast_nonneg n)
+        (by linarith : (n : ℝ) ≤ (n : ℝ) + 1) hC
+      filter_upwards [ih, hadd] with ω h1 h2
+      rw [hx, swubSeq_succ, ← hx, h1]
+      simp only [hI, hδ, he, swubInnov]
+      push_cast
+      rw [h2]
+      have hexp : a * Real.exp (-(lam * n)) = Real.exp (-(lam * ((n : ℝ) + 1))) := by
+        rw [ha, ← Real.exp_add]; congr 1; ring
+      linear_combination (I n ω) * hexp
+  have hζ : ∀ᵐ ω ∂P, ∀ n : ℕ, innovZeta lam M n ω = x n ω := by
+    refine ae_all_iff.2 fun n => ?_
+    filter_upwards [hM n, hxI n] with ω h1 h2
+    rw [innovZeta, h1, h2]
+  have hlaw : ∀ n : ℕ, P.map (I ((n : ℝ) + 1)) =
+      gaussianReal 0 (∫ u in (0 : ℝ)..((n : ℝ) + 1), h u ^ 2).toNNReal := fun n =>
+    swub_map_itoInt hB hW h𝓕 hhc le_rfl (by positivity)
+  have hImeas : ∀ t, AEMeasurable (I t) P := fun t =>
+    (stronglyMeasurable_itoInt.mono (𝓕.le t)).measurable.aemeasurable
+  have hv0 : 0 < a ^ 2 * c := by positivity
+  have hvar : ∀ n : ℕ, a ^ 2 * c ≤ e n ^ 2 *
+      ((∫ u in (0 : ℝ)..((n : ℝ) + 1), h u ^ 2).toNNReal : ℝ) := by
+    intro n
+    rw [Real.coe_toNNReal _ (intervalIntegral.integral_nonneg (by positivity)
+      fun u _ => sq_nonneg _)]
+    exact swub_var_lower hlam.le hb hbc n
+  have hxsucc : ∀ n : ℕ, x (n + 1) =ᵐ[P] fun ω => e n * I ((n : ℝ) + 1) ω := by
+    intro n
+    filter_upwards [hxI (n + 1)] with ω h1
+    rw [h1]
+    simp only [he]
+    push_cast
+    rfl
+  have hgt := swub_frequently_gt ha1 hδm hind fun K => ⟨swubTail K (a ^ 2 * c),
+    swub_gauss_tail_ne_zero K _, fun n => by
+      rw [measure_congr ((hxsucc n).mono fun ω hω => by
+        change (K < x (n + 1) ω) = (K < e n * I ((n : ℝ) + 1) ω); rw [hω])]
+      exact swub_gauss_tail (hImeas _) (hlaw n) hv0 (hvar n) K⟩
+  have hlt := swub_frequently_lt ha1 hδm hind fun K => ⟨swubTail (-K) (a ^ 2 * c),
+    swub_gauss_tail_ne_zero (-K) _, fun n => by
+      have hset : {ω | x (n + 1) ω < K} =ᵐ[P] {ω | -K < -e n * I ((n : ℝ) + 1) ω} :=
+        (hxsucc n).mono fun ω hω => by
+          change (x (n + 1) ω < K) = (-K < -e n * I ((n : ℝ) + 1) ω)
+          rw [hω]
+          apply propext
+          constructor <;> intro h' <;> linarith
+      rw [measure_congr hset]
+      exact swub_gauss_tail (hImeas _) (hlaw n) hv0 (by rw [neg_sq]; exact hvar n) (-K)⟩
+  filter_upwards [hζ, hgt, hlt] with ω h1 h2 h3 K
+  simp only [h1]
+  exact ⟨h2 K, h3 K⟩
+
+/-! ## The equilibria -/
+
+/-- Cochrane (2023), §20.2.2, p. 474 (tool): a bounded deterministic path plus a non-zero
+multiple of a process that is unbounded above and below at the integers is unbounded above and
+below at arbitrarily late dates. -/
+theorem swub_det_add_unbounded {ζ : ℝ → Ω → ℝ}
+    (hζ : ∀ᵐ ω ∂P, ∀ K : ℝ, (∃ᶠ n : ℕ in atTop, K < ζ n ω) ∧ ∃ᶠ n : ℕ in atTop, ζ n ω < K)
+    {c : ℝ} (hc : c ≠ 0) {f : ℝ → ℝ} (hf : BddOnIci f) :
+    ∀ᵐ ω ∂P, ∀ K : ℝ, (∃ᶠ t in atTop, K < f t + c * ζ t ω) ∧
+      ∃ᶠ t in atTop, f t + c * ζ t ω < K := by
+  obtain ⟨K0, hK0⟩ := hf
+  filter_upwards [hζ] with ω hω
+  have hup : ∀ L : ℝ, ∃ᶠ n : ℕ in atTop, L < c * ζ n ω := by
+    intro L
+    rcases lt_or_gt_of_ne hc with hneg | hpos
+    · refine ((hω (L / c)).2).mono fun n hn => ?_
+      have := mul_lt_mul_of_neg_left hn hneg
+      rwa [mul_div_cancel₀ _ hc] at this
+    · refine ((hω (L / c)).1).mono fun n hn => ?_
+      have := mul_lt_mul_of_pos_left hn hpos
+      rwa [mul_div_cancel₀ _ hc] at this
+  have hdown : ∀ L : ℝ, ∃ᶠ n : ℕ in atTop, c * ζ n ω < L := by
+    intro L
+    rcases lt_or_gt_of_ne hc with hneg | hpos
+    · refine ((hω (L / c)).1).mono fun n hn => ?_
+      have := mul_lt_mul_of_neg_left hn hneg
+      rwa [mul_div_cancel₀ _ hc] at this
+    · refine ((hω (L / c)).2).mono fun n hn => ?_
+      have := mul_lt_mul_of_pos_left hn hpos
+      rwa [mul_div_cancel₀ _ hc] at this
+  intro K
+  refine ⟨tendsto_natCast_atTop_atTop.frequently ((hup (K + K0)).mono fun n hn => ?_),
+    tendsto_natCast_atTop_atTop.frequently ((hdown (K - K0)).mono fun n hn => ?_)⟩
+  · have := (abs_le.1 (hK0 n (Nat.cast_nonneg n))).1
+    linarith
+  · have := (abs_le.1 (hK0 n (Nat.cast_nonneg n))).2
+    linarith
+
+/-- Cochrane (2023), §20.2.2, p. 474 (tool): a path that exceeds every level, and falls below
+every level, at arbitrarily late dates is unbounded above and below on `[0, ∞)`. -/
+theorem swub_sup_inf_of_frequently {y : ℝ → ℝ}
+    (hy : ∀ K : ℝ, (∃ᶠ t in atTop, K < y t) ∧ ∃ᶠ t in atTop, y t < K) :
+    ¬ BddAbove (y '' Set.Ici 0) ∧ ¬ BddBelow (y '' Set.Ici 0) := by
+  refine ⟨fun ⟨K, hK⟩ => ?_, fun ⟨K, hK⟩ => ?_⟩
+  · obtain ⟨t, ht, ht0⟩ := ((hy K).1.and_eventually (eventually_ge_atTop 0)).exists
+    exact absurd (hK ⟨t, ht0, rfl⟩) (not_le.2 ht)
+  · obtain ⟨t, ht, ht0⟩ := ((hy K).2.and_eventually (eventually_ge_atTop 0)).exists
+    exact absurd (hK ⟨t, ht0, rfl⟩) (not_le.2 ht)
+
+/-- **Cochrane (2023), §20.2.2, pp. 474–475, under uncertainty: the inflation path of an
+equilibrium with a time-varying loading that keeps delivering news is almost surely unbounded
+on `[0, ∞)`.** For `σ, κ > 0`, `b` continuous with `∫_n^{n+1} b² ≥ c > 0` for every `n`, and any
+`M` with `M_n = ∫_0^n e^{λ^b u}b(u)dW_u` a.s. at the integers, almost surely
+`sup_{t ≥ 0} π_t = +∞` and `inf_{t ≥ 0} π_t = −∞` for `π = wPi(π_T) + e^{−λ^b t}M`; indeed `π`
+exceeds and falls below every level at arbitrarily late dates. Generalises
+`TidyR8StochWerningRecurrence.eqPi_sup_inf` (constant loadings). -/
+theorem swub_zPi_sup_inf (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration P W 𝓕) {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ) (T u g πT : ℝ)
+    {b : ℝ → ℝ} (hb : Continuous b) {c : ℝ} (hc : 0 < c)
+    (hbc : ∀ n : ℕ, c ≤ ∫ u in (n : ℝ)..((n : ℝ) + 1), b u ^ 2) {M : ℝ → Ω → ℝ}
+    (hM : ∀ n : ℕ, M n =ᵐ[P] itoInt P 𝓕 W (fun u _ => loadH (lamb ρ κ σ) b u) 0 n) :
+    ∀ᵐ ω ∂P, (∀ K : ℝ, (∃ᶠ t in atTop, K < zPi σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω) ∧
+        ∃ᶠ t in atTop, zPi σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω < K) ∧
+      ¬ BddAbove ((fun t => zPi σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω) '' Set.Ici 0) ∧
+      ¬ BddBelow ((fun t => zPi σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω) '' Set.Ici 0) := by
+  filter_upwards [swub_det_add_unbounded (swub_zeta_frequently hB hW h𝓕 (lamb_pos hκ hσ) hb hc
+    hbc hM) one_ne_zero (wPath_bdd (ρ := ρ) hκ hσ T u g πT).2] with ω hω
+  have hω' : ∀ K : ℝ,
+      (∃ᶠ t in atTop, K < zPi σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω) ∧
+        ∃ᶠ t in atTop, zPi σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω < K := by
+    simpa only [zPi, one_mul] using hω
+  exact ⟨hω', swub_sup_inf_of_frequently hω'⟩
+
+/-- **Cochrane (2023), (20.10), p. 475, under uncertainty: the output path of the same
+equilibria is almost surely unbounded on `[0, ∞)`**, above and below
+(`x = wX(π_T) + (λ^f/κ)e^{−λ^b t}M`). -/
+theorem swub_zX_sup_inf (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration P W 𝓕) {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ) (T u g πT : ℝ)
+    {b : ℝ → ℝ} (hb : Continuous b) {c : ℝ} (hc : 0 < c)
+    (hbc : ∀ n : ℕ, c ≤ ∫ u in (n : ℝ)..((n : ℝ) + 1), b u ^ 2) {M : ℝ → Ω → ℝ}
+    (hM : ∀ n : ℕ, M n =ᵐ[P] itoInt P 𝓕 W (fun u _ => loadH (lamb ρ κ σ) b u) 0 n) :
+    ∀ᵐ ω ∂P, (∀ K : ℝ, (∃ᶠ t in atTop, K < zX σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω) ∧
+        ∃ᶠ t in atTop, zX σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω < K) ∧
+      ¬ BddAbove ((fun t => zX σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω) '' Set.Ici 0) ∧
+      ¬ BddBelow ((fun t => zX σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω) '' Set.Ici 0) := by
+  have hcf : lamf ρ κ σ / κ ≠ 0 := div_ne_zero (lamf_pos hκ hσ).ne' hκ.ne'
+  filter_upwards [swub_det_add_unbounded (swub_zeta_frequently hB hW h𝓕 (lamb_pos hκ hσ) hb hc
+    hbc hM) hcf (wPath_bdd (ρ := ρ) hκ hσ T u g πT).1] with ω hω
+  have hω' : ∀ K : ℝ,
+      (∃ᶠ t in atTop, K < zX σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω) ∧
+        ∃ᶠ t in atTop, zX σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω < K := by
+    simpa only [zX] using hω
+  exact ⟨hω', swub_sup_inf_of_frequently hω'⟩
+
+/-- Cochrane (2023), §20.2.2, p. 475 (tool): the by-parts martingale `wienerM` of a `C¹`
+loading is, at each integer date, a.s. the Itô integral `∫_0^n e^{λu}b(u)dW_u`. -/
+theorem swub_wienerM_ae_eq (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (hcont : ∀ ω, Continuous fun t => W t ω) (lam : ℝ) {b b' : ℝ → ℝ}
+    (hb : ∀ x, HasDerivAt b (b' x) x) (hb'c : Continuous b') (n : ℕ) :
+    wienerM lam b b' W n =ᵐ[P]
+      itoInt P (bmFiltrationReal W hW) W (fun u _ => loadH lam b u) 0 n := by
+  have hbc : Continuous b := continuous_iff_continuousAt.2 fun x => (hb x).continuousAt
+  rcases (Nat.cast_nonneg (α := ℝ) n).eq_or_lt with h0 | hpos
+  · rw [← h0, itoInt_of_le le_rfl]
+    exact ae_of_all _ fun ω => by simp [wienerM, wienerBP]
+  · exact (itoInt_ae_eq_wienerBP hB hW (bmFiltrationReal_isBM hB hW) hcont
+      (hasDerivAt_loadH (lam := lam) hb) (continuous_loadH' hbc hb'c) le_rfl hpos).symm
+
+/-- **Cochrane (2023), (20.5)–(20.6), p. 474 and §20.2.2 "do not explode", under uncertainty:
+the `C¹`-loading equilibria are almost surely unbounded.** For a `C¹` loading `b` with
+`c₀ ≤ |b(u)| ≤ B` on `[0, ∞)`, `c₀ > 0`, the regular, mean-square bounded equilibrium
+`π = wPi(π_T) + ζ^b`, `x = wX(π_T) + (λ^f/κ)ζ^b` of
+`TidyR8StochWerningMartingale.isStochEqm_loading` (natural filtration) has, almost surely,
+`sup_{t ≥ 0} π_t = +∞`, `inf π_t = −∞`, and the same for `x`. -/
+theorem swub_loading_C1_sup_inf (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (hcont : ∀ ω, Continuous fun t => W t ω) {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    (T u g πT : ℝ) {b b' : ℝ → ℝ} (hb : ∀ x, HasDerivAt b (b' x) x) (hb'c : Continuous b')
+    {c0 B : ℝ} (hc0 : 0 < c0) (hlow : ∀ u, 0 ≤ u → c0 ≤ |b u|) (hbB : ∀ u, 0 ≤ u → |b u| ≤ B) :
+    IsStochEqm σ ρ κ P (bmFiltrationReal W hW) (fun _ => 0) (trapStep u T) (trapStep g T)
+        (fun _ _ => 0) (zX σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W))
+        (zPi σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W)) ∧
+      BddL2 P (zPi σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W)) ∧
+      BddL2 P (zX σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W)) ∧
+      ∀ᵐ ω ∂P,
+        (¬ BddAbove ((fun t => zPi σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W) t ω) '' Set.Ici 0) ∧
+          ¬ BddBelow ((fun t => zPi σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W) t ω) ''
+            Set.Ici 0)) ∧
+        ¬ BddAbove ((fun t => zX σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W) t ω) '' Set.Ici 0) ∧
+          ¬ BddBelow ((fun t => zX σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W) t ω) ''
+            Set.Ici 0) := by
+  have hbc : Continuous b := continuous_iff_continuousAt.2 fun x => (hb x).continuousAt
+  obtain ⟨heq, -, -, hπ2, hx2⟩ := isStochEqm_loading hB hW hcont hσ hκ T u g πT hb hb'c hbB
+  have hM := swub_wienerM_ae_eq (P := P) hB hW hcont (lamb ρ κ σ) hb hb'c
+  have hu := swub_unit_lower hbc hc0.le hlow
+  have hpos : 0 < c0 ^ 2 := by positivity
+  have hπ := swub_zPi_sup_inf hB hW (bmFiltrationReal_isBM hB hW) hσ hκ T u g πT hbc hpos hu hM
+  have hx := swub_zX_sup_inf hB hW (bmFiltrationReal_isBM hB hW) hσ hκ T u g πT hbc hpos hu hM
+  refine ⟨heq, hπ2, hx2, ?_⟩
+  filter_upwards [hπ, hx] with ω h1 h2
+  exact ⟨h1.2, h2.2⟩
+
+/-- **Cochrane (2023), (20.5)–(20.6), p. 474 and §20.2.2 "do not explode", under uncertainty:
+continuous-loading equilibria are almost surely unbounded.** For a continuous (not necessarily
+`C¹`) loading `b` with `|b| ≤ B` on `[0, ∞)` and `∫_n^{n+1} b² ≥ c > 0` for every `n`, there is
+`M` with every path continuous and `M_t = ∫_0^t e^{λ^b u}b(u)dW_u` a.s. such that
+`π = wPi(0) + e^{−λ^b t}M`, `x = wX(0) + (λ^f/κ)e^{−λ^b t}M` is a regular mean-square bounded
+equilibrium for the completed filtration (`swinnov_loading_continuous`), and almost surely
+`sup_{t ≥ 0} π_t = +∞`, `inf π_t = −∞`, and the same for `x`. -/
+theorem swub_loading_continuous_sup_inf (hB : IsPreBrownianReal W P)
+    (hW : ∀ t, Measurable (W t)) (h𝓕 : BMFiltration P W 𝓕)
+    (hcont : ∀ᵐ ω ∂P, Continuous fun t => W t ω) {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    (T u g : ℝ) {b : ℝ → ℝ} (hb : Continuous b) {B : ℝ} (hbB : ∀ u, 0 ≤ u → |b u| ≤ B)
+    {c : ℝ} (hc : 0 < c) (hbc : ∀ n : ℕ, c ≤ ∫ u in (n : ℝ)..((n : ℝ) + 1), b u ^ 2) :
+    ∃ M : ℝ → Ω → ℝ, (∀ t, 0 ≤ t → M t =ᵐ[P]
+        itoInt P 𝓕 W (fun u _ => loadH (lamb ρ κ σ) b u) 0 t) ∧
+      (∀ ω, Continuous fun t => M t ω) ∧
+      IsStochEqm σ ρ κ P (augment P 𝓕) (fun _ => 0) (trapStep u T) (trapStep g T)
+        (fun _ _ => 0) (zX σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M))
+        (zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M)) ∧
+      BddL2 P (zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M)) ∧
+      BddL2 P (zX σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M)) ∧
+      ∀ᵐ ω ∂P,
+        (¬ BddAbove ((fun t => zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M) t ω) '' Set.Ici 0) ∧
+          ¬ BddBelow ((fun t => zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M) t ω) ''
+            Set.Ici 0)) ∧
+        ¬ BddAbove ((fun t => zX σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M) t ω) '' Set.Ici 0) ∧
+          ¬ BddBelow ((fun t => zX σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M) t ω) ''
+            Set.Ici 0) := by
+  obtain ⟨M, hMI, hMc, heq, -, -, hbx, hbπ⟩ :=
+    swinnov_loading_continuous hB hW h𝓕 hcont hσ hκ T u g hb hbB
+  have hM : ∀ n : ℕ, M n =ᵐ[P] itoInt P 𝓕 W (fun u _ => loadH (lamb ρ κ σ) b u) 0 n :=
+    fun n => hMI n (Nat.cast_nonneg n)
+  have hπ := swub_zPi_sup_inf hB hW h𝓕 hσ hκ T u g 0 hb hc hbc hM
+  have hx := swub_zX_sup_inf hB hW h𝓕 hσ hκ T u g 0 hb hc hbc hM
+  refine ⟨M, hMI, hMc, heq, hbπ, hbx, ?_⟩
+  filter_upwards [hπ, hx] with ω h1 h2
+  exact ⟨h1.2, h2.2⟩
+
+/-! ## Non-vacuity on the constructed Brownian motion -/
+
+open Cochrane.ZeroBound.TidyR7BrownianExist Cochrane.ZeroBound.TidyR7BrownianSchauder
+
+/-- **Cochrane (2023), §20.2.2, p. 474 (non-vacuity): a `C¹` time-varying loading.** On bmPath
+at the book's calibration (`ρ = 0.05`, `σ = κ = 1`, `T = 5`, `u_r = −2%`, `g = 0`, `π_T = 0`),
+the loading `b(t) = 2 + sin t` (`1 ≤ b ≤ 3`) gives an equilibrium bounded in mean square whose
+inflation path is almost surely unbounded above and below on `[0, ∞)`. -/
+theorem bmPath_swub_two_add_sin :
+    IsStochEqm 1 (1 / 20) 1 gaussSeq (bmFiltrationReal bmPath measurable_bmPath) (fun _ => 0)
+        (trapStep (-2 / 100) 5) (trapStep 0 5) (fun _ _ => 0)
+        (zX 1 1 (1 / 20) 5 (-2 / 100) 0 0 (zetaB (lamb (1 / 20) 1 1) (fun t => 2 + Real.sin t)
+          Real.cos bmPath))
+        (zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0 (zetaB (lamb (1 / 20) 1 1) (fun t => 2 + Real.sin t)
+          Real.cos bmPath)) ∧
+      BddL2 gaussSeq (zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0 (zetaB (lamb (1 / 20) 1 1)
+          (fun t => 2 + Real.sin t) Real.cos bmPath)) ∧
+      ∀ᵐ ω ∂gaussSeq,
+        ¬ BddAbove ((fun t => zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0 (zetaB (lamb (1 / 20) 1 1)
+          (fun t => 2 + Real.sin t) Real.cos bmPath) t ω) '' Set.Ici 0) ∧
+        ¬ BddBelow ((fun t => zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0 (zetaB (lamb (1 / 20) 1 1)
+          (fun t => 2 + Real.sin t) Real.cos bmPath) t ω) '' Set.Ici 0) := by
+  have := isProbabilityMeasure_gaussSeq
+  have hd : ∀ x, HasDerivAt (fun t => 2 + Real.sin t) (Real.cos x) x := fun x => by
+    simpa using (Real.hasDerivAt_sin x).const_add 2
+  obtain ⟨heq, hπ2, -, hae⟩ := swub_loading_C1_sup_inf (P := gaussSeq) isPreBrownianReal_bmPath
+    measurable_bmPath continuous_bmPath one_pos one_pos (ρ := 1 / 20) 5 (-2 / 100) 0 0 hd
+    Real.continuous_cos (c0 := 1) (B := 3) one_pos
+    (fun u _ => by
+      rw [abs_of_pos (by linarith [Real.neg_one_le_sin u])]
+      linarith [Real.neg_one_le_sin u])
+    (fun u _ => by
+      rw [abs_of_pos (by linarith [Real.neg_one_le_sin u])]
+      linarith [Real.sin_le_one u])
+  exact ⟨heq, hπ2, hae.mono fun ω h => h.1⟩
+
+/-- Cochrane (2023), §20.2.2, p. 474 (non-vacuity, tool): the loading `1 + |sin t|` is continuous
+but not differentiable at `0`, so it is not `C¹`. -/
+theorem swub_not_differentiableAt_one_add_abs_sin :
+    ¬ DifferentiableAt ℝ (fun t => 1 + |Real.sin t|) 0 := by
+  intro h
+  have e : (fun t => |Real.sin t|) = fun t => (1 + |Real.sin t|) - 1 := funext fun t => by ring
+  exact not_differentiableAt_abs_sin (by rw [e]; exact h.sub_const 1)
+
+/-- **Cochrane (2023), §20.2.2, p. 474 (non-vacuity): a continuous loading that is not `C¹`.**
+On bmPath at the book's calibration, the loading `b(t) = 1 + |sin t|` (`1 ≤ b ≤ 2`) gives a
+mean-square bounded equilibrium for the completed filtration whose inflation path is almost
+surely unbounded above and below on `[0, ∞)`. -/
+theorem bmPath_swub_one_add_abs_sin :
+    ∃ M : ℝ → (ℕ → ℝ) → ℝ, (∀ t, 0 ≤ t → M t =ᵐ[gaussSeq] itoInt gaussSeq
+        (bmFiltrationReal bmPath measurable_bmPath) bmPath
+          (fun u _ => loadH (lamb (1 / 20) 1 1) (fun t => 1 + |Real.sin t|) u) 0 t) ∧
+      IsStochEqm 1 (1 / 20) 1 gaussSeq (augment gaussSeq
+          (bmFiltrationReal bmPath measurable_bmPath)) (fun _ => 0) (trapStep (-2 / 100) 5)
+        (trapStep 0 5) (fun _ _ => 0)
+        (zX 1 1 (1 / 20) 5 (-2 / 100) 0 0 (innovZeta (lamb (1 / 20) 1 1) M))
+        (zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0 (innovZeta (lamb (1 / 20) 1 1) M)) ∧
+      BddL2 gaussSeq (zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0 (innovZeta (lamb (1 / 20) 1 1) M)) ∧
+      ∀ᵐ ω ∂gaussSeq,
+        ¬ BddAbove ((fun t => zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0
+          (innovZeta (lamb (1 / 20) 1 1) M) t ω) '' Set.Ici 0) ∧
+        ¬ BddBelow ((fun t => zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0
+          (innovZeta (lamb (1 / 20) 1 1) M) t ω) '' Set.Ici 0) := by
+  have := isProbabilityMeasure_gaussSeq
+  have hB := isPreBrownianReal_bmPath
+  have h𝓕 := bmFiltrationReal_isBM hB measurable_bmPath
+  have hbc : Continuous fun t => 1 + |Real.sin t| := by fun_prop
+  have hlow : ∀ u, 0 ≤ u → (1 : ℝ) ≤ |(1 + |Real.sin u|)| := fun u _ => by
+    rw [abs_of_pos (by positivity)]
+    linarith [abs_nonneg (Real.sin u)]
+  obtain ⟨M, hMI, -, heq, hbπ, -, hae⟩ := swub_loading_continuous_sup_inf hB measurable_bmPath
+    h𝓕 (ae_of_all _ continuous_bmPath) one_pos one_pos (ρ := 1 / 20) 5 (-2 / 100) 0 hbc
+    (B := 2) (fun u _ => by
+      rw [abs_of_pos (by positivity)]
+      linarith [Real.abs_sin_le_one u]) one_pos
+    (fun n => by simpa using swub_unit_lower hbc zero_le_one hlow n)
+  exact ⟨M, hMI, heq, hbπ, hae.mono fun ω h => h.1⟩
+
+end Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# The converse: loadings that stop delivering news give bounded paths
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Chapter 20, §20.2.2, p. 474 ("do not
+explode as time increases"), under uncertainty.
+
+TidyR10StochWerningUnboundedLoading proves that the equilibria `π = wPi + e^{−λ^b t}M`,
+`M_t = ∫_0^t e^{λ^b u}b(u)dW_u`, are almost surely unbounded on `[0, ∞)` when news keeps arriving
+(`∫_n^{n+1} b² ≥ c > 0` for all `n`). That condition cannot simply be dropped: if the loading
+vanishes after some date `t₀` (all news has arrived by `t₀`), then `M_t = M_{t₀}` for `t ≥ t₀`,
+`π_t − wPi_t = e^{−λ^b t}M_{t₀} → 0`, and the paths are bounded. So the a.s. unboundedness of
+p. 474 is a property of the news process, not of the model alone.
+
+## Main results
+
+* `swub_zeta_bdd_of_const`: pathwise, a continuous `m` that is constant after `t₀` gives a
+  bounded `e^{−λt}m_t` tending to `0`;
+* **`swub_loading_C1_vanish`**: a `C¹` loading with `b = 0` on `[t₀, ∞)` gives a regular
+  mean-square bounded equilibrium (natural filtration) with EVERY path of `π` and `x` bounded on
+  `[0, ∞)` and `π_t − wPi_t → 0`;
+* **`swub_loading_continuous_vanish`**: the same, almost surely, for continuous loadings
+  (completed filtration);
+* non-vacuity on bmPath: `bmPath_swub_bump` (the `C^∞` loading `b(u) = S(1 − u)`, `S` Mathlib's
+  `Real.smoothTransition`, which is `1` before `0` and `0` after `1`) and `bmPath_swub_ramp`
+  (the continuous, not `C¹`, loading `max(1 − u, 0)`).
+-/
+
+namespace Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.ZeroBound.ContinuousTimeNK Cochrane.ZeroBound.WerningModel
+open Cochrane.ZeroBound.TidyR7StochWerning Cochrane.ZeroBound.TidyR7StochWerningTrap
+open Cochrane.ZeroBound.TidyR7StochWerningExist
+open Cochrane.ZeroBound.TidyR8StochWerningMartingale
+open Cochrane.ZeroBound.TidyR9StochWerningInnovations
+open Cochrane.ZeroBound.TidyR7BrownianTools Cochrane.ZeroBound.TidyR7BrownianQV
+  Cochrane.ZeroBound.TidyR7ItoIntegral Cochrane.ZeroBound.TidyR10DoobAugment
+  Cochrane.ZeroBound.TidyR7WienerGaussian Cochrane.ZeroBound.TidyR7ItoBridge
+  Cochrane.ZeroBound.TidyR8MonetarismItoDom
+open Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss
+open scoped NNReal
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {W : ℝ≥0 → Ω → ℝ}
+  {𝓕 : Filtration ℝ mΩ}
+
+/-! ## Pathwise boundedness -/
+
+/-- Cochrane (2023), §20.2.2, p. 474: **a martingale path frozen after `t₀` gives a bounded,
+vanishing innovation**: if `m` is continuous and `m_t = m_{t₀}` for `t ≥ t₀`, `λ > 0`, then
+`e^{−λt}m_t` is bounded on `[0, ∞)` and tends to `0`. -/
+theorem swub_zeta_bdd_of_const {m : ℝ → ℝ} (hm : Continuous m) {lam t0 : ℝ} (hlam : 0 < lam)
+    (hconst : ∀ t, t0 ≤ t → m t = m t0) :
+    BddOnIci (fun t => Real.exp (-(lam * t)) * m t) ∧
+      Tendsto (fun t => Real.exp (-(lam * t)) * m t) atTop (𝓝 0) := by
+  have hc : Continuous fun t => Real.exp (-(lam * t)) * m t := by fun_prop
+  obtain ⟨K1, hK1⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Set.Icc 0 t0)
+    hc.continuousOn
+  refine ⟨⟨max K1 |m t0|, fun t ht => ?_⟩, ?_⟩
+  · rcases le_total t t0 with h | h
+    · exact (by simpa [Real.norm_eq_abs] using hK1 t ⟨ht, h⟩ : _ ≤ K1).trans (le_max_left _ _)
+    · refine le_trans ?_ (le_max_right _ _)
+      change |Real.exp (-(lam * t)) * m t| ≤ |m t0|
+      rw [hconst t h, abs_mul, abs_of_pos (Real.exp_pos _)]
+      have : Real.exp (-(lam * t)) ≤ 1 := Real.exp_le_one_iff.2 (by nlinarith)
+      nlinarith [abs_nonneg (m t0)]
+  · have h1 : Tendsto (fun t => Real.exp (-(lam * t))) atTop (𝓝 0) :=
+      Real.tendsto_exp_atBot.comp (tendsto_neg_atTop_atBot.comp
+        (tendsto_id.const_mul_atTop hlam))
+    have h2 := h1.mul_const (m t0)
+    rw [zero_mul] at h2
+    refine h2.congr' ?_
+    filter_upwards [eventually_ge_atTop t0] with t ht
+    rw [hconst t ht]
+
+/-- Cochrane (2023), §20.2.2, p. 474 (tool): a path bounded on `[0, ∞)` has a bounded image of
+`[0, ∞)`. -/
+theorem swub_bdd_image {f : ℝ → ℝ} (hf : BddOnIci f) :
+    BddAbove (f '' Set.Ici 0) ∧ BddBelow (f '' Set.Ici 0) := by
+  obtain ⟨K, hK⟩ := hf
+  refine ⟨⟨K, ?_⟩, ⟨-K, ?_⟩⟩ <;> rintro _ ⟨t, ht, rfl⟩
+  · exact (abs_le.1 (hK t ht)).2
+  · exact (abs_le.1 (hK t ht)).1
+
+/-- Cochrane (2023), §20.2.2, p. 474 (tool): sums of paths bounded on `[0, ∞)` are bounded. -/
+theorem swub_bddOnIci_add {f g : ℝ → ℝ} (hf : BddOnIci f) (hg : BddOnIci g) (c : ℝ) :
+    BddOnIci (fun t => f t + c * g t) := by
+  obtain ⟨K, hK⟩ := hf
+  obtain ⟨L, hL⟩ := hg
+  refine ⟨K + |c| * L, fun t ht => ?_⟩
+  calc |f t + c * g t| ≤ |f t| + |c| * |g t| := by rw [← abs_mul]; exact abs_add_le _ _
+    _ ≤ K + |c| * L := add_le_add (hK t ht) (mul_le_mul_of_nonneg_left (hL t ht) (abs_nonneg _))
+
+/-- Cochrane (2023), §20.2.2, p. 474 (tool): a continuous loading that vanishes after `t₀ ≥ 0` is
+bounded on `[0, ∞)`. -/
+theorem swub_bdd_of_vanish {b : ℝ → ℝ} (hb : Continuous b) {t0 : ℝ} (ht0 : 0 ≤ t0)
+    (hb0 : ∀ u, t0 ≤ u → b u = 0) : ∃ B, ∀ u, 0 ≤ u → |b u| ≤ B := by
+  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn (s := Set.Icc 0 t0) hb.continuousOn
+  have hC0 : 0 ≤ C := (norm_nonneg _).trans (hC 0 ⟨le_rfl, ht0⟩)
+  refine ⟨C, fun u hu => ?_⟩
+  rcases le_total u t0 with h | h
+  · simpa [Real.norm_eq_abs] using hC u ⟨hu, h⟩
+  · rw [hb0 u h, abs_zero]
+    exact hC0
+
+/-- **Cochrane (2023), §20.2.2, p. 474: bounded innovations give bounded equilibrium paths.**
+If `e^{−λ^b t}M_t(ω)` is bounded on `[0, ∞)` then so are `π = wPi(π_T) + e^{−λ^b t}M` and
+`x = wX(π_T) + (λ^f/κ)e^{−λ^b t}M` (for `σ, κ > 0`). -/
+theorem swub_paths_bdd {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ) (T u g πT : ℝ)
+    {M : ℝ → Ω → ℝ} {ω : Ω}
+    (hζ : BddOnIci fun t => innovZeta (lamb ρ κ σ) M t ω) :
+    (BddAbove ((fun t => zPi σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω) '' Set.Ici 0) ∧
+      BddBelow ((fun t => zPi σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω) '' Set.Ici 0)) ∧
+    BddAbove ((fun t => zX σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω) '' Set.Ici 0) ∧
+      BddBelow ((fun t => zX σ κ ρ T u g πT (innovZeta (lamb ρ κ σ) M) t ω) '' Set.Ici 0) := by
+  have h1 := swub_bddOnIci_add (wPath_bdd (ρ := ρ) hκ hσ T u g πT).2 hζ 1
+  have h2 := swub_bddOnIci_add (wPath_bdd (ρ := ρ) hκ hσ T u g πT).1 hζ (lamf ρ κ σ / κ)
+  simp only [one_mul] at h1
+  exact ⟨swub_bdd_image h1, swub_bdd_image h2⟩
+
+/-! ## `C¹` loadings that vanish after a date -/
+
+/-- Cochrane (2023), §20.2.2, p. 474: for a `C¹` loading with `b = 0` on `[t₀, ∞)`, the
+by-parts martingale is frozen after `t₀`, path by path: `M_t = M_{t₀}` for `t ≥ t₀`. -/
+theorem swub_wienerM_const (hcont : ∀ ω, Continuous fun t => W t ω) (lam : ℝ) {b b' : ℝ → ℝ}
+    (hb : ∀ x, HasDerivAt b (b' x) x) (hb'c : Continuous b') {t0 : ℝ}
+    (hb0 : ∀ u, t0 ≤ u → b u = 0) (ω : Ω) {t : ℝ} (ht : t0 ≤ t) :
+    wienerM lam b b' W t ω = wienerM lam b b' W t0 ω := by
+  have hbc : Continuous b := continuous_iff_continuousAt.2 fun x => (hb x).continuousAt
+  have hb'0 : ∀ u, t0 < u → b' u = 0 := by
+    intro u hu
+    have hev : b =ᶠ[𝓝 u] fun _ => 0 := by
+      filter_upwards [Ioi_mem_nhds hu] with v hv
+      exact hb0 v (le_of_lt hv)
+    exact (hb u).unique ((hasDerivAt_const u (0 : ℝ)).congr_of_eventuallyEq hev)
+  have hb'0' : ∀ u, t0 ≤ u → b' u = 0 := by
+    intro u hu
+    have hcl : closure (Set.Ioi t0) ⊆ {v | b' v = 0} :=
+      (isClosed_eq hb'c continuous_const).closure_subset_iff.2 fun v hv => hb'0 v hv
+    rw [closure_Ioi] at hcl
+    exact hcl hu
+  have e := wienerM_sub hcont lam hbc hb'c t0 t ω
+  have hz : wienerBP W (loadH lam b) (loadH' lam b b') t0 t ω = 0 := by
+    have hint : ∫ v in t0..t, bmReal W v ω * loadH' lam b b' v = 0 := by
+      rw [intervalIntegral.integral_congr (g := fun _ => (0 : ℝ)) fun v hv => ?_]
+      · simp
+      · rw [Set.uIcc_of_le ht] at hv
+        simp [loadH', hb0 v hv.1, hb'0' v hv.1]
+    simp only [wienerBP, hint, loadH, hb0 t ht, hb0 t0 le_rfl]
+    ring
+  linarith
+
+/-- **Cochrane (2023), §20.2.2, p. 474: the converse — news that stops gives bounded paths.**
+For a `C¹` loading `b` with `b = 0` on `[t₀, ∞)`, `t₀ ≥ 0` (all news has arrived by `t₀`), the
+equilibrium `π = wPi(π_T) + ζ^b`, `x = wX(π_T) + (λ^f/κ)ζ^b` of
+`TidyR8StochWerningMartingale.isStochEqm_loading` (natural filtration, regular, bounded in mean
+square) has EVERY path of `π` and of `x` bounded on `[0, ∞)`, and `π_t − wPi(π_T)_t → 0`. -/
+theorem swub_loading_C1_vanish (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (hcont : ∀ ω, Continuous fun t => W t ω) {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    (T u g πT : ℝ) {b b' : ℝ → ℝ} (hb : ∀ x, HasDerivAt b (b' x) x) (hb'c : Continuous b')
+    {t0 : ℝ} (ht0 : 0 ≤ t0) (hb0 : ∀ u, t0 ≤ u → b u = 0) :
+    IsStochEqm σ ρ κ P (bmFiltrationReal W hW) (fun _ => 0) (trapStep u T) (trapStep g T)
+        (fun _ _ => 0) (zX σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W))
+        (zPi σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W)) ∧
+      BddL2 P (zPi σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W)) ∧
+      ∀ ω, ((BddAbove ((fun t => zPi σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W) t ω) ''
+          Set.Ici 0) ∧
+        BddBelow ((fun t => zPi σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W) t ω) '' Set.Ici 0)) ∧
+        BddAbove ((fun t => zX σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W) t ω) '' Set.Ici 0) ∧
+        BddBelow ((fun t => zX σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W) t ω) '' Set.Ici 0)) ∧
+      Tendsto (fun t => zPi σ κ ρ T u g πT (zetaB (lamb ρ κ σ) b b' W) t ω -
+        wPi σ κ ρ T u g πT t) atTop (𝓝 0) := by
+  have hbc : Continuous b := continuous_iff_continuousAt.2 fun x => (hb x).continuousAt
+  obtain ⟨B, hbB⟩ := swub_bdd_of_vanish hbc ht0 hb0
+  obtain ⟨heq, -, -, hπ2, -⟩ := isStochEqm_loading (P := P) hB hW hcont hσ hκ T u g πT hb hb'c
+    hbB
+  refine ⟨heq, hπ2, fun ω => ?_⟩
+  have hMc : Continuous fun t => wienerM (lamb ρ κ σ) b b' W t ω :=
+    (regular_wienerM hW hcont (lamb ρ κ σ) hbc hb'c).1 ω
+  obtain ⟨hbdd, hlim⟩ := swub_zeta_bdd_of_const hMc (lamb_pos hκ hσ)
+    fun t ht => swub_wienerM_const hcont _ hb hb'c hb0 ω ht
+  refine ⟨swub_paths_bdd (M := wienerM (lamb ρ κ σ) b b' W) hσ hκ T u g πT hbdd, ?_⟩
+  refine hlim.congr fun t => ?_
+  simp only [zPi, zetaB]
+  ring
+
+/-! ## Continuous loadings that vanish after a date -/
+
+/-- **Cochrane (2023), §20.2.2, p. 474: the converse for continuous loadings.** For a
+continuous loading `b` with `b = 0` on `[t₀, ∞)`, `t₀ ≥ 0`, and ANY process `M` with every path
+continuous and `M_t = ∫_0^t e^{λu}b(u)dW_u` a.s. for every `t ≥ 0`, almost surely `M_t = M_{t₀}`
+for all `t ≥ t₀`, so `e^{−λt}M_t` is bounded on `[0, ∞)` and tends to `0` (`λ > 0`). -/
+theorem swub_zeta_bdd_of_vanish (hB : IsPreBrownianReal W P) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration P W 𝓕) {lam : ℝ} (hlam : 0 < lam) {b : ℝ → ℝ} (hb : Continuous b)
+    {t0 : ℝ} (ht0 : 0 ≤ t0) (hb0 : ∀ u, t0 ≤ u → b u = 0) {M : ℝ → Ω → ℝ}
+    (hMc : ∀ ω, Continuous fun t => M t ω)
+    (hM : ∀ t, 0 ≤ t → M t =ᵐ[P] itoInt P 𝓕 W (fun u _ => loadH lam b u) 0 t) :
+    ∀ᵐ ω ∂P, BddOnIci (fun t => innovZeta lam M t ω) ∧
+      Tendsto (fun t => innovZeta lam M t ω) atTop (𝓝 0) := by
+  have hhc : Continuous (loadH lam b) := by unfold loadH; fun_prop
+  have hstep : ∀ t, t0 ≤ t → M t =ᵐ[P] M t0 := by
+    intro t ht
+    obtain ⟨C, hC⟩ := swub_itoIntegrand_det (P := P) (𝓕 := 𝓕) hhc 0 t
+    have hadd := itoInt_add_itoInt hB hW h𝓕 le_rfl ht0 ht hC
+    have hz := itoInt_ae_zero_of_vanish (μ := P) (𝓕 := 𝓕) (W := W)
+      (G := fun u _ => loadH lam b u) (r := t0) (t := t) fun v hv _ => by
+        simp [loadH, hb0 v hv.1]
+    filter_upwards [hM t (ht0.trans ht), hM t0 ht0, hadd, hz] with ω h1 h2 h3 h4
+    rw [h1, h2, h3, h4, Pi.zero_apply, add_zero]
+  have hQ : ∀ᵐ ω ∂P, ∀ q : ℚ, t0 ≤ (q : ℝ) → M q ω = M t0 ω := by
+    refine ae_all_iff.2 fun q => ?_
+    by_cases hq : t0 ≤ (q : ℝ)
+    · filter_upwards [hstep q hq] with ω hω _
+      exact hω
+    · exact ae_of_all _ fun ω h => absurd h hq
+  filter_upwards [hQ] with ω hω
+  have hconst : ∀ t, t0 ≤ t → M t ω = M t0 ω := by
+    have hext : (fun t => M (max t t0) ω) = fun _ => M t0 ω := by
+      refine Continuous.ext_on Rat.denseRange_cast
+        ((hMc ω).comp (continuous_id.max continuous_const)) continuous_const ?_
+      rintro _ ⟨q, rfl⟩
+      rcases le_total (q : ℝ) t0 with h | h
+      · simp only [max_eq_right h]
+      · simp only [max_eq_left h]
+        exact hω q h
+    intro t ht
+    have := congrFun hext t
+    simpa only [max_eq_left ht] using this
+  exact swub_zeta_bdd_of_const (hMc ω) hlam hconst
+
+/-- **Cochrane (2023), (20.5)–(20.6), p. 474 and §20.2.2, under uncertainty: continuous
+loadings that vanish after a date give bounded equilibria.** For a continuous loading `b` with
+`b = 0` on `[t₀, ∞)`, `t₀ ≥ 0`, the equilibrium of
+`TidyR9StochWerningInnovations.swinnov_loading_continuous` (completed filtration, regular,
+bounded in mean square) has, almost surely, the paths of `π` and `x` bounded on `[0, ∞)` and
+`π_t − wPi(0)_t → 0`. -/
+theorem swub_loading_continuous_vanish (hB : IsPreBrownianReal W P)
+    (hW : ∀ t, Measurable (W t)) (h𝓕 : BMFiltration P W 𝓕)
+    (hcont : ∀ᵐ ω ∂P, Continuous fun t => W t ω) {σ ρ κ : ℝ} (hσ : 0 < σ) (hκ : 0 < κ)
+    (T u g : ℝ) {b : ℝ → ℝ} (hb : Continuous b) {t0 : ℝ} (ht0 : 0 ≤ t0)
+    (hb0 : ∀ u, t0 ≤ u → b u = 0) :
+    ∃ M : ℝ → Ω → ℝ, (∀ t, 0 ≤ t → M t =ᵐ[P]
+        itoInt P 𝓕 W (fun u _ => loadH (lamb ρ κ σ) b u) 0 t) ∧
+      (∀ ω, Continuous fun t => M t ω) ∧
+      IsStochEqm σ ρ κ P (augment P 𝓕) (fun _ => 0) (trapStep u T) (trapStep g T)
+        (fun _ _ => 0) (zX σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M))
+        (zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M)) ∧
+      BddL2 P (zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M)) ∧
+      ∀ᵐ ω ∂P, ((BddAbove ((fun t => zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M) t ω) ''
+          Set.Ici 0) ∧
+        BddBelow ((fun t => zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M) t ω) '' Set.Ici 0)) ∧
+        BddAbove ((fun t => zX σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M) t ω) '' Set.Ici 0) ∧
+        BddBelow ((fun t => zX σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M) t ω) '' Set.Ici 0)) ∧
+      Tendsto (fun t => zPi σ κ ρ T u g 0 (innovZeta (lamb ρ κ σ) M) t ω -
+        wPi σ κ ρ T u g 0 t) atTop (𝓝 0) := by
+  obtain ⟨B, hbB⟩ := swub_bdd_of_vanish hb ht0 hb0
+  obtain ⟨M, hMI, hMc, heq, -, -, -, hbπ⟩ :=
+    swinnov_loading_continuous hB hW h𝓕 hcont hσ hκ T u g hb hbB
+  refine ⟨M, hMI, hMc, heq, hbπ, ?_⟩
+  filter_upwards [swub_zeta_bdd_of_vanish hB hW h𝓕 (lamb_pos hκ hσ) hb ht0 hb0 hMc hMI]
+    with ω ⟨hbdd, hlim⟩
+  refine ⟨swub_paths_bdd hσ hκ T u g 0 hbdd, hlim.congr fun t => ?_⟩
+  simp only [zPi]
+  ring
+
+/-! ## Non-vacuity on the constructed Brownian motion -/
+
+open Cochrane.ZeroBound.TidyR7BrownianExist Cochrane.ZeroBound.TidyR7BrownianSchauder
+
+/-- Cochrane (2023), §20.2.2, p. 474 (non-vacuity, tool): the bump loading
+`b(u) = S(1 − u)` (`S = Real.smoothTransition`) is `C^∞`, equal to `1` for `u ≤ 0` and to `0`
+for `u ≥ 1`. -/
+theorem swub_bump_props :
+    ContDiff ℝ 1 (fun u : ℝ => Real.smoothTransition (1 - u)) ∧
+      (∀ u : ℝ, 1 ≤ u → Real.smoothTransition (1 - u) = 0) ∧
+      Real.smoothTransition (1 - 0) = 1 := by
+  refine ⟨Real.smoothTransition.contDiff.comp (contDiff_const.sub contDiff_id), fun u hu =>
+    Real.smoothTransition.zero_of_nonpos (by linarith), by
+      simp⟩
+
+/-- **Cochrane (2023), §20.2.2, p. 474 (non-vacuity): news that stops at date 1.** On bmPath at
+the book's calibration (`ρ = 0.05`, `σ = κ = 1`, `T = 5`, `u_r = −2%`, `g = 0`, `π_T = 0`), the
+smooth loading `b(u) = S(1 − u)` (news only before date `1`) gives a mean-square bounded
+equilibrium with every inflation path bounded on `[0, ∞)`. -/
+theorem bmPath_swub_bump :
+    IsStochEqm 1 (1 / 20) 1 gaussSeq (bmFiltrationReal bmPath measurable_bmPath) (fun _ => 0)
+        (trapStep (-2 / 100) 5) (trapStep 0 5) (fun _ _ => 0)
+        (zX 1 1 (1 / 20) 5 (-2 / 100) 0 0 (zetaB (lamb (1 / 20) 1 1)
+          (fun u => Real.smoothTransition (1 - u))
+          (deriv fun u => Real.smoothTransition (1 - u)) bmPath))
+        (zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0 (zetaB (lamb (1 / 20) 1 1)
+          (fun u => Real.smoothTransition (1 - u))
+          (deriv fun u => Real.smoothTransition (1 - u)) bmPath)) ∧
+      ∀ ω, BddAbove ((fun t => zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0 (zetaB (lamb (1 / 20) 1 1)
+          (fun u => Real.smoothTransition (1 - u))
+          (deriv fun u => Real.smoothTransition (1 - u)) bmPath) t ω) '' Set.Ici 0) ∧
+        BddBelow ((fun t => zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0 (zetaB (lamb (1 / 20) 1 1)
+          (fun u => Real.smoothTransition (1 - u))
+          (deriv fun u => Real.smoothTransition (1 - u)) bmPath) t ω) '' Set.Ici 0) := by
+  have := isProbabilityMeasure_gaussSeq
+  obtain ⟨hcd, hb0, -⟩ := swub_bump_props
+  have hd : ∀ x, HasDerivAt (fun u => Real.smoothTransition (1 - u))
+      (deriv (fun u => Real.smoothTransition (1 - u)) x) x := fun x =>
+    ((hcd.differentiable one_ne_zero) x).hasDerivAt
+  obtain ⟨heq, -, hall⟩ := swub_loading_C1_vanish (P := gaussSeq) isPreBrownianReal_bmPath
+    measurable_bmPath continuous_bmPath one_pos one_pos (ρ := 1 / 20) 5 (-2 / 100) 0 0 hd
+    (hcd.continuous_deriv le_rfl) zero_le_one hb0
+  exact ⟨heq, fun ω => (hall ω).1.1⟩
+
+/-- **Cochrane (2023), §20.2.2, p. 474 (non-vacuity): a continuous, non-`C¹` loading that stops
+at date 1.** On bmPath at the book's calibration, the ramp loading `b(u) = max(1 − u, 0)` gives
+a mean-square bounded equilibrium for the completed filtration whose inflation paths are
+almost surely bounded on `[0, ∞)`. -/
+theorem bmPath_swub_ramp :
+    ∃ M : ℝ → (ℕ → ℝ) → ℝ, (∀ t, 0 ≤ t → M t =ᵐ[gaussSeq] itoInt gaussSeq
+        (bmFiltrationReal bmPath measurable_bmPath) bmPath
+          (fun u _ => loadH (lamb (1 / 20) 1 1) (fun t => max (1 - t) 0) u) 0 t) ∧
+      IsStochEqm 1 (1 / 20) 1 gaussSeq (augment gaussSeq
+          (bmFiltrationReal bmPath measurable_bmPath)) (fun _ => 0) (trapStep (-2 / 100) 5)
+        (trapStep 0 5) (fun _ _ => 0)
+        (zX 1 1 (1 / 20) 5 (-2 / 100) 0 0 (innovZeta (lamb (1 / 20) 1 1) M))
+        (zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0 (innovZeta (lamb (1 / 20) 1 1) M)) ∧
+      ∀ᵐ ω ∂gaussSeq,
+        BddAbove ((fun t => zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0
+          (innovZeta (lamb (1 / 20) 1 1) M) t ω) '' Set.Ici 0) ∧
+        BddBelow ((fun t => zPi 1 1 (1 / 20) 5 (-2 / 100) 0 0
+          (innovZeta (lamb (1 / 20) 1 1) M) t ω) '' Set.Ici 0) := by
+  have := isProbabilityMeasure_gaussSeq
+  have hB := isPreBrownianReal_bmPath
+  have h𝓕 := bmFiltrationReal_isBM hB measurable_bmPath
+  obtain ⟨M, hMI, -, heq, -, hae⟩ := swub_loading_continuous_vanish hB measurable_bmPath h𝓕
+    (ae_of_all _ continuous_bmPath) one_pos one_pos (ρ := 1 / 20) 5 (-2 / 100) 0
+    (b := fun t => max (1 - t) 0) (by fun_prop) zero_le_one
+    fun u hu => max_eq_right (by linarith)
+  exact ⟨M, hMI, heq, hae.mono fun ω h => h.1.1⟩
+
+end Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish
+
 set_option linter.style.longLine false
 #print axioms Cochrane.ZeroBound.SchurStable
 #print axioms Cochrane.ZeroBound.discQ
@@ -54266,3 +56949,91 @@ set_option linter.style.longLine false
 #print axioms Cochrane.ZeroBound.TidyR9StochWerningInnovations.bmPath_swinnov_window
 #print axioms Cochrane.ZeroBound.TidyR9StochWerningInnovations.not_differentiableAt_abs_sin
 #print axioms Cochrane.ZeroBound.TidyR9StochWerningInnovations.bmPath_swinnov_abs_sin
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condExp_x_innov
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condExp_pi_innov
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condExp_mult
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_state_mult
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condMult_iff
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condMult_bounds
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_nk_condExp_mult
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_ou_both_signs
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningCondMult.bmPath_swcm_nj
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningCondMult.bmPath_swcm_cex
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_wPi_zero
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_wX_zero
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_trapStep_zero
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_expDrift_add
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_expDrift_sub
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_regular_add
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_regular_sub
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_bddL1_sub
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_intervalIntegrable_x
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_intervalIntegrable_pi
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_sub_isStochEqm
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_add_isStochEqm
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_martingale_of_eqm
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_eqm_of_martingale
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_ou_loading
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_loading
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_eqm_rep
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_eqm_of_integrand
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_condExp_affine
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_condExp_x
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.bmPath_swtrack_loading
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.bmPath_swtrack_rep
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningTrackMart.bmPath_swtrack_window
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_integral_sq
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_mrepIntegrand_det
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_memLp_loadH
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_loading
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_loading_bdd
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_track_loading
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_step_not_continuousAt
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningLocLoading.bmPath_swloc_step
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubSeq
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubSeq_succ
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubSeq_shift
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.measurable_swubSeq
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.measurable_swubSeq_tail
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swub_frequently_gt
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubSeq_neg
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swub_frequently_lt
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubTail
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swub_gauss_tail_ne_zero
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swub_gauss_tail
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_itoIntegrand_det
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_L2Tendsto_sum
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_exists_map_sum
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_map_itoInt
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swubInnov
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.measurable_swubInnov
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.memLp_swubInnov
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.integral_swubInnov
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_integral_mul_innov
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_isGaussianProcess_innov
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_iIndepFun_innov
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_unit_lower
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_var_lower
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_zeta_frequently
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_det_add_unbounded
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_sup_inf_of_frequently
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_zPi_sup_inf
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_zX_sup_inf
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_wienerM_ae_eq
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_loading_C1_sup_inf
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_loading_continuous_sup_inf
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.bmPath_swub_two_add_sin
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_not_differentiableAt_one_add_abs_sin
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.bmPath_swub_one_add_abs_sin
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_zeta_bdd_of_const
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_bdd_image
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_bddOnIci_add
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_bdd_of_vanish
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_paths_bdd
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_wienerM_const
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_loading_C1_vanish
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_zeta_bdd_of_vanish
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_loading_continuous_vanish
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_bump_props
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.bmPath_swub_bump
+#print axioms Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.bmPath_swub_ramp

@@ -28,8 +28,9 @@ new-Keynesian choice of `π_T` (enforced by an active rule `i = i* + φ(π − �
   calibration, two different mean-square-bounded equilibria with `π_0 = 0` (innovation
   loadings `0` and `1`). Under uncertainty the fiscal selection must specify the inflation
   innovation at every date (the continuous-time analogue of `ΔE_{t+1}π_{t+1}` in discrete time,
-  p. 476), not only at time `0`; this is the one place where the deterministic statement needs
-  strengthening under uncertainty.
+  p. 476), not only at time `0`. The same freedom makes the no-jump multiplier hold
+  conditionally only when the innovations do not respond to `g`
+  (TidyR10StochWerningCondMult, `swcm_condMult_iff`, `bmPath_swcm_cex`).
 -/
 
 namespace Cochrane.ZeroBound.TidyR7StochWerningSelect

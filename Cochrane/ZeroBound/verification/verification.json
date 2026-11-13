@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-11-11T08:47:16.589539+00:00",
-  "theorems": 2236,
+  "checked_at_utc": "2026-11-13T01:22:45.052413+00:00",
+  "theorems": 2321,
   "module_theorems": {
     "ZeroBound/Determinacy.lean": 23,
     "ZeroBound/Expectations.lean": 20,
@@ -97,9 +97,16 @@
     "ZeroBound/TidyR13MRepTheorem.lean": 11,
     "ZeroBound/TidyR13MRepMonetarism.lean": 6,
     "ZeroBound/TidyR9StochWerningMRepVersion.lean": 10,
-    "ZeroBound/TidyR9StochWerningInnovations.lean": 18
+    "ZeroBound/TidyR9StochWerningInnovations.lean": 18,
+    "ZeroBound/TidyR10StochWerningCondMult.lean": 10,
+    "ZeroBound/TidyR10StochWerningTrackMart.lean": 23,
+    "ZeroBound/TidyR10StochWerningLocLoading.lean": 8,
+    "ZeroBound/TidyR10StochWerningUnboundedAR.lean": 9,
+    "ZeroBound/TidyR10StochWerningUnboundedGauss.lean": 10,
+    "ZeroBound/TidyR10StochWerningUnboundedLoading.lean": 13,
+    "ZeroBound/TidyR10StochWerningUnboundedVanish.lean": 12
   },
-  "audited_declarations": 2724,
+  "audited_declarations": 2812,
   "declarations": [
     {
       "name": "Cochrane.ZeroBound.SchurStable",
@@ -13720,6 +13727,446 @@
       "name": "Cochrane.ZeroBound.TidyR9StochWerningInnovations.bmPath_swinnov_abs_sin",
       "kind": "theorem",
       "module": "ZeroBound/TidyR9StochWerningInnovations.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condExp_x_innov",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningCondMult.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condExp_pi_innov",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningCondMult.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condExp_mult",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningCondMult.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_state_mult",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningCondMult.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condMult_iff",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningCondMult.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condMult_bounds",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningCondMult.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_nk_condExp_mult",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningCondMult.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_ou_both_signs",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningCondMult.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningCondMult.bmPath_swcm_nj",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningCondMult.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningCondMult.bmPath_swcm_cex",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningCondMult.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_wPi_zero",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_wX_zero",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_trapStep_zero",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_expDrift_add",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_expDrift_sub",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_regular_add",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_regular_sub",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_bddL1_sub",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_intervalIntegrable_x",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_intervalIntegrable_pi",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_sub_isStochEqm",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_add_isStochEqm",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_martingale_of_eqm",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_eqm_of_martingale",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_ou_loading",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_loading",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_eqm_rep",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_eqm_of_integrand",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_condExp_affine",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_condExp_x",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.bmPath_swtrack_loading",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.bmPath_swtrack_rep",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.bmPath_swtrack_window",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningTrackMart.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_integral_sq",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningLocLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_mrepIntegrand_det",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningLocLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_memLp_loadH",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningLocLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_loading",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningLocLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_loading_bdd",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningLocLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_track_loading",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningLocLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_step_not_continuousAt",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningLocLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.bmPath_swloc_step",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningLocLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubSeq",
+      "kind": "def",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedAR.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubSeq_succ",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedAR.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubSeq_shift",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedAR.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.measurable_swubSeq",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedAR.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.measurable_swubSeq_tail",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedAR.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swub_frequently_gt",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedAR.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubSeq_neg",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedAR.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swub_frequently_lt",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedAR.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubTail",
+      "kind": "def",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedAR.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swub_gauss_tail_ne_zero",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedAR.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swub_gauss_tail",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedAR.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_itoIntegrand_det",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedGauss.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_L2Tendsto_sum",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedGauss.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_exists_map_sum",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedGauss.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_map_itoInt",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedGauss.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swubInnov",
+      "kind": "def",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedGauss.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.measurable_swubInnov",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedGauss.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.memLp_swubInnov",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedGauss.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.integral_swubInnov",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedGauss.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_integral_mul_innov",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedGauss.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_isGaussianProcess_innov",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedGauss.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_iIndepFun_innov",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedGauss.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_unit_lower",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_var_lower",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_zeta_frequently",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_det_add_unbounded",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_sup_inf_of_frequently",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_zPi_sup_inf",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_zX_sup_inf",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_wienerM_ae_eq",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_loading_C1_sup_inf",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_loading_continuous_sup_inf",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.bmPath_swub_two_add_sin",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_not_differentiableAt_one_add_abs_sin",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.bmPath_swub_one_add_abs_sin",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedLoading.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_zeta_bdd_of_const",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedVanish.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_bdd_image",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedVanish.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_bddOnIci_add",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedVanish.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_bdd_of_vanish",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedVanish.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_paths_bdd",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedVanish.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_wienerM_const",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedVanish.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_loading_C1_vanish",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedVanish.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_zeta_bdd_of_vanish",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedVanish.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_loading_continuous_vanish",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedVanish.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_bump_props",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedVanish.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.bmPath_swub_bump",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedVanish.lean"
+    },
+    {
+      "name": "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.bmPath_swub_ramp",
+      "kind": "theorem",
+      "module": "ZeroBound/TidyR10StochWerningUnboundedVanish.lean"
     }
   ],
   "full_build": "passed",
@@ -27343,6 +27790,446 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condExp_x_innov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condExp_pi_innov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condExp_mult": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_state_mult": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condMult_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_condMult_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_nk_condExp_mult": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningCondMult.swcm_ou_both_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningCondMult.bmPath_swcm_nj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningCondMult.bmPath_swcm_cex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_wPi_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_wX_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_trapStep_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_expDrift_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_expDrift_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_regular_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_regular_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_bddL1_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_intervalIntegrable_x": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_intervalIntegrable_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_sub_isStochEqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_add_isStochEqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_martingale_of_eqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_eqm_of_martingale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_ou_loading": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_loading": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_eqm_rep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_eqm_of_integrand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_condExp_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.swtrack_condExp_x": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.bmPath_swtrack_loading": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.bmPath_swtrack_rep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningTrackMart.bmPath_swtrack_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_integral_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_mrepIntegrand_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_memLp_loadH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_loading": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_loading_bdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_track_loading": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.swloc_step_not_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningLocLoading.bmPath_swloc_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubSeq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubSeq_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubSeq_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.measurable_swubSeq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.measurable_swubSeq_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swub_frequently_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubSeq_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swub_frequently_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swubTail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swub_gauss_tail_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedAR.swub_gauss_tail": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_itoIntegrand_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_L2Tendsto_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_exists_map_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_map_itoInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swubInnov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.measurable_swubInnov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.memLp_swubInnov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.integral_swubInnov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_integral_mul_innov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_isGaussianProcess_innov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedGauss.swub_iIndepFun_innov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_unit_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_var_lower": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_zeta_frequently": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_det_add_unbounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_sup_inf_of_frequently": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_zPi_sup_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_zX_sup_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_wienerM_ae_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_loading_C1_sup_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_loading_continuous_sup_inf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.bmPath_swub_two_add_sin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.swub_not_differentiableAt_one_add_abs_sin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedLoading.bmPath_swub_one_add_abs_sin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_zeta_bdd_of_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_bdd_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_bddOnIci_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_bdd_of_vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_paths_bdd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_wienerM_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_loading_C1_vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_zeta_bdd_of_vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_loading_continuous_vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.swub_bump_props": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.bmPath_swub_bump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.ZeroBound.TidyR10StochWerningUnboundedVanish.bmPath_swub_ramp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -27398,16 +28285,16 @@
     "ZeroBound/TidyR7StochWerning.lean": "4918d7733f715eccc7f78c5c6e67216ea716ae6de6f4d5883d99b976a229459d",
     "ZeroBound/TidyR7StochWerningTrap.lean": "65a6100181f45ea9f0e6cb490b224ff58d43c1f205480f4f525199addf8710c0",
     "ZeroBound/TidyR7StochWerningExist.lean": "9757760545d06e2c4e0c746e1ddc317892f3380c24f4a4a87e46836db27a4a86",
-    "ZeroBound/TidyR7StochWerningSelect.lean": "55c11bc06636d489265ae8129ece91c40aee3fbcf8be17afe06cf42901c448b4",
+    "ZeroBound/TidyR7StochWerningSelect.lean": "c8a3e453f56822934361ed7d05b96bd697141acfb2cc5b2d99bd47d32a22da31",
     "ZeroBound/TidyR7StochWerningNatural.lean": "277e156e3b0617c3e111c56738fe0aee4139b57608c3fb446014b73f63da5c2c",
     "ZeroBound/TidyR7StochWerningNaturalExist.lean": "e0f7c588d81f312e0ab3ea691513847722210efdf772cdc2729b52c83570783f",
     "ZeroBound/TidyR7OUSampled.lean": "94ffcdc3047db2e17b7190846c8d708784bbd393e2775af05d1e0a35b369fea1",
     "ZeroBound/TidyR8StochWerningActiveTrap.lean": "72d66b5efc332634aba0505c20a2f71651152d3188662a1018724ed0befc3415",
-    "ZeroBound/TidyR8StochWerningLimits.lean": "00abe1978900e12990d35c3bd3ba2062eceb7756e042fb3500b0f16c246e1313",
+    "ZeroBound/TidyR8StochWerningLimits.lean": "22a36490343f155b1d85cb7d592af1c29efbead13cc0ee4abe34339392e99d55",
     "ZeroBound/TidyR8StochWerningNaturalMean.lean": "370f8cdf932a5bda14176abe2432bd54a370af0ae052f7f501f00cf6948dcfdd",
-    "ZeroBound/TidyR8StochWerningMartingale.lean": "58dc7f9274d68ff99165534f25183503e02fedd532a4121e17225eeba437da7b",
-    "ZeroBound/TidyR8StochWerningNaturalTrack.lean": "6b363a3c42d7270fbec60d2e8dfbf07c8b5eb50582a11b2fb34ba3a8e9294779",
-    "ZeroBound/TidyR8StochWerningRecurrence.lean": "870a1ac26b40707618661277312029a606a7bd230b9a8be6c158bfbdc87bd542",
+    "ZeroBound/TidyR8StochWerningMartingale.lean": "b192e3b27d3ca5a6d2a572b5bdc58d036e2c548703c369201eb1b0fb04f814e5",
+    "ZeroBound/TidyR8StochWerningNaturalTrack.lean": "d343478ed1de5af7c2d4e979ceeab8ff2c6ac28c6e1d379e24c66c76bb9e5d4a",
+    "ZeroBound/TidyR8StochWerningRecurrence.lean": "2411241a524a089cae65427aee51202cecbc82e015e1f58df0e0eaa645c883ad",
     "ZeroBound/TidyR10DoobDiscrete.lean": "4a19c6fa19f58db4ca78386528075813b6f1b8d06f6119241c6650b9b2999de3",
     "ZeroBound/TidyR7StieltjesVariation.lean": "360ae2ed5eb004faaf301674e711ec2efeecc53fb7bbe439a1651045a0d34f6f",
     "ZeroBound/TidyR7CondDominated.lean": "343ee6ca554a8af23928165b7989177144e71817b4d3a73cac40094d906e1208",
@@ -27442,15 +28329,22 @@
     "ZeroBound/TidyR13MRepMonetarism.lean": "a9ee956349e908a2021c2838fd77533df3accca16e0d9b9626fc4a4ea9dbb20c",
     "ZeroBound/TidyR9StochWerningMRepVersion.lean": "96d50881da94b7085b8d57a989310e4db07486c8fc7e20d9a7abdc679da5656c",
     "ZeroBound/TidyR9StochWerningInnovations.lean": "129844a842f0c9d1958266297b1512aa1da589bca123ac53174bf127ddf927a4",
-    "ZeroBound.lean": "0341e5df52d34c69c22d9484af1fe9de2e3e6255431231c06121ce52e316a09e",
+    "ZeroBound/TidyR10StochWerningCondMult.lean": "4753720be39c944ec1e8f67cb7ccfb1853667f3a9aef2ea68ce26714c789b947",
+    "ZeroBound/TidyR10StochWerningTrackMart.lean": "729ebc692fd2e9de4d3cf4f7596f3766f743d5fdeeed537be5e00b4dc837a4dd",
+    "ZeroBound/TidyR10StochWerningLocLoading.lean": "8cad922a7dd57d46bb243a466b378c55dd6fc972a80250e876d98ca5e209d7a4",
+    "ZeroBound/TidyR10StochWerningUnboundedAR.lean": "6a8e4038dd12c1572eeef4ad68f1d1525c04338d708bc13eb28d5e5c5d40fd11",
+    "ZeroBound/TidyR10StochWerningUnboundedGauss.lean": "5e1f923d5ae6c8fe2dce3f5cd4246bd93080bf9406e0cf9c5e06d93b0d7bb971",
+    "ZeroBound/TidyR10StochWerningUnboundedLoading.lean": "e4105cb8d631382d2d9753904896556f0f89325de67a62b166d1a0a5d75a88d2",
+    "ZeroBound/TidyR10StochWerningUnboundedVanish.lean": "cda787aa9fc3fd0fb9d9f793722b3c7ebc602dda63c276adff0db8cb81fe85ff",
+    "ZeroBound.lean": "ceb06d78eac6b2c9744153a43578fe65a16edd8e1802e071136c3c7df8a73502",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "7ef77f0cb3da29c46a8a062c4c8b974cf418e49cf41e435f74ac0f4ddfacc5ed",
     "lake-manifest.json": "b69d55f3c11b62b0f7b40bcc8cbee17a9071adc355272601c2b0faddab148f14",
-    "proof-manifest.json": "0249a04b0bdcc134a5bb0750266906172fcf97a34a452565d821f9dc015af4a4",
+    "proof-manifest.json": "0808bdffff1dbd40b6b7e9428d95c81226bba6ded6eb2bbd0f98fd4e25fb11d1",
     "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "3bc57736a7998ba79befa1d28fe33aa781c0b0a803f138d637e74ccac45dd48f",
+  "fresh_audit_sha256": "4b91207edbf892e7ebc2cac2c09c8632e278d78916ca89791c7b2e4eb07bf9b7",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Cochrane, The Fiscal Theory of the Price Level, Chapters 20-21 (with Chapter 24 future-selection claims): The zero bound and Covid inflation. The new Keynesian model at a peg (roots straddle the unit circle, a continuum of sunspot equilibria; fiscal valuation makes the peg determinate, stable and quiet); the zero-bound rule (20.1)-(20.4) with the kink corrected (E1), the steady-state existence condition and no steady state at the Figure 20.3 values (E2), the selected path with early lift-off (E3), global versus local uniqueness; future selection by a deterministic regime switch, monetary and fiscal; the Gabaix model (determinacy iff (1-M)(1-beta M^f) > sigma kappa, E8 counterexamples); the continuous-time Werning model (20.5)-(20.10) with the bounded equilibria a one-parameter family, the pi_T = 0 and pi_0 = 0 equilibria, the discontinuity at the frictionless limit, the jump as a fiscal innovation, forward guidance and delayed lift-off, fiscal multipliers (E20: not greater than one for short traps) and the zero-bound welfare comparison (E9: the zero-bound steady state is better iff beta Pi* > 1); Covid helicopter arithmetic exact and first order (E10, E11); links between the discrete and continuous models; links to Gali (optimal commitment at the zero bound as delayed lift-off, the discretionary path as the end-of-shock lift-off, the commitment path strictly above both, the sign condition behind Gali (42)-(43) characterised and shown to fail at an exact optimum, discrete trap paths converging to the continuous Werning paths) and to Woodford (his interest-rate-variance constraint and the pathwise zero bound: neither implies the other; the zero-bound steady state under Woodford welfare). The Gali commitment optimum is fully characterised: it exists and is unique, the optimality conditions are necessary, the zero bound binds on the whole shock (t_C >= t_Z), the zero-rate spell is an initial interval with a positive rate after lift-off (rho > 0; at rho = 0 a dichotomy, and the rate never lifts off when sigma kappa = vartheta), and every hypothesis of Gali algorithm holds at the optimum. Printed errors corrected with Lean counterexamples.",
   "source": "John H. Cochrane, The Fiscal Theory of the Price Level, Princeton University Press, Chapter 20, pp. 465-485, Chapter 21, pp. 486-494, and Chapter 24, pp. 522-524."
