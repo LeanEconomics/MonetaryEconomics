@@ -28,7 +28,8 @@ So the free constant `C` (equivalently `π_T`) of Figure 20.4 becomes a free mar
 martingales exist on the natural filtration of a Brownian motion is the content of the
 martingale representation theorem (`M_t = M_0 + ∫_0^t H dW` with `H` adapted); we do not need
 it for the description above, only to express `M` as a stochastic integral. That is done in
-TidyR9StochWerningInnovations (`swinnov_eqm_rep`, for `π_t ∈ L²`).
+TidyR9StochWerningInnovations (`swinnov_eqm_rep`, for `π_t ∈ L²`) and, for `π_t ∈ L¹` only,
+TidyR11StochWerningLocalEqm.
 
 Existence with **deterministic time-varying loadings** `b(u)` (`C¹`, bounded with its
 derivative continuous) through Wiener integrals: `M_t = ∫_0^t e^{λ^b u} b(u) dW_u`, in the
@@ -38,7 +39,8 @@ pathwise by-parts form `wienerBP` (`wienerM`), is a continuous adapted martingal
 innovations `dπ_t = b(t) dW_t`, `dx_t = (λ^f/κ)b(t) dW_t` exists and is `L²`-bounded. Continuous
 loadings that are not `C¹` need the Itô integral as a continuous adapted process; they are
 treated in TidyR9StochWerningInnovations (`swinnov_loading_continuous`), with the equilibrium
-for the completed filtration, and measurable `L²_loc` loadings in
+for the completed filtration (for `𝓕` itself, with almost surely continuous paths, in
+TidyR11StochWerningRawEqm), and measurable `L²_loc` loadings in
 TidyR10StochWerningLocLoading. Non-vacuity on bmPath with `b = cos`:
 `bmPath_loading_cos`.
 -/

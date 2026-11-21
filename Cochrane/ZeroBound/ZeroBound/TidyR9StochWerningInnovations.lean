@@ -21,9 +21,11 @@ martingales are written as stochastic integrals (the martingale representation t
 loading process: the book's free constant `C` becomes the pair `(M_0, H)`.
 
 The filtration. The every-path continuity required of equilibria (`TidyR7StochWerning.Regular`)
-and adaptedness can only be had together for the completed filtration
+and adaptedness are obtained together here for the completed filtration
 `𝓖 = TidyR10DoobAugment.augment P 𝓕` of the natural filtration `𝓕 = bmFiltrationReal W`
-(a continuous version of `∫ H dW` is continuous only outside a null set, which is not in `𝓕_t`).
+(the continuous version of `∫ H dW` built here is continuous only outside a null set, which is
+not in `𝓕_t`; equilibria of `𝓕` itself with almost surely continuous paths are in
+TidyR11StochWerningRawEqm).
 Conditional expectations for `𝓖` and `𝓕` agree a.s. (`TidyR10DoobAugment.condExp_augment`), and
 every equilibrium for `𝓕` is one for `𝓖` (`swinnov_isStochEqm_augment`,
 `swinnov_regular_augment`). The integrand class is always that of `𝓕`.
@@ -56,11 +58,12 @@ every equilibrium for `𝓕` is one for `𝓖` (`swinnov_isStochEqm_augment`,
   `bmPath_swinnov_abs_sin` (the continuous, not differentiable, loading `|sin t|`;
   `not_differentiableAt_abs_sin`).
 
-What is not covered: martingales `M` with `M_t ∈ L¹` only (not `L²`). The representation
+What is not covered here: martingales `M` with `M_t ∈ L¹` only (not `L²`). The representation
 result used here is for square-integrable martingales; an `L¹` martingale of the Brownian filtration
-is `M_0 + ∫ H dW` only with `∫_0^t H² < ∞` a.s. (a local-martingale integral), which is not
-available here. Every `L²`-bounded equilibrium (e.g. all those built in TidyR7StochWerningExist
-and TidyR8StochWerningMartingale) has `π_t ∈ L²`.
+is `M_0 + ∫ H dW` only with `∫_0^t H² < ∞` a.s. (a local-martingale integral), which is built in
+TidyR11StochWerningLocalRep and TidyR11StochWerningLocalEqm (`swleqm_rep`). Every `L²`-bounded
+equilibrium (e.g. all those built in TidyR7StochWerningExist and TidyR8StochWerningMartingale)
+has `π_t ∈ L²`.
 -/
 
 namespace Cochrane.ZeroBound.TidyR9StochWerningInnovations

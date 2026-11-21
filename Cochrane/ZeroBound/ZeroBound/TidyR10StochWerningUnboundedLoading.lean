@@ -18,11 +18,13 @@ TidyR8StochWerningRecurrence proves that the equilibria with a CONSTANT innovati
 deterministic function `b(u)`, only continuous, with the innovation `dπ_t = b(t)dW_t`:
 `π_t = wPi_t + ζ_t`, `ζ_t = e^{−λ^b t}M_t`, `M_t = ∫_0^t e^{λ^b u}b(u)dW_u`. The condition is
 that news keeps arriving: **`∫_n^{n+1} b² ≥ c > 0` for every `n`** (e.g. `|b| ≥ c₀ > 0`,
-`swub_unit_lower`). No upper bound on `b` is needed for the unboundedness; it is needed only for
-the equilibrium to exist (`TidyR8StochWerningMartingale.isStochEqm_loading`,
-`TidyR9StochWerningInnovations.swinnov_loading_continuous`). Without the condition the result
-fails: a loading that vanishes after a date gives bounded paths
-(TidyR10StochWerningUnboundedVanish).
+`swub_unit_lower`). No upper bound on `b` is needed for the unboundedness; the existence
+results used here assume one (`TidyR8StochWerningMartingale.isStochEqm_loading`,
+`TidyR9StochWerningInnovations.swinnov_loading_continuous`; unbounded loadings under a growth
+condition are in TidyR10StochWerningLocLoading). The condition is sufficient, not necessary: a
+loading that vanishes after a date gives bounded paths (TidyR10StochWerningUnboundedVanish), but
+loadings that fade to zero slowly can still give unbounded paths; the exact criterion is in
+TidyR11StochWerningPathsCriterion (`swpc_loading_bdd_iff`).
 
 The argument: sampled at the integers, `ζ_{n+1} = e^{−λ}ζ_n + ε_n` with
 `ε_n = e^{−λ(n+1)}∫_n^{n+1} e^{λu}b(u)dW_u` independent centred Gaussians
