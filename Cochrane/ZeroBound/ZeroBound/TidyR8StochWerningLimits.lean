@@ -26,7 +26,8 @@ ZLBSelection and Multipliers prove the deterministic statements. In a stochastic
   `mean_piT_nj` (`Eπ_T = π_T^{nj}(g)`), `nj_mean_multiplier` (`E x_t(g) = E x_t(0) + g · multNJ_t`,
   with `−1 < multNJ_t < 0` during the trap, `nj_mean_multiplier_bounds`) and
   `nj_frictionless_stoch` (`E π_t → −u` on `(0, T)` and `→ 0` after `T` as `κ → ∞`: the smooth
-  square-wave limit), whatever the innovations;
+  square-wave limit), whatever the innovations; conditionally the no-jump multiplier holds
+  only when the innovations do not respond to `g` (TidyR10StochWerningCondMult);
 * conditional expectations follow the same family with `π_T` replaced by `E_sπ_T`
   (TidyR7StochWerningTrap.condExp_pi_eq_wPi, condExp_x_eq_wX).
 

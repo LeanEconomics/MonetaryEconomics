@@ -33,6 +33,9 @@ combination is time varying:
   for a piecewise-`C¹` deterministic `c` (no Itô calculus: conditional Fubini and
   `E_sν_r = e^{−η(r−s)}ν_s`);
 * non-vacuity on bmPath at the book's calibration: `bmPath_track`.
+
+Added innovations, the martingale and `(c, H)` descriptions and `E_s x_t` for this model are in
+TidyR10StochWerningTrackMart.
 -/
 
 namespace Cochrane.ZeroBound.TidyR8StochWerningNaturalTrack

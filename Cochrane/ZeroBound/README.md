@@ -16,18 +16,19 @@ deterministic paths `ℝ → ℝ`, exact derivatives off a countable set of date
 improper integrals; its stochastic version uses processes on a filtered probability space, with
 the expectational equations in integrated form and Mathlib's conditional expectation. In both, an equilibrium is a solution of the model
 equations, "determinate" means exactly one bounded solution, and the fiscal theory selects instead through the valuation
-equation. The library contains **2236 theorems**, including the shared core and its
+equation. The library contains **2580 theorems**, including the shared core and its
 measure-theoretic copy (`TidyR6ExpectationsMeasure`, `TidyR6ExpectationsMeasureIID`, 108) and the
 Brownian-motion, Itô, Ornstein–Uhlenbeck and martingale-representation tools copied from the
-Monetarism and FiscalConstraints projects (fifty modules, 905); 1115 of them are in the forty
+Monetarism and FiscalConstraints projects (fifty modules, 905); 1459 of them are in the sixty-nine
 chapter modules, 124 of
 these in verbatim copies of Woodford results
 (`GlobalDynamics`, 49, from Chapter 2; `TidyR6WoodfordSequences` and `TidyR6WoodfordZLB`, 75,
 from Chapter 6), 305 in the seven modules on Galí's and Woodford's treatments of the bound
 (`LinksGaliWoodford`, `LinksGaliWoodfordLimit`, `LiftoffTiming`, `LiftoffStructure`,
-`LiftoffRhoZero`, `TidyR6CommonModel`, `TidyR6CommonModelExist`), and 199 in the fourteen modules on
+`LiftoffRhoZero`, `TidyR6CommonModel`, `TidyR6CommonModelExist`), and 543 in the forty-three modules on
 the Werning model under uncertainty (`TidyR7StochWerning`, its five companions, the six
-TidyR8StochWerning modules and the two TidyR9StochWerning modules).
+TidyR8StochWerning modules, the two TidyR9StochWerning modules, the seven TidyR10StochWerning
+modules and the twenty-two TidyR11StochWerning modules).
 
 The book has no labelled propositions. The source map is organised by equation number, section
 and page, and every Lean name cites the page it formalises. Survey codes E1–E11 and E20 refer to
@@ -184,8 +185,10 @@ Headline results, in the namespace `Cochrane.ZeroBound`:
   `TidyR9StochWerningInnovations.swinnov_eqm_rep_bddL2`). Every continuous bounded deterministic loading `b`, not only a
   `C¹` one, gives an equilibrium with innovations `dπ_t = b(t)dW_t`
   (`TidyR9StochWerningInnovations.swinnov_loading_continuous`). The filtration matters: the converse and the continuous
-  loadings give equilibria for the completed filtration `augment P 𝓕`, not for `𝓕` itself,
-  because a version of `∫ H dW` with every path continuous is adapted only to the completion; the
+  loadings give `TidyR7StochWerning.Regular` equilibria (every path continuous) for the completed
+  filtration `augment P 𝓕`, because a version of `∫ H dW` with every path continuous is adapted
+  only to the completion (on `𝓕` itself they give equilibria with almost every path continuous,
+  `TidyR11StochWerningRawEqm.swlraw_eqm_of_integrand`); the
   direct direction holds on both, `swinnov_eqm_rep` for `augment P 𝓕` and
   `swinnov_eqm_rep_natural` for `𝓕`, every equilibrium for `𝓕` being one for `augment P 𝓕`
   (`TidyR9StochWerningInnovations.swinnov_isStochEqm_augment`). On `TidyR7BrownianExist.bmPath` at the book's calibration:
@@ -197,6 +200,123 @@ Headline results, in the namespace `Cochrane.ZeroBound`:
   with the extended integral (`TidyR13MRepTheorem.mrep_martingale`) are thirty-two modules
   copied from the Monetarism project, two of them (`TidyR8MonetarismItoDom`,
   `TidyR13MRepMonetarism`) in part.
+* **Conditional multipliers, the tracking model and unbounded paths.** In every regular
+  `L¹`-bounded equilibrium `E_sπ_t = Eπ_t + e^{−λ^b(t−s)}(π_s − Eπ_s)`, and `E_sx_t` likewise
+  with the factor `λ^f/κ` (`TidyR10StochWerningCondMult.swcm_condExp_pi_innov`, `TidyR10StochWerningCondMult.swcm_condExp_x_innov`). Under the
+  fiscal selection `π_0 = 0` the conditional multiplier is the deterministic one plus an
+  innovation term, `E_sx_t(g) − E_sx_t(0) = g·multNJ_t + (λ^f/κ)e^{−λ^b(t−s)}(ε_s(g) − ε_s(0))`
+  with `ε_s = π_s − Eπ_s`, and state by state at `s = t` (`TidyR10StochWerningCondMult.swcm_condExp_mult`,
+  `TidyR10StochWerningCondMult.swcm_state_mult`). Because `π_0 = 0` does not pin the later innovations, the conditional
+  multiplier is `multNJ_t` almost surely iff the innovations do not respond to `g`,
+  `ε_s(g) = ε_s(0)`, and then lies in `(−1, 0)` during the trap (`TidyR10StochWerningCondMult.swcm_condMult_iff`,
+  `TidyR10StochWerningCondMult.swcm_condMult_bounds`); on `TidyR7BrownianExist.bmPath` at the book's calibration, with
+  loading `1` for `g = 1` and `0` for `g = 0`, it is `≥ 0` and `≤ −1` at `s = 1`, `t = 2`, each
+  with positive probability (`TidyR10StochWerningCondMult.bmPath_swcm_cex`). With `π_T = 0` the conditional multiplier
+  is `multNK_t` for every `s ≤ T`, whatever the innovations (`TidyR10StochWerningCondMult.swcm_nk_condExp_mult`). In the
+  tracking model of p. 474 the difference of two equilibria with the same natural-rate shock is
+  an unforced trap equilibrium, and adding one to a tracking equilibrium gives another
+  (`TidyR10StochWerningTrackMart.swtrack_sub_isStochEqm`, `TidyR10StochWerningTrackMart.swtrack_add_isStochEqm`); constant and `C¹`
+  stable-direction innovations `b ≠ 0` can be added, bounded in mean square
+  (`TidyR10StochWerningTrackMart.swtrack_ou_loading`, `TidyR10StochWerningTrackMart.swtrack_loading`, `TidyR10StochWerningTrackMart.bmPath_swtrack_loading`); with
+  natural-rate shocks `ν ≠ 0` the equilibria are, relative to a reference tracking equilibrium
+  `(x', π')`, exactly the continuous martingales `M_t = e^{λ^b t}(π_t − π'_t)` with
+  `e^{−λ^b t}M_t` bounded in `L¹` (`TidyR10StochWerningTrackMart.swtrack_martingale_of_eqm`,
+  `TidyR10StochWerningTrackMart.swtrack_eqm_of_martingale`), and on the completed Brownian filtration, when `π_t ∈ L²`,
+  exactly `trackPi(0) + e^{−λ^b t}(c + ∫H dW)` with the growth condition for the converse
+  (`TidyR10StochWerningTrackMart.swtrack_eqm_rep`, `TidyR10StochWerningTrackMart.swtrack_eqm_of_integrand`); `E_sx_t` is explicit
+  (`TidyR10StochWerningTrackMart.swtrack_condExp_x`). Every measurable deterministic loading `b` with `∫_0^t b² < ∞` and
+  `∫_0^t e^{2λ^b u}b² ≤ K e^{2λ^b t}`, in particular every bounded one, gives a regular
+  mean-square-bounded equilibrium for the completed filtration, also in the tracking model
+  (`TidyR10StochWerningLocLoading.swloc_loading`, `TidyR10StochWerningLocLoading.swloc_loading_bdd`, `TidyR10StochWerningLocLoading.swloc_track_loading`), for example news
+  from date `1` to date `2`, `b = 1_{[1,2)}` (`TidyR10StochWerningLocLoading.bmPath_swloc_step`). Every continuous
+  deterministic loading that keeps delivering news, `∫_n^{n+1} b² ≥ c > 0` for every `n`, gives
+  `sup_{t≥0} π_t = +∞` and `inf_{t≥0} π_t = −∞` almost surely, and the same for `x`
+  (`TidyR10StochWerningUnboundedLoading.swub_zPi_sup_inf`, `TidyR10StochWerningUnboundedLoading.swub_zX_sup_inf`): for the `C¹` equilibria on the natural
+  filtration and the continuous non-`C¹` ones on the completed filtration
+  (`TidyR10StochWerningUnboundedLoading.swub_loading_C1_sup_inf`, `TidyR10StochWerningUnboundedLoading.swub_loading_continuous_sup_inf`). Conversely, if `b = 0`
+  after a date `t₀`, every path of `π` and `x` is bounded (almost every path for continuous
+  loadings) and `π − wPi → 0` (`TidyR10StochWerningUnboundedVanish.swub_loading_C1_vanish`, `TidyR10StochWerningUnboundedVanish.swub_loading_continuous_vanish`).
+  On `bmPath`: `2 + sin t`, `1 + |sin t|`, a smooth bump and a ramp
+  (`TidyR10StochWerningUnboundedLoading.bmPath_swub_two_add_sin`, `TidyR10StochWerningUnboundedLoading.bmPath_swub_one_add_abs_sin`, `TidyR10StochWerningUnboundedVanish.bmPath_swub_bump`,
+  `TidyR10StochWerningUnboundedVanish.bmPath_swub_ramp`). The tools are the recurrence of an AR(1) with independent, not
+  identically distributed innovations and the independence of the Gaussian unit-interval Wiener
+  integrals (`TidyR10StochWerningUnboundedAR.swub_frequently_gt`, `TidyR10StochWerningUnboundedGauss.swub_iIndepFun_innov`).
+* **Bounded paths, multipliers in `(c, H)` terms and equilibria in `L¹`.** For a measurable
+  locally square-integrable deterministic loading `b`, with the news `c_n = ∫_{(n,n+1]} b²` of
+  the unit intervals, the stable-direction innovation `ζ_t = e^{−λ^b t}∫_0^t e^{λ^b u}b(u)dW_u`
+  is almost surely bounded on `[0, ∞)` iff `Σ_n exp(−K²/c_n) < ∞` for some `K > 0`
+  (`TidyR11StochWerningPathsCriterion.SwpcBounded`), and otherwise exceeds and falls below every level infinitely often; it
+  tends to `0` iff the sum is finite for every `K > 0` (`TidyR11StochWerningPathsCriterion.SwpcVanish`); the criterion does
+  not depend on `λ^b` (`TidyR11StochWerningPathsCriterion.swpc_zeta_bounded`, `TidyR11StochWerningPathsCriterion.swpc_zeta_unbounded`,
+  `TidyR11StochWerningPathsCriterion.swpc_zeta_tendsto`, `TidyR11StochWerningPathsCriterion.swpc_zeta_not_tendsto`). In equilibrium form, for bounded
+  measurable loadings: the paths of `π` and `x` are almost surely bounded iff the criterion
+  holds, otherwise `sup π = sup x = +∞` and `inf π = inf x = −∞`, and `π − wPi(0) → 0` iff the
+  sum is finite for every `K` (`TidyR11StochWerningPathsCriterion.swpc_loading_dichotomy`, `TidyR11StochWerningPathsCriterion.swpc_loading_bdd_iff`).
+  News that recurs, `c_n ≥ c > 0` infinitely often, rules boundedness out; summable news, in
+  particular `b ∈ L²(0, ∞)`, gives convergence (`TidyR11StochWerningPathsCriterion.swpc_not_bounded_of_frequently`,
+  `TidyR11StochWerningPathsCriterion.swpc_vanish_of_summable`, `TidyR11StochWerningPathsCriterion.swpc_summable_news`). The variance is no guide: for
+  `b = (1 + log(1 + |u|))^{−1/4}` the variance `V_t = E[ζ_t²]` tends to `0` but the inflation path
+  is almost surely unbounded above and below, so the earlier conjecture "unbounded iff `V_n ↛ 0`"
+  is false (`TidyR11StochWerningPathsInstances.bmPath_swpi_log`, `TidyR11StochWerningPathsInstances.swpi_log_var_tendsto`); `b = (1 + |u|)^{−1/2}`, not in
+  `L²(0, ∞)`, gives bounded paths with `π − wPi(0) → 0` (`TidyR11StochWerningPathsInstances.bmPath_swpi_sqrt`), and the
+  measurable, non-continuous window `b = 1` on `[n, n + 1/2)` unbounded ones
+  (`TidyR11StochWerningPathsInstances.bmPath_swpi_window`). If `∫_0^∞ e^{2λ^b u}b² < ∞` (`b` possibly unbounded and never
+  zero) the innovation martingale converges almost surely, `π − wPi(0) → 0` and the paths are
+  bounded (`TidyR11StochWerningPathsConverge.swpcv_tendsto`, `TidyR11StochWerningPathsConverge.swpcv_loading_converge`, `TidyR11StochWerningPathsConverge.bmPath_swpcv_exp`). For a
+  random loading `H = e^{λ^b u}b + G` whose perturbation has finite weighted energy
+  `Σ_n e^{−2λ^b n}E∫_n^{n+1} G² < ∞`, the criterion of `b` still decides
+  (`TidyR11StochWerningPathsRandom.swpr_zeta_vanish`, `TidyR11StochWerningPathsRandom.swpr_dichotomy`, `TidyR11StochWerningPathsRandom.swpr_loading_dichotomy`,
+  `TidyR11StochWerningPathsRandomBm.bmPath_swprb_log`). The tools are the Gaussian law and independence of Wiener integrals
+  of measurable deterministic integrands, the exact boundedness dichotomy of an AR(1) with
+  independent innovations, two-sided Gaussian tails and Ottaviani's maximal inequality
+  (`TidyR11StochWerningPathsGauss.swpg_map_mrepInt`, `TidyR11StochWerningPathsGauss.swpg_iIndepFun`, `TidyR11StochWerningPathsAR.swpar_ae_sup_inf`, `TidyR11StochWerningPathsTail.swpt_lower`,
+  `TidyR11StochWerningPathsTail.swpt_upper`, `TidyR11StochWerningPathsOttaviani.swpo_wiener`).
+  On a Brownian filtration two represented processes have the same accumulated innovation at `s`
+  iff their loadings agree `dt × dP`-a.e. on `(0, s]` (`TidyR11StochWerningMultInnov.swmi_innov_ae_eq_iff`,
+  `TidyR11StochWerningMultInnov.swmi_innov_zero_iff`), so the conditional no-jump multiplier is `multNJ_t` almost surely
+  iff `H(g) = H(0)` on `(0, s]`, and then lies in `(−1, 0)` during the trap
+  (`TidyR11StochWerningMultInnov.swmi_nj_condMult_iff_integrand`, `TidyR11StochWerningMultInnov.swmi_nj_condMult_bounds_integrand`,
+  `TidyR11StochWerningMultInnov.swmi_nj_rep`); in the counterexample of `TidyR10StochWerningCondMult` the loadings differ
+  (`TidyR11StochWerningMultInnov.bmPath_swmi_nj_loadings_differ`). Under the new-Keynesian selection `π_T = 0` the
+  conditional multiplier at every `0 ≤ s ≤ t` is `g·multNK_t` plus the same innovation term, and
+  `π_T = 0` forces a zero loading only on `(0, T]`, so for `s > T` it is `multNK_t` almost surely
+  iff the loadings agree on `(T, s]` (`TidyR11StochWerningMultInnov.swmi_nk_condExp_mult`, `TidyR11StochWerningMultInnov.swmi_nk_innov_zero`,
+  `TidyR11StochWerningMultInnov.swmi_nk_condMult_iff`, `TidyR11StochWerningMultInnov.swmi_nk_condMult_iff_integrand`,
+  `TidyR11StochWerningMultInnov.swmi_nk_integrand_trap`); on `bmPath` a loading that switches on after the trap gives
+  `multNK_7 = 0` but a conditional multiplier `E_6x_7(1) − E_6x_7(0)` of both signs with positive
+  probability (`TidyR11StochWerningMultNKCex.bmPath_swnk_cex`). In the tracking model, on any filtration and with no
+  reference equilibrium, every regular `L¹`-bounded tracking equilibrium is
+  `trackPi(π_T) + e^{−λ^b t}M`, `x` likewise, for a continuous adapted martingale `M` with
+  `e^{−λ^b t}M_t` bounded in `L¹`, and every such `M` gives one (`TidyR11StochWerningTrackGeneral.swtg_martingale_rep`,
+  `TidyR11StochWerningTrackGeneral.swtg_eqm_of_martingale`, `TidyR11StochWerningTrackGeneral.swtg_martingale_rep_of_le`, `TidyR11StochWerningTrackGeneral.bmPath_swtg_track`);
+  the particular solution is regular and `L¹`- and `L²`-bounded on general filtrations
+  (`TidyR11StochWerningTrackGeneral.swtg_regular_trackPi`, `TidyR11StochWerningTrackGeneral.swtg_bddL1_trackPi`, `TidyR11StochWerningTrackGeneral.swtg_bddL2_trackPi`). For
+  deterministic loadings, in the trap and in the tracking model, `BddL1` ⇔ the growth condition
+  `∫_0^t e^{2λ^b u}b² ≤ K e^{2λ^b t}` ⇔ `BddL2` (`TidyR11StochWerningTrackGrowth.swgr_bddL1_iff`, `TidyR11StochWerningTrackGrowth.swgr_bddL2_iff`,
+  `TidyR11StochWerningTrackGrowth.swgr_trap_iff`, `TidyR11StochWerningTrackGrowth.swgr_track_iff`), so the loading `b = e^u`, locally square
+  integrable, gives no equilibrium (`TidyR11StochWerningTrackGrowth.swgr_exp_not_growth`, `TidyR11StochWerningTrackGrowth.bmPath_swgr_exp`,
+  `TidyR11StochWerningTrackGrowth.bmPath_swgr_no_eqm`).
+  Without `π_t ∈ L²`: every martingale of the completed Brownian filtration with every path
+  continuous and `M_t ∈ L¹` is `E[M_0] + ∫_0^t H dW` with the integral localised along the
+  hitting times of `M` (`TidyR11StochWerningLocalRep.swlLocInt`), `∫_0^T H² < ∞` almost surely and `H` unique
+  (`TidyR11StochWerningLocalRep.swlrep_martingale_rep`, `TidyR11StochWerningLocalRep.swlrep_unique`), by continuous-time optional stopping and
+  a conditional Itô isometry (`TidyR11StochWerningLocalStop.swlstop_martingale`, `TidyR11StochWerningLocalIsom.swlisom_cond_isometry_augment`);
+  so every regular `L¹`-bounded equilibrium is `wPi(0) + e^{−λ^b t}(c + ∫_0^t H dW)`, `x`
+  likewise, for the completed and for the natural filtration (`TidyR11StochWerningLocalEqm.swleqm_rep`,
+  `TidyR11StochWerningLocalEqm.swleqm_rep_unique`, `TidyR11StochWerningLocalEqm.swleqm_rep_natural`), and the localised integral agrees with
+  `mrepInt` on the extended class (`TidyR11StochWerningLocalAgree.swlagree_det`). Such equilibria need not be in `L²`: the
+  heat-equation martingale `M_t = √(3/(1 + 2t))·exp(W_t²/(1 + 2t))` on `[0, 1]`, frozen after
+  `1`, has `E[M_t] = √3` and `E[M_1²] = ∞`, and indexes a regular `L¹`-bounded equilibrium of
+  `bmFiltrationReal W` with `π_1 ∉ L²` (`TidyR11StochWerningLocalHeavy.swlh_eqm_not_L2`, `TidyR11StochWerningLocalHeavy.bmPath_swlh_eqm_not_L2`,
+  with its representation `TidyR11StochWerningLocalHeavyRep.bmPath_swleqm_heavy`). The equilibrium conditions do not see the
+  completion or null sets (`TidyR11StochWerningRawEqm.swlraw_isStochEqm_iff_augment`, `TidyR11StochWerningRawEqm.swlraw_isStochEqm_congr`),
+  and a martingale with almost every path continuous gives an equilibrium on any filtration
+  (`TidyR11StochWerningRawEqm.swlraw_isStochEqm_of_martingale_ae`); so every admissible `(c, H)` and every continuous
+  bounded loading give equilibria of the natural filtration `𝓕` itself, adapted with almost
+  surely continuous paths (`TidyR11StochWerningRawEqm.swlraw_eqm_of_integrand`, `TidyR11StochWerningRawEqm.swlraw_loading_continuous`,
+  `TidyR11StochWerningRawEqm.bmPath_swlraw_window`, `TidyR11StochWerningRawEqm.bmPath_swlraw_abs_sin`), with every path continuous where the
+  integral has a pathwise formula, as for news only between dates `1` and `2`
+  (`TidyR11StochWerningRawEqm.swlraw_window_regular`, `TidyR11StochWerningRawEqm.bmPath_swlraw_window_regular`).
 * **Welfare at the zero bound.** E9: with exact Calvo dispersion, the zero-bound steady state
   `Π_L = β` is better than `Π*` iff `βΠ* > 1` (`ZLBWelfare.zlb_better_iff`,
   `ZLBWelfare.e9_counterexample`); the book's calibration satisfies the condition
@@ -258,7 +378,7 @@ The weak inequality `t_C ≥ t_Z`, Galí's guess, holds at every optimum (`Lifto
 and with a zero post-shock natural rate the rate lifts off iff `σκ < ϑ`
 (`LiftoffStructure.rho_zero_no_liftoff`, `LiftoffRhoZero.rho_zero_liftoff_iff`).
 
-Five statements are made precise. The claim of p. 473 that undershooting equilibria "return
+Six statements are made precise. The claim of p. 473 that undershooting equilibria "return
 back to zero inflation and zero interest rates" holds under perfect foresight and on finite trees
 but fails under genuine uncertainty (`TidyR6OrbitStochastic.cex_not_ae_tendsto_zero`). The
 linearised valuation equation predicts `1/13` for the helicopter of p. 488, against the exact
@@ -270,6 +390,12 @@ at every date, while the choice of `π_T` and the active rule (20.7) remove all 
 `TidyR7StochWerningSelect.active_rule_selects`); so the fiscal selection carries the frictionless
 limit and the multipliers only for means, the `π_T` selection state by state
 (`TidyR8StochWerningLimits.nj_mean_multiplier`, `TidyR8StochWerningLimits.nk_multiplier_stoch`).
+The fiscal no-jump multiplier holds conditionally, state by state, only when the later inflation
+innovations do not respond to `g` (`TidyR10StochWerningCondMult.swcm_condMult_iff`, `TidyR10StochWerningCondMult.bmPath_swcm_cex`); the book's
+statement of p. 481 is about the deterministic multiplier, which is the mean multiplier. The
+new-Keynesian conditional multiplier is the deterministic one for `s ≤ T`, but after the trap
+only when the loadings of the two equilibria agree on `(T, s]` (`TidyR11StochWerningMultInnov.swmi_nk_condMult_iff_integrand`,
+`TidyR11StochWerningMultNKCex.bmPath_swnk_cex`).
 When the rate tracks the random natural rate after the trap, natural-rate news affects inflation
 and output only through the remaining trap (`TidyR8StochWerningNaturalTrack.unstable_track`).
 
@@ -291,23 +417,31 @@ Not formalised:
 * the illustrative numbers of Figures 20.4–20.6 (`π_0 = −132.46%`, `π_T ≈ 1.01%`, multipliers of
   66 and 528); only the E20 point `T = 1` is formalised;
 * parts of the stochastic versions of §§20.2.2–20.2.5, which the `TidyR7StochWerning`,
-  TidyR8StochWerning and TidyR9StochWerning modules otherwise give on the natural filtration of a
-  Brownian motion with the `TidyR7StochWerning.BddL1` and `TidyR7StochWerning.BddL2` selections
-  (proved: the almost-sure unboundedness of the Ornstein–Uhlenbeck equilibria, the active rule
-  and the trap in one model, the frictionless limit and the multipliers, `E_sπ_t` and `L²` bounds
-  under natural-rate shocks, the tracking rate after `T`, every equilibrium as a martingale and,
-  when `π_t ∈ L²`, as `c + ∫ H dW`, and existence for continuous loadings): the representation
-  of equilibria with `π_t` only in `L¹`, since an `L¹` martingale of the Brownian filtration is
-  `M_0 + ∫ H dW` only with `∫_0^t H² < ∞` almost surely, which needs a local-martingale integral;
-  the converse (every admissible `(c, H)`) and existence for continuous non-`C¹` loadings on the
-  natural filtration `𝓕` itself, which are proved for the completed filtration `augment P 𝓕`
-  only, so that on `𝓕` the only existence result for time-varying loadings is the `C¹` one
-  (`TidyR8StochWerningMartingale.isStochEqm_loading`); existence for general deterministic
-  loadings that are only locally square integrable (proved: continuous bounded loadings and the
-  window `1_{(1,2]}`); almost-sure unboundedness beyond constant loadings; conditional (not only
-  mean) multipliers under the fiscal `π_0 = 0` selection; and, in the tracking model, an added
-  stable-direction innovation (only `b = 0`), the martingale description (proved for the trap
-  with `ν = 0` only) and a separate statement of `E_sx_t`;
+  TidyR8StochWerning, TidyR9StochWerning, TidyR10StochWerning and TidyR11StochWerning modules
+  otherwise give on the natural filtration of a Brownian motion with the
+  `TidyR7StochWerning.BddL1` and `TidyR7StochWerning.BddL2` selections (proved: the exact
+  criterion for almost surely bounded and for convergent paths with measurable locally
+  square-integrable deterministic loadings, convergence when `∫_0^∞ e^{2λ^b u}b² < ∞`, random
+  loadings that perturb a deterministic one by finite energy, the active rule and the trap in one
+  model, the frictionless limit and the multipliers, in mean and conditionally, in `(c, H)` terms
+  and for the new-Keynesian selection after `T`, `E_sπ_t` and `L²` bounds under natural-rate
+  shocks, the tracking rate after `T` with added stable innovations, its martingale description
+  on any filtration and `E_sx_t`, every equilibrium as a martingale and as `c + ∫ H dW` with a
+  localised integral, existence for every admissible `(c, H)` and every continuous loading on
+  `𝓕` itself with almost surely continuous paths, and `BddL1` ⇔ growth ⇔ `BddL2` for
+  deterministic loadings): almost-sure unboundedness for general adapted random loadings `H`
+  without a deterministic part, such as `∫_n^{n+1} H² ≥ c > 0` almost surely (the answer is
+  "unbounded", but the proof needs the Dambis–Dubins–Schwarz time change and the law of the
+  iterated logarithm); `𝓕`-adapted versions with EVERY path continuous for general `(c, H)` and
+  for continuous loadings, so that these equilibria of `𝓕` itself are only almost surely regular
+  (`TidyR11StochWerningRawEqm.SwlRegularAE`), except where the integral has a pathwise formula (`C¹` loadings, window
+  news); uniqueness of the localised integrand across arbitrary localising sequences (it is
+  proved for the hitting times of `M`), and agreement of the localised integral with `mrepInt`
+  for localising times other than `σ_n = n`, so that the integrand of the `L²` representation
+  (`TidyR9StochWerningInnovations.swinnov_eqm_rep`) is not shown to be the localised one; the
+  converse with only `∫_0^T H² < ∞` almost surely, without the growth condition
+  `E∫_0^t H² ≤ K e^{2λ^b t}`; and, in the tracking model, the `(c, H)` description without
+  `π_t ∈ L²`;
 * a nonlinear sticky-price valuation equation: the linearisation with remainder is of the
   frictionless `P = B/S` of Chapter 21, and the sticky-price (5.13) is linked to it only through
   the frictionless limit of the impact coefficient (`Links.fiscal_impact_frictionless`);
@@ -375,6 +509,35 @@ Not formalised:
 | [TidyR13MRepIntegral](ZeroBound/TidyR13MRepIntegral.lean), [TidyR13MRepCutoff](ZeroBound/TidyR13MRepCutoff.lean), [TidyR13MRepOneStep](ZeroBound/TidyR13MRepOneStep.lean), [TidyR13MRepDensity](ZeroBound/TidyR13MRepDensity.lean), [TidyR13MRepTheorem](ZeroBound/TidyR13MRepTheorem.lean), [TidyR13MRepMonetarism](ZeroBound/TidyR13MRepMonetarism.lean) | 83 | The martingale representation theorem on the Brownian filtration on `[0, T]`: the extended integrand class and integral `mrepInt`, integrands switched on over a sub-interval, the density argument, the theorem with uniqueness, instances on `bmPath` (TidyR13MRepIntegral 35, TidyR13MRepCutoff 15, TidyR13MRepOneStep 8, TidyR13MRepDensity 8, TidyR13MRepTheorem 11, TidyR13MRepMonetarism 6; copied from the Monetarism project, `TidyR13MRepMonetarism` in part) |
 | [TidyR9StochWerningMRepVersion](ZeroBound/TidyR9StochWerningMRepVersion.lean) | 10 | §20.2.2 under uncertainty (tools): continuous and every-path-continuous versions of the extended Itô integral, martingale representation on `[0, ∞)` with one integrand, uniqueness |
 | [TidyR9StochWerningInnovations](ZeroBound/TidyR9StochWerningInnovations.lean) | 18 | §20.2.2 under uncertainty: which innovations occur, `π = wPi(0) + e^{−λ^b t}(c + ∫H dW)` with `(c, H)` unique; the converse for the completed filtration, the exact correspondence for mean-square-bounded equilibria, continuous non-`C¹` loadings, non-vacuity |
+| [TidyR10StochWerningCondMult](ZeroBound/TidyR10StochWerningCondMult.lean) | 10 | §20.2.5 under uncertainty: the innovation form of `E_sπ_t`, `E_sx_t`; the exact conditional no-jump multiplier, small iff the innovations do not respond to `g`; counterexample on bmPath; the new-Keynesian conditional multiplier |
+| [TidyR10StochWerningTrackMart](ZeroBound/TidyR10StochWerningTrackMart.lean) | 23 | §20.2.2 under the tracking rule: linearity, added stable innovations, the martingale description with natural-rate shocks, the `(c, H)` description on the completed filtration, `E_sx_t`, non-vacuity |
+| [TidyR10StochWerningLocLoading](ZeroBound/TidyR10StochWerningLocLoading.lean) | 8 | §20.2.2 under uncertainty: measurable locally square-integrable deterministic loadings with a growth condition, in the trap and the tracking model; the step news `1_{[1,2)}` |
+| [TidyR10StochWerningUnboundedAR](ZeroBound/TidyR10StochWerningUnboundedAR.lean) | 9 | §20.2.2 (tools): recurrence of an AR(1) with independent, not identically distributed innovations (0-1 law), a uniform Gaussian tail bound |
+| [TidyR10StochWerningUnboundedGauss](ZeroBound/TidyR10StochWerningUnboundedGauss.lean) | 10 | §20.2.2 (tools): Wiener integrals of continuous deterministic integrands are Gaussian; the unit-interval innovations are independent |
+| [TidyR10StochWerningUnboundedLoading](ZeroBound/TidyR10StochWerningUnboundedLoading.lean) | 13 | §20.2.2 under uncertainty: loadings that keep delivering news give `sup π = +∞`, `inf π = −∞` almost surely (and for `x`), `C¹` on the natural and continuous on the completed filtration, non-vacuity |
+| [TidyR10StochWerningUnboundedVanish](ZeroBound/TidyR10StochWerningUnboundedVanish.lean) | 12 | §20.2.2 under uncertainty, the converse: loadings that vanish after a date give bounded paths and `π − wPi → 0`; a smooth bump and a ramp on bmPath |
+| [TidyR11StochWerningLocalIsom](ZeroBound/TidyR11StochWerningLocalIsom.lean) | 6 | §20.2.2 under uncertainty (tools): bounded factors known at `a` come out of the extended integral; the conditional Itô isometry, also for the completed filtration |
+| [TidyR11StochWerningLocalGrid](ZeroBound/TidyR11StochWerningLocalGrid.lean) | 14 | §20.2.2 under uncertainty (tools): an integrand vanishes after its integral is frozen and before it moves (dyadic predictable indicators) |
+| [TidyR11StochWerningLocalStop](ZeroBound/TidyR11StochWerningLocalStop.lean) | 24 | §20.2.2 under uncertainty (tools): the hitting times `τ_n` of a continuous martingale, the stopped process, optional stopping in continuous time |
+| [TidyR11StochWerningLocalRep](ZeroBound/TidyR11StochWerningLocalRep.lean) | 10 | §20.2.2 under uncertainty: the localised Itô integral; martingale representation for continuous `L¹` martingales of the completed Brownian filtration, uniqueness |
+| [TidyR11StochWerningLocalAgree](ZeroBound/TidyR11StochWerningLocalAgree.lean) | 2 | §20.2.2 under uncertainty: the localised integral agrees with `mrepInt` on the extended class |
+| [TidyR11StochWerningLocalEqm](ZeroBound/TidyR11StochWerningLocalEqm.lean) | 3 | §20.2.2 under uncertainty: every regular `L¹`-bounded equilibrium is `wPi(0) + e^{−λ^b t}(c + ∫H dW)` with a localised integral, unique, on the completed and the natural filtration |
+| [TidyR11StochWerningLocalHeavy](ZeroBound/TidyR11StochWerningLocalHeavy.lean) | 14 | §20.2.2 under uncertainty: the heat-equation martingale; an `L¹`-bounded equilibrium of the natural filtration with `π_1 ∉ L²`, non-vacuity |
+| [TidyR11StochWerningLocalHeavyRep](ZeroBound/TidyR11StochWerningLocalHeavyRep.lean) | 1 | §20.2.2 under uncertainty (non-vacuity): the localised representation of the non-square-integrable equilibrium |
+| [TidyR11StochWerningMultInnov](ZeroBound/TidyR11StochWerningMultInnov.lean) | 14 | §20.2.5 under uncertainty: "the same innovations" as equal loadings; the conditional no-jump multiplier in `(c, H)` terms; the new-Keynesian conditional multiplier at every date |
+| [TidyR11StochWerningMultNKCex](ZeroBound/TidyR11StochWerningMultNKCex.lean) | 6 | §20.2.5 under uncertainty: counterexample on bmPath to the new-Keynesian conditional multiplier after the trap |
+| [TidyR11StochWerningPathsAR](ZeroBound/TidyR11StochWerningPathsAR.lean) | 13 | §20.2.2 (tools): the exact boundedness and convergence dichotomy of an AR(1) with independent innovations (Borel–Cantelli, 0-1 law, symmetry) |
+| [TidyR11StochWerningPathsGauss](ZeroBound/TidyR11StochWerningPathsGauss.lean) | 8 | §20.2.2 (tools): Wiener integrals of measurable square-integrable deterministic integrands are Gaussian, and independent over disjoint intervals |
+| [TidyR11StochWerningPathsOttaviani](ZeroBound/TidyR11StochWerningPathsOttaviani.lean) | 11 | §20.2.2 (tools): Ottaviani's maximal inequality, discrete, on dyadic grids, for continuous processes and for Wiener integrals |
+| [TidyR11StochWerningPathsTail](ZeroBound/TidyR11StochWerningPathsTail.lean) | 10 | §20.2.2 (tools): two-sided Gaussian tail bounds and the summability criterion `Σ exp(−K²/v_n)` |
+| [TidyR11StochWerningPathsCriterion](ZeroBound/TidyR11StochWerningPathsCriterion.lean) | 29 | §20.2.2 under uncertainty: the exact criterion for bounded and for convergent paths with a deterministic loading, in equilibrium form for bounded measurable loadings; sufficient conditions |
+| [TidyR11StochWerningPathsConverge](ZeroBound/TidyR11StochWerningPathsConverge.lean) | 6 | §20.2.2 under uncertainty: `∫_0^∞ e^{2λ^b u}b² < ∞` gives a convergent innovation martingale and bounded paths, non-vacuity |
+| [TidyR11StochWerningPathsInstances](ZeroBound/TidyR11StochWerningPathsInstances.lean) | 22 | §20.2.2 under uncertainty: loadings that die out on bmPath: `(1 + \|u\|)^{−1/2}` bounded, `(1 + log(1 + \|u\|))^{−1/4}` unbounded with vanishing variance, the window unbounded |
+| [TidyR11StochWerningPathsRandom](ZeroBound/TidyR11StochWerningPathsRandom.lean) | 7 | §20.2.2 under uncertainty: random loadings perturbing a deterministic one by finite weighted energy; the criterion of the deterministic part decides |
+| [TidyR11StochWerningPathsRandomBm](ZeroBound/TidyR11StochWerningPathsRandomBm.lean) | 6 | §20.2.2 under uncertainty (non-vacuity): a random loading on bmPath with unbounded paths |
+| [TidyR11StochWerningRawEqm](ZeroBound/TidyR11StochWerningRawEqm.lean) | 15 | §20.2.2 under uncertainty: the equilibrium conditions ignore completion and null sets; equilibria for every admissible `(c, H)` and continuous loadings on the natural filtration, almost surely regular; window news with every path continuous |
+| [TidyR11StochWerningTrackGeneral](ZeroBound/TidyR11StochWerningTrackGeneral.lean) | 25 | §20.2.2 under the tracking rule: the particular solution on a general filtration, the martingale description without a reference equilibrium, non-vacuity |
+| [TidyR11StochWerningTrackGrowth](ZeroBound/TidyR11StochWerningTrackGrowth.lean) | 13 | §20.2.2 under uncertainty: Gaussian law of the extended integral of a deterministic loading; `BddL1` ⇔ growth ⇔ `BddL2` in the trap and the tracking model; no equilibrium with loading `e^u` |
 
 ## Modelling conventions
 
