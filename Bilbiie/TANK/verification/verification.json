@@ -1,0 +1,1234 @@
+{
+  "checked_at_utc": "2026-12-02T08:46:36.194822+00:00",
+  "theorems": 103,
+  "module_theorems": {
+    "BLBTANK/Core.lean": 16,
+    "BLBTANK/AggregateDemand.lean": 13,
+    "BLBTANK/AggregateEuler.lean": 5,
+    "BLBTANK/KeynesianCross.lean": 26,
+    "BLBTANK/FiscalMultipliers.lean": 24,
+    "BLBTANK/StickyPrices.lean": 13,
+    "BLBTANK/ForwardGuidance.lean": 6
+  },
+  "audited_declarations": 119,
+  "declarations": [
+    {
+      "name": "Bilbiie.TANK.chi",
+      "kind": "def",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.zeta",
+      "kind": "def",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.saverCoef",
+      "kind": "def",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ineqCoef",
+      "kind": "def",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.eulerCoef",
+      "kind": "def",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.peSlope",
+      "kind": "def",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.peShift",
+      "kind": "def",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.totalEffect",
+      "kind": "def",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_lam_mul_chi",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_chi_eq_one_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_one_lt_chi_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_chi_lt_one_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_zeta_eq",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_saver_split",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_agg_euler_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_eulerCoef_zero",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_eulerCoef_pos_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_eulerCoef_neg_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_pe_curve",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_peSlope_eq_kc",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_peShift_eq_kc",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_totalEffect_eq_kc",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_totalEffect_eq_div",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.core_rank",
+      "kind": "theorem",
+      "module": "BLBTANK/Core.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ad_agg_labour",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateDemand.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ad_wage",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateDemand.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ad_profits_countercyclical",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateDemand.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ad_hand_to_mouth_budget",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateDemand.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ad_cH_eq_chi",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateDemand.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ad_cS_eq",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateDemand.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.eq_3_1",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateDemand.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ad_saverCoef_lt_one_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateDemand.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ad_countercyclical_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateDemand.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ad_procyclical_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateDemand.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ad_chi_strictAnti",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateDemand.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ad_campbell_mankiw",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateDemand.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ad_chi_neg_example",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateDemand.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ae_aggregate_euler",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.eq_3_2",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ae_eq2_iff_euler",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ae_amplification_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.ae_hasSum_keynesian",
+      "kind": "theorem",
+      "module": "BLBTANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_pe_curve",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_pe_guess",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_pe_ar1",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_equilibrium",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_hasSum_rounds",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_amplification_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_dampening_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_totalEffect_sub_fixed_chi",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_totalEffect_lt_iff_fixed_chi",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_totalEffect_hasDerivAt_fixed_chi",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_totalEffect_fixed_tau",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_fixed_tau_hasDerivAt",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_fixed_tau_sign",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_fixed_tau_lt_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_fixed_tau_example",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_peSlope_sub",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_peSlope_lt_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_indirect_share_fixed_chi",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_indirect_share_counterexample",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_indirect_share_fixed_tau",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_more_ge_than_rank",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_shares",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_omega_iid",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_omega_iid_eq_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_omega_iid_tendsto",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.nkc_direct_lt_rank_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.multiplier",
+      "kind": "def",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.multUniform",
+      "kind": "def",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.multTransfer",
+      "kind": "def",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fiscalTerm",
+      "kind": "def",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_tax_split",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_wage",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_cH",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_cH_disposable",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_pe_curve",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_euler_is",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_multiplier_eq",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_multiplier_solves",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_multiplier_guess",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_cons_multiplier_pos_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_decomposition",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_uniform_eq",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_uniform_gt_one_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_uniform_cm",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_transfer_pos_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_transfer_eq",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_transfer_cm",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_transfer_hasDerivAt",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_transfer_lt_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_transfer_increasing_dampening",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_transfer_counterexample",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_pe_slope_strictMono_chi",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_pe_shift_strictMono_chi",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.fm_pe_shift_strictAnti_alpha",
+      "kind": "theorem",
+      "module": "BLBTANK/FiscalMultipliers.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.stickyCoef",
+      "kind": "def",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.spDen",
+      "kind": "def",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.spEps",
+      "kind": "def",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.spG",
+      "kind": "def",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.sp_euler_is",
+      "kind": "theorem",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.sp_scalarEq_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.sp_determinate_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.sp_abs_lt_one_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.sp_taylor_principle",
+      "kind": "theorem",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.sp_inverted_taylor_principle",
+      "kind": "theorem",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.sp_inverted_needs_passive",
+      "kind": "theorem",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.sp_inverted_lam_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.sp_solution",
+      "kind": "theorem",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.sp_solution_unique",
+      "kind": "theorem",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.sp_rank_multiplier",
+      "kind": "theorem",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.sp_reduces_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.sp_positive_iff",
+      "kind": "theorem",
+      "module": "BLBTANK/StickyPrices.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.tfg_iterate",
+      "kind": "theorem",
+      "module": "BLBTANK/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.tfg_response",
+      "kind": "theorem",
+      "module": "BLBTANK/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.tfg_peg_euler",
+      "kind": "theorem",
+      "module": "BLBTANK/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.tfg_peg_coef",
+      "kind": "theorem",
+      "module": "BLBTANK/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.tfg_puzzle",
+      "kind": "theorem",
+      "module": "BLBTANK/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.TANK.tfg_inverted_decay",
+      "kind": "theorem",
+      "module": "BLBTANK/ForwardGuidance.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Bilbiie.TANK.chi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.zeta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.saverCoef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ineqCoef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.eulerCoef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.peSlope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.peShift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.totalEffect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_lam_mul_chi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_chi_eq_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_one_lt_chi_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_chi_lt_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_zeta_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_saver_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_agg_euler_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_eulerCoef_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_eulerCoef_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_eulerCoef_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_pe_curve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_peSlope_eq_kc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_peShift_eq_kc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_totalEffect_eq_kc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_totalEffect_eq_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.core_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ad_agg_labour": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ad_wage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ad_profits_countercyclical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ad_hand_to_mouth_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ad_cH_eq_chi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ad_cS_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.eq_3_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ad_saverCoef_lt_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ad_countercyclical_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ad_procyclical_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ad_chi_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ad_campbell_mankiw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ad_chi_neg_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ae_aggregate_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.eq_3_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ae_eq2_iff_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ae_amplification_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.ae_hasSum_keynesian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_pe_curve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_pe_guess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_pe_ar1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_hasSum_rounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_amplification_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_dampening_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_totalEffect_sub_fixed_chi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_totalEffect_lt_iff_fixed_chi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_totalEffect_hasDerivAt_fixed_chi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_totalEffect_fixed_tau": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_fixed_tau_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_fixed_tau_sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_fixed_tau_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_fixed_tau_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_peSlope_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_peSlope_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_indirect_share_fixed_chi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_indirect_share_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_indirect_share_fixed_tau": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_more_ge_than_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_shares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_omega_iid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_omega_iid_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_omega_iid_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.nkc_direct_lt_rank_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.multiplier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.multUniform": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.multTransfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fiscalTerm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_tax_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_wage": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_cH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_cH_disposable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_pe_curve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_euler_is": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_multiplier_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_multiplier_solves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_multiplier_guess": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_cons_multiplier_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_decomposition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_uniform_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_uniform_gt_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_uniform_cm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_transfer_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_transfer_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_transfer_cm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_transfer_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_transfer_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_transfer_increasing_dampening": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_transfer_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_pe_slope_strictMono_chi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_pe_shift_strictMono_chi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.fm_pe_shift_strictAnti_alpha": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.stickyCoef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.spDen": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.spEps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.spG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.sp_euler_is": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.sp_scalarEq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.sp_determinate_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.sp_abs_lt_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.sp_taylor_principle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.sp_inverted_taylor_principle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.sp_inverted_needs_passive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.sp_inverted_lam_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.sp_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.sp_solution_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.sp_rank_multiplier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.sp_reduces_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.sp_positive_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.tfg_iterate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.tfg_response": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.tfg_peg_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.tfg_peg_coef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.tfg_puzzle": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.TANK.tfg_inverted_decay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "BLBTANK/Core.lean": "f3bff1bcabcb2ec6b05595465a2c04443954deda2859ceacf484a1abd455960c",
+    "BLBTANK/AggregateDemand.lean": "161b0f03caf3573e75d12ea5fe6aeb33d33f8ee74c08f5fef592b58dda99ff06",
+    "BLBTANK/AggregateEuler.lean": "b8db69a5ee205184ba3a514344840be17ff0033db6452e8a2f1bea3bdfee5ffb",
+    "BLBTANK/KeynesianCross.lean": "c3e252fc7c14b3ea39dc8eec9b2f6f875933249ee2a00ee3346e23ac6f4f8b9d",
+    "BLBTANK/FiscalMultipliers.lean": "68c059b4f3147802dd207cb4150c519f80286a00b482b68258a74b4e74847e0b",
+    "BLBTANK/StickyPrices.lean": "a93d5e37e6657f97c0815faa8a4cd07c6bb7dbfae7ace98144be452a338945b8",
+    "BLBTANK/ForwardGuidance.lean": "b419568bca37a81f0d3d8cf880773bf6cd159c14656288cf051b2dcddf1e6176",
+    "BLBTANK.lean": "3c245ebeae1bf729dffa3ef298daf1b87017271f8e15f36895390e6a623cbdda",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "b7911b5a4409db420f451b8f774e288b47f1c4060e2f957abd797b164f71212a",
+    "lake-manifest.json": "20be15b43b6cc311f3d663e94bab4ba0ebdb2fe70f6f0bec32723a44fae12d29",
+    "proof-manifest.json": "33a7d1efd8f07a452c5ae92302f1c79b578dfb3dd40ef82e2c632b3a2bc16b3a",
+    "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "63ffe371e01850c9563026c002b948c5b51736a69b355255bda5a4503bb6d0fc",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "A Benchmark Two-Agent (TANK) Model (Ch 3)",
+  "source": "Florin O. Bilbiie, Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework (forthcoming, MIT Press), manuscript, Chapter 3"
+}

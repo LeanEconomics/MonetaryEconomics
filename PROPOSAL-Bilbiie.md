@@ -40,7 +40,7 @@ the author's own `typos.odt` is confirmed.**
 **Target.** `LeanEconomics/MonetaryEconomics`, a new folder `Bilbiie/` next to `Gali/`,
 `Woodford/` and `Cochrane/` (decision 1).
 
-Status: decisions settled by the user 2026-12-03 ("Yes, as proposed": every §4 item as proposed); Phase 0 scaffold done 2026-12-03; Projects done: 2.
+Status: decisions settled by the user 2026-12-03 ("Yes, as proposed": every §4 item as proposed); Phase 0 scaffold done 2026-12-03; Projects done: 2, 3.
 
 ---
 

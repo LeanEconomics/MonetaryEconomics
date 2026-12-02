@@ -1,0 +1,23 @@
+{
+  "library": "BLBTANK",
+  "modules": [
+    "BLBTANK/Core.lean",
+    "BLBTANK/AggregateDemand.lean",
+    "BLBTANK/AggregateEuler.lean",
+    "BLBTANK/KeynesianCross.lean",
+    "BLBTANK/FiscalMultipliers.lean",
+    "BLBTANK/StickyPrices.lean",
+    "BLBTANK/ForwardGuidance.lean"
+  ],
+  "theorem_counts": {
+    "BLBTANK/Core.lean": 16,
+    "BLBTANK/AggregateDemand.lean": 13,
+    "BLBTANK/AggregateEuler.lean": 5,
+    "BLBTANK/KeynesianCross.lean": 26,
+    "BLBTANK/FiscalMultipliers.lean": 24,
+    "BLBTANK/StickyPrices.lean": 13,
+    "BLBTANK/ForwardGuidance.lean": 6
+  },
+  "scope": "A Benchmark Two-Agent (TANK) Model (Ch 3)",
+  "source": "Florin O. Bilbiie, Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework (forthcoming, MIT Press), manuscript, Chapter 3"
+}
