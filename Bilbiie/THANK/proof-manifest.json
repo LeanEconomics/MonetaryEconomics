@@ -1,0 +1,25 @@
+{
+  "library": "BLBTHANK",
+  "modules": [
+    "BLBTHANK/Markov.lean",
+    "BLBTHANK/AggregateEuler.lean",
+    "BLBTHANK/Risk.lean",
+    "BLBTHANK/FamilyHead.lean",
+    "BLBTHANK/CyclicalRisk.lean",
+    "BLBTHANK/Determinacy.lean",
+    "BLBTHANK/CatchTwentyTwo.lean",
+    "BLBTHANK/PriceLevel.lean"
+  ],
+  "theorem_counts": {
+    "BLBTHANK/Markov.lean": 17,
+    "BLBTHANK/AggregateEuler.lean": 22,
+    "BLBTHANK/Risk.lean": 18,
+    "BLBTHANK/FamilyHead.lean": 4,
+    "BLBTHANK/CyclicalRisk.lean": 15,
+    "BLBTHANK/Determinacy.lean": 9,
+    "BLBTHANK/CatchTwentyTwo.lean": 20,
+    "BLBTHANK/PriceLevel.lean": 13
+  },
+  "scope": "Risk and Precautionary Saving: THANK (Ch 4): the two-state Markov structure, the self-insurance Euler equation, the aggregate Euler equation, cyclical risk, determinacy, the catch-22 of forward guidance and price-level targeting",
+  "source": "Florin O. Bilbiie, Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework (forthcoming, MIT Press), manuscript, Chapter 4"
+}
