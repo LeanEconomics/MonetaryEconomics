@@ -1,0 +1,19 @@
+{
+  "library": "BLBLiquidity",
+  "modules": [
+    "BLBLiquidity/BondDemand.lean",
+    "BLBLiquidity/DebtDynamics.lean",
+    "BLBLiquidity/Oscillating.lean",
+    "BLBLiquidity/IMPC.lean",
+    "BLBLiquidity/DebtRule.lean"
+  ],
+  "theorem_counts": {
+    "BLBLiquidity/BondDemand.lean": 25,
+    "BLBLiquidity/DebtDynamics.lean": 20,
+    "BLBLiquidity/Oscillating.lean": 13,
+    "BLBLiquidity/IMPC.lean": 16,
+    "BLBLiquidity/DebtRule.lean": 12
+  },
+  "scope": "Introducing Liquidity: Precautionary Savings and iMPCs (Ch 5)",
+  "source": "Florin O. Bilbiie, Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework (forthcoming, MIT Press), manuscript, Chapter 5"
+}

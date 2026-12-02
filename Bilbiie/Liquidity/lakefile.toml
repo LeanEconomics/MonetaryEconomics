@@ -1,0 +1,31 @@
+name = "BLBLiquidity"
+version = "0.1.0"
+keywords = ["math", "economics", "monetary economics"]
+defaultTargets = ["BLBLiquidity"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+autoImplicit = false
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.34.0"
+
+[[require]]
+name = "BLBTHANK"
+path = "../../Bilbiie/THANK"
+
+[[require]]
+name = "BLBTANK"
+path = "../../Bilbiie/TANK"
+
+[[require]]
+name = "KeynesianStickyPrices"
+path = "../../Cochrane/KeynesianStickyPrices"
+
+[[lean_lib]]
+name = "BLBLiquidity"
