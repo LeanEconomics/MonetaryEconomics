@@ -1,0 +1,1316 @@
+{
+  "checked_at_utc": "2026-12-02T10:50:05.957340+00:00",
+  "theorems": 118,
+  "module_theorems": {
+    "BLBTHANK/Markov.lean": 17,
+    "BLBTHANK/AggregateEuler.lean": 22,
+    "BLBTHANK/Risk.lean": 18,
+    "BLBTHANK/FamilyHead.lean": 4,
+    "BLBTHANK/CyclicalRisk.lean": 15,
+    "BLBTHANK/Determinacy.lean": 9,
+    "BLBTHANK/CatchTwentyTwo.lean": 20,
+    "BLBTHANK/PriceLevel.lean": 13
+  },
+  "audited_declarations": 127,
+  "declarations": [
+    {
+      "name": "Bilbiie.THANK.lamStat",
+      "kind": "def",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_stationary",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_stationary_unique",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_vecMul",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_tank_any",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_mem_Icc",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_pos_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_lt_one_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_balance",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_s_zero",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_s_zero_eq_half_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_oscillating",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_iid",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_bond_rescale_S",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_bond_rescale_H",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_bond_printed_false",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_bond_total",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.mk_shares",
+      "kind": "theorem",
+      "module": "BLBTHANK/Markov.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.delta",
+      "kind": "def",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_delta_mul",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_agg_euler_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_delta_tank",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_delta_eq_one_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_one_lt_delta_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_delta_lt_one_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_oscillating_delta",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_oscillating_euler",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_oscillating_one_lt_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_oscillating_printed_false",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_pe_curve",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_pe_equilibrium",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_table1_Omega",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_table1_solution",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_table1_omega",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_table1_cross",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_table1_p_zero",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_table1_Omega_gt_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_table1_omega_gt_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_table2_kmv_tank",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_table2_mns_one",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.ae_table2_mns_twenty",
+      "kind": "theorem",
+      "module": "BLBTHANK/AggregateEuler.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.condVar",
+      "kind": "def",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_var_two_point",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_var_log",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_no_risk",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_hasDerivAt",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_bracket",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_two_log",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.printedDVar",
+      "kind": "def",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_printed_ineq_false",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_printed_risk_false",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_acyclical",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_gammaY_one_false",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_sY_zero",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_gamma_one",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_pure_risk_neg",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_ineq_neg",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_marginal_utility",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.eulerResidual",
+      "kind": "def",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_euler_residual_zero",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_euler_loglin",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.rk_euler_loglin_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/Risk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.fh_kt",
+      "kind": "theorem",
+      "module": "BLBTHANK/FamilyHead.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.fh_kt_saver",
+      "kind": "theorem",
+      "module": "BLBTHANK/FamilyHead.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.fh_kt_htm",
+      "kind": "theorem",
+      "module": "BLBTHANK/FamilyHead.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.fh_printed_htm_false",
+      "kind": "theorem",
+      "module": "BLBTHANK/FamilyHead.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.sTilde",
+      "kind": "def",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.deltaTilde",
+      "kind": "def",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.eta",
+      "kind": "def",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cr_rpow_neg",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cr_one_lt_G",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cr_one_sub_sTilde",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cr_deltaTilde_eq",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cr_gamma_one",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cr_delta_lt_deltaTilde_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cr_eta_coef_pos",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cr_eta_eq_mul",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cr_eta_pos_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cr_eta_neg_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cr_campbell_mankiw",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.eq_4_1",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.eq_4_2",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cr_eq2_tank",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cr_ineq_one",
+      "kind": "theorem",
+      "module": "BLBTHANK/CyclicalRisk.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.dt_one_equation",
+      "kind": "theorem",
+      "module": "BLBTHANK/Determinacy.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.dt_determinate_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/Determinacy.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.dt_hank_taylor_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/Determinacy.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.dt_tank",
+      "kind": "theorem",
+      "module": "BLBTHANK/Determinacy.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.dt_taylor_sufficient_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/Determinacy.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.dt_threshold_gt_one_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/Determinacy.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.dt_peg_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/Determinacy.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.dt_peg_discounting",
+      "kind": "theorem",
+      "module": "BLBTHANK/Determinacy.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.dt_peg_rank",
+      "kind": "theorem",
+      "module": "BLBTHANK/Determinacy.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.v0",
+      "kind": "def",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_euler",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_iterate",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_response",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_strictAnti_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_v0_peg",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_v0_eq",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_v0_lt_one_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_bound_lt_one",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_cure_needs_procyclical",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_catch22",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_procyclical_not_sufficient",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_mns",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_risk_cure_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_risk_cure_needs_procyclical",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_risk_cure_exists",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.eq_4_3",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_eq3_conditions",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_resolved_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_interval_signs",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.cz_interval_nonempty_iff",
+      "kind": "theorem",
+      "module": "BLBTHANK/CatchTwentyTwo.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.pl_second_order",
+      "kind": "theorem",
+      "module": "BLBTHANK/PriceLevel.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.pl_second_order_div",
+      "kind": "theorem",
+      "module": "BLBTHANK/PriceLevel.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.pl_char_values",
+      "kind": "theorem",
+      "module": "BLBTHANK/PriceLevel.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.pl_roots",
+      "kind": "theorem",
+      "module": "BLBTHANK/PriceLevel.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.pl_unique",
+      "kind": "theorem",
+      "module": "BLBTHANK/PriceLevel.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.pl_exists",
+      "kind": "theorem",
+      "module": "BLBTHANK/PriceLevel.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.pl_determinate",
+      "kind": "theorem",
+      "module": "BLBTHANK/PriceLevel.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.pl_plt_determinate",
+      "kind": "theorem",
+      "module": "BLBTHANK/PriceLevel.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.pl_peg_indeterminate",
+      "kind": "theorem",
+      "module": "BLBTHANK/PriceLevel.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.pl_rank",
+      "kind": "theorem",
+      "module": "BLBTHANK/PriceLevel.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.pl_quasi_difference",
+      "kind": "theorem",
+      "module": "BLBTHANK/PriceLevel.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.pl_fg_response",
+      "kind": "theorem",
+      "module": "BLBTHANK/PriceLevel.lean"
+    },
+    {
+      "name": "Bilbiie.THANK.pl_fg_decay",
+      "kind": "theorem",
+      "module": "BLBTHANK/PriceLevel.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Bilbiie.THANK.lamStat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_stationary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_stationary_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_vecMul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_tank_any": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_mem_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_lt_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_balance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_s_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_s_zero_eq_half_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_oscillating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_iid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_bond_rescale_S": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_bond_rescale_H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_bond_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_bond_total": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.mk_shares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.delta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_delta_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_agg_euler_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_delta_tank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_delta_eq_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_one_lt_delta_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_delta_lt_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_oscillating_delta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_oscillating_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_oscillating_one_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_oscillating_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_pe_curve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_pe_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_table1_Omega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_table1_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_table1_omega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_table1_cross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_table1_p_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_table1_Omega_gt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_table1_omega_gt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_table2_kmv_tank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_table2_mns_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.ae_table2_mns_twenty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.condVar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_var_two_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_var_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_no_risk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_bracket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_two_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.printedDVar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_printed_ineq_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_printed_risk_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_acyclical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_gammaY_one_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_sY_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_gamma_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_pure_risk_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_ineq_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_marginal_utility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.eulerResidual": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_euler_residual_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_euler_loglin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.rk_euler_loglin_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.fh_kt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.fh_kt_saver": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.fh_kt_htm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.fh_printed_htm_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.sTilde": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.deltaTilde": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.eta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cr_rpow_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cr_one_lt_G": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cr_one_sub_sTilde": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cr_deltaTilde_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cr_gamma_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cr_delta_lt_deltaTilde_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cr_eta_coef_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cr_eta_eq_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cr_eta_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cr_eta_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cr_campbell_mankiw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.eq_4_1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.eq_4_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cr_eq2_tank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cr_ineq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.dt_one_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.dt_determinate_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.dt_hank_taylor_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.dt_tank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.dt_taylor_sufficient_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.dt_threshold_gt_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.dt_peg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.dt_peg_discounting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.dt_peg_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.v0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_iterate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_response": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_strictAnti_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_v0_peg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_v0_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_v0_lt_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_bound_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_cure_needs_procyclical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_catch22": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_procyclical_not_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_mns": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_risk_cure_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_risk_cure_needs_procyclical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_risk_cure_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.eq_4_3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_eq3_conditions": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_resolved_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_interval_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.cz_interval_nonempty_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.pl_second_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.pl_second_order_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.pl_char_values": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.pl_roots": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.pl_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.pl_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.pl_determinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.pl_plt_determinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.pl_peg_indeterminate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.pl_rank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.pl_quasi_difference": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.pl_fg_response": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.THANK.pl_fg_decay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "BLBTHANK/Markov.lean": "3f96089c9be23fdba044869166d8517ed1a868d0eed8c6b544a6d82fbc209ae5",
+    "BLBTHANK/AggregateEuler.lean": "2560726b6544d021bdcb041f4daa9929a51336f190c5232bcb5c6fd2e39066cf",
+    "BLBTHANK/Risk.lean": "facb73b13d7cb2e384ea5388927f283f982623efa3c87bd5cc64822ffc33f052",
+    "BLBTHANK/FamilyHead.lean": "b516d8154c5eef000a0b393b0fd865443ab343ea077187e3d1e9c48d3263d870",
+    "BLBTHANK/CyclicalRisk.lean": "1e9e6f7826edd426da917a68d2d99f64776ed32d8b3ab5328e9a6cb9cf6923e8",
+    "BLBTHANK/Determinacy.lean": "aed3543008e66d2aa68efcf2d1f93644422b409d8d569909a4f6c36072e2ee06",
+    "BLBTHANK/CatchTwentyTwo.lean": "2365c2fb4a1b8be2423c96703546b66c179bf0a566642d9e7c599b2f66f28b5f",
+    "BLBTHANK/PriceLevel.lean": "4bc640d7b30b0d72688379f2cf61109c19c5f756f2fbe681df1dc04ca44ef961",
+    "BLBTHANK.lean": "acfa514539755363ef9eea7123f358977d533ab7ac8377fc1f9b19e5d015b1cb",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "4dd441c4af174c4f98240a688a51228ad4437f499a03bd75c426472b18cfb90f",
+    "lake-manifest.json": "ee2476c11a41e36f55822655201207be95fb8bc67b38bcd106fa53dba3fcf264",
+    "proof-manifest.json": "37716d2d65977e77d92d78a6f6055423ff9c91556dfdc019cf88cf3bb4bdae8f",
+    "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "c9c1c950bb194d686f61f8940d36c8fbbd74d835673c0139dc3e2bb2e926c138",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Risk and Precautionary Saving: THANK (Ch 4): the two-state Markov structure, the self-insurance Euler equation, the aggregate Euler equation, cyclical risk, determinacy, the catch-22 of forward guidance and price-level targeting",
+  "source": "Florin O. Bilbiie, Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework (forthcoming, MIT Press), manuscript, Chapter 4"
+}

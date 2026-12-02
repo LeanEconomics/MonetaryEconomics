@@ -1,0 +1,19 @@
+{
+  "library": "BLBMultiplierAccelerator",
+  "modules": [
+    "BLBMultiplierAccelerator/SimpleModel.lean",
+    "BLBMultiplierAccelerator/Complementarity.lean",
+    "BLBMultiplierAccelerator/Inequality.lean",
+    "BLBMultiplierAccelerator/ThankCapital.lean",
+    "BLBMultiplierAccelerator/Quantitative.lean"
+  ],
+  "theorem_counts": {
+    "BLBMultiplierAccelerator/SimpleModel.lean": 19,
+    "BLBMultiplierAccelerator/Complementarity.lean": 6,
+    "BLBMultiplierAccelerator/Inequality.lean": 11,
+    "BLBMultiplierAccelerator/ThankCapital.lean": 21,
+    "BLBMultiplierAccelerator/Quantitative.lean": 7
+  },
+  "scope": "Bilbiie Ch 6: the multiplier-accelerator with illiquid capital, the multiplier of the multiplier, income versus consumption inequality, THANK with capital (compounding, forward guidance, determinacy) and perfect redistribution.",
+  "source": "Florin O. Bilbiie, Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework (forthcoming, MIT Press), manuscript, Chapter 6"
+}

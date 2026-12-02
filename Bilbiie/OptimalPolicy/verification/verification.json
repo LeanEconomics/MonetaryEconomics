@@ -1,0 +1,1468 @@
+{
+  "checked_at_utc": "2026-12-02T10:50:24.742754+00:00",
+  "theorems": 103,
+  "module_theorems": {
+    "BLBOptimalPolicy/Ramsey.lean": 9,
+    "BLBOptimalPolicy/Liquidity.lean": 10,
+    "BLBOptimalPolicy/DiscretionLQ.lean": 9,
+    "BLBOptimalPolicy/THANKPolicy.lean": 16,
+    "BLBOptimalPolicy/Transfers.lean": 15,
+    "BLBOptimalPolicy/ExogTransfers.lean": 7,
+    "BLBOptimalPolicy/ExogRate.lean": 7,
+    "BLBOptimalPolicy/Separation.lean": 9,
+    "BLBOptimalPolicy/GovSpending.lean": 21
+  },
+  "audited_declarations": 142,
+  "declarations": [
+    {
+      "name": "Bilbiie.OptimalPolicy.rm_profits",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.rm_profits_printed_false",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.rm_xi1",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.rm_xi2",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.rm_xi4_sign",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.rm_xi4_sign_counterexample",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.rm_xi4_bracket_false",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.RamseySS",
+      "kind": "structure",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.RamseySS.mk",
+      "kind": "constructor",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.RamseySS.cH",
+      "kind": "projection",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.RamseySS.cS",
+      "kind": "projection",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.RamseySS.nH",
+      "kind": "projection",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.RamseySS.nS",
+      "kind": "projection",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.RamseySS.infl",
+      "kind": "projection",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.ssWelfare",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.ResourceSS",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.RamseyConstraintsSS",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.rm_ss_zero_inflation",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.rm_ss_example",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Ramsey.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.liqGamma",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/Liquidity.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.lq_gamma_eq",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Liquidity.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.lq_gamma_ge_one_iff",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Liquidity.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.lq_gamma_eq_one_iff",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Liquidity.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.lq_friedman_rule",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Liquidity.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.liqCoef",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/Liquidity.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.lq_linear_coef_eq_zero_iff",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Liquidity.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.lq_linear_coef_neg",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Liquidity.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.lq_linear_coef_strictAnti",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Liquidity.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.lq_consumption_inequality",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Liquidity.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.lq_htm_budget",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Liquidity.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.lq_units_inconsistent",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Liquidity.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.ineqLoss",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.ineqWeight",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.ineqShift",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.dlq_loss_decomp",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.dlq_period_iff",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.toCochrane",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.IneqDiscretionEq",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.IneqFOC",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.dlq_isAR1_lin",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.dlq_bounded_lin",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.dlq_iff_foc",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.dlq_iff_gali",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.dlq_iff_msv",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.dlq_msv_isEq",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.dlq_unique_of_foc",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/DiscretionLQ.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.alphaY",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.alphaGamma",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thankLoss",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thankWeight",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.eq_8_2",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_weight_eq",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_loss_subst",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_weight_ge",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_weight_gt_iff",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_weight_symm",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_zero_minimises",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_weight_pos",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_targeting_rule",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_disc_solution",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_divine_coincidence",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_psi_mono",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_more_inflation_less_output",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_commitment_plt",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_risk_implementation",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.thank_rate_ar1",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/THANKPolicy.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_tax_split",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_cH",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_cH_printed_false",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_cS",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_gamma",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_gamma_printed_false",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_gamma_mono",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_agg_euler",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_ad_equivalence",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_flex",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_perfect_insurance",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_pi_star_star",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_recession_deflation",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.transferLoss",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_loss_rewrite",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.tr_alpha_consistent",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Transfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.kappaT",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.phiEx",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.ex_phi_pos",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.ex_two_shock",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.exCf",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.exCu",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.exPf",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.exPu",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.ex_coeffs",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.ex_solution",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.exGf",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.exGu",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.ex_gamma",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.ex_gamma_printed_false",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.ex_signs",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/ExogTransfers.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.fiscalLoss",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/ExogRate.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.er_gamma_line",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/ExogRate.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.er_period_iff",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/ExogRate.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.FiscalDiscretionEq",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/ExogRate.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.er_iff_foc",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/ExogRate.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.psiEr",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/ExogRate.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.erCi",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/ExogRate.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.erCu",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/ExogRate.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.er_block_iff",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/ExogRate.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.er_fiscal_reaction",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/ExogRate.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.er_tax_on_htm",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/ExogRate.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.er_psi_neg_example",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/ExogRate.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.sep_period_iff",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Separation.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.sep_transfer_rule",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Separation.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.JointDiscretionEq",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/Separation.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.sep_iff_foc",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Separation.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.sep_psi_eq",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Separation.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.sep_solution",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Separation.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.sep_transfers",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Separation.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.sep_transfer_sign",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Separation.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.sep_rate",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Separation.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.sep_rate_ar1",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/Separation.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_tax_split",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_tax_printed_false",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_flex",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_cH_ch3",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_cH_printed_false",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_gamma",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_c_star_star",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_agg_euler",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_ad_equivalence",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_no_equivalence",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_exog_solution",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_exog_pi",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_exog_pi_printed_false",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_exog_signs",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gsG",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gsC",
+      "kind": "def",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_endog_foc",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_endog_consistent",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_uniform_separation",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_g_sign",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_countercyclical",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_printed_chi_lt_one_false",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    },
+    {
+      "name": "Bilbiie.OptimalPolicy.gs_regressive_procyclical",
+      "kind": "theorem",
+      "module": "BLBOptimalPolicy/GovSpending.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Bilbiie.OptimalPolicy.rm_profits": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.rm_profits_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.rm_xi1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.rm_xi2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.rm_xi4_sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.rm_xi4_sign_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.rm_xi4_bracket_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.RamseySS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.RamseySS.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.RamseySS.cH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.RamseySS.cS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.RamseySS.nH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.RamseySS.nS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.RamseySS.infl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.ssWelfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.ResourceSS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.RamseyConstraintsSS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.rm_ss_zero_inflation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.rm_ss_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.liqGamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.lq_gamma_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.lq_gamma_ge_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.lq_gamma_eq_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.lq_friedman_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.liqCoef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.lq_linear_coef_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.lq_linear_coef_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.lq_linear_coef_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.lq_consumption_inequality": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.lq_htm_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.lq_units_inconsistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.ineqLoss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.ineqWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.ineqShift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.dlq_loss_decomp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.dlq_period_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.toCochrane": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.IneqDiscretionEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.IneqFOC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.dlq_isAR1_lin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.dlq_bounded_lin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.dlq_iff_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.dlq_iff_gali": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.dlq_iff_msv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.dlq_msv_isEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.dlq_unique_of_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.alphaY": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.alphaGamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thankLoss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thankWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.eq_8_2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_weight_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_loss_subst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_weight_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_weight_gt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_weight_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_zero_minimises": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_weight_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_targeting_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_disc_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_divine_coincidence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_psi_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_more_inflation_less_output": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_commitment_plt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_risk_implementation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.thank_rate_ar1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_tax_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_cH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_cH_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_cS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_gamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_gamma_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_gamma_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_agg_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_ad_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_flex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_perfect_insurance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_pi_star_star": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_recession_deflation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.transferLoss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_loss_rewrite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.tr_alpha_consistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.kappaT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.phiEx": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.ex_phi_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.ex_two_shock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.exCf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.exCu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.exPf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.exPu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.ex_coeffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.ex_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.exGf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.exGu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.ex_gamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.ex_gamma_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.ex_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.fiscalLoss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.er_gamma_line": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.er_period_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.FiscalDiscretionEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.er_iff_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.psiEr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.erCi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.erCu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.er_block_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.er_fiscal_reaction": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.er_tax_on_htm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.er_psi_neg_example": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.sep_period_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.sep_transfer_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.JointDiscretionEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.sep_iff_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.sep_psi_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.sep_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.sep_transfers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.sep_transfer_sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.sep_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.sep_rate_ar1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_tax_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_tax_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_flex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_cH_ch3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_cH_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_gamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_c_star_star": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_agg_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_ad_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_no_equivalence": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_exog_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_exog_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_exog_pi_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_exog_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gsG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gsC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_endog_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_endog_consistent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_uniform_separation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_g_sign": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_countercyclical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_printed_chi_lt_one_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.OptimalPolicy.gs_regressive_procyclical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "BLBOptimalPolicy/Ramsey.lean": "b406bc97e37277a58096ea6fff4c546b167ed4817432875454f2110a8c9b4b28",
+    "BLBOptimalPolicy/Liquidity.lean": "f493e144be20396a9aef3ee997c4c228488a37fbb4df33757cbb26ff2a81d84d",
+    "BLBOptimalPolicy/DiscretionLQ.lean": "edc88461cb51a8d8bcdc5af6947f3fc01f23e74a62267cc9e4256d422f6bbe09",
+    "BLBOptimalPolicy/THANKPolicy.lean": "420961fdeb39e9267960798f2ff85058309f5ba5c713ca6a5885e700b89f8e52",
+    "BLBOptimalPolicy/Transfers.lean": "c0fc1206b15d26fbd371678e371f84808b705cf354511d7875def517b231c674",
+    "BLBOptimalPolicy/ExogTransfers.lean": "3c27d2945147f2ba9eb2d50d5bc6c7a97a27a912fdb1bd974c1c00f0e37ef909",
+    "BLBOptimalPolicy/ExogRate.lean": "c055fda5717285111f12f9d30028f71f1b150318a1012eb0ed32f0f3bf3fbd7a",
+    "BLBOptimalPolicy/Separation.lean": "e52fd247147925eb470e8c84bc1f0eef19f7559ed41ec6ac8d4a22a6b38f7894",
+    "BLBOptimalPolicy/GovSpending.lean": "ebd6e0d24c4e7c584e0f6d5c6b4dbc6e3a0ba2050c525fb4c50d4e8c6d5e5749",
+    "BLBOptimalPolicy.lean": "6f3ec347e908fbe8ef8fcb5ef3a724c9a94c8ea44a65e56c969e6986bb9dce6a",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "ba84df6fe8361e2d5a07b1d2dbbd62b1c1508513dd22cc3c3d52fd09ec48940b",
+    "lake-manifest.json": "eaedb9408ed4fc1e2b39ea2ae4823564422d03661768f51efcbafa5910db8ade",
+    "proof-manifest.json": "ebfaf9635cbc6a61e525a54dd565c3e0ca8cff3c45cbb1be1fe182cb5eca7119",
+    "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "00b0249e69483e6f20638132e2f9f7b15e1f72a1362a49e6ae9ea71aa747d764",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Optimal monetary and fiscal policy with inequality (Ch 8): the Ramsey problem and zero steady-state inflation, the THANK welfare criterion and divine coincidence, the liquidity motive, one discretionary LQ framework (reusing Gali's) for the THANK, exogenous-transfer, exogenous-rate, separation and government-spending cases",
+  "source": "Florin O. Bilbiie, Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework (forthcoming, MIT Press), manuscript, Chapter 8"
+}
