@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-02T10:05:03.005337+00:00",
+  "checked_at_utc": "2026-12-02T10:50:17.419701+00:00",
   "theorems": 64,
   "module_theorems": {
     "BLBMultiplierAccelerator/SimpleModel.lean": 19,

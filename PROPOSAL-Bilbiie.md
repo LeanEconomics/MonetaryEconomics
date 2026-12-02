@@ -40,7 +40,7 @@ the author's own `typos.odt` is confirmed.**
 **Target.** `LeanEconomics/MonetaryEconomics`, a new folder `Bilbiie/` next to `Gali/`,
 `Woodford/` and `Cochrane/` (decision 1).
 
-Status: decisions settled by the user 2026-12-03 ("Yes, as proposed": every §4 item as proposed); Phase 0 scaffold done 2026-12-03; Projects done: 2, 3, 4, 5, 6, 8.
+Status: decisions settled by the user 2026-12-03 ("Yes, as proposed": every §4 item as proposed); Phase 0 scaffold done 2026-12-03; Projects done: 2, 3, 4, 5, 6, 8. COMPLETE 2026-12-03 for the available manuscript chapters: final sequential rebuild of all 6 projects passed (build, fresh source elaboration and axiom audits), 532 theorems. Chapters 7 and 9 await the manuscript.
 
 ---
 
