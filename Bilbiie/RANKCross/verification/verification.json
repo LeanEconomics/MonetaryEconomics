@@ -1,0 +1,688 @@
+{
+  "checked_at_utc": "2026-12-02T08:24:07.034887+00:00",
+  "theorems": 58,
+  "module_theorems": {
+    "BLBRANKCross/ConsumptionFunction.lean": 17,
+    "BLBRANKCross/KeynesianCross.lean": 20,
+    "BLBRANKCross/ForwardGuidance.lean": 12,
+    "BLBRANKCross/SupplyShocks.lean": 9
+  },
+  "audited_declarations": 65,
+  "declarations": [
+    {
+      "name": "Bilbiie.RANKCross.cf_real_rate_control",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_sdf_loglin",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_sdf_loglin_dev",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_euler_gross",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_euler_sdf_form",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_euler_iff_sdf",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_budget_telescope",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_ibc_le",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_ibc_eq",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_cons",
+      "kind": "def",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_adapted_of_euler",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_consumption_function",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_consumption_recursive",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_cons_bounded",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_recursive_unique",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_mpc_transitory",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_pe_curve",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.cf_pe_curve_ar1",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ConsumptionFunction.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_omega",
+      "kind": "def",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_OmegaD",
+      "kind": "def",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_Omega",
+      "kind": "def",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_OmegaI",
+      "kind": "def",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_pe",
+      "kind": "def",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_pe_eq",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_pe_slope",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_pe_shift",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_one_sub_omega",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_Omega_eq",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_equilibrium",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_omega_mem",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_hasSum_rounds",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_OmegaI_eq",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_hasSum_indirect",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_omega_eq_share",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_OmegaI_div_OmegaD",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_printed_share_false",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_printed_share_counterexample",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_iid",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_iid_tendsto",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_fiscal_equilibrium_iff",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_fiscal_multiplier",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_fiscal_multiplier_one",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.kc_fiscal_multiplier_sticky",
+      "kind": "theorem",
+      "module": "BLBRANKCross/KeynesianCross.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.fg_v0",
+      "kind": "def",
+      "module": "BLBRANKCross/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.fg_one_le_v0",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.fg_euler_is",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.fg_adapted",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.fg_iterate",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.fg_response",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.fg_effect_strictMono_iff",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.fg_effect_const",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.fg_unit_rule_euler",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.fg_unit_rule_response",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.fg_peg_ne_unit_rule",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.fg_peg_scalarEq_iff",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.fg_peg_not_determinate",
+      "kind": "theorem",
+      "module": "BLBRANKCross/ForwardGuidance.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.ss_flex_labour",
+      "kind": "theorem",
+      "module": "BLBRANKCross/SupplyShocks.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.ss_flex_labour_indep",
+      "kind": "theorem",
+      "module": "BLBRANKCross/SupplyShocks.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.ss_flex_labour_exists",
+      "kind": "theorem",
+      "module": "BLBRANKCross/SupplyShocks.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.ss_fixed_price_eqm",
+      "kind": "theorem",
+      "module": "BLBRANKCross/SupplyShocks.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.ss_hours_strictAntiOn",
+      "kind": "theorem",
+      "module": "BLBRANKCross/SupplyShocks.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.ss_gap_strictAnti",
+      "kind": "theorem",
+      "module": "BLBRANKCross/SupplyShocks.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.ss_gap_rises_of_negative_shock",
+      "kind": "theorem",
+      "module": "BLBRANKCross/SupplyShocks.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.ss_log_gap",
+      "kind": "theorem",
+      "module": "BLBRANKCross/SupplyShocks.lean"
+    },
+    {
+      "name": "Bilbiie.RANKCross.ss_log_gap_hasDerivAt",
+      "kind": "theorem",
+      "module": "BLBRANKCross/SupplyShocks.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Bilbiie.RANKCross.cf_real_rate_control": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_sdf_loglin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_sdf_loglin_dev": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_euler_gross": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_euler_sdf_form": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_euler_iff_sdf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_budget_telescope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_ibc_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_ibc_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_cons": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_adapted_of_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_consumption_function": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_consumption_recursive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_cons_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_recursive_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_mpc_transitory": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_pe_curve": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.cf_pe_curve_ar1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_omega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_OmegaD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_Omega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_OmegaI": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_pe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_pe_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_pe_slope": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_pe_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_one_sub_omega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_Omega_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_omega_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_hasSum_rounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_OmegaI_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_hasSum_indirect": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_omega_eq_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_OmegaI_div_OmegaD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_printed_share_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_printed_share_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_iid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_iid_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_fiscal_equilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_fiscal_multiplier": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_fiscal_multiplier_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.kc_fiscal_multiplier_sticky": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.fg_v0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.fg_one_le_v0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.fg_euler_is": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.fg_adapted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.fg_iterate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.fg_response": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.fg_effect_strictMono_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.fg_effect_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.fg_unit_rule_euler": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.fg_unit_rule_response": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.fg_peg_ne_unit_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.fg_peg_scalarEq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.fg_peg_not_determinate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.ss_flex_labour": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.ss_flex_labour_indep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.ss_flex_labour_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.ss_fixed_price_eqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.ss_hours_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.ss_gap_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.ss_gap_rises_of_negative_shock": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.ss_log_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.RANKCross.ss_log_gap_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "BLBRANKCross/ConsumptionFunction.lean": "ea7363ca5c83ce4ace8768201b5f33e7c372d0512b0649d75ee984a895bad4a3",
+    "BLBRANKCross/KeynesianCross.lean": "0539df9d194369169594bdbde895696b4c17f9569034b6543a5e48fad76fe7f7",
+    "BLBRANKCross/ForwardGuidance.lean": "6f1382eb1072aea214a2046ff84631328aad6e8b871f3c768c8ea5df5b871a73",
+    "BLBRANKCross/SupplyShocks.lean": "d6556710d0d0cb102806850488a96172af0c9560399a5a1bd46720908471b380",
+    "BLBRANKCross.lean": "6af471ee8cfe6d526c730b9454894a5bbbd0ceba2065ccbf287a83c281402d9a",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "234fd0819c22da26ff5fbdd5de7bbb45d3dcde956cd9996801ba350918475954",
+    "lake-manifest.json": "e42402947727ad9c2f4c5a2838e715e1917a3c41e3cb2b094ac3ffd8d571523a",
+    "proof-manifest.json": "f9de727de8facb9fff2b60f5ba40058baaf10ada8e1a45ef1f11677d562fb4ed",
+    "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "036c060a3e6af53d81a39a3ebf37349a8cc1d72dbf557f7f6e8d508020f5ac9a",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "The Representative-Agent New Keynesian Model as a Keynesian Cross (Ch 2)",
+  "source": "Florin O. Bilbiie, Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework (forthcoming, MIT Press), manuscript, Chapter 2"
+}

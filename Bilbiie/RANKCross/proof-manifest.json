@@ -1,0 +1,17 @@
+{
+  "library": "BLBRANKCross",
+  "modules": [
+    "BLBRANKCross/ConsumptionFunction.lean",
+    "BLBRANKCross/KeynesianCross.lean",
+    "BLBRANKCross/ForwardGuidance.lean",
+    "BLBRANKCross/SupplyShocks.lean"
+  ],
+  "theorem_counts": {
+    "BLBRANKCross/ConsumptionFunction.lean": 17,
+    "BLBRANKCross/KeynesianCross.lean": 20,
+    "BLBRANKCross/ForwardGuidance.lean": 12,
+    "BLBRANKCross/SupplyShocks.lean": 9
+  },
+  "scope": "The Representative-Agent New Keynesian Model as a Keynesian Cross (Ch 2)",
+  "source": "Florin O. Bilbiie, Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework (forthcoming, MIT Press), manuscript, Chapter 2"
+}

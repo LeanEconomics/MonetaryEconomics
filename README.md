@@ -57,6 +57,7 @@ Lake `require`s. The plan is in [PROPOSAL-Bilbiie.md](PROPOSAL-Bilbiie.md).
 
 | Project | Chapter | Checked results | Start here |
 | --- | --- | --- | --- |
+| [Bilbiie/RANKCross](Bilbiie/RANKCross/README.md) | Bilbiie 2 The Representative-Agent NK Model: A Keynesian-Cross Reinterpretation | 58 theorems: the log-linear SDF and Euler equation, the intertemporal budget constraint from the flow budget under uncertainty, the consumption function derived from the Euler equation and the IBC by forward uniqueness with MPC 1 − β, the planned-expenditure curve (the persistence guess derived for AR(1) shocks), the NK cross with ω, Ω, Ω_I, Ω_D and the rounds of spending summing to Ω, the i.i.d. case, fiscal multipliers, the forward guidance puzzle (the effect σv₀ᵀε strictly increasing in T iff κσ > 0; the peg not determinate), and supply shocks with countercyclical hours. Depends on Cochrane KeynesianStickyPrices. Lean counterexamples: ω ≡ Ω_I/Ω_D (p. 7; it is Ω_I/Ω), the peg as a unit-coefficient Taylor rule (p. 11) | [Chapter overview](Bilbiie/RANKCross/README.md) |
 
 Every project builds and audits with `python scripts/verify.py` from its own
 directory; GitHub Actions runs all of them.
