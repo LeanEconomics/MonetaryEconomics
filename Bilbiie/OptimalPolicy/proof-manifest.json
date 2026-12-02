@@ -1,0 +1,27 @@
+{
+  "library": "BLBOptimalPolicy",
+  "modules": [
+    "BLBOptimalPolicy/Ramsey.lean",
+    "BLBOptimalPolicy/Liquidity.lean",
+    "BLBOptimalPolicy/DiscretionLQ.lean",
+    "BLBOptimalPolicy/THANKPolicy.lean",
+    "BLBOptimalPolicy/Transfers.lean",
+    "BLBOptimalPolicy/ExogTransfers.lean",
+    "BLBOptimalPolicy/ExogRate.lean",
+    "BLBOptimalPolicy/Separation.lean",
+    "BLBOptimalPolicy/GovSpending.lean"
+  ],
+  "theorem_counts": {
+    "BLBOptimalPolicy/Ramsey.lean": 9,
+    "BLBOptimalPolicy/Liquidity.lean": 10,
+    "BLBOptimalPolicy/DiscretionLQ.lean": 9,
+    "BLBOptimalPolicy/THANKPolicy.lean": 16,
+    "BLBOptimalPolicy/Transfers.lean": 15,
+    "BLBOptimalPolicy/ExogTransfers.lean": 7,
+    "BLBOptimalPolicy/ExogRate.lean": 7,
+    "BLBOptimalPolicy/Separation.lean": 9,
+    "BLBOptimalPolicy/GovSpending.lean": 21
+  },
+  "scope": "Optimal monetary and fiscal policy with inequality (Ch 8): the Ramsey problem and zero steady-state inflation, the THANK welfare criterion and divine coincidence, the liquidity motive, one discretionary LQ framework (reusing Gali's) for the THANK, exogenous-transfer, exogenous-rate, separation and government-spending cases",
+  "source": "Florin O. Bilbiie, Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework (forthcoming, MIT Press), manuscript, Chapter 8"
+}
