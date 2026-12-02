@@ -1,0 +1,780 @@
+{
+  "checked_at_utc": "2026-12-02T10:05:03.005337+00:00",
+  "theorems": 64,
+  "module_theorems": {
+    "BLBMultiplierAccelerator/SimpleModel.lean": 19,
+    "BLBMultiplierAccelerator/Complementarity.lean": 6,
+    "BLBMultiplierAccelerator/Inequality.lean": 11,
+    "BLBMultiplierAccelerator/ThankCapital.lean": 21,
+    "BLBMultiplierAccelerator/Quantitative.lean": 7
+  },
+  "audited_declarations": 74,
+  "declarations": [
+    {
+      "name": "Bilbiie.MultiplierAccelerator.accel",
+      "kind": "def",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.ysShare",
+      "kind": "def",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.multK",
+      "kind": "def",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.multKY",
+      "kind": "def",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.multY",
+      "kind": "def",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_multY_eq",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_multKY_eq",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_multK_eq",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_ss_shares",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_ysShare_mul",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_cons_share",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_output_eq",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_budgets_goods",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_equal_incomes",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_htm_eq",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_agg_euler_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_agg_euler_K",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_accel_sub_one",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_one_lt_accel_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_one_lt_multK_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_multK_needs_investment_pos",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_multK_needs_denominator",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_cross_fixed_point",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.sm_cross_series",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/SimpleModel.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.cp_gap_eq",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Complementarity.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.cp_complementarity_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Complementarity.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.cp_complementarity_iff_eta",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Complementarity.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.cp_book_sufficient",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Complementarity.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.cp_neutral",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Complementarity.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.cp_both_procyclical",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Complementarity.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.incCoef",
+      "kind": "def",
+      "module": "BLBMultiplierAccelerator/Inequality.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.consCoef",
+      "kind": "def",
+      "module": "BLBMultiplierAccelerator/Inequality.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.iq_income_ineq",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Inequality.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.iq_cons_ineq",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Inequality.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.iq_denom_pos",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Inequality.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.iq_income_counter_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Inequality.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.iq_cons_counter_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Inequality.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.iq_cons_counter_acyclical_income",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Inequality.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.iq_coef_gap",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Inequality.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.iq_more_counter_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Inequality.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.iq_more_counter_of",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Inequality.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.iq_more_counter_printed_false",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Inequality.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.iq_more_counter_univ_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Inequality.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.thetaK",
+      "kind": "def",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_thetaK_eq",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_theta_tank",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_agg_euler_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_one_lt_theta_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_chi_accel_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_compounding_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_compounding_acyclical",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_fg_puzzle_procyclical",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_fg_iterate",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_fg_response",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_fg_strictMono_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_omega_gt_one_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_omega_iff_theta",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_omega_printed_tank",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_one_equation",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_determinate_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_taylor_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_theta_nonneg",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_taylor_principle_K",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_determinacy_two_branch",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.tk_threshold_gt_one_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/ThankCapital.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.qt_htm_share",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Quantitative.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.htmIncome",
+      "kind": "def",
+      "module": "BLBMultiplierAccelerator/Quantitative.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.saverIncome",
+      "kind": "def",
+      "module": "BLBMultiplierAccelerator/Quantitative.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.qt_income_aggregate",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Quantitative.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.qt_perfect_redistribution",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Quantitative.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.qt_perfect_redistribution_iff",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Quantitative.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.qt_printed_budget_false",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Quantitative.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.qt_complementarity_arith",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Quantitative.lean"
+    },
+    {
+      "name": "Bilbiie.MultiplierAccelerator.qt_ratio_arith",
+      "kind": "theorem",
+      "module": "BLBMultiplierAccelerator/Quantitative.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "Bilbiie.MultiplierAccelerator.accel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.ysShare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.multK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.multKY": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.multY": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_multY_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_multKY_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_multK_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_ss_shares": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_ysShare_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_cons_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_output_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_budgets_goods": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_equal_incomes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_htm_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_agg_euler_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_agg_euler_K": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_accel_sub_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_one_lt_accel_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_one_lt_multK_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_multK_needs_investment_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_multK_needs_denominator": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_cross_fixed_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.sm_cross_series": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.cp_gap_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.cp_complementarity_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.cp_complementarity_iff_eta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.cp_book_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.cp_neutral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.cp_both_procyclical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.incCoef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.consCoef": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.iq_income_ineq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.iq_cons_ineq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.iq_denom_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.iq_income_counter_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.iq_cons_counter_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.iq_cons_counter_acyclical_income": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.iq_coef_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.iq_more_counter_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.iq_more_counter_of": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.iq_more_counter_printed_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.iq_more_counter_univ_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.thetaK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_thetaK_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_theta_tank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_agg_euler_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_one_lt_theta_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_chi_accel_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_compounding_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_compounding_acyclical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_fg_puzzle_procyclical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_fg_iterate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_fg_response": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_fg_strictMono_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_omega_gt_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_omega_iff_theta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_omega_printed_tank": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_one_equation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_determinate_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_taylor_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_theta_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_taylor_principle_K": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_determinacy_two_branch": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.tk_threshold_gt_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.qt_htm_share": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.htmIncome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.saverIncome": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.qt_income_aggregate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.qt_perfect_redistribution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.qt_perfect_redistribution_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.qt_printed_budget_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.qt_complementarity_arith": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Bilbiie.MultiplierAccelerator.qt_ratio_arith": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "BLBMultiplierAccelerator/SimpleModel.lean": "14ff835c58742321451dba9b5fc15d23f704754f466cb7929a961343b2661c22",
+    "BLBMultiplierAccelerator/Complementarity.lean": "e9c28b792a32acef3cc2dd256eba22293d13d2c8f709c5ac970b6ce9132ec923",
+    "BLBMultiplierAccelerator/Inequality.lean": "3124bdc621a7ab4e92a8728f45ffe497acc6839ea86ebc456d48023e41b6526c",
+    "BLBMultiplierAccelerator/ThankCapital.lean": "59f3d42435cc32438d943bd13612f17ba59b9bf6915e305b920582b4cd5c8795",
+    "BLBMultiplierAccelerator/Quantitative.lean": "f7069b43c7aac6e804c46fa332a61afbc673d8237ebd1a4018f01391e7eeb7aa",
+    "BLBMultiplierAccelerator.lean": "7dec0789b08f37525b18b6e56b4368dd4abcf846843d50b269b80eb625a5656a",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "6d8926fe8ec5c1607c1a83476c99ba59b7b2dead72bfa616328c38679d71d3a0",
+    "lake-manifest.json": "6fe50320c86baecd936ad25e4afa7f709c8740d04cfa3a7e54b09a61b1609c65",
+    "proof-manifest.json": "202449801e864ada01e40c5cf2ac9cd25628c571c6f816b92d16c5be70f77b5f",
+    "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "e2add6b2f72d288dd86c4920089befc89127982e6d54997f11cab5282fa881af",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Bilbiie Ch 6: the multiplier-accelerator with illiquid capital, the multiplier of the multiplier, income versus consumption inequality, THANK with capital (compounding, forward guidance, determinacy) and perfect redistribution.",
+  "source": "Florin O. Bilbiie, Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework (forthcoming, MIT Press), manuscript, Chapter 6"
+}
