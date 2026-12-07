@@ -51,3 +51,10 @@ import FiscalConstraints.TidyR8OUDebtExplosive
 import FiscalConstraints.TidyR8OURestart
 import FiscalConstraints.TidyR8OUDebtUnbounded
 import FiscalConstraints.TidyR8OUDebtRgEqual
+import FiscalConstraints.TidyR7StieltjesVariation
+import FiscalConstraints.TidyR7CondDominated
+import FiscalConstraints.TidyR10DoobDiscrete
+import FiscalConstraints.TidyR10DoobContinuous
+import FiscalConstraints.TidyR9BrownianStrongLaw
+import FiscalConstraints.TidyR9OURgEqualAS
+import FiscalConstraints.TidyR9OUDebtLimit
