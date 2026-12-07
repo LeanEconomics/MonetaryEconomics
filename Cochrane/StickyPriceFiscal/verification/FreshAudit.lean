@@ -45118,6 +45118,2414 @@ theorem bmPath_surplus (hr : 0 < r) (hη : 0 ≤ η) (hα : r ≤ α) (h : η + 
 
 end Cochrane.StickyPriceFiscal.TidyR8StochCTSurplus
 
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Two independent Brownian motions and a common admissible filtration
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Online Appendix A1, §1.6, "Money in
+continuous time", pp. 567–568, eqs. (1.31)–(1.34). Infrastructure for (1.32) when bonds and the
+deflated price `Λ/P` load on different shocks (Track 3, chunk B2): two independent Brownian
+motions `W¹`, `W²` on one probability space, with one filtration that is admissible for both.
+
+## Main definitions
+
+* `TwoBMFiltration P W₁ W₂ 𝓕`: `𝓕` is admissible for each motion
+  (`TidyR7BrownianQV.BMFiltration`), the PAIR of increments `(W¹_v − W¹_u, W²_v − W²_u)`
+  (`incrPair`) is independent of `𝓕_u`, and the two increments over a common interval are
+  independent.
+* `twoBMFiltration W₁ W₂`: the joint natural filtration
+  `𝓕_u = σ(W¹_r, r ≤ u) ⊔ σ(W²_r, r ≤ u)` on the time index `ℝ` (through `max u 0`).
+* `twoGauss`: the product `gaussSeq ⊗ gaussSeq` of two copies of the Gaussian sequence space;
+  `bmPath₁ t ω = bmPath t ω.1`, `bmPath₂ t ω = bmPath t ω.2`.
+
+## Main results
+
+* `indep_sup_sup`: if `𝒜₁ ⊥ ℬ₁`, `𝒜₂ ⊥ ℬ₂` and `𝒢₁ ⊥ 𝒢₂` with `𝒜ᵢ, ℬᵢ ≤ 𝒢ᵢ`, then
+  `ℬ₁ ⊔ ℬ₂ ⊥ 𝒜₁ ⊔ 𝒜₂` (by π-systems of intersections, `generateFrom_interSets`).
+* `twoBMFiltration_isTwoBM` (**the common filtration is admissible for both motions**): for any
+  two pre-Brownian motions with measurable values whose paths are independent as path-valued
+  random variables, the joint natural filtration is a `TwoBMFiltration`.
+* Existence on `twoGauss`: `isBrownianReal_bmPath₁`, `isBrownianReal_bmPath₂` (each is a
+  Brownian motion, every path continuous), `indepFun_bmPath₁₂` (independent as processes),
+  `twoBMFiltration_bmPath_isTwoBM`, and the packaged `exists_two_independent_bm`.
+-/
+
+namespace Cochrane.StickyPriceFiscal.TidyR10TwoBMExist
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.StickyPriceFiscal.TidyR7BrownianTools Cochrane.StickyPriceFiscal.TidyR7BrownianQV
+  Cochrane.StickyPriceFiscal.TidyR7BrownianSchauder Cochrane.StickyPriceFiscal.TidyR7BrownianExist
+open scoped ENNReal NNReal
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
+
+/-! ## The definition -/
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the pair of increments
+`(W¹_v − W¹_u, W²_v − W²_u)`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.incrPair). -/
+def incrPair (W₁ W₂ : ℝ≥0 → Ω → ℝ) (u v : ℝ) (ω : Ω) : ℝ × ℝ := (incr W₁ u v ω, incr W₂ u v ω)
+
+variable (P) (W₁ W₂ : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ mΩ)
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568 (the information `E_t` of (1.32) when bonds and `Λ/P`
+load on two shocks): a common admissible filtration for two Brownian motions.** `𝓕` is
+admissible for `W¹` and for `W²`, the pair of increments over `[u, v]` is independent of `𝓕_u`,
+and the two increments over a common interval are independent of each other.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.TwoBMFiltration). -/
+structure TwoBMFiltration where
+  bm1 : BMFiltration P W₁ 𝓕
+  bm2 : BMFiltration P W₂ 𝓕
+  indep : ∀ u v, u ≤ v → Indep (MeasurableSpace.comap (incrPair W₁ W₂ u v) inferInstance) (𝓕 u) P
+  incr_indep : ∀ u v, IndepFun (incr W₁ u v) (incr W₂ u v) P
+
+variable {P W₁ W₂ 𝓕}
+
+/-! ## Independence of joins -/
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the intersections `a ∩ b` with `a` measurable for
+`m₁` and `b` for `m₂`, a π-system generating `m₁ ⊔ m₂`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.interSets). -/
+def interSets (m₁ m₂ : MeasurableSpace Ω) : Set (Set Ω) :=
+  {s | ∃ a b, MeasurableSet[m₁] a ∧ MeasurableSet[m₂] b ∧ s = a ∩ b}
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: `interSets m₁ m₂` is a π-system.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.isPiSystem_interSets). -/
+theorem isPiSystem_interSets (m₁ m₂ : MeasurableSpace Ω) : IsPiSystem (interSets m₁ m₂) := by
+  rintro _ ⟨a, b, ha, hb, rfl⟩ _ ⟨a', b', ha', hb', rfl⟩ _
+  refine ⟨a ∩ a', b ∩ b', ha.inter ha', hb.inter hb', ?_⟩
+  ext ω
+  simp only [Set.mem_inter_iff]
+  tauto
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: `interSets m₁ m₂` generates `m₁ ⊔ m₂`.
+The two-family case of Mathlib `generateFrom_piiUnionInter_measurableSet`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.generateFrom_interSets). -/
+theorem generateFrom_interSets (m₁ m₂ : MeasurableSpace Ω) :
+    MeasurableSpace.generateFrom (interSets m₁ m₂) = m₁ ⊔ m₂ := by
+  refine le_antisymm (MeasurableSpace.generateFrom_le ?_) (sup_le ?_ ?_)
+  · rintro _ ⟨a, b, ha, hb, rfl⟩
+    exact ((le_sup_left : m₁ ≤ m₁ ⊔ m₂) a ha).inter ((le_sup_right : m₂ ≤ m₁ ⊔ m₂) b hb)
+  · intro a ha
+    refine MeasurableSpace.measurableSet_generateFrom ⟨a, Set.univ, ha,
+      MeasurableSet.univ, ?_⟩
+    rw [Set.inter_univ]
+  · intro b hb
+    refine MeasurableSpace.measurableSet_generateFrom ⟨Set.univ, b, MeasurableSet.univ,
+      hb, ?_⟩
+    rw [Set.univ_inter]
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: independence of joins.** If `ℬ₁ ⊥ 𝒜₁`,
+`ℬ₂ ⊥ 𝒜₂`, and `𝒢₁ ⊥ 𝒢₂` with `𝒜₁, ℬ₁ ≤ 𝒢₁` and `𝒜₂, ℬ₂ ≤ 𝒢₂`, then
+`ℬ₁ ⊔ ℬ₂ ⊥ 𝒜₁ ⊔ 𝒜₂` (future increments of two independent motions are independent of their
+joint past).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.indep_sup_sup). -/
+theorem indep_sup_sup [IsProbabilityMeasure P] {a₁ b₁ a₂ b₂ g₁ g₂ : MeasurableSpace Ω}
+    (h₁ : Indep b₁ a₁ P) (h₂ : Indep b₂ a₂ P) (hg : Indep g₁ g₂ P) (ha₁ : a₁ ≤ g₁)
+    (hb₁ : b₁ ≤ g₁) (ha₂ : a₂ ≤ g₂) (hb₂ : b₂ ≤ g₂) (hg₁ : g₁ ≤ mΩ) (hg₂ : g₂ ≤ mΩ) :
+    Indep (b₁ ⊔ b₂) (a₁ ⊔ a₂) P := by
+  rw [← generateFrom_interSets b₁ b₂, ← generateFrom_interSets a₁ a₂]
+  refine IndepSets.indep' ?_ ?_ (isPiSystem_interSets _ _) (isPiSystem_interSets _ _) ?_
+  · rintro _ ⟨a, b, ha, hb, rfl⟩
+    exact (hg₁ a (hb₁ a ha)).inter (hg₂ b (hb₂ b hb))
+  · rintro _ ⟨a, b, ha, hb, rfl⟩
+    exact (hg₁ a (ha₁ a ha)).inter (hg₂ b (ha₂ b hb))
+  rw [IndepSets_iff]
+  rintro _ _ ⟨B₁, B₂, hB₁, hB₂, rfl⟩ ⟨A₁, A₂, hA₁, hA₂, rfl⟩
+  have e1 := (Indep_iff _ _ _).1 h₁ B₁ A₁ hB₁ hA₁
+  have e2 := (Indep_iff _ _ _).1 h₂ B₂ A₂ hB₂ hA₂
+  have e3 := (Indep_iff _ _ _).1 hg (B₁ ∩ A₁) (B₂ ∩ A₂) ((hb₁ _ hB₁).inter (ha₁ _ hA₁))
+    ((hb₂ _ hB₂).inter (ha₂ _ hA₂))
+  have e4 := (Indep_iff _ _ _).1 hg B₁ B₂ (hb₁ _ hB₁) (hb₂ _ hB₂)
+  have e5 := (Indep_iff _ _ _).1 hg A₁ A₂ (ha₁ _ hA₁) (ha₂ _ hA₂)
+  have hset : B₁ ∩ B₂ ∩ (A₁ ∩ A₂) = B₁ ∩ A₁ ∩ (B₂ ∩ A₂) := by
+    ext ω
+    simp only [Set.mem_inter_iff]
+    tauto
+  rw [hset, e3, e1, e2, e4, e5]
+  ring
+
+/-! ## The joint natural filtration -/
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the σ-algebra of the whole path `(W_t)_{t ≥ 0}`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.pathSigma). -/
+abbrev pathSigma (W : ℝ≥0 → Ω → ℝ) : MeasurableSpace Ω :=
+  MeasurableSpace.comap (fun ω t => W t ω) MeasurableSpace.pi
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the path σ-algebra of a process with measurable values
+is a sub-σ-algebra.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.pathSigma_le). -/
+theorem pathSigma_le {W : ℝ≥0 → Ω → ℝ} (hW : ∀ t, Measurable (W t)) : pathSigma W ≤ mΩ :=
+  (Measurable.of_eval hW).comap_le
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the past `𝓕^W_a` is part of the path σ-algebra.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.bmFiltration_le_pathSigma). -/
+theorem bmFiltration_le_pathSigma {W : ℝ≥0 → Ω → ℝ} (hW : ∀ t, Measurable (W t)) (a : ℝ≥0) :
+    bmFiltration W hW a ≤ pathSigma W := by
+  rw [bmFiltration_eq_comap]
+  have h1 : Measurable fun (f : ℝ≥0 → ℝ) (r : Set.Iic a) => f r := by fun_prop
+  have hm : Measurable[pathSigma W] (fun ω (r : Set.Iic a) => W r ω) :=
+    h1.comp (comap_measurable (fun ω t => W t ω))
+  exact hm.comap_le
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: an increment is measurable for the path σ-algebra.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.measurable_incr_pathSigma). -/
+theorem measurable_incr_pathSigma (W : ℝ≥0 → Ω → ℝ) (u v : ℝ) :
+    Measurable[pathSigma W] (incr W u v) := by
+  have h1 : Measurable fun f : ℝ≥0 → ℝ => f v.toNNReal - f u.toNNReal := by fun_prop
+  have h : Measurable[pathSigma W] (fun ω => (fun f : ℝ≥0 → ℝ => f v.toNNReal - f u.toNNReal)
+      ((fun ω t => W t ω) ω)) :=
+    h1.comp (comap_measurable (fun ω t => W t ω))
+  exact h
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **the joint natural filtration**
+`𝓕_u = σ(W¹_r, r ≤ max u 0) ⊔ σ(W²_r, r ≤ max u 0)` on the time index `ℝ`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.twoBMFiltration). -/
+noncomputable def twoBMFiltration (W₁ W₂ : ℝ≥0 → Ω → ℝ) (hW₁ : ∀ t, Measurable (W₁ t))
+    (hW₂ : ∀ t, Measurable (W₂ t)) : Filtration ℝ mΩ where
+  seq u := bmFiltration W₁ hW₁ u.toNNReal ⊔ bmFiltration W₂ hW₂ u.toNNReal
+  mono' _ _ h := sup_le_sup ((bmFiltration W₁ hW₁).mono (Real.toNNReal_le_toNNReal h))
+    ((bmFiltration W₂ hW₂).mono (Real.toNNReal_le_toNNReal h))
+  le' u := sup_le ((bmFiltration W₁ hW₁).le u.toNNReal) ((bmFiltration W₂ hW₂).le u.toNNReal)
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: the joint natural filtration of two independent
+pre-Brownian motions is a common admissible filtration.** If `W¹`, `W²` are pre-Brownian with
+measurable values and their paths are independent (as random elements of `ℝ≥0 → ℝ`), then
+`twoBMFiltration W¹ W²` is a `TwoBMFiltration`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.twoBMFiltration_isTwoBM). -/
+theorem twoBMFiltration_isTwoBM (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (hI : IndepFun (fun ω t => W₁ t ω) (fun ω t => W₂ t ω) P) :
+    TwoBMFiltration P W₁ W₂ (twoBMFiltration W₁ W₂ hW₁ hW₂) := by
+  have : IsProbabilityMeasure P := hB₁.isGaussianProcess.isProbabilityMeasure
+  have hg : Indep (pathSigma W₁) (pathSigma W₂) P := (IndepFun_iff_Indep _ _ _).1 hI
+  have hind : ∀ u v, u ≤ v → Indep (MeasurableSpace.comap (incr W₁ u v) inferInstance
+      ⊔ MeasurableSpace.comap (incr W₂ u v) inferInstance)
+      (twoBMFiltration W₁ W₂ hW₁ hW₂ u) P := fun u v huv =>
+    indep_sup_sup (indep_increment_bmFiltration hB₁ hW₁ (Real.toNNReal_le_toNNReal huv))
+      (indep_increment_bmFiltration hB₂ hW₂ (Real.toNNReal_le_toNNReal huv)) hg
+      (bmFiltration_le_pathSigma hW₁ _) (measurable_incr_pathSigma W₁ u v).comap_le
+      (bmFiltration_le_pathSigma hW₂ _) (measurable_incr_pathSigma W₂ u v).comap_le
+      (pathSigma_le hW₁) (pathSigma_le hW₂)
+  refine ⟨⟨fun u => ?_, fun u v huv => ?_⟩, ⟨fun u => ?_, fun u v huv => ?_⟩,
+    fun u v huv => ?_, fun u v => ?_⟩
+  · exact (stronglyAdapted_bmFiltration hW₁ u.toNNReal).mono le_sup_left
+  · exact indep_of_indep_of_le_left (hind u v huv) le_sup_left
+  · exact (stronglyAdapted_bmFiltration hW₂ u.toNNReal).mono le_sup_right
+  · exact indep_of_indep_of_le_left (hind u v huv) le_sup_right
+  · change Indep (MeasurableSpace.comap (fun ω => (incr W₁ u v ω, incr W₂ u v ω))
+      inferInstance) _ P
+    have e := MeasurableSpace.comap_prodMk (mβ := (inferInstance : MeasurableSpace ℝ))
+      (mγ := (inferInstance : MeasurableSpace ℝ)) (incr W₁ u v) (incr W₂ u v)
+    rw [show (inferInstance : MeasurableSpace (ℝ × ℝ))
+      = (inferInstance : MeasurableSpace ℝ).prod inferInstance from rfl, e]
+    exact hind u v huv
+  · have h1 : Measurable fun f : ℝ≥0 → ℝ => f v.toNNReal - f u.toNNReal := by fun_prop
+    exact hI.comp h1 h1
+
+/-! ## Existence on the product of two Gaussian sequence spaces -/
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568 (infrastructure for two shocks): **the product of two
+copies of the Gaussian sequence space**, `gaussSeq ⊗ gaussSeq` on `(ℕ → ℝ) × (ℕ → ℝ)`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.twoGauss). -/
+noncomputable def twoGauss : Measure ((ℕ → ℝ) × (ℕ → ℝ)) := gaussSeq.prod gaussSeq
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: `twoGauss` is a probability measure.
+Restates the Mathlib instance `MeasureTheory.Measure.prod.instIsProbabilityMeasure`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.isProbabilityMeasure_twoGauss). -/
+theorem isProbabilityMeasure_twoGauss : IsProbabilityMeasure twoGauss := by
+  have := isProbabilityMeasure_gaussSeq
+  unfold twoGauss
+  infer_instance
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **the first Brownian motion** `W¹_t(ω) = bmPath t ω.1`,
+built from the first coordinate sequence.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.bmPath₁). -/
+noncomputable def bmPath₁ (t : ℝ≥0) (ω : (ℕ → ℝ) × (ℕ → ℝ)) : ℝ := bmPath t ω.1
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **the second Brownian motion**
+`W²_t(ω) = bmPath t ω.2`, built from the second coordinate sequence.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.bmPath₂). -/
+noncomputable def bmPath₂ (t : ℝ≥0) (ω : (ℕ → ℝ) × (ℕ → ℝ)) : ℝ := bmPath t ω.2
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: each `W¹_t` is measurable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.measurable_bmPath₁). -/
+theorem measurable_bmPath₁ (t : ℝ≥0) : Measurable (bmPath₁ t) :=
+  (measurable_bmPath t).comp measurable_fst
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: each `W²_t` is measurable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.measurable_bmPath₂). -/
+theorem measurable_bmPath₂ (t : ℝ≥0) : Measurable (bmPath₂ t) :=
+  (measurable_bmPath t).comp measurable_snd
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **`W¹` is a Brownian motion** on `twoGauss`, with every
+path continuous: the first projection carries `twoGauss` to `gaussSeq`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.isBrownianReal_bmPath₁). -/
+theorem isBrownianReal_bmPath₁ : IsBrownianReal bmPath₁ twoGauss := by
+  have := isProbabilityMeasure_gaussSeq
+  have hfst : HasLaw Prod.fst gaussSeq twoGauss := measurePreserving_fst.hasLaw
+  exact ⟨⟨fun I => (isBrownianReal_bmPath.hasLaw I).comp hfst⟩,
+    Eventually.of_forall fun ω => continuous_bmPath ω.1⟩
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **`W²` is a Brownian motion** on `twoGauss`, with
+every path continuous.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.isBrownianReal_bmPath₂). -/
+theorem isBrownianReal_bmPath₂ : IsBrownianReal bmPath₂ twoGauss := by
+  have := isProbabilityMeasure_gaussSeq
+  have hsnd : HasLaw Prod.snd gaussSeq twoGauss := measurePreserving_snd.hasLaw
+  exact ⟨⟨fun I => (isBrownianReal_bmPath.hasLaw I).comp hsnd⟩,
+    Eventually.of_forall fun ω => continuous_bmPath ω.2⟩
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **`W¹` and `W²` are independent as processes**: their
+paths, as random elements of `ℝ≥0 → ℝ`, are independent (Mathlib `indepFun_prod`).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.indepFun_bmPath₁₂). -/
+theorem indepFun_bmPath₁₂ :
+    IndepFun (fun ω t => bmPath₁ t ω) (fun ω t => bmPath₂ t ω) twoGauss := by
+  have := isProbabilityMeasure_gaussSeq
+  exact indepFun_prod (X := fun ω t => bmPath t ω) (Y := fun ω t => bmPath t ω)
+    (Measurable.of_eval measurable_bmPath) (Measurable.of_eval measurable_bmPath)
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the joint natural filtration of `W¹`, `W²` on
+`twoGauss`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.twoBMF). -/
+noncomputable def twoBMF : Filtration ℝ (inferInstance : MeasurableSpace ((ℕ → ℝ) × (ℕ → ℝ))) :=
+  twoBMFiltration bmPath₁ bmPath₂ measurable_bmPath₁ measurable_bmPath₂
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568 (non-vacuity): the constructed pair has a common
+admissible filtration**, `twoBMF`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.twoBMFiltration_bmPath_isTwoBM). -/
+theorem twoBMFiltration_bmPath_isTwoBM : TwoBMFiltration twoGauss bmPath₁ bmPath₂ twoBMF :=
+  twoBMFiltration_isTwoBM isBrownianReal_bmPath₁.toIsPreBrownianReal
+    isBrownianReal_bmPath₂.toIsPreBrownianReal measurable_bmPath₁ measurable_bmPath₂
+    indepFun_bmPath₁₂
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: two independent Brownian motions with a common
+admissible filtration exist**: on a probability space, two Brownian motions (Mathlib
+`IsBrownianReal`) with measurable values and every path continuous and starting at `0`,
+independent as processes, and a filtration that is a `TwoBMFiltration` for the pair.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.exists_two_independent_bm). -/
+theorem exists_two_independent_bm :
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (W₁ W₂ : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ (inferInstance : MeasurableSpace Ω)),
+      IsBrownianReal W₁ P ∧ IsBrownianReal W₂ P ∧ (∀ t, Measurable (W₁ t)) ∧
+      (∀ t, Measurable (W₂ t)) ∧ (∀ ω, Continuous (fun t => W₁ t ω) ∧ W₁ 0 ω = 0) ∧
+      (∀ ω, Continuous (fun t => W₂ t ω) ∧ W₂ 0 ω = 0) ∧
+      IndepFun (fun ω t => W₁ t ω) (fun ω t => W₂ t ω) P ∧ TwoBMFiltration P W₁ W₂ 𝓕 :=
+  ⟨_, inferInstance, twoGauss, isProbabilityMeasure_twoGauss, bmPath₁, bmPath₂, twoBMF,
+    isBrownianReal_bmPath₁, isBrownianReal_bmPath₂, measurable_bmPath₁, measurable_bmPath₂,
+    fun ω => ⟨continuous_bmPath ω.1, bmPath_zero ω.1⟩,
+    fun ω => ⟨continuous_bmPath ω.2, bmPath_zero ω.2⟩, indepFun_bmPath₁₂,
+    twoBMFiltration_bmPath_isTwoBM⟩
+
+end Cochrane.StickyPriceFiscal.TidyR10TwoBMExist
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# The cross variation of two independent Brownian motions: `dW¹ dW² = 0`
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Online Appendix A1, §1.6, "Money in
+continuous time", pp. 567–568, eqs. (1.31)–(1.34). Infrastructure for (1.32) when bonds and `Λ/P`
+load on independent shocks (Track 3, chunk B2): the rule `dW¹ dW² = 0` for two independent
+Brownian motions with a common admissible filtration
+(`TidyR10TwoBMExist.TwoBMFiltration`), the two-motion analogue of `(dW)² = dt`
+(module TidyR7BrownianQV).
+
+## Conventions
+
+`cvTerm W¹ W² u v = (W¹_v − W¹_u)(W²_v − W²_u)`; along a partition of `[s, t]`,
+`cvSum = Σ_i ΔW¹_iΔW²_i` and, for a weight `H`, `wcvSum = Σ_i H_{t_i}ΔW¹_iΔW²_i`.
+
+## Main results
+
+* Moments: `integral_cvTerm` (`E[ΔW¹ΔW²] = 0`), `integral_cvTerm_sq`
+  (`E[(ΔW¹ΔW²)²] = Δt²`), `integral_mul_cvTerm` (`E[Y ΔW¹ΔW²] = 0` for `Y` `𝓕_u`-measurable),
+  `integral_mul_cvTerm_sq` (`E[Y(ΔW¹ΔW²)²] = Δt²E[Y]`), `condExp_cvTerm`
+  (**`E[ΔW¹ΔW² | 𝓕_u] = 0`**).
+* **Exact `L²` identities**: `integral_mul_wcvSum_sq`
+  (`E[G(Σ H_iΔW¹_iΔW²_i)²] = Σ E[G H_i²]Δt_i²` for bounded `𝓕_s`-measurable `G`),
+  `integral_wcvSum_sq`, `integral_cvSum_sq` (**`E[(Σ ΔW¹_iΔW²_i)²] = Σ Δt_i²`**),
+  `integral_cvSum_sq_le` (`≤ mesh·(t − s)`), `integral_wcvSum_sq_le` (`≤ C²·mesh·(t − s)`).
+* Conditional: `condExp_wcvSum` (`E[Σ H_iΔW¹_iΔW²_i | 𝓕_s] = 0`).
+* **Convergence**: `L2Tendsto_cvSum`, `L2Tendsto_wcvSum` (`→ 0` in `L²` along ANY partitions with
+  mesh `→ 0`); almost surely: `ae_tendsto_wcvSum_of_summable_mesh`, `ae_tendsto_cvSum_dyadic`,
+  `ae_tendsto_wcvSum_dyadic` (dyadic partitions).
+* Non-vacuity on the constructed pair `TidyR10TwoBMExist.bmPath₁`, `bmPath₂`:
+  `integral_cvSum_sq_bmPath`, `ae_tendsto_cvSum_dyadic_bmPath`.
+-/
+
+namespace Cochrane.StickyPriceFiscal.TidyR10TwoBMCross
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.StickyPriceFiscal.TidyR7StieltjesSums Cochrane.StickyPriceFiscal.TidyR7BrownianTools
+  Cochrane.StickyPriceFiscal.TidyR7BrownianQV Cochrane.StickyPriceFiscal.TidyR7ItoL2
+  Cochrane.StickyPriceFiscal.TidyR7ItoSums Cochrane.StickyPriceFiscal.TidyR10TwoBMExist
+open scoped ENNReal NNReal
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {W₁ W₂ : ℝ≥0 → Ω → ℝ}
+  {𝓕 : Filtration ℝ mΩ}
+
+/-! ## Cross increments and sums -/
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the cross increment `(W¹_v − W¹_u)(W²_v − W²_u)`,
+the discrete `dW¹ dW²`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.cvTerm). -/
+def cvTerm (W₁ W₂ : ℝ≥0 → Ω → ℝ) (u v : ℝ) (ω : Ω) : ℝ := incr W₁ u v ω * incr W₂ u v ω
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **the cross variation sum** `Σ_i ΔW¹_iΔW²_i` along a
+partition of `[s, t]`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.cvSum). -/
+def cvSum {s t : ℝ} (W₁ W₂ : ℝ≥0 → Ω → ℝ) (p : Partition s t) (ω : Ω) : ℝ :=
+  ∑ i ∈ Finset.range p.n, cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **the weighted cross variation sum**
+`Σ_i H_{t_i}ΔW¹_iΔW²_i`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.wcvSum). -/
+def wcvSum {s t : ℝ} (W₁ W₂ : ℝ≥0 → Ω → ℝ) (H : ℝ → Ω → ℝ) (p : Partition s t) (ω : Ω) : ℝ :=
+  ∑ i ∈ Finset.range p.n, H (p.t i) ω * cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: with weight `1` the weighted sum is `cvSum`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.wcvSum_one). -/
+theorem wcvSum_one {s t : ℝ} (p : Partition s t) (ω : Ω) :
+    wcvSum W₁ W₂ (fun _ _ => 1) p ω = cvSum W₁ W₂ p ω := by
+  simp [wcvSum, cvSum]
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: cross increments are measurable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.measurable_cvTerm). -/
+theorem measurable_cvTerm (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (u v : ℝ) : Measurable (cvTerm W₁ W₂ u v) :=
+  (measurable_incr hW₁ u v).mul (measurable_incr hW₂ u v)
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: for a common admissible filtration, the cross
+increment over `[u, v]` is `𝓕_v`-measurable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.stronglyMeasurable_cvTerm). -/
+theorem stronglyMeasurable_cvTerm (h : TwoBMFiltration P W₁ W₂ 𝓕) {u v : ℝ} (huv : u ≤ v) :
+    StronglyMeasurable[𝓕 v] (cvTerm W₁ W₂ u v) :=
+  (stronglyMeasurable_incr h.bm1 huv).mul (stronglyMeasurable_incr h.bm2 huv)
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the pair of increments over `[u, v]` is independent
+of every `𝓕_u`-measurable `Y`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.indepFun_pair). -/
+theorem indepFun_pair (h : TwoBMFiltration P W₁ W₂ 𝓕) {u v : ℝ} (huv : u ≤ v) {Y : Ω → ℝ}
+    (hY : StronglyMeasurable[𝓕 u] Y) :
+    IndepFun (fun ω => (incr W₁ u v ω, incr W₂ u v ω)) Y P := by
+  rw [IndepFun_iff_Indep]
+  exact indep_of_indep_of_le_right (h.indep u v huv) hY.measurable.comap_le
+
+/-! ## Moments -/
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568 (`E dW¹dW² = 0`): `E[ΔW¹ΔW²] = 0`**, the two
+increments over a common interval being independent and centred.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.integral_cvTerm). -/
+theorem integral_cvTerm (hB₁ : IsPreBrownianReal W₁ P) (hW₁ : ∀ t, Measurable (W₁ t))
+    (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (u v : ℝ) : ∫ ω, cvTerm W₁ W₂ u v ω ∂P = 0 := by
+  simp only [cvTerm]
+  rw [(h.incr_indep u v).integral_fun_mul_eq_mul_integral
+    (measurable_incr hW₁ u v).aestronglyMeasurable (measurable_incr hW₂ u v).aestronglyMeasurable,
+    integral_incr hB₁, zero_mul]
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: `(ΔW¹)²` and `(ΔW²)²` are independent.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.indepFun_incr_sq). -/
+theorem indepFun_incr_sq (h : TwoBMFiltration P W₁ W₂ 𝓕) (u v : ℝ) :
+    IndepFun (fun ω => incr W₁ u v ω ^ 2) (fun ω => incr W₂ u v ω ^ 2) P :=
+  (h.incr_indep u v).comp (measurable_id.pow_const 2) (measurable_id.pow_const 2)
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: `(ΔW¹ΔW²)²` is integrable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.integrable_cvTerm_sq). -/
+theorem integrable_cvTerm_sq (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (u v : ℝ) :
+    Integrable (fun ω => cvTerm W₁ W₂ u v ω ^ 2) P := by
+  have hi := (indepFun_incr_sq h u v).integrable_mul (integrable_incr_sq hB₁ u v)
+    (integrable_incr_sq hB₂ u v)
+  refine hi.congr (ae_of_all _ fun ω => ?_)
+  simp only [Pi.mul_apply, cvTerm]
+  ring
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the cross increment is square integrable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.memLp_cvTerm). -/
+theorem memLp_cvTerm (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (u v : ℝ) : MemLp (cvTerm W₁ W₂ u v) 2 P :=
+  (memLp_two_iff_integrable_sq (measurable_cvTerm hW₁ hW₂ u v).aestronglyMeasurable).2
+    (integrable_cvTerm_sq hB₁ hB₂ h u v)
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: `E[(ΔW¹ΔW²)²] = Δt²`** for `0 ≤ u ≤ v`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.integral_cvTerm_sq). -/
+theorem integral_cvTerm_sq (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v) :
+    ∫ ω, cvTerm W₁ W₂ u v ω ^ 2 ∂P = (v - u) ^ 2 := by
+  have e : (fun ω => cvTerm W₁ W₂ u v ω ^ 2)
+      = fun ω => incr W₁ u v ω ^ 2 * incr W₂ u v ω ^ 2 := by
+    funext ω
+    simp only [cvTerm]
+    ring
+  rw [e, (indepFun_incr_sq h u v).integral_fun_mul_eq_mul_integral
+    ((measurable_incr hW₁ u v).pow_const 2).aestronglyMeasurable
+    ((measurable_incr hW₂ u v).pow_const 2).aestronglyMeasurable, integral_incr_sq hB₁ hu huv,
+    integral_incr_sq hB₂ hu huv, sq]
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568 (`E_t dW¹dW² = 0`): the cross increment is orthogonal
+to the past.** For `u ≤ v` and `Y` `𝓕_u`-measurable, `E[Y ΔW¹ΔW²] = 0`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.integral_mul_cvTerm). -/
+theorem integral_mul_cvTerm (hB₁ : IsPreBrownianReal W₁ P) (hW₁ : ∀ t, Measurable (W₁ t))
+    (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {u v : ℝ} (huv : u ≤ v) {Y : Ω → ℝ}
+    (hY : StronglyMeasurable[𝓕 u] Y) : ∫ ω, Y ω * cvTerm W₁ W₂ u v ω ∂P = 0 := by
+  have hI : IndepFun Y (cvTerm W₁ W₂ u v) P :=
+    ((indepFun_pair h huv hY).comp (φ := fun z : ℝ × ℝ => z.1 * z.2) (ψ := id)
+      (measurable_fst.mul measurable_snd) measurable_id).symm
+  rw [hI.integral_fun_mul_eq_mul_integral (hY.mono (𝓕.le u)).aestronglyMeasurable
+    (measurable_cvTerm hW₁ hW₂ u v).aestronglyMeasurable,
+    integral_cvTerm hB₁ hW₁ hW₂ h, mul_zero]
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: for `0 ≤ u ≤ v` and `Y` `𝓕_u`-measurable,
+`E[Y(ΔW¹ΔW²)²] = Δt²E[Y]`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.integral_mul_cvTerm_sq). -/
+theorem integral_mul_cvTerm_sq (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {u v : ℝ} (hu : 0 ≤ u) (huv : u ≤ v) {Y : Ω → ℝ}
+    (hY : StronglyMeasurable[𝓕 u] Y) :
+    ∫ ω, Y ω * cvTerm W₁ W₂ u v ω ^ 2 ∂P = (v - u) ^ 2 * ∫ ω, Y ω ∂P := by
+  have hI : IndepFun Y (fun ω => cvTerm W₁ W₂ u v ω ^ 2) P :=
+    ((indepFun_pair h huv hY).comp (φ := fun z : ℝ × ℝ => (z.1 * z.2) ^ 2) (ψ := id)
+      ((measurable_fst.mul measurable_snd).pow_const 2) measurable_id).symm
+  rw [hI.integral_fun_mul_eq_mul_integral (hY.mono (𝓕.le u)).aestronglyMeasurable
+    ((measurable_cvTerm hW₁ hW₂ u v).pow_const 2).aestronglyMeasurable,
+    integral_cvTerm_sq hB₁ hB₂ hW₁ hW₂ h hu huv, mul_comm]
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: `E[ΔW¹ΔW² | 𝓕_u] = 0`** for `u ≤ v`: the pair of
+increments is independent of `𝓕_u` (Mathlib `condExp_indep_eq`).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.condExp_cvTerm). -/
+theorem condExp_cvTerm (hB₁ : IsPreBrownianReal W₁ P) (hW₁ : ∀ t, Measurable (W₁ t))
+    (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {u v : ℝ} (huv : u ≤ v) :
+    P[cvTerm W₁ W₂ u v | 𝓕 u] =ᵐ[P] 0 := by
+  have : IsProbabilityMeasure P := hB₁.isGaussianProcess.isProbabilityMeasure
+  have hpm : Measurable fun ω => (incr W₁ u v ω, incr W₂ u v ω) :=
+    (measurable_incr hW₁ u v).prodMk (measurable_incr hW₂ u v)
+  have hf : StronglyMeasurable[MeasurableSpace.comap
+      (fun ω => (incr W₁ u v ω, incr W₂ u v ω)) inferInstance] (cvTerm W₁ W₂ u v) := by
+    have hm : Measurable[MeasurableSpace.comap
+        (fun ω => (incr W₁ u v ω, incr W₂ u v ω)) inferInstance]
+        (fun ω => (fun z : ℝ × ℝ => z.1 * z.2) ((fun ω => (incr W₁ u v ω, incr W₂ u v ω)) ω)) :=
+      (measurable_fst.mul measurable_snd).comp (comap_measurable _)
+    exact hm.stronglyMeasurable
+  have hc := condExp_indep_eq hpm.comap_le (𝓕.le u) hf (h.indep u v huv)
+  rw [integral_cvTerm hB₁ hW₁ hW₂ h] at hc
+  exact hc
+
+/-! ## The weighted `L²` identity -/
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: for bounded `G` and `H`, each product
+`G·(H_i cv_i)(H_j cv_j)` is integrable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.integrable_mul_cvTerm_pair). -/
+theorem integrable_mul_cvTerm_pair (hB₁ : IsPreBrownianReal W₁ P)
+    (hB₂ : IsPreBrownianReal W₂ P) (hW₁ : ∀ t, Measurable (W₁ t))
+    (hW₂ : ∀ t, Measurable (W₂ t)) (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (p : Partition s t)
+    {G : Ω → ℝ}
+    (hGm : Measurable G) {CG : ℝ} (hGb : ∀ ω, |G ω| ≤ CG) {H : ℝ → Ω → ℝ}
+    (hHm : ∀ u ∈ Set.Icc s t, Measurable (H u)) {C : ℝ}
+    (hHb : ∀ u ∈ Set.Icc s t, ∀ ω, |H u ω| ≤ C) {i j : ℕ} (hi : i < p.n) (hj : j < p.n) :
+    Integrable (fun ω => G ω * ((H (p.t i) ω * cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω) *
+      (H (p.t j) ω * cvTerm W₁ W₂ (p.t j) (p.t (j + 1)) ω))) P := by
+  have hD : Integrable (fun ω => cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω *
+      cvTerm W₁ W₂ (p.t j) (p.t (j + 1)) ω) P :=
+    (memLp_cvTerm hB₁ hB₂ hW₁ hW₂ h _ _).integrable_mul (memLp_cvTerm hB₁ hB₂ hW₁ hW₂ h _ _)
+  have hmi := hHm _ (t_mem p hi.le)
+  have hmj := hHm _ (t_mem p hj.le)
+  have hb : ∀ᵐ ω ∂P, ‖G ω * H (p.t i) ω * H (p.t j) ω‖ ≤ CG * C * C := by
+    refine ae_of_all _ fun ω => ?_
+    have h1 := hGb ω
+    have h2 := hHb _ (t_mem p hi.le) ω
+    have h3 := hHb _ (t_mem p hj.le) ω
+    have hC : 0 ≤ C := (abs_nonneg _).trans h2
+    have hCG : 0 ≤ CG := (abs_nonneg _).trans h1
+    rw [Real.norm_eq_abs, abs_mul, abs_mul]
+    exact mul_le_mul (mul_le_mul h1 h2 (abs_nonneg _) hCG) h3 (abs_nonneg _)
+      (mul_nonneg hCG hC)
+  have hh := hD.bdd_mul ((hGm.mul hmi).mul hmj).aestronglyMeasurable hb
+  refine hh.congr (ae_of_all _ fun ω => ?_)
+  simp only [Pi.mul_apply]
+  ring
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: the weighted cross-variation `L²` identity with a
+past weight.** For a common admissible filtration, `0 ≤ s`, a partition of `[s, t]`, a bounded
+`𝓕_s`-measurable `G` and a bounded adapted `H`,
+`E[G(Σ H_{t_i}ΔW¹_iΔW²_i)²] = Σ E[G H_{t_i}²](Δt_i)²`. The cross terms vanish by
+`integral_mul_cvTerm`, the diagonal ones by `integral_mul_cvTerm_sq`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.integral_mul_wcvSum_sq). -/
+theorem integral_mul_wcvSum_sq (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (hs : 0 ≤ s) (p : Partition s t) {G : Ω → ℝ}
+    (hG : StronglyMeasurable[𝓕 s] G) {CG : ℝ} (hGb : ∀ ω, |G ω| ≤ CG) {H : ℝ → Ω → ℝ}
+    (hH : ∀ u ∈ Set.Icc s t, StronglyMeasurable[𝓕 u] (H u)) {C : ℝ}
+    (hHb : ∀ u ∈ Set.Icc s t, ∀ ω, |H u ω| ≤ C) :
+    ∫ ω, G ω * wcvSum W₁ W₂ H p ω ^ 2 ∂P
+      = ∑ i ∈ Finset.range p.n, (∫ ω, G ω * H (p.t i) ω ^ 2 ∂P) * (p.t (i + 1) - p.t i) ^ 2 := by
+  have hGm : Measurable G := (hG.mono (𝓕.le s)).measurable
+  have hHm : ∀ u ∈ Set.Icc s t, Measurable (H u) := fun u hu =>
+    ((hH u hu).mono (𝓕.le u)).measurable
+  have hint := fun i j hi hj =>
+    integrable_mul_cvTerm_pair hB₁ hB₂ hW₁ hW₂ h p hGm hGb hHm hHb (i := i) (j := j) hi hj
+  have mem : ∀ i, i ≤ p.n → p.t i ∈ Set.Icc s t := fun i hi => t_mem p hi
+  have nn : ∀ i, i ≤ p.n → 0 ≤ p.t i := fun i hi => hs.trans (mem i hi).1
+  have mono : ∀ i j, i ≤ j → p.t i ≤ p.t j := fun i j hij => p.strictMono.monotone hij
+  have hGt : ∀ i, i ≤ p.n → StronglyMeasurable[𝓕 (p.t i)] G := fun i hi =>
+    hG.mono (𝓕.mono (mem i hi).1)
+  have ha : ∀ i, i < p.n → ∀ j, i + 1 ≤ j → j ≤ p.n →
+      StronglyMeasurable[𝓕 (p.t j)]
+        (fun ω => H (p.t i) ω * cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω) := by
+    intro i hi j hij hj
+    exact ((hH _ (mem i hi.le)).mono (𝓕.mono (mono i j (by omega)))).mul
+      ((stronglyMeasurable_cvTerm h (mono i (i + 1) (Nat.le_succ i))).mono
+        (𝓕.mono (mono (i + 1) j hij)))
+  have e : (fun ω => G ω * wcvSum W₁ W₂ H p ω ^ 2) = fun ω => ∑ i ∈ Finset.range p.n,
+      ∑ j ∈ Finset.range p.n, G ω * ((H (p.t i) ω * cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω) *
+        (H (p.t j) ω * cvTerm W₁ W₂ (p.t j) (p.t (j + 1)) ω)) := by
+    funext ω
+    rw [wcvSum, sq, Finset.sum_mul_sum, Finset.mul_sum]
+    exact Finset.sum_congr rfl fun i _ => Finset.mul_sum _ _ _
+  rw [e, integral_finsetSum _ fun i hi => integrable_finsetSum _ fun j hj =>
+    hint i j (Finset.mem_range.1 hi) (Finset.mem_range.1 hj)]
+  refine Finset.sum_congr rfl fun i hi => ?_
+  have hi' := Finset.mem_range.1 hi
+  rw [integral_finsetSum _ fun j hj => hint i j hi' (Finset.mem_range.1 hj),
+    Finset.sum_eq_single i]
+  · have hY : StronglyMeasurable[𝓕 (p.t i)] (fun ω => G ω * H (p.t i) ω ^ 2) :=
+      (hGt i hi'.le).mul ((hH _ (mem i hi'.le)).pow 2)
+    have hh := integral_mul_cvTerm_sq hB₁ hB₂ hW₁ hW₂ h (nn i hi'.le)
+      (mono i (i + 1) (Nat.le_succ i)) hY
+    have e2 : (fun ω => G ω * ((H (p.t i) ω * cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω) *
+        (H (p.t i) ω * cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω)))
+        = fun ω => (G ω * H (p.t i) ω ^ 2) * cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω ^ 2 := by
+      funext ω
+      ring
+    rw [e2, hh]
+    ring
+  · intro j hj hji
+    have hj' := Finset.mem_range.1 hj
+    rcases lt_or_gt_of_ne hji with hlt | hlt
+    · have hY : StronglyMeasurable[𝓕 (p.t i)] (fun ω => G ω *
+          (H (p.t j) ω * cvTerm W₁ W₂ (p.t j) (p.t (j + 1)) ω) * H (p.t i) ω) :=
+        ((hGt i hi'.le).mul (ha j hj' i hlt hi'.le)).mul (hH _ (mem i hi'.le))
+      have hh := integral_mul_cvTerm hB₁ hW₁ hW₂ h (mono i (i + 1) (Nat.le_succ i)) hY
+      have e2 : (fun ω => G ω * ((H (p.t i) ω * cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω) *
+          (H (p.t j) ω * cvTerm W₁ W₂ (p.t j) (p.t (j + 1)) ω)))
+          = fun ω => (G ω * (H (p.t j) ω * cvTerm W₁ W₂ (p.t j) (p.t (j + 1)) ω) *
+            H (p.t i) ω) * cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω := by
+        funext ω
+        ring
+      rw [e2, hh]
+    · have hY : StronglyMeasurable[𝓕 (p.t j)] (fun ω => G ω *
+          (H (p.t i) ω * cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω) * H (p.t j) ω) :=
+        ((hGt j hj'.le).mul (ha i hi' j hlt hj'.le)).mul (hH _ (mem j hj'.le))
+      have hh := integral_mul_cvTerm hB₁ hW₁ hW₂ h (mono j (j + 1) (Nat.le_succ j)) hY
+      have e2 : (fun ω => G ω * ((H (p.t i) ω * cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω) *
+          (H (p.t j) ω * cvTerm W₁ W₂ (p.t j) (p.t (j + 1)) ω)))
+          = fun ω => (G ω * (H (p.t i) ω * cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω) *
+            H (p.t j) ω) * cvTerm W₁ W₂ (p.t j) (p.t (j + 1)) ω := by
+        funext ω
+        ring
+      rw [e2, hh]
+  · intro hn
+    exact absurd hi hn
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: the weighted cross-variation `L²` identity**:
+`E[(Σ H_{t_i}ΔW¹_iΔW²_i)²] = Σ E[H_{t_i}²](Δt_i)²` for a bounded adapted `H`.
+The `G = 1` case of `integral_mul_wcvSum_sq`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.integral_wcvSum_sq). -/
+theorem integral_wcvSum_sq (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (hs : 0 ≤ s) (p : Partition s t)
+    {H : ℝ → Ω → ℝ} (hH : ∀ u ∈ Set.Icc s t, StronglyMeasurable[𝓕 u] (H u)) {C : ℝ}
+    (hHb : ∀ u ∈ Set.Icc s t, ∀ ω, |H u ω| ≤ C) :
+    ∫ ω, wcvSum W₁ W₂ H p ω ^ 2 ∂P
+      = ∑ i ∈ Finset.range p.n, (∫ ω, H (p.t i) ω ^ 2 ∂P) * (p.t (i + 1) - p.t i) ^ 2 := by
+  have hh := integral_mul_wcvSum_sq hB₁ hB₂ hW₁ hW₂ h hs p (G := fun _ => 1)
+    stronglyMeasurable_const (CG := 1) (fun _ => by simp) hH hHb
+  simpa using hh
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: the exact cross-variation `L²` identity.** For every
+partition `s = t_0 < … < t_n = t`, `0 ≤ s`: `E[(Σ ΔW¹_iΔW²_i)²] = Σ(Δt_i)²`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.integral_cvSum_sq). -/
+theorem integral_cvSum_sq (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (hs : 0 ≤ s) (p : Partition s t) :
+    ∫ ω, cvSum W₁ W₂ p ω ^ 2 ∂P = ∑ i ∈ Finset.range p.n, (p.t (i + 1) - p.t i) ^ 2 := by
+  have : IsProbabilityMeasure P := hB₁.isGaussianProcess.isProbabilityMeasure
+  have hh := integral_wcvSum_sq hB₁ hB₂ hW₁ hW₂ h hs p (H := fun _ _ => 1)
+    (fun _ _ => stronglyMeasurable_const) (C := 1) (fun _ _ _ => by simp)
+  simp only [wcvSum_one] at hh
+  simpa using hh
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: `E[(Σ ΔW¹_iΔW²_i)²] ≤ mesh·(t − s)`.**
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.integral_cvSum_sq_le). -/
+theorem integral_cvSum_sq_le (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (hs : 0 ≤ s) (p : Partition s t) :
+    ∫ ω, cvSum W₁ W₂ p ω ^ 2 ∂P ≤ mesh p * (t - s) := by
+  rw [integral_cvSum_sq hB₁ hB₂ hW₁ hW₂ h hs p]
+  exact sum_step_sq_le p
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: for `|H| ≤ C`,
+`E[(Σ H_{t_i}ΔW¹_iΔW²_i)²] ≤ C²·mesh·(t − s)`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.integral_wcvSum_sq_le). -/
+theorem integral_wcvSum_sq_le (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (hs : 0 ≤ s) (p : Partition s t)
+    {H : ℝ → Ω → ℝ} (hH : ∀ u ∈ Set.Icc s t, StronglyMeasurable[𝓕 u] (H u)) {C : ℝ}
+    (hHb : ∀ u ∈ Set.Icc s t, ∀ ω, |H u ω| ≤ C) :
+    ∫ ω, wcvSum W₁ W₂ H p ω ^ 2 ∂P ≤ C ^ 2 * (mesh p * (t - s)) := by
+  have : IsProbabilityMeasure P := hB₁.isGaussianProcess.isProbabilityMeasure
+  rw [integral_wcvSum_sq hB₁ hB₂ hW₁ hW₂ h hs p hH hHb]
+  refine le_trans ?_ (mul_le_mul_of_nonneg_left (sum_step_sq_le p) (sq_nonneg C))
+  rw [Finset.mul_sum]
+  refine Finset.sum_le_sum fun i hi => ?_
+  refine mul_le_mul_of_nonneg_right ?_ (sq_nonneg _)
+  have hb := hHb _ (t_mem p (Finset.mem_range.1 hi).le)
+  have hle : ∫ ω, H (p.t i) ω ^ 2 ∂P ≤ ∫ _ω, C ^ 2 ∂P :=
+    integral_mono_of_nonneg (ae_of_all _ fun ω => sq_nonneg _) (integrable_const _)
+      (ae_of_all _ fun ω => sq_le_sq' (abs_le.1 (hb ω)).1 (abs_le.1 (hb ω)).2)
+  simpa using hle
+
+/-! ## The conditional mean of the weighted sum -/
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the weighted cross sum of a bounded measurable `H` is
+square integrable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.memLp_wcvSum). -/
+theorem memLp_wcvSum (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (p : Partition s t) {H : ℝ → Ω → ℝ}
+    (hHm : ∀ u ∈ Set.Icc s t, Measurable (H u)) {C : ℝ}
+    (hHb : ∀ u ∈ Set.Icc s t, ∀ ω, |H u ω| ≤ C) : MemLp (wcvSum W₁ W₂ H p) 2 P :=
+  memLp_finsetSum _ fun i hi => (memLp_cvTerm hB₁ hB₂ hW₁ hW₂ h _ _).of_le_mul (c := C)
+    ((hHm _ (t_mem _ (Finset.mem_range.1 hi).le)).mul
+      (measurable_cvTerm hW₁ hW₂ _ _)).aestronglyMeasurable
+    (ae_of_all _ fun ω => by
+      rw [Real.norm_eq_abs, Real.norm_eq_abs, abs_mul]
+      exact mul_le_mul_of_nonneg_right (hHb _ (t_mem _ (Finset.mem_range.1 hi).le) ω)
+        (abs_nonneg _))
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: `E[Σ H_{t_i}ΔW¹_iΔW²_i | 𝓕_s] = 0`** for a bounded
+adapted `H` and a partition of `[s, t]`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.condExp_wcvSum). -/
+theorem condExp_wcvSum (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (p : Partition s t) {H : ℝ → Ω → ℝ}
+    (hH : ∀ u ∈ Set.Icc s t, StronglyMeasurable[𝓕 u] (H u)) {C : ℝ}
+    (hHb : ∀ u ∈ Set.Icc s t, ∀ ω, |H u ω| ≤ C) :
+    P[wcvSum W₁ W₂ H p | 𝓕 s] =ᵐ[P] 0 := by
+  have : IsProbabilityMeasure P := hB₁.isGaussianProcess.isProbabilityMeasure
+  have hHm : ∀ u ∈ Set.Icc s t, Measurable (H u) := fun u hu =>
+    ((hH u hu).mono (𝓕.le u)).measurable
+  have hf : Integrable (wcvSum W₁ W₂ H p) P :=
+    (memLp_wcvSum hB₁ hB₂ hW₁ hW₂ h p hHm hHb).integrable one_le_two
+  refine (ae_eq_condExp_of_forall_setIntegral_eq (𝓕.le s) hf
+    (fun _ _ _ => (integrable_zero _ _ _).integrableOn) ?_
+    stronglyMeasurable_const.aestronglyMeasurable).symm
+  intro A hA _
+  have hA' : MeasurableSet A := 𝓕.le s A hA
+  have hterm : ∀ i ∈ Finset.range p.n, Integrable (fun ω => A.indicator (fun _ => (1 : ℝ)) ω *
+      (H (p.t i) ω * cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω)) P := by
+    intro i hi
+    have hm := t_mem p (Finset.mem_range.1 hi).le
+    refine ((memLp_cvTerm hB₁ hB₂ hW₁ hW₂ h _ _).integrable one_le_two).bdd_mul (c := 1 * C)
+      (((measurable_const.indicator hA').mul (hHm _ hm)).aestronglyMeasurable)
+      (ae_of_all _ fun ω => ?_) |>.congr (ae_of_all _ fun ω => by simp only [Pi.mul_apply]; ring)
+    rw [Real.norm_eq_abs, Pi.mul_apply, abs_mul]
+    refine mul_le_mul ?_ (hHb _ hm ω) (abs_nonneg _) zero_le_one
+    by_cases hω : ω ∈ A <;> simp [hω]
+  simp only [Pi.zero_apply, integral_zero]
+  rw [← integral_indicator_one_mul hA']
+  have e : (fun ω => A.indicator (fun _ => (1 : ℝ)) ω * wcvSum W₁ W₂ H p ω)
+      = fun ω => ∑ i ∈ Finset.range p.n, A.indicator (fun _ => (1 : ℝ)) ω *
+        (H (p.t i) ω * cvTerm W₁ W₂ (p.t i) (p.t (i + 1)) ω) := by
+    funext ω
+    rw [wcvSum, Finset.mul_sum]
+  rw [e, integral_finsetSum _ hterm]
+  refine (Finset.sum_eq_zero fun i hi => ?_).symm
+  have hm := t_mem p (Finset.mem_range.1 hi).le
+  have hY : StronglyMeasurable[𝓕 (p.t i)]
+      (fun ω => A.indicator (fun _ => (1 : ℝ)) ω * H (p.t i) ω) :=
+    ((stronglyMeasurable_const.indicator hA).mono (𝓕.mono hm.1)).mul (hH _ hm)
+  have hh := integral_mul_cvTerm hB₁ hW₁ hW₂ h (p.strictMono.monotone (Nat.le_succ i)) hY
+  rw [← hh]
+  exact integral_congr_ae (ae_of_all _ fun ω => by ring)
+
+/-! ## Convergence -/
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568 (the rule `H dW¹dW² = 0`):
+`Σ H_{t_i}ΔW¹_iΔW²_i → 0` in `L²`** along ANY partitions of `[s, t]` with mesh `→ 0`, `0 ≤ s`,
+for a bounded adapted `H`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.L2Tendsto_wcvSum). -/
+theorem L2Tendsto_wcvSum (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (hs : 0 ≤ s) {H : ℝ → Ω → ℝ}
+    (hH : ∀ u ∈ Set.Icc s t, StronglyMeasurable[𝓕 u] (H u)) {C : ℝ}
+    (hHb : ∀ u ∈ Set.Icc s t, ∀ ω, |H u ω| ≤ C) (ps : ℕ → Partition s t)
+    (hps : Tendsto (fun k => mesh (ps k)) atTop (𝓝 0)) :
+    L2Tendsto P (fun k => wcvSum W₁ W₂ H (ps k)) 0 := by
+  have hHm : ∀ u ∈ Set.Icc s t, Measurable (H u) := fun u hu =>
+    ((hH u hu).mono (𝓕.le u)).measurable
+  refine ⟨fun k => memLp_wcvSum hB₁ hB₂ hW₁ hW₂ h (ps k) hHm hHb, MemLp.zero, ?_⟩
+  change Tendsto (fun k => ∫ ω, (wcvSum W₁ W₂ H (ps k) ω - (0 : Ω → ℝ) ω) ^ 2 ∂P) atTop (𝓝 0)
+  simp only [Pi.zero_apply, sub_zero]
+  refine squeeze_zero (fun k => integral_nonneg fun _ => sq_nonneg _)
+    (fun k => integral_wcvSum_sq_le hB₁ hB₂ hW₁ hW₂ h hs (ps k) hH hHb) ?_
+  have := (hps.mul_const (t - s)).const_mul (C ^ 2)
+  simpa using this
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568 (the rule `dW¹dW² = 0`): `Σ ΔW¹_iΔW²_i → 0` in
+`L²`** along any partitions of `[s, t]` with mesh `→ 0`, `0 ≤ s`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.L2Tendsto_cvSum). -/
+theorem L2Tendsto_cvSum (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (hs : 0 ≤ s) (ps : ℕ → Partition s t)
+    (hps : Tendsto (fun k => mesh (ps k)) atTop (𝓝 0)) :
+    L2Tendsto P (fun k => cvSum W₁ W₂ (ps k)) 0 := by
+  have hh := L2Tendsto_wcvSum hB₁ hB₂ hW₁ hW₂ h hs (H := fun _ _ => 1)
+    (fun _ _ => stronglyMeasurable_const) (C := 1) (fun _ _ _ => by simp) ps hps
+  have e : ∀ k, wcvSum W₁ W₂ (fun _ _ => 1) (ps k) = cvSum W₁ W₂ (ps k) := fun k =>
+    funext (wcvSum_one (ps k))
+  simp only [e] at hh
+  exact hh
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: `Σ H_{t_i}ΔW¹_iΔW²_i → 0` almost surely** along any
+partitions of `[s, t]`, `0 ≤ s`, with summable meshes.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.ae_tendsto_wcvSum_of_summable_mesh). -/
+theorem ae_tendsto_wcvSum_of_summable_mesh (hB₁ : IsPreBrownianReal W₁ P)
+    (hB₂ : IsPreBrownianReal W₂ P) (hW₁ : ∀ t, Measurable (W₁ t))
+    (hW₂ : ∀ t, Measurable (W₂ t)) (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (hs : 0 ≤ s)
+    {H : ℝ → Ω → ℝ} (hH : ∀ u ∈ Set.Icc s t, StronglyMeasurable[𝓕 u] (H u)) {C : ℝ}
+    (hHb : ∀ u ∈ Set.Icc s t, ∀ ω, |H u ω| ≤ C) (ps : ℕ → Partition s t)
+    (hsum : Summable fun k => mesh (ps k)) :
+    ∀ᵐ ω ∂P, Tendsto (fun k => wcvSum W₁ W₂ H (ps k) ω) atTop (𝓝 0) := by
+  have hHm : ∀ u ∈ Set.Icc s t, Measurable (H u) := fun u hu =>
+    ((hH u hu).mono (𝓕.le u)).measurable
+  refine ae_tendsto_zero_of_summable_integral_sq (P := P)
+    (F := fun k => wcvSum W₁ W₂ H (ps k)) (fun k => ?_)
+    (fun k => (memLp_wcvSum hB₁ hB₂ hW₁ hW₂ h (ps k) hHm hHb).integrable_sq)
+    (Summable.of_nonneg_of_le (fun _ => integral_nonneg fun _ => sq_nonneg _)
+      (fun k => integral_wcvSum_sq_le hB₁ hB₂ hW₁ hW₂ h hs (ps k) hH hHb)
+      ((hsum.mul_right (t - s)).mul_left (C ^ 2)))
+  exact Finset.measurable_sum _ fun i hi =>
+    (hHm _ (t_mem _ (Finset.mem_range.1 hi).le)).mul (measurable_cvTerm hW₁ hW₂ _ _)
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: `Σ H_{t_i}ΔW¹_iΔW²_i → 0` almost surely along the
+dyadic partitions** of `[s, t]`, `0 ≤ s < t`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.ae_tendsto_wcvSum_dyadic). -/
+theorem ae_tendsto_wcvSum_dyadic (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) {H : ℝ → Ω → ℝ}
+    (hH : ∀ u ∈ Set.Icc s t, StronglyMeasurable[𝓕 u] (H u)) {C : ℝ}
+    (hHb : ∀ u ∈ Set.Icc s t, ∀ ω, |H u ω| ≤ C) :
+    ∀ᵐ ω ∂P, Tendsto (fun k => wcvSum W₁ W₂ H (dyadic hst k) ω) atTop (𝓝 0) :=
+  ae_tendsto_wcvSum_of_summable_mesh hB₁ hB₂ hW₁ hW₂ h hs hH hHb _ (summable_mesh_dyadic hst)
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: `Σ ΔW¹_iΔW²_i → 0` almost surely along the dyadic
+partitions** of `[s, t]`, `0 ≤ s < t`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.ae_tendsto_cvSum_dyadic). -/
+theorem ae_tendsto_cvSum_dyadic (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) :
+    ∀ᵐ ω ∂P, Tendsto (fun k => cvSum W₁ W₂ (dyadic hst k) ω) atTop (𝓝 0) := by
+  have hh := ae_tendsto_wcvSum_dyadic hB₁ hB₂ hW₁ hW₂ h hs hst (H := fun _ _ => 1)
+    (fun _ _ => stronglyMeasurable_const) (C := 1) (fun _ _ _ => by simp)
+  simpa only [wcvSum_one] using hh
+
+/-! ## Non-vacuity on the constructed pair -/
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568 (non-vacuity): on the constructed pair `bmPath₁`,
+`bmPath₂`, `E[(Σ ΔW¹_iΔW²_i)²] = Σ(Δt_i)²` for every partition of `[s, t]`, `0 ≤ s`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.integral_cvSum_sq_bmPath). -/
+theorem integral_cvSum_sq_bmPath {s t : ℝ} (hs : 0 ≤ s) (p : Partition s t) :
+    ∫ ω, cvSum bmPath₁ bmPath₂ p ω ^ 2 ∂twoGauss
+      = ∑ i ∈ Finset.range p.n, (p.t (i + 1) - p.t i) ^ 2 :=
+  integral_cvSum_sq isBrownianReal_bmPath₁.toIsPreBrownianReal
+    isBrownianReal_bmPath₂.toIsPreBrownianReal measurable_bmPath₁ measurable_bmPath₂
+    twoBMFiltration_bmPath_isTwoBM hs p
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568 (non-vacuity): on the constructed pair,
+`Σ ΔW¹_iΔW²_i → 0` almost surely along the dyadic partitions of `[s, t]`, `0 ≤ s < t`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMCross.ae_tendsto_cvSum_dyadic_bmPath). -/
+theorem ae_tendsto_cvSum_dyadic_bmPath {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) :
+    ∀ᵐ ω ∂twoGauss, Tendsto (fun k => cvSum bmPath₁ bmPath₂ (dyadic hst k) ω) atTop (𝓝 0) :=
+  ae_tendsto_cvSum_dyadic isBrownianReal_bmPath₁.toIsPreBrownianReal
+    isBrownianReal_bmPath₂.toIsPreBrownianReal measurable_bmPath₁ measurable_bmPath₂
+    twoBMFiltration_bmPath_isTwoBM hs hst
+
+end Cochrane.StickyPriceFiscal.TidyR10TwoBMCross
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# The stochastic continuous-time equilibrium with two independent shocks
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Chapter 5, §5.7, §5.7.1 and §5.7.3,
+pp. 162–172, (5.85)–(5.96) and (5.111).
+
+`TidyR7StochCTUnique` solves the model with ONE Brownian motion driving both shocks,
+`dε_m = σ_i dW`, `dε_s = σ_s dW`. The book's shocks are separate: here the surplus shock is
+`dε_s = σ_s dW¹` and the monetary shock `dε_i = σ_i dW²`, with `W¹`, `W²` two Brownian motions
+admissible for ONE filtration `𝓕` (`TidyR10TwoBMExist.TwoBMFiltration`: the pair of increments
+is independent of the joint past). An equilibrium (`StochCTEq2`) is a triple `(x, π, v)` of
+regular adapted processes satisfying `E_t dx = σ(i − π)dt`, `E_t dπ = (ρπ − κx)dt` (with
+arbitrary expectational errors), `dv = (rv + i − π − s̃)dt` on every path, and `v₀ = 0`, with
+`i = σ_i W²` and `s̃ = σ_s W¹`.
+
+## Main results
+
+* **Linearity**: `condExp_incr_lin` (`E_t[·]`-equations are preserved by linear combinations),
+  `StochCTEq.two` (a `W¹`-equilibrium driven by the surplus shock alone plus a `W²`-equilibrium
+  driven by the monetary shock alone is a two-shock equilibrium) and `StochCTEq2.sub_two` (a
+  two-shock equilibrium minus a monetary-shock equilibrium is a surplus-shock equilibrium).
+* **`stochCTEq2_exists`**: the path-by-path solution `x2Proc`, `pi2Proc`, `v2Proc`, the single-W
+  solution of `TidyR7StochCTBrownian` for each driver added up, is an equilibrium.
+* **`stochCTEq2_unique`**: every two-shock equilibrium equals it a.s. at every date (reduced to
+  `TidyR7StochCTUnique.stochCTEq_unique` for the driver `W¹`).
+* **`responses_ito2`**: a Wiener integral per driver,
+  `π_T = ∫_0^T R^s_π(T − u) dW¹_u + ∫_0^T R^i_π(T − u) dW²_u` (and the same for `x`, `v`).
+* **(5.111) with two shocks**, `inflation_innovation_5_111`: on every path
+  `π_T − π_t − ∫_t^T(ρπ − κx) = −β_sσ_s(W¹_T − W¹_t) − β_iσ_i(W²_T − W²_t)` with
+  `β_s = (r + λ₂)/r` (`betaS`) and `β_i = −1` (`betaI`); `x2_innovation` for output.
+* **Link to one motion**: `stochCTEq2_same_iff` (with `W¹ = W²` the two-shock equilibrium is the
+  single-W one) and `x2Proc_same`, `pi2Proc_same`, `v2Proc_same` (the two-shock solution is the
+  single-W solution); `pi2Proc_sigmaI_zero` (no monetary shock: only `W¹` enters).
+* Non-vacuity on the constructed pair `bmPath₁`, `bmPath₂` of `twoGauss`: `twoGauss_stochCTEq2`.
+-/
+
+namespace Cochrane.StickyPriceFiscal.TidyR9TwoShockEq
+
+open Real MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.StickyPriceFiscal.TidyR7BrownianTools Cochrane.StickyPriceFiscal.TidyR7BrownianQV
+open Cochrane.StickyPriceFiscal.TidyR7ItoIntegral Cochrane.StickyPriceFiscal.TidyR7BrownianExist
+open Cochrane.StickyPriceFiscal.TidyR7StochCTPath Cochrane.StickyPriceFiscal.TidyR7StochCTBrownian
+open Cochrane.StickyPriceFiscal.TidyR7StochCTUnique Cochrane.StickyPriceFiscal.TidyR10TwoBMExist
+open Cochrane.StickyPriceFiscal.CTSimple
+open scoped ENNReal NNReal
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {W W₁ W₂ : ℝ≥0 → Ω → ℝ}
+  {𝓕 : Filtration ℝ mΩ}
+
+/-! ### Zero shocks -/
+
+/-- Cochrane (2023), (5.89), p. 162: with `σ_i = 0` the rate process is `0`. -/
+theorem iProc_zero (W : ℝ≥0 → Ω → ℝ) (u : ℝ) (ω : Ω) : iProc 0 W u ω = 0 := by
+  simp [iProc, iPath]
+
+/-- Cochrane (2023), (5.90), p. 163: with `σ_s = 0` the surplus process is `0`. -/
+theorem sProc_zero (W : ℝ≥0 → Ω → ℝ) (u : ℝ) (ω : Ω) : sProc 0 W u ω = 0 := by
+  simp [sProc, sPath]
+
+/-- Cochrane (2023), (5.93), p. 166: with `σ_s = 0` the value of debt is `0`. -/
+theorem vProc_zero (r σ κ ρ : ℝ) (W : ℝ≥0 → Ω → ℝ) (u : ℝ) (ω : Ω) :
+    vProc r σ κ ρ 0 W u ω = 0 := by
+  simp [vProc, vPath]
+
+/-- Cochrane (2023), (5.89), p. 162: the rate process has continuous paths. -/
+theorem continuous_iProc (hcont : ∀ ω, Continuous fun t => W t ω) (c : ℝ) (ω : Ω) :
+    Continuous fun u => iProc c W u ω := by
+  simp only [iProc, iPath]
+  exact (continuous_bmReal (hcont ω)).const_mul c
+
+/-- Cochrane (2023), (5.90), p. 163: the surplus process has continuous paths. -/
+theorem continuous_sProc (hcont : ∀ ω, Continuous fun t => W t ω) (c : ℝ) (ω : Ω) :
+    Continuous fun u => sProc c W u ω := by
+  simp only [sProc, sPath]
+  exact (continuous_bmReal (hcont ω)).const_mul c
+
+/-! ### Linearity of the `E_t[·]` equations -/
+
+/-- Cochrane (2023), (5.85)–(5.86), p. 162: **the book's `E_t d`-equations are linear.** For
+regular `X, Y, G, H` with `E_t[X_T − X_t] = E_t∫_t^T G` and `E_t[Y_T − Y_t] = E_t∫_t^T H`,
+`E_t[(aX + bY)_T − (aX + bY)_t] = E_t∫_t^T (aG + bH)` a.s. -/
+theorem condExp_incr_lin [IsProbabilityMeasure P] {X Y G H : ℝ → Ω → ℝ} (hX : RegProc P X)
+    (hY : RegProc P Y) (hG : RegProc P G) (hH : RegProc P H) {t T : ℝ} (ht : 0 ≤ t)
+    (htT : t ≤ T) (a b : ℝ)
+    (h1 : P[fun ω => X T ω - X t ω | 𝓕 t] =ᵐ[P] P[fun ω => ∫ u in t..T, G u ω | 𝓕 t])
+    (h2 : P[fun ω => Y T ω - Y t ω | 𝓕 t] =ᵐ[P] P[fun ω => ∫ u in t..T, H u ω | 𝓕 t]) :
+    P[fun ω => (a * X T ω + b * Y T ω) - (a * X t ω + b * Y t ω) | 𝓕 t]
+      =ᵐ[P] P[fun ω => ∫ u in t..T, (a * G u ω + b * H u ω) | 𝓕 t] := by
+  have iX : Integrable (fun ω => X T ω - X t ω) P :=
+    (hX.2.2.1 T (ht.trans htT)).sub (hX.2.2.1 t ht)
+  have iY : Integrable (fun ω => Y T ω - Y t ω) P :=
+    (hY.2.2.1 T (ht.trans htT)).sub (hY.2.2.1 t ht)
+  have iG := (fubini_proc (A := Set.univ) hG ht htT).1
+  have iH := (fubini_proc (A := Set.univ) hH ht htT).1
+  have eL : (fun ω => (a * X T ω + b * Y T ω) - (a * X t ω + b * Y t ω))
+      = a • (fun ω => X T ω - X t ω) + b • (fun ω => Y T ω - Y t ω) := by
+    funext ω
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    ring
+  have eR : (fun ω => ∫ u in t..T, (a * G u ω + b * H u ω))
+      = a • (fun ω => ∫ u in t..T, G u ω) + b • (fun ω => ∫ u in t..T, H u ω) := by
+    funext ω
+    simp only [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
+    rw [intervalIntegral.integral_add (((hG.1 ω).const_mul a).intervalIntegrable t T)
+      (((hH.1 ω).const_mul b).intervalIntegrable t T), intervalIntegral.integral_const_mul,
+      intervalIntegral.integral_const_mul]
+  rw [eL, eR]
+  filter_upwards [condExp_add (iX.smul a) (iY.smul b) (𝓕 t),
+    condExp_add (iG.smul a) (iH.smul b) (𝓕 t),
+    condExp_smul (μ := P) a (fun ω => X T ω - X t ω) (𝓕 t),
+    condExp_smul (μ := P) b (fun ω => Y T ω - Y t ω) (𝓕 t),
+    condExp_smul (μ := P) a (fun ω => ∫ u in t..T, G u ω) (𝓕 t),
+    condExp_smul (μ := P) b (fun ω => ∫ u in t..T, H u ω) (𝓕 t), h1, h2]
+    with ω e1 e2 e3 e4 e5 e6 e7 e8
+  rw [e1, e2, Pi.add_apply, Pi.add_apply, e3, e4, e5, e6]
+  simp only [Pi.smul_apply, smul_eq_mul, e7, e8]
+
+/-! ### The two-shock equilibrium -/
+
+variable (P 𝓕 W₁ W₂) (r σ κ ρ σi σs : ℝ) (x infl v : ℝ → Ω → ℝ)
+
+/-- **Cochrane (2023), (5.85)–(5.90), pp. 162–166, with the book's two separate shocks: a
+stochastic equilibrium** with `dε_s = σ_s dW¹` and `dε_i = σ_i dW²`: regular processes
+`x, π, v` adapted to the common filtration `𝓕`, satisfying `E_t dx = σ(i − π)dt` and
+`E_t dπ = (ρπ − κx)dt` (with ANY expectational errors), the debt equation
+`dv = (rv + i − π − s̃)dt` with no error term on every path, and `v₀ = 0`, where `i = σ_i W²`
+and `s̃ = σ_s W¹`. -/
+structure StochCTEq2 where
+  regX : RegProc P x
+  regPi : RegProc P infl
+  regV : RegProc P v
+  adaptX : ∀ t, 0 ≤ t → AEStronglyMeasurable[𝓕 t] (x t) P
+  adaptPi : ∀ t, 0 ≤ t → AEStronglyMeasurable[𝓕 t] (infl t) P
+  adaptV : ∀ t, 0 ≤ t → AEStronglyMeasurable[𝓕 t] (v t) P
+  isCurve : ∀ t T, 0 ≤ t → t ≤ T → P[fun ω => x T ω - x t ω | 𝓕 t]
+    =ᵐ[P] P[fun ω => ∫ u in t..T, σ * (iProc σi W₂ u ω - infl u ω) | 𝓕 t]
+  phillips : ∀ t T, 0 ≤ t → t ≤ T → P[fun ω => infl T ω - infl t ω | 𝓕 t]
+    =ᵐ[P] P[fun ω => ∫ u in t..T, (ρ * infl u ω - κ * x u ω) | 𝓕 t]
+  debt : ∀ ω t T, v T ω - v t ω
+    = ∫ u in t..T, (r * v u ω + iProc σi W₂ u ω - infl u ω - sProc σs W₁ u ω)
+  v0 : ∀ ω, v 0 ω = 0
+
+/-- Cochrane (2023), (5.92), p. 164, two shocks: output, the surplus-shock solution on `W¹` plus
+the monetary-shock solution on `W²`. -/
+noncomputable def x2Proc (t : ℝ) (ω : Ω) : ℝ :=
+  xProc r σ κ ρ 0 σs W₁ t ω + xProc r σ κ ρ σi 0 W₂ t ω
+
+/-- Cochrane (2023), (5.94)–(5.96), pp. 164–166, two shocks: inflation, the surplus-shock
+solution on `W¹` plus the monetary-shock solution on `W²`. -/
+noncomputable def pi2Proc (t : ℝ) (ω : Ω) : ℝ :=
+  piProc r σ κ ρ 0 σs W₁ t ω + piProc r σ κ ρ σi 0 W₂ t ω
+
+/-- Cochrane (2023), (5.93), p. 166, two shocks: the value of debt, the surplus-shock solution on
+`W¹` plus the monetary-shock solution on `W²` (which is `0`, `v2Proc_eq`). -/
+noncomputable def v2Proc (t : ℝ) (ω : Ω) : ℝ :=
+  vProc r σ κ ρ σs W₁ t ω + vProc r σ κ ρ 0 W₂ t ω
+
+/-- Cochrane (2023), (5.111), p. 169: the inflation loading on the surplus shock,
+`β_s = (r + λ₂)/r` (`dδ_π` contains `−β_s dε_s`). -/
+noncomputable def betaS : ℝ := (r + lam2 ρ κ σ) / r
+
+/-- Cochrane (2023), (5.111), p. 169: the inflation loading on the monetary shock in the model of
+§5.7.1, `β_i = −1` (`dδ_π` contains `−β_i dε_i = dε_i`). -/
+def betaI : ℝ := -1
+
+variable {P 𝓕 W₁ W₂ r σ κ ρ σi σs x infl v}
+
+/-- Cochrane (2023), (5.93), p. 166: the monetary shock does not move the value of debt, so
+`v2Proc` is the single-W debt process of the surplus shock. -/
+theorem v2Proc_eq : v2Proc W₁ W₂ r σ κ ρ σs = vProc r σ κ ρ σs W₁ := by
+  funext t ω
+  simp [v2Proc, vProc_zero]
+
+/-- Cochrane (2023), (5.111), p. 169: `−β_sσ_s` is the fiscal loading `A = −(r + λ₂)σ_s/r` of
+`TidyR7StochCTPath.fiscalLoad`. -/
+theorem fiscalLoad_eq_betaS (hr : r ≠ 0) :
+    fiscalLoad r σ κ ρ σs = -(betaS r σ κ ρ * σs) := by
+  simp only [fiscalLoad, betaS]
+  field_simp
+
+/-- **Cochrane (2023), §5.7.1 and §5.7.3, pp. 164–170: superposition.** If `(x¹, π¹, v¹)` is an
+equilibrium driven by the surplus shock `σ_s W¹` alone (`σ_i = 0`) and `(x², π², v²)` one
+driven by the monetary shock `σ_i W²` alone (`σ_s = 0`), both for the common filtration `𝓕`,
+then `(x¹ + x², π¹ + π², v¹ + v²)` is a two-shock equilibrium. -/
+theorem StochCTEq.two [IsProbabilityMeasure P] (hcont₁ : ∀ ω, Continuous fun t => W₁ t ω)
+    (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω)
+    (hI : RegProc P (iProc σi W₂)) {x₁ π₁ v₁ x₂ π₂ v₂ : ℝ → Ω → ℝ}
+    (E₁ : StochCTEq P W₁ 𝓕 r σ κ ρ 0 σs x₁ π₁ v₁)
+    (E₂ : StochCTEq P W₂ 𝓕 r σ κ ρ σi 0 x₂ π₂ v₂) :
+    StochCTEq2 P W₁ W₂ 𝓕 r σ κ ρ σi σs (fun t ω => x₁ t ω + x₂ t ω)
+      (fun t ω => π₁ t ω + π₂ t ω) (fun t ω => v₁ t ω + v₂ t ω) := by
+  have e11 : ∀ (F G : ℝ → Ω → ℝ), (fun t ω => 1 * F t ω + 1 * G t ω) = fun t ω => F t ω + G t ω :=
+    fun F G => by
+      funext t ω
+      ring
+  have hG₁ : RegProc P fun u ω => σ * (iProc 0 W₁ u ω - π₁ u ω) :=
+    (E₁.regPi.lin E₁.regPi 0 (-σ)).congr (by funext u ω; simp only [iProc_zero]; ring)
+  have hH₁ : RegProc P fun u ω => σ * (iProc σi W₂ u ω - π₂ u ω) :=
+    (hI.lin E₂.regPi σ (-σ)).congr (by funext u ω; ring)
+  have hG₂ : RegProc P fun u ω => ρ * π₁ u ω - κ * x₁ u ω :=
+    (E₁.regPi.lin E₁.regX ρ (-κ)).congr (by funext u ω; ring)
+  have hH₂ : RegProc P fun u ω => ρ * π₂ u ω - κ * x₂ u ω :=
+    (E₂.regPi.lin E₂.regX ρ (-κ)).congr (by funext u ω; ring)
+  refine ⟨(E₁.regX.lin E₂.regX 1 1).congr (e11 _ _), (E₁.regPi.lin E₂.regPi 1 1).congr (e11 _ _),
+    (E₁.regV.lin E₂.regV 1 1).congr (e11 _ _),
+    fun t ht => (E₁.adaptX t ht).add (E₂.adaptX t ht),
+    fun t ht => (E₁.adaptPi t ht).add (E₂.adaptPi t ht),
+    fun t ht => (E₁.adaptV t ht).add (E₂.adaptV t ht), fun t T ht htT => ?_,
+    fun t T ht htT => ?_, fun ω t T => ?_, fun ω => by simp [E₁.v0 ω, E₂.v0 ω]⟩
+  · have h := condExp_incr_lin E₁.regX E₂.regX hG₁ hH₁ ht htT 1 1 (E₁.isCurve t T ht htT)
+      (E₂.isCurve t T ht htT)
+    have eL : (fun ω => (1 * x₁ T ω + 1 * x₂ T ω) - (1 * x₁ t ω + 1 * x₂ t ω))
+        = fun ω => (x₁ T ω + x₂ T ω) - (x₁ t ω + x₂ t ω) := by
+      funext ω
+      ring
+    have eR : (fun ω => ∫ u in t..T, (1 * (σ * (iProc 0 W₁ u ω - π₁ u ω))
+        + 1 * (σ * (iProc σi W₂ u ω - π₂ u ω))))
+        = fun ω => ∫ u in t..T, σ * (iProc σi W₂ u ω - (π₁ u ω + π₂ u ω)) := by
+      funext ω
+      refine intervalIntegral.integral_congr fun u _ => ?_
+      simp only [iProc_zero]
+      ring
+    rw [eL, eR] at h
+    exact h
+  · have h := condExp_incr_lin E₁.regPi E₂.regPi hG₂ hH₂ ht htT 1 1 (E₁.phillips t T ht htT)
+      (E₂.phillips t T ht htT)
+    have eL : (fun ω => (1 * π₁ T ω + 1 * π₂ T ω) - (1 * π₁ t ω + 1 * π₂ t ω))
+        = fun ω => (π₁ T ω + π₂ T ω) - (π₁ t ω + π₂ t ω) := by
+      funext ω
+      ring
+    have eR : (fun ω => ∫ u in t..T, (1 * (ρ * π₁ u ω - κ * x₁ u ω)
+        + 1 * (ρ * π₂ u ω - κ * x₂ u ω)))
+        = fun ω => ∫ u in t..T, (ρ * (π₁ u ω + π₂ u ω) - κ * (x₁ u ω + x₂ u ω)) := by
+      funext ω
+      refine intervalIntegral.integral_congr fun u _ => ?_
+      ring
+    rw [eL, eR] at h
+    exact h
+  · have d1 := E₁.debt ω t T
+    have d2 := E₂.debt ω t T
+    have c1 : Continuous fun u => r * v₁ u ω + iProc 0 W₁ u ω - π₁ u ω - sProc σs W₁ u ω :=
+      ((((E₁.regV.1 ω).const_mul r).add (continuous_iProc hcont₁ 0 ω)).sub
+        (E₁.regPi.1 ω)).sub (continuous_sProc hcont₁ σs ω)
+    have c2 : Continuous fun u => r * v₂ u ω + iProc σi W₂ u ω - π₂ u ω - sProc 0 W₂ u ω :=
+      ((((E₂.regV.1 ω).const_mul r).add (continuous_iProc hcont₂ σi ω)).sub
+        (E₂.regPi.1 ω)).sub (continuous_sProc hcont₂ 0 ω)
+    have e := intervalIntegral.integral_add (c1.intervalIntegrable (μ := volume) t T)
+      (c2.intervalIntegrable t T)
+    have e2 : (∫ u in t..T, (r * (v₁ u ω + v₂ u ω) + iProc σi W₂ u ω - (π₁ u ω + π₂ u ω)
+        - sProc σs W₁ u ω)) = ∫ u in t..T, ((r * v₁ u ω + iProc 0 W₁ u ω - π₁ u ω
+          - sProc σs W₁ u ω) + (r * v₂ u ω + iProc σi W₂ u ω - π₂ u ω - sProc 0 W₂ u ω)) := by
+      refine intervalIntegral.integral_congr fun u _ => ?_
+      simp only [iProc_zero, sProc_zero]
+      ring
+    rw [e2, e, ← d1, ← d2]
+    ring
+
+/-- **Cochrane (2023), §5.7.1 and §5.7.3, pp. 164–170: subtracting the monetary-shock
+equilibrium.** If `(x, π, v)` is a two-shock equilibrium and `(x², π², v²)` an equilibrium driven
+by the monetary shock `σ_i W²` alone, then `(x − x², π − π², v − v²)` is an equilibrium driven by
+the surplus shock `σ_s W¹` alone. -/
+theorem StochCTEq2.sub_two [IsProbabilityMeasure P] (hcont₁ : ∀ ω, Continuous fun t => W₁ t ω)
+    (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω) (hI : RegProc P (iProc σi W₂))
+    {x₂ π₂ v₂ : ℝ → Ω → ℝ} (E : StochCTEq2 P W₁ W₂ 𝓕 r σ κ ρ σi σs x infl v)
+    (E₂ : StochCTEq P W₂ 𝓕 r σ κ ρ σi 0 x₂ π₂ v₂) :
+    StochCTEq P W₁ 𝓕 r σ κ ρ 0 σs (fun t ω => x t ω - x₂ t ω)
+      (fun t ω => infl t ω - π₂ t ω) (fun t ω => v t ω - v₂ t ω) := by
+  have e11 : ∀ (F G : ℝ → Ω → ℝ),
+      (fun t ω => 1 * F t ω + (-1) * G t ω) = fun t ω => F t ω - G t ω := fun F G => by
+    funext t ω
+    ring
+  have hG₁ : RegProc P fun u ω => σ * (iProc σi W₂ u ω - infl u ω) :=
+    (hI.lin E.regPi σ (-σ)).congr (by funext u ω; ring)
+  have hH₁ : RegProc P fun u ω => σ * (iProc σi W₂ u ω - π₂ u ω) :=
+    (hI.lin E₂.regPi σ (-σ)).congr (by funext u ω; ring)
+  have hG₂ : RegProc P fun u ω => ρ * infl u ω - κ * x u ω :=
+    (E.regPi.lin E.regX ρ (-κ)).congr (by funext u ω; ring)
+  have hH₂ : RegProc P fun u ω => ρ * π₂ u ω - κ * x₂ u ω :=
+    (E₂.regPi.lin E₂.regX ρ (-κ)).congr (by funext u ω; ring)
+  refine ⟨(E.regX.lin E₂.regX 1 (-1)).congr (e11 _ _),
+    (E.regPi.lin E₂.regPi 1 (-1)).congr (e11 _ _), (E.regV.lin E₂.regV 1 (-1)).congr (e11 _ _),
+    fun t ht => (E.adaptX t ht).sub (E₂.adaptX t ht),
+    fun t ht => (E.adaptPi t ht).sub (E₂.adaptPi t ht),
+    fun t ht => (E.adaptV t ht).sub (E₂.adaptV t ht), fun t T ht htT => ?_,
+    fun t T ht htT => ?_, fun ω t T => ?_, fun ω => by simp [E.v0 ω, E₂.v0 ω]⟩
+  · have h := condExp_incr_lin E.regX E₂.regX hG₁ hH₁ ht htT 1 (-1) (E.isCurve t T ht htT)
+      (E₂.isCurve t T ht htT)
+    have eL : (fun ω => (1 * x T ω + (-1) * x₂ T ω) - (1 * x t ω + (-1) * x₂ t ω))
+        = fun ω => (x T ω - x₂ T ω) - (x t ω - x₂ t ω) := by
+      funext ω
+      ring
+    have eR : (fun ω => ∫ u in t..T, (1 * (σ * (iProc σi W₂ u ω - infl u ω))
+        + (-1) * (σ * (iProc σi W₂ u ω - π₂ u ω))))
+        = fun ω => ∫ u in t..T, σ * (iProc 0 W₁ u ω - (infl u ω - π₂ u ω)) := by
+      funext ω
+      refine intervalIntegral.integral_congr fun u _ => ?_
+      simp only [iProc_zero]
+      ring
+    rw [eL, eR] at h
+    exact h
+  · have h := condExp_incr_lin E.regPi E₂.regPi hG₂ hH₂ ht htT 1 (-1) (E.phillips t T ht htT)
+      (E₂.phillips t T ht htT)
+    have eL : (fun ω => (1 * infl T ω + (-1) * π₂ T ω) - (1 * infl t ω + (-1) * π₂ t ω))
+        = fun ω => (infl T ω - π₂ T ω) - (infl t ω - π₂ t ω) := by
+      funext ω
+      ring
+    have eR : (fun ω => ∫ u in t..T, (1 * (ρ * infl u ω - κ * x u ω)
+        + (-1) * (ρ * π₂ u ω - κ * x₂ u ω)))
+        = fun ω => ∫ u in t..T, (ρ * (infl u ω - π₂ u ω) - κ * (x u ω - x₂ u ω)) := by
+      funext ω
+      refine intervalIntegral.integral_congr fun u _ => ?_
+      ring
+    rw [eL, eR] at h
+    exact h
+  · have d1 := E.debt ω t T
+    have d2 := E₂.debt ω t T
+    have c1 : Continuous fun u => r * v u ω + iProc σi W₂ u ω - infl u ω - sProc σs W₁ u ω :=
+      ((((E.regV.1 ω).const_mul r).add (continuous_iProc hcont₂ σi ω)).sub
+        (E.regPi.1 ω)).sub (continuous_sProc hcont₁ σs ω)
+    have c2 : Continuous fun u => r * v₂ u ω + iProc σi W₂ u ω - π₂ u ω - sProc 0 W₂ u ω :=
+      ((((E₂.regV.1 ω).const_mul r).add (continuous_iProc hcont₂ σi ω)).sub
+        (E₂.regPi.1 ω)).sub (continuous_sProc hcont₂ 0 ω)
+    have e := intervalIntegral.integral_sub (c1.intervalIntegrable (μ := volume) t T)
+      (c2.intervalIntegrable t T)
+    have e2 : (∫ u in t..T, (r * (v u ω - v₂ u ω) + iProc 0 W₁ u ω - (infl u ω - π₂ u ω)
+        - sProc σs W₁ u ω)) = ∫ u in t..T, ((r * v u ω + iProc σi W₂ u ω - infl u ω
+          - sProc σs W₁ u ω) - (r * v₂ u ω + iProc σi W₂ u ω - π₂ u ω - sProc 0 W₂ u ω)) := by
+      refine intervalIntegral.integral_congr fun u _ => ?_
+      simp only [iProc_zero, sProc_zero]
+      ring
+    rw [e2, e, ← d1, ← d2]
+    ring
+
+/-- **Cochrane (2023), §5.7.1, pp. 164–166, with separate shocks `dε_s = σ_s dW¹`,
+`dε_i = σ_i dW²`: existence.** For `r, κ, σ > 0` the path-by-path solution
+`(x2Proc, pi2Proc, v2Proc)` (one Wiener-integral solution per driver, added up) is a two-shock
+equilibrium for any common admissible filtration of the two motions. -/
+theorem stochCTEq2_exists (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (hcont₁ : ∀ ω, Continuous fun t => W₁ t ω)
+    (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω) (hW0₁ : ∀ ω, W₁ 0 ω = 0)
+    (hW0₂ : ∀ ω, W₂ 0 ω = 0) (hr : 0 < r) (hκ : 0 < κ) (hσ : 0 < σ) :
+    StochCTEq2 P W₁ W₂ 𝓕 r σ κ ρ σi σs (x2Proc W₁ W₂ r σ κ ρ σi σs)
+      (pi2Proc W₁ W₂ r σ κ ρ σi σs) (v2Proc W₁ W₂ r σ κ ρ σs) := by
+  have : IsProbabilityMeasure P := hB₁.isGaussianProcess.isProbabilityMeasure
+  exact StochCTEq.two hcont₁ hcont₂ (regProc_iProc hB₂ hW₂ h.bm2 hcont₂ hW0₂ σi)
+    (stochCTEq_exists (ρ := ρ) (σi := 0) (σs := σs) hB₁ hW₁ h.bm1 hcont₁ hW0₁ hr hκ hσ)
+    (stochCTEq_exists (ρ := ρ) (σi := σi) (σs := 0) hB₂ hW₂ h.bm2 hcont₂ hW0₂ hr hκ hσ)
+
+/-- **Cochrane (2023), §5.7.1, pp. 164–166, with separate shocks: uniqueness.** For
+`r, κ, σ > 0`, every two-shock equilibrium (regular, adapted to the common filtration) equals the
+path-by-path solution: for every `t ≥ 0`, a.s. `x_t = x2Proc_t`, `π_t = pi2Proc_t`,
+`v_t = v2Proc_t`. -/
+theorem stochCTEq2_unique (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (hcont₁ : ∀ ω, Continuous fun t => W₁ t ω)
+    (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω) (hW0₁ : ∀ ω, W₁ 0 ω = 0)
+    (hW0₂ : ∀ ω, W₂ 0 ω = 0) (hr : 0 < r) (hκ : 0 < κ) (hσ : 0 < σ)
+    (E : StochCTEq2 P W₁ W₂ 𝓕 r σ κ ρ σi σs x infl v) {t : ℝ} (ht : 0 ≤ t) :
+    x t =ᵐ[P] x2Proc W₁ W₂ r σ κ ρ σi σs t ∧ infl t =ᵐ[P] pi2Proc W₁ W₂ r σ κ ρ σi σs t ∧
+      v t =ᵐ[P] v2Proc W₁ W₂ r σ κ ρ σs t := by
+  have : IsProbabilityMeasure P := hB₁.isGaussianProcess.isProbabilityMeasure
+  have E₂ := stochCTEq_exists (ρ := ρ) (σi := σi) (σs := 0) hB₂ hW₂ h.bm2 hcont₂ hW0₂ hr hκ hσ
+  have E₁ := E.sub_two hcont₁ hcont₂ (regProc_iProc hB₂ hW₂ h.bm2 hcont₂ hW0₂ σi) E₂
+  obtain ⟨h1, h2, h3⟩ := stochCTEq_unique hB₁ hW₁ h.bm1 hcont₁ hW0₁ hr hκ hσ E₁ ht
+  refine ⟨?_, ?_, ?_⟩
+  · filter_upwards [h1] with ω hω
+    simp only [x2Proc]
+    linarith
+  · filter_upwards [h2] with ω hω
+    simp only [pi2Proc]
+    linarith
+  · filter_upwards [h3] with ω hω
+    simp only [v2Proc]
+    linarith
+
+/-- **Cochrane (2023), (5.96), p. 166, and §5.7.4, with separate shocks: a Wiener integral per
+driver.** For `T ≥ 0`, a.s.
+`π_T = ∫_0^T R^s_π(T − u) dW¹_u + ∫_0^T R^i_π(T − u) dW²_u` and the same for `x`, where `R^s`,
+`R^i` are the deterministic responses to a surplus and to a monetary shock; and
+`v_T = ∫_0^T R^s_v(T − u) dW¹_u` (debt does not respond to the monetary shock). -/
+theorem responses_ito2 (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (hcont₁ : ∀ ω, Continuous fun t => W₁ t ω)
+    (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω) (hW0₁ : ∀ ω, W₁ 0 ω = 0)
+    (hW0₂ : ∀ ω, W₂ 0 ω = 0) {T : ℝ} (hT : 0 ≤ T) :
+    pi2Proc W₁ W₂ r σ κ ρ σi σs T =ᵐ[P] (fun ω =>
+      itoInt P 𝓕 W₁ (fun u _ => respPi r σ κ ρ 0 σs (T - u)) 0 T ω
+        + itoInt P 𝓕 W₂ (fun u _ => respPi r σ κ ρ σi 0 (T - u)) 0 T ω) ∧
+    x2Proc W₁ W₂ r σ κ ρ σi σs T =ᵐ[P] (fun ω =>
+      itoInt P 𝓕 W₁ (fun u _ => respX r σ κ ρ 0 σs (T - u)) 0 T ω
+        + itoInt P 𝓕 W₂ (fun u _ => respX r σ κ ρ σi 0 (T - u)) 0 T ω) ∧
+    v2Proc W₁ W₂ r σ κ ρ σs T =ᵐ[P] itoInt P 𝓕 W₁ (fun u _ => respV r σ κ ρ σs (T - u)) 0 T := by
+  obtain ⟨a1, a2, a3⟩ := responses_ito (r := r) (σ := σ) (κ := κ) (ρ := ρ) (σi := 0) (σs := σs)
+    hB₁ hW₁ h.bm1 hcont₁ hW0₁ hT
+  obtain ⟨b1, b2, -⟩ := responses_ito (r := r) (σ := σ) (κ := κ) (ρ := ρ) (σi := σi) (σs := 0)
+    hB₂ hW₂ h.bm2 hcont₂ hW0₂ hT
+  refine ⟨?_, ?_, ?_⟩
+  · filter_upwards [a1, b1] with ω h1 h2
+    simp only [pi2Proc, h1, h2]
+  · filter_upwards [a2, b2] with ω h1 h2
+    simp only [x2Proc, h1, h2]
+  · rw [v2Proc_eq]
+    exact a3
+
+/-- **Cochrane (2023), (5.86), (5.111), pp. 162 and 169–172, with separate shocks: the
+two-dimensional inflation innovation.** For `r ≠ 0`, `κ, σ > 0`, on every path and for all
+`t, T`, `π_T − π_t − ∫_t^T(ρπ − κx) = −β_sσ_s(W¹_T − W¹_t) − β_iσ_i(W²_T − W²_t)`, i.e.
+`dπ − E_t dπ = −β_s dε_s − β_i dε_i` with `β_s = (r + λ₂)/r` and `β_i = −1`. -/
+theorem inflation_innovation_5_111 (hr : r ≠ 0) (hκ : 0 < κ) (hσ : 0 < σ)
+    (hcont₁ : ∀ ω, Continuous fun t => W₁ t ω) (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω)
+    (t T : ℝ) (ω : Ω) :
+    pi2Proc W₁ W₂ r σ κ ρ σi σs T ω - pi2Proc W₁ W₂ r σ κ ρ σi σs t ω
+      - (∫ u in t..T, (ρ * pi2Proc W₁ W₂ r σ κ ρ σi σs u ω
+        - κ * x2Proc W₁ W₂ r σ κ ρ σi σs u ω))
+      = -(betaS r σ κ ρ * σs) * incr W₁ t T ω - betaI * σi * incr W₂ t T ω := by
+  have a := (expectational_errors (r := r) (ρ := ρ) (σi := 0) (σs := σs) hκ hσ hcont₁ t T ω).2
+  have b := (expectational_errors (r := r) (ρ := ρ) (σi := σi) (σs := 0) hκ hσ hcont₂ t T ω).2
+  have c1 : Continuous fun u => ρ * piProc r σ κ ρ 0 σs W₁ u ω - κ * xProc r σ κ ρ 0 σs W₁ u ω :=
+    ((continuous_piPath (continuous_bmReal (hcont₁ ω))).const_mul ρ).sub
+      ((continuous_xPath (continuous_bmReal (hcont₁ ω))).const_mul κ)
+  have c2 : Continuous fun u => ρ * piProc r σ κ ρ σi 0 W₂ u ω
+      - κ * xProc r σ κ ρ σi 0 W₂ u ω :=
+    ((continuous_piPath (continuous_bmReal (hcont₂ ω))).const_mul ρ).sub
+      ((continuous_xPath (continuous_bmReal (hcont₂ ω))).const_mul κ)
+  have e := intervalIntegral.integral_add (c1.intervalIntegrable (μ := volume) t T)
+    (c2.intervalIntegrable t T)
+  have e2 : (∫ u in t..T, (ρ * pi2Proc W₁ W₂ r σ κ ρ σi σs u ω
+      - κ * x2Proc W₁ W₂ r σ κ ρ σi σs u ω))
+      = ∫ u in t..T, ((ρ * piProc r σ κ ρ 0 σs W₁ u ω - κ * xProc r σ κ ρ 0 σs W₁ u ω)
+        + (ρ * piProc r σ κ ρ σi 0 W₂ u ω - κ * xProc r σ κ ρ σi 0 W₂ u ω)) := by
+    refine intervalIntegral.integral_congr fun u _ => ?_
+    simp only [pi2Proc, x2Proc]
+    ring
+  have l1 : respPi r σ κ ρ 0 σs 0 = -(betaS r σ κ ρ * σs) := by
+    rw [respPi_zero, zero_add, fiscalLoad_eq_betaS hr]
+  have l2 : respPi r σ κ ρ σi 0 0 = -(betaI * σi) := by
+    simp [respPi_zero, fiscalLoad, betaI]
+  rw [e2, e]
+  simp only [pi2Proc]
+  rw [l1] at a
+  rw [l2] at b
+  linear_combination a + b
+
+/-- **Cochrane (2023), (5.85), p. 162, with separate shocks: the output innovation.** On every
+path, `x_T − x_t − ∫_t^T σ(i − π) = R^s_x(0)(W¹_T − W¹_t) + R^i_x(0)(W²_T − W²_t)` with `i = σ_i W²`
+(`κ, σ > 0`). -/
+theorem x2_innovation (hκ : 0 < κ) (hσ : 0 < σ) (hcont₁ : ∀ ω, Continuous fun t => W₁ t ω)
+    (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω) (t T : ℝ) (ω : Ω) :
+    x2Proc W₁ W₂ r σ κ ρ σi σs T ω - x2Proc W₁ W₂ r σ κ ρ σi σs t ω
+      - (∫ u in t..T, σ * (iProc σi W₂ u ω - pi2Proc W₁ W₂ r σ κ ρ σi σs u ω))
+      = respX r σ κ ρ 0 σs 0 * incr W₁ t T ω + respX r σ κ ρ σi 0 0 * incr W₂ t T ω := by
+  have a := (expectational_errors (r := r) (ρ := ρ) (σi := 0) (σs := σs) hκ hσ hcont₁ t T ω).1
+  have b := (expectational_errors (r := r) (ρ := ρ) (σi := σi) (σs := 0) hκ hσ hcont₂ t T ω).1
+  have c1 : Continuous fun u => σ * (iProc 0 W₁ u ω - piProc r σ κ ρ 0 σs W₁ u ω) :=
+    ((continuous_iProc hcont₁ 0 ω).sub
+      (continuous_piPath (continuous_bmReal (hcont₁ ω)))).const_mul σ
+  have c2 : Continuous fun u => σ * (iProc σi W₂ u ω - piProc r σ κ ρ σi 0 W₂ u ω) :=
+    ((continuous_iProc hcont₂ σi ω).sub
+      (continuous_piPath (continuous_bmReal (hcont₂ ω)))).const_mul σ
+  have e := intervalIntegral.integral_add (c1.intervalIntegrable (μ := volume) t T)
+    (c2.intervalIntegrable t T)
+  have e2 : (∫ u in t..T, σ * (iProc σi W₂ u ω - pi2Proc W₁ W₂ r σ κ ρ σi σs u ω))
+      = ∫ u in t..T, (σ * (iProc 0 W₁ u ω - piProc r σ κ ρ 0 σs W₁ u ω)
+        + σ * (iProc σi W₂ u ω - piProc r σ κ ρ σi 0 W₂ u ω)) := by
+    refine intervalIntegral.integral_congr fun u _ => ?_
+    simp only [pi2Proc, iProc_zero]
+    ring
+  rw [e2, e]
+  simp only [x2Proc]
+  linear_combination a + b
+
+/-! ### The link to one Brownian motion -/
+
+/-- Cochrane (2023), §5.7.1, pp. 164–166: **with `W¹ = W² = W` a two-shock equilibrium is exactly
+an equilibrium of `TidyR7StochCTUnique`** (both shocks on one motion). -/
+theorem stochCTEq2_same_iff :
+    StochCTEq2 P W W 𝓕 r σ κ ρ σi σs x infl v ↔ StochCTEq P W 𝓕 r σ κ ρ σi σs x infl v :=
+  ⟨fun h => ⟨h.regX, h.regPi, h.regV, h.adaptX, h.adaptPi, h.adaptV, h.isCurve, h.phillips,
+    h.debt, h.v0⟩, fun h => ⟨h.regX, h.regPi, h.regV, h.adaptX, h.adaptPi, h.adaptV, h.isCurve,
+    h.phillips, h.debt, h.v0⟩⟩
+
+/-- Cochrane (2023), (5.92), p. 164: with `W¹ = W² = W` the two-shock output is the single-W
+output (superposition on one motion). -/
+theorem x2Proc_same : x2Proc W W r σ κ ρ σi σs = xProc r σ κ ρ σi σs W := by
+  funext t ω
+  simp only [x2Proc, xProc, xPath, fiscalLoad]
+  ring
+
+/-- Cochrane (2023), (5.94)–(5.96), pp. 164–166: with `W¹ = W² = W` the two-shock inflation is
+the single-W inflation. -/
+theorem pi2Proc_same : pi2Proc W W r σ κ ρ σi σs = piProc r σ κ ρ σi σs W := by
+  funext t ω
+  simp only [pi2Proc, piProc, piPath, fiscalLoad]
+  ring
+
+/-- Cochrane (2023), (5.93), p. 166: with `W¹ = W² = W` the two-shock debt is the single-W
+debt. -/
+theorem v2Proc_same : v2Proc W W r σ κ ρ σs = vProc r σ κ ρ σs W := v2Proc_eq
+
+/-- Cochrane (2023), §5.7.1, p. 166: with no monetary shock (`σ_i = 0`) only the surplus motion
+`W¹` enters inflation. -/
+theorem pi2Proc_sigmaI_zero : pi2Proc W₁ W₂ r σ κ ρ 0 σs = piProc r σ κ ρ 0 σs W₁ := by
+  funext t ω
+  simp [pi2Proc, piProc, piPath, fiscalLoad]
+
+/-! ### Non-vacuity -/
+
+/-- **Cochrane (2023), §5.7.1, pp. 164–166, with separate shocks (non-vacuity on the constructed
+pair `bmPath₁`, `bmPath₂` of `twoGauss`, joint natural filtration `twoBMF`)**: for `r, κ, σ > 0`
+the two-shock equilibrium exists, every two-shock equilibrium equals it, and its inflation
+innovation is `−β_sσ_s dW¹ − β_iσ_i dW²` on every path. -/
+theorem twoGauss_stochCTEq2 (hr : 0 < r) (hκ : 0 < κ) (hσ : 0 < σ) :
+    StochCTEq2 twoGauss bmPath₁ bmPath₂ twoBMF r σ κ ρ σi σs
+        (x2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs) (pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs)
+        (v2Proc bmPath₁ bmPath₂ r σ κ ρ σs) ∧
+      (∀ x' infl' v' : ℝ → (ℕ → ℝ) × (ℕ → ℝ) → ℝ,
+        StochCTEq2 twoGauss bmPath₁ bmPath₂ twoBMF r σ κ ρ σi σs x' infl' v' → ∀ t, 0 ≤ t →
+          x' t =ᵐ[twoGauss] x2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs t ∧
+          infl' t =ᵐ[twoGauss] pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs t ∧
+          v' t =ᵐ[twoGauss] v2Proc bmPath₁ bmPath₂ r σ κ ρ σs t) ∧
+      ∀ ω t T, pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs T ω
+        - pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs t ω
+        - (∫ u in t..T, (ρ * pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs u ω
+          - κ * x2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs u ω))
+        = -(betaS r σ κ ρ * σs) * incr bmPath₁ t T ω - betaI * σi * incr bmPath₂ t T ω := by
+  have hB₁ := isBrownianReal_bmPath₁.toIsPreBrownianReal
+  have hB₂ := isBrownianReal_bmPath₂.toIsPreBrownianReal
+  have h := twoBMFiltration_bmPath_isTwoBM
+  have c₁ : ∀ ω, Continuous fun t => bmPath₁ t ω := fun ω => continuous_bmPath ω.1
+  have c₂ : ∀ ω, Continuous fun t => bmPath₂ t ω := fun ω => continuous_bmPath ω.2
+  have z₁ : ∀ ω, bmPath₁ 0 ω = 0 := fun ω => bmPath_zero ω.1
+  have z₂ : ∀ ω, bmPath₂ 0 ω = 0 := fun ω => bmPath_zero ω.2
+  exact ⟨stochCTEq2_exists hB₁ hB₂ measurable_bmPath₁ measurable_bmPath₂ h c₁ c₂ z₁ z₂ hr hκ hσ,
+    fun _ _ _ E t ht => stochCTEq2_unique hB₁ hB₂ measurable_bmPath₁ measurable_bmPath₂ h c₁ c₂
+      z₁ z₂ hr hκ hσ E ht,
+    fun ω t T => inflation_innovation_5_111 hr.ne' hκ hσ c₁ c₂ t T ω⟩
+
+end Cochrane.StickyPriceFiscal.TidyR9TwoShockEq
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Identification of the two inflation loadings `β_s`, `β_i` (5.111)
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Chapter 5, §§5.7.3–5.7.5,
+pp. 169–172, (5.111): `dπ*_t − E_t dπ*_t = −β_s dε_{s,t} − β_i dε_{i,t}`, and after the
+elimination of p. 172, `dδ_{π,t} = −β_s dε_{s,t} − β_i dε_{i,t}`.
+
+With the book's two separate shocks, `dε_s = σ_s dW¹` and `dε_i = σ_i dW²` on two independent
+Brownian motions (`TidyR10TwoBMExist.TwoBMFiltration`), the pair `(β_s, β_i)` is a genuine
+two-dimensional object: both loadings are identified separately. With ONE motion driving both
+shocks only the combination `β_sσ_s + β_iσ_i` is identified.
+
+## Main results
+
+* **`L²` isometry and orthogonality**: `integral_lin_incr_sq`
+  (`E[(aΔW¹ + bΔW²)²] = (a² + b²)Δt`, the cross term vanishing by independence),
+  `integral_lin_incr_mul_incr₁`, `integral_lin_incr_mul_incr₂` (`E[(aΔW¹ + bΔW²)ΔW¹] = aΔt`,
+  `E[(aΔW¹ + bΔW²)ΔW²] = bΔt`: each loading is the covariance of the innovation with its shock).
+* **Separate identification**: `loadings_unique` (if `aΔW¹ + bΔW² = a'ΔW¹ + b'ΔW²` a.s. over one
+  interval of positive length then `a = a'` and `b = b'`) and the book form
+  **`betas_identified`**: for `σ_s, σ_i ≠ 0`, two inflation innovations
+  `−β_sσ_sΔW¹ − β_iσ_iΔW²` that agree a.s. have the same `β_s` AND the same `β_i`.
+* **One motion: only the combination** — `one_motion_combination_identified`
+  (`β_sσ_s + β_iσ_i` is identified) and the counterexample **`one_motion_not_identified`**
+  (for `σ_s, σ_i ≠ 0` every pair `(β_s, β_i)` has a different pair, `(β_s + σ_i, β_i − σ_s)`,
+  with the same innovation on every path); `one_motion_equilibrium_not_identified`: the
+  single-W equilibrium of §5.7.1 is consistent with two different pairs.
+* **Pathwise identification by brackets**: `crossSum_two_affine`, **`tendsto_crossSum_two`**
+  (if `X = a₁W¹ + a₂W² + F` and `Y = b₁W¹ + b₂W² + G` with `F, G` of class `C¹`, then a.s.
+  `Σ ΔXΔY → (a₁b₁ + a₂b₂)(t − s)` along the dyadic partitions: `dW¹dW² = 0`),
+  `loadings_unique_of_paths` (the `dW¹`, `dW²` loadings of a path decomposition are unique) and,
+  for the two-shock equilibrium, **`bracket_pi2_W`** (`[π, W¹] = −β_sσ_s t`, `[π, W²] = −β_iσ_i t`:
+  each loading read off the inflation path).
+* Non-vacuity on `twoGauss`: `twoGauss_betas_identified`, `twoGauss_bracket_pi2`; on `bmPath`:
+  `bmPath_one_motion_not_identified`.
+-/
+
+namespace Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation
+
+open Real MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.StickyPriceFiscal.TidyR7StieltjesSums Cochrane.StickyPriceFiscal.TidyR7BrownianTools
+open Cochrane.StickyPriceFiscal.TidyR7BrownianQV Cochrane.StickyPriceFiscal.TidyR7ItoSums
+open Cochrane.StickyPriceFiscal.TidyR7ItoBridge Cochrane.StickyPriceFiscal.TidyR7BrownianExist
+open Cochrane.StickyPriceFiscal.TidyR7StieltjesCalculus
+open Cochrane.StickyPriceFiscal.TidyR7StochCTPath Cochrane.StickyPriceFiscal.TidyR7StochCTBrownian
+open Cochrane.StickyPriceFiscal.TidyR10TwoBMExist Cochrane.StickyPriceFiscal.TidyR10TwoBMCross
+open Cochrane.StickyPriceFiscal.TidyR9TwoShockEq Cochrane.StickyPriceFiscal.CTSimple
+open scoped ENNReal NNReal
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {W W₁ W₂ : ℝ≥0 → Ω → ℝ}
+  {𝓕 : Filtration ℝ mΩ}
+
+/-! ### `L²` isometry and orthogonality of the two shocks -/
+
+/-- Cochrane (2023), (5.111), p. 169: the product of the two increments is integrable. -/
+theorem integrable_cvTerm (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (u v : ℝ) : Integrable (cvTerm W₁ W₂ u v) P := by
+  have : IsProbabilityMeasure P := hB₁.isGaussianProcess.isProbabilityMeasure
+  exact (memLp_cvTerm hB₁ hB₂ hW₁ hW₂ h u v).integrable one_le_two
+
+/-- **Cochrane (2023), (5.111), p. 169 (`L²` isometry with orthogonal shocks)**: for
+`0 ≤ s ≤ t`, `E[(aΔW¹ + bΔW²)²] = (a² + b²)(t − s)`: the cross term `2abE[ΔW¹ΔW²]` vanishes
+because the two increments are independent and centred. -/
+theorem integral_lin_incr_sq (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (hs : 0 ≤ s) (hst : s ≤ t) (a b : ℝ) :
+    ∫ ω, (a * incr W₁ s t ω + b * incr W₂ s t ω) ^ 2 ∂P = (a ^ 2 + b ^ 2) * (t - s) := by
+  have e : (fun ω => (a * incr W₁ s t ω + b * incr W₂ s t ω) ^ 2) = fun ω =>
+      (a ^ 2 * incr W₁ s t ω ^ 2 + b ^ 2 * incr W₂ s t ω ^ 2)
+        + (2 * a * b) * cvTerm W₁ W₂ s t ω := by
+    funext ω
+    simp only [cvTerm]
+    ring
+  have i1 : Integrable (fun ω => a ^ 2 * incr W₁ s t ω ^ 2) P :=
+    (integrable_incr_sq hB₁ s t).const_mul _
+  have i2 : Integrable (fun ω => b ^ 2 * incr W₂ s t ω ^ 2) P :=
+    (integrable_incr_sq hB₂ s t).const_mul _
+  have i12 : Integrable (fun ω => a ^ 2 * incr W₁ s t ω ^ 2 + b ^ 2 * incr W₂ s t ω ^ 2) P :=
+    i1.add i2
+  have i3 : Integrable (fun ω => (2 * a * b) * cvTerm W₁ W₂ s t ω) P :=
+    (integrable_cvTerm hB₁ hB₂ hW₁ hW₂ h s t).const_mul _
+  rw [e, integral_add i12 i3, integral_add i1 i2,
+    integral_const_mul, integral_const_mul, integral_const_mul, integral_incr_sq hB₁ hs hst,
+    integral_incr_sq hB₂ hs hst, integral_cvTerm hB₁ hW₁ hW₂ h]
+  ring
+
+/-- **Cochrane (2023), (5.111), p. 169 (the surplus loading is a covariance)**: for
+`0 ≤ s ≤ t`, `E[(aΔW¹ + bΔW²)ΔW¹] = a(t − s)`. -/
+theorem integral_lin_incr_mul_incr₁ (hB₁ : IsPreBrownianReal W₁ P)
+    (hB₂ : IsPreBrownianReal W₂ P) (hW₁ : ∀ t, Measurable (W₁ t))
+    (hW₂ : ∀ t, Measurable (W₂ t)) (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (hs : 0 ≤ s)
+    (hst : s ≤ t) (a b : ℝ) :
+    ∫ ω, (a * incr W₁ s t ω + b * incr W₂ s t ω) * incr W₁ s t ω ∂P = a * (t - s) := by
+  have e : (fun ω => (a * incr W₁ s t ω + b * incr W₂ s t ω) * incr W₁ s t ω) = fun ω =>
+      a * incr W₁ s t ω ^ 2 + b * cvTerm W₁ W₂ s t ω := by
+    funext ω
+    simp only [cvTerm]
+    ring
+  rw [e, integral_add ((integrable_incr_sq hB₁ s t).const_mul _)
+      ((integrable_cvTerm hB₁ hB₂ hW₁ hW₂ h s t).const_mul _), integral_const_mul,
+    integral_const_mul, integral_incr_sq hB₁ hs hst, integral_cvTerm hB₁ hW₁ hW₂ h]
+  ring
+
+/-- **Cochrane (2023), (5.111), p. 169 (the monetary loading is a covariance)**: for
+`0 ≤ s ≤ t`, `E[(aΔW¹ + bΔW²)ΔW²] = b(t − s)`. -/
+theorem integral_lin_incr_mul_incr₂ (hB₁ : IsPreBrownianReal W₁ P)
+    (hB₂ : IsPreBrownianReal W₂ P) (hW₁ : ∀ t, Measurable (W₁ t))
+    (hW₂ : ∀ t, Measurable (W₂ t)) (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (hs : 0 ≤ s)
+    (hst : s ≤ t) (a b : ℝ) :
+    ∫ ω, (a * incr W₁ s t ω + b * incr W₂ s t ω) * incr W₂ s t ω ∂P = b * (t - s) := by
+  have e : (fun ω => (a * incr W₁ s t ω + b * incr W₂ s t ω) * incr W₂ s t ω) = fun ω =>
+      a * cvTerm W₁ W₂ s t ω + b * incr W₂ s t ω ^ 2 := by
+    funext ω
+    simp only [cvTerm]
+    ring
+  rw [e, integral_add ((integrable_cvTerm hB₁ hB₂ hW₁ hW₂ h s t).const_mul _)
+      ((integrable_incr_sq hB₂ s t).const_mul _), integral_const_mul,
+    integral_const_mul, integral_incr_sq hB₂ hs hst, integral_cvTerm hB₁ hW₁ hW₂ h]
+  ring
+
+/-! ### Separate identification -/
+
+/-- **Cochrane (2023), (5.111), p. 169: the two loadings are separately identified.** For
+`0 ≤ s < t`, if `aΔW¹ + bΔW² = a'ΔW¹ + b'ΔW²` almost surely, then `a = a'` and `b = b'`
+(from `integral_lin_incr_sq`: the difference has second moment
+`((a − a')² + (b − b')²)(t − s)`). -/
+theorem loadings_unique (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) {a b a' b' : ℝ}
+    (heq : (fun ω => a * incr W₁ s t ω + b * incr W₂ s t ω)
+      =ᵐ[P] fun ω => a' * incr W₁ s t ω + b' * incr W₂ s t ω) : a = a' ∧ b = b' := by
+  have hI := integral_lin_incr_sq hB₁ hB₂ hW₁ hW₂ h hs hst.le (a - a') (b - b')
+  have hz : (fun ω => ((a - a') * incr W₁ s t ω + (b - b') * incr W₂ s t ω) ^ 2) =ᵐ[P] 0 := by
+    filter_upwards [heq] with ω hω
+    simp only [Pi.zero_apply]
+    have : (a - a') * incr W₁ s t ω + (b - b') * incr W₂ s t ω = 0 := by linarith
+    rw [this]
+    ring
+  rw [integral_congr_ae hz] at hI
+  simp only [Pi.zero_apply, integral_zero] at hI
+  have hpos : 0 < t - s := by linarith
+  have h0 : (a - a') ^ 2 + (b - b') ^ 2 = 0 := by
+    rcases mul_eq_zero.1 hI.symm with h1 | h1
+    · exact h1
+    · linarith
+  have h1 : (a - a') ^ 2 = 0 := by nlinarith [sq_nonneg (a - a'), sq_nonneg (b - b')]
+  have h2 : (b - b') ^ 2 = 0 := by nlinarith [sq_nonneg (a - a'), sq_nonneg (b - b')]
+  exact ⟨by linarith [pow_eq_zero_iff (n := 2) (two_ne_zero) |>.1 h1],
+    by linarith [pow_eq_zero_iff (n := 2) (two_ne_zero) |>.1 h2]⟩
+
+/-- **Cochrane (2023), (5.111), pp. 169–172, with the book's separate shocks: `β_s` and `β_i`
+are separately identified.** Let `dε_s = σ_s dW¹`, `dε_i = σ_i dW²` with `σ_s, σ_i ≠ 0`. If the
+inflation innovations `−β_sσ_sΔW¹ − β_iσ_iΔW²` and `−β'_sσ_sΔW¹ − β'_iσ_iΔW²` over some
+`[s, t]`, `0 ≤ s < t`, agree almost surely, then `β_s = β'_s` and `β_i = β'_i`. -/
+theorem betas_identified (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {σs σi : ℝ} (hσs : σs ≠ 0) (hσi : σi ≠ 0) {s t : ℝ}
+    (hs : 0 ≤ s) (hst : s < t) {βs βi βs' βi' : ℝ}
+    (heq : (fun ω => -(βs * σs) * incr W₁ s t ω - βi * σi * incr W₂ s t ω)
+      =ᵐ[P] fun ω => -(βs' * σs) * incr W₁ s t ω - βi' * σi * incr W₂ s t ω) :
+    βs = βs' ∧ βi = βi' := by
+  have heq' : (fun ω => -(βs * σs) * incr W₁ s t ω + -(βi * σi) * incr W₂ s t ω)
+      =ᵐ[P] fun ω => -(βs' * σs) * incr W₁ s t ω + -(βi' * σi) * incr W₂ s t ω := by
+    filter_upwards [heq] with ω hω
+    linarith
+  obtain ⟨h1, h2⟩ := loadings_unique hB₁ hB₂ hW₁ hW₂ h hs hst heq'
+  refine ⟨mul_right_cancel₀ hσs (by linarith), mul_right_cancel₀ hσi (by linarith)⟩
+
+/-! ### One motion: only the combination is identified -/
+
+/-- Cochrane (2023), (5.111), p. 169, with one motion: a single loading is identified. For
+`0 ≤ s < t`, `cΔW = c'ΔW` a.s. implies `c = c'` (`E[(ΔW)²] = t − s > 0`). -/
+theorem single_loading_unique (hB : IsPreBrownianReal W P) {s t : ℝ} (hs : 0 ≤ s) (hst : s < t)
+    {c c' : ℝ} (heq : (fun ω => c * incr W s t ω) =ᵐ[P] fun ω => c' * incr W s t ω) :
+    c = c' := by
+  have hI := integral_incr_sq (P := P) hB hs hst.le
+  have hz : (fun ω => (c - c') ^ 2 * incr W s t ω ^ 2) =ᵐ[P] 0 := by
+    filter_upwards [heq] with ω hω
+    simp only [Pi.zero_apply]
+    have : (c - c') * incr W s t ω = 0 := by linarith
+    calc (c - c') ^ 2 * incr W s t ω ^ 2 = ((c - c') * incr W s t ω) ^ 2 := by ring
+      _ = 0 := by rw [this]; ring
+  have h0 := integral_congr_ae hz
+  rw [integral_const_mul, hI] at h0
+  simp only [Pi.zero_apply, integral_zero] at h0
+  have hpos : 0 < t - s := by linarith
+  have : (c - c') ^ 2 = 0 := by
+    rcases mul_eq_zero.1 h0 with h1 | h1
+    · exact h1
+    · linarith
+  linarith [pow_eq_zero_iff (n := 2) two_ne_zero |>.1 this]
+
+/-- **Cochrane (2023), (5.111), p. 169, with ONE motion driving both shocks
+(`dε_s = σ_s dW`, `dε_i = σ_i dW`): only `β_sσ_s + β_iσ_i` is identified.** If the two
+innovations agree a.s. over `[s, t]`, `0 ≤ s < t`, then `β_sσ_s + β_iσ_i = β'_sσ_s + β'_iσ_i`. -/
+theorem one_motion_combination_identified (hB : IsPreBrownianReal W P) {σs σi : ℝ} {s t : ℝ}
+    (hs : 0 ≤ s) (hst : s < t) {βs βi βs' βi' : ℝ}
+    (heq : (fun ω => -(βs * σs) * incr W s t ω - βi * σi * incr W s t ω)
+      =ᵐ[P] fun ω => -(βs' * σs) * incr W s t ω - βi' * σi * incr W s t ω) :
+    βs * σs + βi * σi = βs' * σs + βi' * σi := by
+  have heq' : (fun ω => (-(βs * σs + βi * σi)) * incr W s t ω)
+      =ᵐ[P] fun ω => (-(βs' * σs + βi' * σi)) * incr W s t ω := by
+    filter_upwards [heq] with ω hω
+    linarith
+  linarith [single_loading_unique hB hs hst heq']
+
+/-- **Cochrane (2023), (5.111), p. 169: with ONE motion `β_s` and `β_i` are NOT separately
+identified (counterexample).** For `σ_s, σ_i ≠ 0` and every pair `(β_s, β_i)`, the different
+pair `(β_s + σ_i, β_i − σ_s)` gives the same inflation innovation
+`−β_sσ_sΔW − β_iσ_iΔW` on every path of every process `W`. So the two-shock setup is what the
+book's two separate loadings need. -/
+theorem one_motion_not_identified {σs σi : ℝ} (hσs : σs ≠ 0) (βs βi : ℝ) :
+    (βs + σi, βi - σs) ≠ (βs, βi) ∧ ∀ (W : ℝ≥0 → Ω → ℝ) (s t : ℝ) (ω : Ω),
+      -((βs + σi) * σs) * incr W s t ω - (βi - σs) * σi * incr W s t ω
+        = -(βs * σs) * incr W s t ω - βi * σi * incr W s t ω := by
+  refine ⟨fun he => hσs ?_, fun _ _ _ _ => by ring⟩
+  have := congrArg Prod.snd he
+  simp only at this
+  linarith
+
+/-- **Cochrane (2023), §5.7.1 and (5.111), pp. 164–172 (the single-W equilibrium cannot tell the
+two loadings apart)**: in the equilibrium of `TidyR7StochCTBrownian` with both shocks on one
+motion `W` (`r ≠ 0`, `κ, σ > 0`, `σ_s ≠ 0`), the inflation innovation is
+`−β_sσ_sΔW − β_iσ_iΔW` on every path BOTH for `(β_s, β_i) = (betaS, betaI)` and for the
+different pair `(betaS + σ_i, betaI − σ_s)`. -/
+theorem one_motion_equilibrium_not_identified {r σ κ ρ σi σs : ℝ} (hr : r ≠ 0) (hκ : 0 < κ)
+    (hσ : 0 < σ) (hσs : σs ≠ 0) (hcont : ∀ ω, Continuous fun t => W t ω) (t T : ℝ) (ω : Ω) :
+    (piProc r σ κ ρ σi σs W T ω - piProc r σ κ ρ σi σs W t ω
+      - (∫ u in t..T, (ρ * piProc r σ κ ρ σi σs W u ω - κ * xProc r σ κ ρ σi σs W u ω))
+      = -(betaS r σ κ ρ * σs) * incr W t T ω - betaI * σi * incr W t T ω) ∧
+    (piProc r σ κ ρ σi σs W T ω - piProc r σ κ ρ σi σs W t ω
+      - (∫ u in t..T, (ρ * piProc r σ κ ρ σi σs W u ω - κ * xProc r σ κ ρ σi σs W u ω))
+      = -((betaS r σ κ ρ + σi) * σs) * incr W t T ω - (betaI - σs) * σi * incr W t T ω) ∧
+    (betaS r σ κ ρ + σi, betaI - σs) ≠ (betaS r σ κ ρ, betaI) := by
+  have h1 : piProc r σ κ ρ σi σs W T ω - piProc r σ κ ρ σi σs W t ω
+      - (∫ u in t..T, (ρ * piProc r σ κ ρ σi σs W u ω - κ * xProc r σ κ ρ σi σs W u ω))
+      = -(betaS r σ κ ρ * σs) * incr W t T ω - betaI * σi * incr W t T ω := by
+    have := (pi2Proc_same (W := W) (r := r) (σ := σ) (κ := κ) (ρ := ρ) (σi := σi) (σs := σs))
+    have hx := (x2Proc_same (W := W) (r := r) (σ := σ) (κ := κ) (ρ := ρ) (σi := σi) (σs := σs))
+    have e := inflation_innovation_5_111 (W₁ := W) (W₂ := W) (σi := σi) (σs := σs) (ρ := ρ) hr hκ
+      hσ hcont hcont t T ω
+    rw [this, hx] at e
+    exact e
+  obtain ⟨hne, hall⟩ := one_motion_not_identified (Ω := Ω) (σi := σi) hσs (betaS r σ κ ρ) betaI
+  exact ⟨h1, h1.trans (hall W t T ω).symm, hne⟩
+
+/-! ### Pathwise identification by quadratic covariation -/
+
+/-- Cochrane (2023), (5.111), p. 169, and A1 §1.6: the cross sum of two paths that load on two
+motions, expanded into its nine bilinear pieces. -/
+theorem crossSum_two_affine {s t : ℝ} (p : Partition s t) (a₁ a₂ b₁ b₂ : ℝ)
+    (w₁ w₂ F G : ℝ → ℝ) :
+    crossSum p (fun u => a₁ * w₁ u + a₂ * w₂ u + F u) (fun u => b₁ * w₁ u + b₂ * w₂ u + G u)
+      = a₁ * b₁ * crossSum p w₁ w₁ + a₂ * b₂ * crossSum p w₂ w₂
+        + (a₁ * b₂ + a₂ * b₁) * crossSum p w₁ w₂ + a₁ * crossSum p w₁ G
+        + a₂ * crossSum p w₂ G + b₁ * crossSum p F w₁ + b₂ * crossSum p F w₂
+        + crossSum p F G := by
+  simp only [crossSum, Finset.mul_sum, ← Finset.sum_add_distrib]
+  exact Finset.sum_congr rfl fun i _ => by ring
+
+/-- Cochrane (2023), A1 §1.6: the cross variation sum of `TidyR10TwoBMCross` is the cross sum of
+the two paths read on `ℝ`. -/
+theorem cvSum_eq_crossSum {s t : ℝ} (p : Partition s t) (ω : Ω) :
+    cvSum W₁ W₂ p ω = crossSum p (fun u => bmReal W₁ u ω) (fun u => bmReal W₂ u ω) := by
+  simp only [cvSum, cvTerm, crossSum, incr]
+
+/-- **Cochrane (2023), (5.111), pp. 169–172, and A1 §1.6 (brackets with two independent
+shocks).** If on every path `X = a₁W¹ + a₂W² + F` and `Y = b₁W¹ + b₂W² + G` with `F, G` of
+class `C¹` (continuous derivatives), then for `0 ≤ s < t`, a.s. along the dyadic partitions of
+`[s, t]`, `Σ ΔX_iΔY_i → (a₁b₁ + a₂b₂)(t − s)`: `(dW¹)² = (dW²)² = dt` and `dW¹dW² = 0`.
+The two-motion form of `TidyR8StochKernel.tendsto_crossSum_affine`. -/
+theorem tendsto_crossSum_two (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (hcont₁ : ∀ ω, Continuous fun t => W₁ t ω)
+    (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω) {s t : ℝ} (hs : 0 ≤ s) (hst : s < t)
+    (a₁ a₂ b₁ b₂ : ℝ) {F G F' G' : Ω → ℝ → ℝ} (hF : ∀ ω x, HasDerivAt (F ω) (F' ω x) x)
+    (hF' : ∀ ω, Continuous (F' ω)) (hG : ∀ ω x, HasDerivAt (G ω) (G' ω x) x)
+    (hG' : ∀ ω, Continuous (G' ω)) :
+    ∀ᵐ ω ∂P, Tendsto (fun k => crossSum (dyadic hst k)
+      (fun u => a₁ * bmReal W₁ u ω + a₂ * bmReal W₂ u ω + F ω u)
+      (fun u => b₁ * bmReal W₁ u ω + b₂ * bmReal W₂ u ω + G ω u))
+      atTop (𝓝 ((a₁ * b₁ + a₂ * b₂) * (t - s))) := by
+  filter_upwards [ae_tendsto_qvSum_dyadic hB₁ hW₁ hs hst, ae_tendsto_qvSum_dyadic hB₂ hW₂ hs hst,
+    ae_tendsto_cvSum_dyadic hB₁ hB₂ hW₁ hW₂ h hs hst] with ω q1 q2 q12
+  have hw₁ := continuous_bmReal (hcont₁ ω)
+  have hw₂ := continuous_bmReal (hcont₂ ω)
+  have hFc : Continuous (F ω) := continuous_iff_continuousAt.2 fun x => (hF ω x).continuousAt
+  have hm := tendsto_mesh_dyadic hst
+  have hGbv := bv_of_hasDerivAt (hG ω) (hG' ω) hst.le
+  have hFbv := bv_of_hasDerivAt (hF ω) (hF' ω) hst.le
+  have t1 := tendsto_crossSum_zero_of_continuousOn hw₁.continuousOn hGbv _ hm
+  have t2 := tendsto_crossSum_zero_of_continuousOn hw₂.continuousOn hGbv _ hm
+  have t3 := tendsto_crossSum_zero_of_continuousOn hw₁.continuousOn hFbv _ hm
+  have t4 := tendsto_crossSum_zero_of_continuousOn hw₂.continuousOn hFbv _ hm
+  have t5 := tendsto_crossSum_zero_of_continuousOn hFc.continuousOn hGbv _ hm
+  simp_rw [qvSum_eq_crossSum] at q1 q2
+  simp_rw [cvSum_eq_crossSum] at q12
+  have hlim := (((((((q1.const_mul (a₁ * b₁)).add (q2.const_mul (a₂ * b₂))).add
+    (q12.const_mul (a₁ * b₂ + a₂ * b₁))).add (t1.const_mul a₁)).add (t2.const_mul a₂)).add
+    ((t3.const_mul b₁).congr fun k => by rw [crossSum_comm])).add
+    ((t4.const_mul b₂).congr fun k => by rw [crossSum_comm])).add t5
+  have e : a₁ * b₁ * (t - s) + a₂ * b₂ * (t - s) + (a₁ * b₂ + a₂ * b₁) * 0 + a₁ * 0 + a₂ * 0
+      + b₁ * 0 + b₂ * 0 + 0 = (a₁ * b₁ + a₂ * b₂) * (t - s) := by ring
+  rw [e] at hlim
+  refine hlim.congr fun k => ?_
+  rw [crossSum_two_affine]
+
+/-- **Cochrane (2023), (5.111), p. 169 (the loadings of a path decomposition are unique).** If
+almost every path has, on `[0, 1]`, two decompositions `a₁W¹ + a₂W² + F = a'₁W¹ + a'₂W² + F'`
+with `F, F'` of class `C¹`, then `a₁ = a'₁` and `a₂ = a'₂`: the bracket with `W¹` (resp. `W²`)
+reads off the first (resp. second) loading on almost every path. -/
+theorem loadings_unique_of_paths (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (hcont₁ : ∀ ω, Continuous fun t => W₁ t ω)
+    (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω) {a₁ a₂ a₁' a₂' : ℝ} {F F' D D' : Ω → ℝ → ℝ}
+    (hF : ∀ ω x, HasDerivAt (F ω) (D ω x) x) (hD : ∀ ω, Continuous (D ω))
+    (hF' : ∀ ω x, HasDerivAt (F' ω) (D' ω x) x) (hD' : ∀ ω, Continuous (D' ω))
+    (heq : ∀ᵐ ω ∂P, ∀ u ∈ Set.Icc (0 : ℝ) 1, a₁ * bmReal W₁ u ω + a₂ * bmReal W₂ u ω + F ω u
+      = a₁' * bmReal W₁ u ω + a₂' * bmReal W₂ u ω + F' ω u) : a₁ = a₁' ∧ a₂ = a₂' := by
+  have : IsProbabilityMeasure P := hB₁.isGaussianProcess.isProbabilityMeasure
+  have h01 : (0 : ℝ) < 1 := one_pos
+  have k1 := tendsto_crossSum_two hB₁ hB₂ hW₁ hW₂ h hcont₁ hcont₂ le_rfl h01 a₁ a₂ 1 0
+    hF hD (G := fun _ _ => 0) (G' := fun _ _ => 0) (fun _ _ => hasDerivAt_const _ _)
+    (fun _ => continuous_const)
+  have k1' := tendsto_crossSum_two hB₁ hB₂ hW₁ hW₂ h hcont₁ hcont₂ le_rfl h01 a₁' a₂' 1 0
+    hF' hD' (G := fun _ _ => 0) (G' := fun _ _ => 0) (fun _ _ => hasDerivAt_const _ _)
+    (fun _ => continuous_const)
+  have k2 := tendsto_crossSum_two hB₁ hB₂ hW₁ hW₂ h hcont₁ hcont₂ le_rfl h01 a₁ a₂ 0 1
+    hF hD (G := fun _ _ => 0) (G' := fun _ _ => 0) (fun _ _ => hasDerivAt_const _ _)
+    (fun _ => continuous_const)
+  have k2' := tendsto_crossSum_two hB₁ hB₂ hW₁ hW₂ h hcont₁ hcont₂ le_rfl h01 a₁' a₂' 0 1
+    hF' hD' (G := fun _ _ => 0) (G' := fun _ _ => 0) (fun _ _ => hasDerivAt_const _ _)
+    (fun _ => continuous_const)
+  obtain ⟨ω, he, l1, l1', l2, l2'⟩ := (heq.and (k1.and (k1'.and (k2.and k2')))).exists
+  have hc : ∀ (g : ℝ → ℝ) k, crossSum (dyadic h01 k)
+      (fun u => a₁ * bmReal W₁ u ω + a₂ * bmReal W₂ u ω + F ω u) g
+      = crossSum (dyadic h01 k) (fun u => a₁' * bmReal W₁ u ω + a₂' * bmReal W₂ u ω + F' ω u) g :=
+    fun g k => Finset.sum_congr rfl fun i hi => by
+      have hi' := Finset.mem_range.1 hi
+      simp only []
+      rw [he _ (t_mem _ hi'.le), he _ (t_mem _ hi')]
+  simp only [hc] at l1 l2
+  have u1 := tendsto_nhds_unique l1 l1'
+  have u2 := tendsto_nhds_unique l2 l2'
+  constructor
+  · linarith
+  · linarith
+
+/-- Cochrane (2023), §5.7.1, p. 166: the inflation path of the two-shock equilibrium as
+`A W¹ + σ_i W² + F` with `F = −A(W¹ − Y¹)` of class `C¹`, `A = fiscalLoad` (on every path). -/
+theorem pi2Proc_decomp {r σ κ ρ σi σs : ℝ} (u : ℝ) (ω : Ω) :
+    pi2Proc W₁ W₂ r σ κ ρ σi σs u ω = fiscalLoad r σ κ ρ σs * bmReal W₁ u ω
+      + σi * bmReal W₂ u ω + -(fiscalLoad r σ κ ρ σs) * (bmReal W₁ u ω
+        - ouNoise (lam2 ρ κ σ) (fun v => bmReal W₁ v ω) u) := by
+  simp only [pi2Proc, piProc, piPath, fiscalLoad]
+  ring
+
+/-- **Cochrane (2023), (5.111), pp. 169–172, in the two-shock equilibrium: each loading is the
+bracket of inflation with its own shock.** For `r ≠ 0`, `0 ≤ s < t`, a.s. along the dyadic
+partitions `Σ ΔπΔW¹ → −β_sσ_s(t − s)` and `Σ ΔπΔW² → −β_iσ_i(t − s)`, with
+`β_s = betaS`, `β_i = betaI`. -/
+theorem bracket_pi2_W (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (hcont₁ : ∀ ω, Continuous fun t => W₁ t ω)
+    (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω) {r σ κ ρ σi σs : ℝ} (hr : r ≠ 0) {s t : ℝ}
+    (hs : 0 ≤ s) (hst : s < t) :
+    ∀ᵐ ω ∂P, Tendsto (fun k => crossSum (dyadic hst k)
+        (fun u => pi2Proc W₁ W₂ r σ κ ρ σi σs u ω) (fun u => bmReal W₁ u ω))
+        atTop (𝓝 (-(betaS r σ κ ρ * σs) * (t - s))) ∧
+      Tendsto (fun k => crossSum (dyadic hst k)
+        (fun u => pi2Proc W₁ W₂ r σ κ ρ σi σs u ω) (fun u => bmReal W₂ u ω))
+        atTop (𝓝 (-(betaI * σi) * (t - s))) := by
+  set A := fiscalLoad r σ κ ρ σs
+  set F : Ω → ℝ → ℝ := fun ω u => -A * (bmReal W₁ u ω
+    - ouNoise (lam2 ρ κ σ) (fun v => bmReal W₁ v ω) u)
+  set F' : Ω → ℝ → ℝ := fun ω u => -A * (lam2 ρ κ σ
+    * ouNoise (lam2 ρ κ σ) (fun v => bmReal W₁ v ω) u)
+  have hF : ∀ ω x, HasDerivAt (F ω) (F' ω x) x := fun ω x =>
+    (hasDerivAt_sub_ouNoise (lam2 ρ κ σ) (continuous_bmReal (hcont₁ ω)) x).const_mul (-A)
+  have hF' : ∀ ω, Continuous (F' ω) := fun ω =>
+    ((continuous_ouNoise (lam2 ρ κ σ) (continuous_bmReal (hcont₁ ω))).const_mul _).const_mul _
+  have k1 := tendsto_crossSum_two hB₁ hB₂ hW₁ hW₂ h hcont₁ hcont₂ hs hst A σi 1 0 hF hF'
+    (G := fun _ _ => 0) (G' := fun _ _ => 0) (fun _ _ => hasDerivAt_const _ _)
+    (fun _ => continuous_const)
+  have k2 := tendsto_crossSum_two hB₁ hB₂ hW₁ hW₂ h hcont₁ hcont₂ hs hst A σi 0 1 hF hF'
+    (G := fun _ _ => 0) (G' := fun _ _ => 0) (fun _ _ => hasDerivAt_const _ _)
+    (fun _ => continuous_const)
+  filter_upwards [k1, k2] with ω l1 l2
+  have hπ : (fun u => pi2Proc W₁ W₂ r σ κ ρ σi σs u ω)
+      = fun u => A * bmReal W₁ u ω + σi * bmReal W₂ u ω + F ω u :=
+    funext fun u => pi2Proc_decomp u ω
+  have hw1 : (fun u => bmReal W₁ u ω) = fun u => 1 * bmReal W₁ u ω + 0 * bmReal W₂ u ω
+      + (fun (_ : Ω) (_ : ℝ) => (0 : ℝ)) ω u := funext fun u => by ring
+  have hw2 : (fun u => bmReal W₂ u ω) = fun u => 0 * bmReal W₁ u ω + 1 * bmReal W₂ u ω
+      + (fun (_ : Ω) (_ : ℝ) => (0 : ℝ)) ω u := funext fun u => by ring
+  have hA : A = -(betaS r σ κ ρ * σs) := fiscalLoad_eq_betaS hr
+  refine ⟨?_, ?_⟩
+  · rw [hπ, hw1]
+    convert l1 using 2
+    rw [hA]
+    ring
+  · rw [hπ, hw2]
+    convert l2 using 2
+    simp only [betaI]
+    ring
+
+/-! ### Non-vacuity -/
+
+/-- **Cochrane (2023), (5.111), pp. 169–172 (non-vacuity on `twoGauss`)**: on the constructed
+pair `bmPath₁`, `bmPath₂`, for `σ_s, σ_i ≠ 0`, the inflation innovation over `[0, 1]`
+determines both loadings. -/
+theorem twoGauss_betas_identified {σs σi : ℝ} (hσs : σs ≠ 0) (hσi : σi ≠ 0) {βs βi βs' βi' : ℝ}
+    (heq : (fun ω => -(βs * σs) * incr bmPath₁ 0 1 ω - βi * σi * incr bmPath₂ 0 1 ω)
+      =ᵐ[twoGauss] fun ω => -(βs' * σs) * incr bmPath₁ 0 1 ω - βi' * σi * incr bmPath₂ 0 1 ω) :
+    βs = βs' ∧ βi = βi' :=
+  betas_identified isBrownianReal_bmPath₁.toIsPreBrownianReal
+    isBrownianReal_bmPath₂.toIsPreBrownianReal measurable_bmPath₁ measurable_bmPath₂
+    twoBMFiltration_bmPath_isTwoBM hσs hσi le_rfl one_pos heq
+
+/-- **Cochrane (2023), (5.111), pp. 169–172 (non-vacuity of `bracket_pi2_W` on `twoGauss`)**: in
+the two-shock equilibrium on `bmPath₁`, `bmPath₂` (`r ≠ 0`), a.s. the dyadic brackets of
+inflation over `[0, 1]` with `W¹` and `W²` converge to `−β_sσ_s` and `−β_iσ_i`. -/
+theorem twoGauss_bracket_pi2 {r σ κ ρ σi σs : ℝ} (hr : r ≠ 0) :
+    ∀ᵐ ω ∂twoGauss, Tendsto (fun k => crossSum (dyadic one_pos k)
+        (fun u => pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs u ω) (fun u => bmReal bmPath₁ u ω))
+        atTop (𝓝 (-(betaS r σ κ ρ * σs) * (1 - 0))) ∧
+      Tendsto (fun k => crossSum (dyadic one_pos k)
+        (fun u => pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs u ω) (fun u => bmReal bmPath₂ u ω))
+        atTop (𝓝 (-(betaI * σi) * (1 - 0))) :=
+  bracket_pi2_W isBrownianReal_bmPath₁.toIsPreBrownianReal
+    isBrownianReal_bmPath₂.toIsPreBrownianReal measurable_bmPath₁ measurable_bmPath₂
+    twoBMFiltration_bmPath_isTwoBM (fun ω => continuous_bmPath ω.1)
+    (fun ω => continuous_bmPath ω.2) hr le_rfl one_pos
+
+/-- **Cochrane (2023), (5.111), p. 169 (non-vacuity of the one-motion counterexample on
+`bmPath`)**: in the single-W equilibrium on the constructed motion (`r ≠ 0`, `κ, σ > 0`,
+`σ_s ≠ 0`), two different pairs `(β_s, β_i)` give the same inflation innovation on every
+path. -/
+theorem bmPath_one_motion_not_identified {r σ κ ρ σi σs : ℝ} (hr : r ≠ 0) (hκ : 0 < κ)
+    (hσ : 0 < σ) (hσs : σs ≠ 0) (t T : ℝ) (ω : ℕ → ℝ) :
+    (piProc r σ κ ρ σi σs bmPath T ω - piProc r σ κ ρ σi σs bmPath t ω
+      - (∫ u in t..T, (ρ * piProc r σ κ ρ σi σs bmPath u ω
+        - κ * xProc r σ κ ρ σi σs bmPath u ω))
+      = -(betaS r σ κ ρ * σs) * incr bmPath t T ω - betaI * σi * incr bmPath t T ω) ∧
+    (piProc r σ κ ρ σi σs bmPath T ω - piProc r σ κ ρ σi σs bmPath t ω
+      - (∫ u in t..T, (ρ * piProc r σ κ ρ σi σs bmPath u ω
+        - κ * xProc r σ κ ρ σi σs bmPath u ω))
+      = -((betaS r σ κ ρ + σi) * σs) * incr bmPath t T ω
+        - (betaI - σs) * σi * incr bmPath t T ω) ∧
+    (betaS r σ κ ρ + σi, betaI - σs) ≠ (betaS r σ κ ρ, betaI) :=
+  one_motion_equilibrium_not_identified hr hκ hσ hσs continuous_bmPath t T ω
+
+end Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Long-term debt, policy rules and coordination with two independent shocks
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Chapter 5, §§5.7.3–5.7.5,
+pp. 169–179, (5.105)–(5.114).
+
+`TidyR8StochCTRules` treats §§5.7.3–5.7.5 with one Brownian motion. Here the book's two
+structural shocks are separate: the surplus shock `dε_s = σ_s dW¹` drives the surplus
+disturbance (5.113) and the monetary shock `dε_i = σ_i dW²` drives the policy rate (5.107),
+(5.112), with `W¹`, `W²` independent and one common filtration `𝓕`
+(`TidyR10TwoBMExist.TwoBMFiltration`). Every process is solved path by path, one Wiener integral
+per driver.
+
+## Main results
+
+* **(5.113)** `us_incr` (on every path `du_s = −η_s u_s dt + σ_s dW¹`), `us_ito`
+  (`u_{s,T} = ∫_0^T σ_s e^{−η_s(T−u)} dW¹_u` a.s.).
+* **(5.107), (5.112), (5.105) under the joint information**: `rate_ito_two`,
+  `bond_valuation_two` (`q_t = −E_t∫_t^∞ e^{−(r+ω)(τ−t)}i_τ dτ` with `E_t` conditioning on BOTH
+  shocks) and `bond_unique_two` (uniqueness among regular processes adapted to the joint
+  filtration).
+* **Brackets with two shocks**, `brackets_two`: `[q, W¹] = 0`, `[q, W²] = δ t`,
+  `[q, u_s] = 0`, `[i, u_s] = 0` and `[u_s, W¹] = σ_s t` (`dW¹dW² = 0`): the monetary block does
+  not covary with the fiscal disturbance.
+* **The elimination (p. 172) and (5.111) for `π` itself**: `indistinguishable_of_ae_eq`
+  (continuous processes equal a.s. at every date have a.s. equal paths) and **`elim_stoch_two`**:
+  under the hypotheses of `TidyR8StochCTRules.elim_stoch`, if the target `π*` has innovation
+  `−β_sσ_s dW¹ − β_iσ_i dW²`, then `v = v*`, `π = π*` and, on almost every path,
+  `dπ − (drift)dt = −β_s dε_s − β_i dε_i`; **`betas_identified_after_elim`**: that pair of
+  loadings is unique.
+* **Fiscal policy chooses unexpected inflation — two numbers (p. 177)**, **`fiscal_two_levers`**:
+  given the rate, two solutions of the `E_t` IS curve and of the Phillips curve with innovation
+  `−β_sσ_s dW¹ − β_iσ_i dW²` (same `π₀`) coincide if their pairs `(β_s, β_i)` coincide, and
+  conversely solutions that coincide have the same pair; `one_motion_one_lever` (with one motion
+  the pairs `(β_s, β_i)` and `(β_s + σ_i, β_i − σ_s)` give the same Phillips curve: only one
+  lever).
+* Non-vacuity on `twoGauss`: `twoGauss_us_bond`, `twoGauss_brackets`,
+  `twoGauss_two_levers_hypotheses`, `twoGauss_elim`.
+-/
+
+namespace Cochrane.StickyPriceFiscal.TidyR9TwoShockRules
+
+open Real MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.StickyPriceFiscal.TidyR7StieltjesSums Cochrane.StickyPriceFiscal.TidyR7BrownianTools
+open Cochrane.StickyPriceFiscal.TidyR7BrownianQV Cochrane.StickyPriceFiscal.TidyR7ItoIntegral
+open Cochrane.StickyPriceFiscal.TidyR7BrownianExist
+open Cochrane.StickyPriceFiscal.TidyR7StochCTPath Cochrane.StickyPriceFiscal.TidyR7StochCTBrownian
+open Cochrane.StickyPriceFiscal.TidyR7StochCTUnique Cochrane.StickyPriceFiscal.TidyR8StochKernel
+open Cochrane.StickyPriceFiscal.TidyR8StochCTRules Cochrane.StickyPriceFiscal.TidyR10TwoBMExist
+open Cochrane.StickyPriceFiscal.TidyR9TwoShockEq Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation
+open scoped ENNReal NNReal
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {W₁ W₂ : ℝ≥0 → Ω → ℝ}
+  {𝓕 : Filtration ℝ mΩ}
+
+/-! ### The surplus disturbance (5.113) on the surplus motion -/
+
+/-- Cochrane (2023), (5.113), p. 170: the surplus disturbance `u_s = σ_sY^{η_s}` driven by the
+surplus motion `W¹` (`dε_s = σ_s dW¹`). -/
+noncomputable def usProc (σs ηs : ℝ) (W₁ : ℝ≥0 → Ω → ℝ) (t : ℝ) (ω : Ω) : ℝ :=
+  uiPath σs ηs (fun u => bmReal W₁ u ω) t
+
+/-- **Cochrane (2023), (5.113), p. 170, on every path**: over every `[a, b]`,
+`u_{s,b} − u_{s,a} = −η_s∫_a^b u_s + σ_s(W¹_b − W¹_a)`. -/
+theorem us_incr (hcont₁ : ∀ ω, Continuous fun t => W₁ t ω) (σs ηs a b : ℝ) (ω : Ω) :
+    usProc σs ηs W₁ b ω - usProc σs ηs W₁ a ω
+      = -ηs * (∫ u in a..b, usProc σs ηs W₁ u ω) + σs * incr W₁ a b ω := by
+  have hI := ouNoise_incr ηs (continuous_bmReal (hcont₁ ω)) a b
+  simp only [usProc, uiPath, incr]
+  rw [intervalIntegral.integral_const_mul]
+  linear_combination σs * hI
+
+/-- **Cochrane (2023), (5.113), p. 170: the surplus disturbance is a Wiener integral on the
+surplus motion.** For `T ≥ 0`, a.s. `u_{s,T} = ∫_0^T σ_s e^{−η_s(T−u)} dW¹_u`, the integral for
+the common filtration `𝓕`. -/
+theorem us_ito (hB₁ : IsPreBrownianReal W₁ P) (hW₁ : ∀ t, Measurable (W₁ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (hcont₁ : ∀ ω, Continuous fun t => W₁ t ω)
+    (hW0₁ : ∀ ω, W₁ 0 ω = 0) (σs ηs : ℝ) {T : ℝ} (hT : 0 ≤ T) :
+    usProc σs ηs W₁ T =ᵐ[P] itoInt P 𝓕 W₁ (fun u _ => σs * exp (-(ηs * (T - u)))) 0 T := by
+  have e : usProc σs ηs W₁ T = kerProc W₁ 0 σs ηs T := by
+    funext ω
+    simp [usProc, uiPath, kerProc]
+  have e2 : (fun u (_ : Ω) => σs * exp (-(ηs * (T - u)))) = fun u _ => kerFn 0 σs ηs (T - u) := by
+    funext u _
+    simp [kerFn]
+  rw [e, e2]
+  exact kerProc_ae_eq_itoInt hB₁ hW₁ h.bm1 hcont₁ hW0₁ 0 σs ηs hT
+
+/-! ### The rate and the bond price on the monetary motion, joint information -/
+
+/-- **Cochrane (2023), (5.107), (5.112), p. 169, with the monetary shock on `W²`**: for
+`ζ ≠ η`, `T ≥ 0`, a.s. `i_T = ∫_0^T σ_iR_i(T − u) dW²_u`, the Itô integral for the common
+filtration of both shocks. -/
+theorem rate_ito_two (hB₂ : IsPreBrownianReal W₂ P) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω)
+    (hW0₂ : ∀ ω, W₂ 0 ω = 0) {σi θ ζ η : ℝ} (hζη : ζ - η ≠ 0) {T : ℝ} (hT : 0 ≤ T) :
+    rateProc σi θ ζ η W₂ T =ᵐ[P] itoInt P 𝓕 W₂ (fun u _ => σi * rateIRF θ ζ η (T - u)) 0 T :=
+  rate_ito hB₂ hW₂ h.bm2 hcont₂ hW0₂ hζη hT
+
+/-- **Cochrane (2023), (5.105), p. 169, with two shocks: the bond price is the expected
+discounted rate path given the information on BOTH shocks.** For `R = r + ω > 0`, `η, ζ ≥ 0`,
+`t ≥ 0`, with the rate on the monetary motion `W²`, `−E_t∫_t^T e^{−R(τ−t)}i_τ dτ → q_t` in `L¹`,
+`E_t` conditioning on the common filtration `𝓕`. -/
+theorem bond_valuation_two (hB₂ : IsPreBrownianReal W₂ P) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω)
+    (hW0₂ : ∀ ω, W₂ 0 ω = 0) {R c₁ η c₂ ζ : ℝ} (hR : 0 < R) (hη : 0 ≤ η) (hζ : 0 ≤ ζ) {t : ℝ}
+    (ht : 0 ≤ t) :
+    Tendsto (fun T => ∫ ω, |-P[fun ω => ∫ τ in t..T, exp (-(R * (τ - t)))
+      * rate2Proc c₁ η c₂ ζ W₂ τ ω | 𝓕 t] ω - bondProc R c₁ η c₂ ζ W₂ t ω| ∂P) atTop (𝓝 0) :=
+  bond_valuation_L1 hB₂ hW₂ h.bm2 hcont₂ hW0₂ hR hη hζ ht
+
+/-- **Cochrane (2023), (5.105), p. 169, with two shocks: uniqueness of the bond price among
+processes adapted to the information on both shocks.** For `R > 0`, `η, ζ ≥ 0`, every regular
+process `q'` adapted to the common filtration `𝓕` with
+`E_t[q'_T − q'_t] = E_t∫_t^T(Rq' + i)` equals `q` a.s. at every date `t ≥ 0`: the extra fiscal
+information cannot support another bond price. -/
+theorem bond_unique_two (hB₂ : IsPreBrownianReal W₂ P) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω)
+    (hW0₂ : ∀ ω, W₂ 0 ω = 0) {R c₁ η c₂ ζ : ℝ} (hR : 0 < R) (hη : 0 ≤ η) (hζ : 0 ≤ ζ)
+    {q' : ℝ → Ω → ℝ} (hq' : RegProc P q') (ha : ∀ t, 0 ≤ t → AEStronglyMeasurable[𝓕 t] (q' t) P)
+    (heq : ∀ t T, 0 ≤ t → t ≤ T → P[fun ω => q' T ω - q' t ω | 𝓕 t]
+      =ᵐ[P] P[fun ω => ∫ u in t..T, (R * q' u ω + rate2Proc c₁ η c₂ ζ W₂ u ω) | 𝓕 t])
+    {t : ℝ} (ht : 0 ≤ t) : q' t =ᵐ[P] bondProc R c₁ η c₂ ζ W₂ t :=
+  bond_unique hB₂ hW₂ h.bm2 hcont₂ hW0₂ hR hη hζ hq' ha heq ht
+
+/-! ### Brackets with two shocks -/
+
+/-- **Cochrane (2023), (5.105), (5.107), (5.113), (5.114), pp. 169–170, with independent shocks:
+brackets.** For `R + η ≠ 0`, `R + ζ ≠ 0`, `0 ≤ s < t`, a.s. along the dyadic partitions of
+`[s, t]`: `Σ ΔqΔW¹ → 0`, `Σ ΔqΔW² → δ(t − s)`, `Σ Δq Δu_s → 0`, `Σ Δi Δu_s → 0` and
+`Σ Δu_s ΔW¹ → σ_s(t − s)`, with `q` the bond price and `i` the two-mode rate on `W²`, `u_s` the
+surplus disturbance on `W¹`, and `δ` the bond loading (5.114). -/
+theorem brackets_two (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (hcont₁ : ∀ ω, Continuous fun t => W₁ t ω)
+    (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω) {R c₁ η c₂ ζ σs ηs : ℝ} (h1 : R + η ≠ 0)
+    (h2 : R + ζ ≠ 0) {s t : ℝ} (hs : 0 ≤ s) (hst : s < t) :
+    ∀ᵐ ω ∂P,
+      Tendsto (fun k => crossSum (dyadic hst k) (fun u => bondProc R c₁ η c₂ ζ W₂ u ω)
+        (fun u => bmReal W₁ u ω)) atTop (𝓝 0) ∧
+      Tendsto (fun k => crossSum (dyadic hst k) (fun u => bondProc R c₁ η c₂ ζ W₂ u ω)
+        (fun u => bmReal W₂ u ω)) atTop (𝓝 (bondLoading R c₁ η c₂ ζ * (t - s))) ∧
+      Tendsto (fun k => crossSum (dyadic hst k) (fun u => bondProc R c₁ η c₂ ζ W₂ u ω)
+        (fun u => usProc σs ηs W₁ u ω)) atTop (𝓝 0) ∧
+      Tendsto (fun k => crossSum (dyadic hst k) (fun u => rate2Proc c₁ η c₂ ζ W₂ u ω)
+        (fun u => usProc σs ηs W₁ u ω)) atTop (𝓝 0) ∧
+      Tendsto (fun k => crossSum (dyadic hst k) (fun u => usProc σs ηs W₁ u ω)
+        (fun u => bmReal W₁ u ω)) atTop (𝓝 (σs * (t - s))) := by
+  set δ := bondLoading R c₁ η c₂ ζ
+  -- the `C¹` parts
+  set Fq : Ω → ℝ → ℝ := fun ω u => bondProc R c₁ η c₂ ζ W₂ u ω - δ * bmReal W₂ u ω
+  set Fq' : Ω → ℝ → ℝ := fun ω u => R * bondProc R c₁ η c₂ ζ W₂ u ω + rate2Proc c₁ η c₂ ζ W₂ u ω
+  have hFq : ∀ ω x, HasDerivAt (Fq ω) (Fq' ω x) x := fun ω x =>
+    bond_sub_hasDerivAt h1 h2 (continuous_bmReal (hcont₂ ω)) x
+  have hFq' : ∀ ω, Continuous (Fq' ω) := fun ω => by
+    have hw := continuous_bmReal (hcont₂ ω)
+    have := continuous_ouNoise η hw
+    have := continuous_ouNoise ζ hw
+    simp only [Fq', bondProc, rate2Proc, bondPath, rate2Path]
+    fun_prop
+  set Fu : Ω → ℝ → ℝ := fun ω u => -σs * (bmReal W₁ u ω - ouNoise ηs (fun v => bmReal W₁ v ω) u)
+  set Fu' : Ω → ℝ → ℝ := fun ω u => -σs * (ηs * ouNoise ηs (fun v => bmReal W₁ v ω) u)
+  have hFu : ∀ ω x, HasDerivAt (Fu ω) (Fu' ω x) x := fun ω x =>
+    (hasDerivAt_sub_ouNoise ηs (continuous_bmReal (hcont₁ ω)) x).const_mul (-σs)
+  have hFu' : ∀ ω, Continuous (Fu' ω) := fun ω =>
+    ((continuous_ouNoise ηs (continuous_bmReal (hcont₁ ω))).const_mul _).const_mul _
+  set Fi : Ω → ℝ → ℝ := fun ω u => -c₁ * (bmReal W₂ u ω - ouNoise η (fun v => bmReal W₂ v ω) u)
+    + -c₂ * (bmReal W₂ u ω - ouNoise ζ (fun v => bmReal W₂ v ω) u)
+  set Fi' : Ω → ℝ → ℝ := fun ω u => -c₁ * (η * ouNoise η (fun v => bmReal W₂ v ω) u)
+    + -c₂ * (ζ * ouNoise ζ (fun v => bmReal W₂ v ω) u)
+  have hFi : ∀ ω x, HasDerivAt (Fi ω) (Fi' ω x) x := fun ω x =>
+    HasDerivAt.add ((hasDerivAt_sub_ouNoise η (continuous_bmReal (hcont₂ ω)) x).const_mul (-c₁))
+      ((hasDerivAt_sub_ouNoise ζ (continuous_bmReal (hcont₂ ω)) x).const_mul (-c₂))
+  have hFi' : ∀ ω, Continuous (Fi' ω) := fun ω =>
+    (((continuous_ouNoise η (continuous_bmReal (hcont₂ ω))).const_mul _).const_mul _).add
+      (((continuous_ouNoise ζ (continuous_bmReal (hcont₂ ω))).const_mul _).const_mul _)
+  have hz : ∀ ω x, HasDerivAt ((fun (_ : Ω) (_ : ℝ) => (0 : ℝ)) ω)
+      ((fun (_ : Ω) (_ : ℝ) => (0 : ℝ)) ω x) x := fun _ _ => hasDerivAt_const _ _
+  have hz' : ∀ ω, Continuous ((fun (_ : Ω) (_ : ℝ) => (0 : ℝ)) ω) := fun _ => continuous_const
+  have k1 := tendsto_crossSum_two hB₁ hB₂ hW₁ hW₂ h hcont₁ hcont₂ hs hst 0 δ 1 0 hFq hFq' hz hz'
+  have k2 := tendsto_crossSum_two hB₁ hB₂ hW₁ hW₂ h hcont₁ hcont₂ hs hst 0 δ 0 1 hFq hFq' hz hz'
+  have k3 := tendsto_crossSum_two hB₁ hB₂ hW₁ hW₂ h hcont₁ hcont₂ hs hst 0 δ σs 0 hFq hFq' hFu
+    hFu'
+  have k4 := tendsto_crossSum_two hB₁ hB₂ hW₁ hW₂ h hcont₁ hcont₂ hs hst 0 (c₁ + c₂) σs 0 hFi
+    hFi' hFu hFu'
+  have k5 := tendsto_crossSum_two hB₁ hB₂ hW₁ hW₂ h hcont₁ hcont₂ hs hst σs 0 1 0 hFu hFu' hz hz'
+  filter_upwards [k1, k2, k3, k4, k5] with ω l1 l2 l3 l4 l5
+  have eq : (fun u => bondProc R c₁ η c₂ ζ W₂ u ω)
+      = fun u => 0 * bmReal W₁ u ω + δ * bmReal W₂ u ω + Fq ω u := funext fun u => by
+    simp only [Fq]
+    ring
+  have ei : (fun u => rate2Proc c₁ η c₂ ζ W₂ u ω)
+      = fun u => 0 * bmReal W₁ u ω + (c₁ + c₂) * bmReal W₂ u ω + Fi ω u := funext fun u => by
+    simp only [Fi, rate2Proc, rate2Path]
+    ring
+  have eu : (fun u => usProc σs ηs W₁ u ω)
+      = fun u => σs * bmReal W₁ u ω + 0 * bmReal W₂ u ω + Fu ω u := funext fun u => by
+    simp only [Fu, usProc, uiPath]
+    ring
+  have ew1 : (fun u => bmReal W₁ u ω) = fun u => 1 * bmReal W₁ u ω + 0 * bmReal W₂ u ω
+      + (fun (_ : Ω) (_ : ℝ) => (0 : ℝ)) ω u := funext fun u => by ring
+  have ew2 : (fun u => bmReal W₂ u ω) = fun u => 0 * bmReal W₁ u ω + 1 * bmReal W₂ u ω
+      + (fun (_ : Ω) (_ : ℝ) => (0 : ℝ)) ω u := funext fun u => by ring
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · rw [eq, ew1]
+    convert l1 using 2
+    ring
+  · rw [eq, ew2]
+    convert l2 using 2
+    ring
+  · rw [eq, eu]
+    convert l3 using 2
+    ring
+  · rw [ei, eu]
+    convert l4 using 2
+    ring
+  · rw [eu, ew1]
+    convert l5 using 2
+    ring
+
+/-! ### The elimination and (5.111) for inflation itself -/
+
+/-- Cochrane (2023), p. 172 (from "`v = v*`, `π = π*` at every date" to equal paths): if `X`, `Y`
+have continuous paths and `X_t = Y_t` a.s. for every `t ≥ 0`, then a.s. `X_t = Y_t` for all
+`t ≥ 0` simultaneously (through the countable dense set of rational dates). -/
+theorem indistinguishable_of_ae_eq {X Y : ℝ → Ω → ℝ} (hX : ∀ ω, Continuous fun t => X t ω)
+    (hY : ∀ ω, Continuous fun t => Y t ω) (h : ∀ t, 0 ≤ t → X t =ᵐ[P] Y t) :
+    ∀ᵐ ω ∂P, ∀ t, 0 ≤ t → X t ω = Y t ω := by
+  have hq : ∀ᵐ ω ∂P, ∀ q : ℚ, X (max (q : ℝ) 0) ω = Y (max (q : ℝ) 0) ω :=
+    ae_all_iff.2 fun q => h _ (le_max_right _ _)
+  filter_upwards [hq] with ω hω t ht
+  have hc : (fun u => X (max u 0) ω) = fun u => Y (max u 0) ω :=
+    Continuous.ext_on Rat.denseRange_cast
+      ((hX ω).comp (continuous_id.max continuous_const))
+      ((hY ω).comp (continuous_id.max continuous_const)) (by
+        rintro _ ⟨q, rfl⟩
+        exact hω q)
+  have := congrFun hc t
+  simp only [max_eq_left ht] at this
+  exact this
+
+/-- **Cochrane (2023), (5.106), (5.109)–(5.111), p. 172, with the book's two shocks: the
+elimination of the starred variables and the two-dimensional inflation innovation.** Under the
+hypotheses of `TidyR8StochCTRules.elim_stoch` (regular processes, `π, π*, v, v*` adapted to the
+common filtration, shared bond-price innovation, (5.110), `v*₀ = v₀`, `r > 0`), if the target
+moves on every path as `dπ* = D dt − β_sσ_s dW¹ − β_iσ_i dW²` (5.111), then
+* `v* = v` and `π* = π` a.s. at every date `t ≥ 0`, and
+* on almost every path, for all `0 ≤ t, T`,
+  `π_T − π_t = ∫_t^T D − β_sσ_s(W¹_T − W¹_t) − β_iσ_i(W²_T − W²_t)`: the inflation innovation is
+  `dδ_π = −β_s dε_s − β_i dε_i`, two-dimensional. -/
+theorem elim_stoch_two [IsProbabilityMeasure P] {r : ℝ} (hr : 0 < r)
+    {v vs infl infls D : ℝ → Ω → ℝ}
+    (hv : RegProc P v) (hvs : RegProc P vs) (hπ : RegProc P infl) (hπs : RegProc P infls)
+    (hvm : ∀ t, 0 ≤ t → AEStronglyMeasurable[𝓕 t] (v t) P)
+    (hvsm : ∀ t, 0 ≤ t → AEStronglyMeasurable[𝓕 t] (vs t) P)
+    (hπm : ∀ t, 0 ≤ t → AEStronglyMeasurable[𝓕 t] (infl t) P)
+    (hπsm : ∀ t, 0 ≤ t → AEStronglyMeasurable[𝓕 t] (infls t) P)
+    (hdebt : ∀ ω t T, (vs T ω - v T ω) - (vs t ω - v t ω)
+      = ∫ u in t..T, (r * (vs u ω - v u ω) - (infls u ω - infl u ω)))
+    (htarget : ∀ t T, 0 ≤ t → t ≤ T →
+      P[fun ω => (infls T ω - infl T ω) - (infls t ω - infl t ω) | 𝓕 t] =ᵐ[P] 0)
+    (h0 : ∀ ω, vs 0 ω = v 0 ω) {βs βi σs σi : ℝ}
+    (hinn : ∀ ω t T, infls T ω - infls t ω = (∫ u in t..T, D u ω)
+      + (-(βs * σs) * incr W₁ t T ω - βi * σi * incr W₂ t T ω)) :
+    (∀ t, 0 ≤ t → vs t =ᵐ[P] v t ∧ infls t =ᵐ[P] infl t) ∧
+      ∀ᵐ ω ∂P, ∀ t T, 0 ≤ t → 0 ≤ T → infl T ω - infl t ω = (∫ u in t..T, D u ω)
+        + (-(βs * σs) * incr W₁ t T ω - βi * σi * incr W₂ t T ω) := by
+  have hel : ∀ t, 0 ≤ t → vs t =ᵐ[P] v t ∧ infls t =ᵐ[P] infl t := fun t ht =>
+    elim_stoch hr hv hvs hπ hπs hvm hvsm hπm hπsm hdebt htarget h0 ht
+  refine ⟨hel, ?_⟩
+  filter_upwards [indistinguishable_of_ae_eq hπs.1 hπ.1 fun t ht => (hel t ht).2] with ω hω t T
+    ht hT
+  rw [← hω t ht, ← hω T hT]
+  exact hinn ω t T
+
+/-- **Cochrane (2023), (5.111), p. 172: the pair `(β_s, β_i)` in `dδ_π = −β_s dε_s − β_i dε_i`
+is unique.** If on almost every path inflation satisfies, for all `0 ≤ t, T`, the two forms
+`π_T − π_t = ∫_t^T D − β_sσ_sΔW¹ − β_iσ_iΔW²` and
+`π_T − π_t = ∫_t^T D' − β'_sσ_sΔW¹ − β'_iσ_iΔW²` with continuous drifts `D`, `D'`, and
+`σ_s, σ_i ≠ 0`, then `β_s = β'_s` and `β_i = β'_i` (the bracket of `π` with each shock,
+`TidyR9TwoShockInnovation.loadings_unique_of_paths`). -/
+theorem betas_identified_after_elim (hB₁ : IsPreBrownianReal W₁ P)
+    (hB₂ : IsPreBrownianReal W₂ P) (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) (hcont₁ : ∀ ω, Continuous fun t => W₁ t ω)
+    (hcont₂ : ∀ ω, Continuous fun t => W₂ t ω) (hW0₁ : ∀ ω, W₁ 0 ω = 0)
+    (hW0₂ : ∀ ω, W₂ 0 ω = 0) {infl D D' : ℝ → Ω → ℝ} (hD : ∀ ω, Continuous fun u => D u ω)
+    (hD' : ∀ ω, Continuous fun u => D' u ω) {σs σi βs βi βs' βi' : ℝ} (hσs : σs ≠ 0)
+    (hσi : σi ≠ 0)
+    (h1 : ∀ᵐ ω ∂P, ∀ t T, 0 ≤ t → 0 ≤ T → infl T ω - infl t ω = (∫ u in t..T, D u ω)
+      + (-(βs * σs) * incr W₁ t T ω - βi * σi * incr W₂ t T ω))
+    (h2 : ∀ᵐ ω ∂P, ∀ t T, 0 ≤ t → 0 ≤ T → infl T ω - infl t ω = (∫ u in t..T, D' u ω)
+      + (-(βs' * σs) * incr W₁ t T ω - βi' * σi * incr W₂ t T ω)) :
+    βs = βs' ∧ βi = βi' := by
+  have hF : ∀ ω x, HasDerivAt (fun u => ∫ v in (0 : ℝ)..u, D v ω) (D x ω) x := fun ω x =>
+    ((hD ω).integral_hasStrictDerivAt 0 x).hasDerivAt
+  have hF' : ∀ ω x, HasDerivAt (fun u => ∫ v in (0 : ℝ)..u, D' v ω) (D' x ω) x := fun ω x =>
+    ((hD' ω).integral_hasStrictDerivAt 0 x).hasDerivAt
+  have hb0 : ∀ ω, bmReal W₁ 0 ω = 0 ∧ bmReal W₂ 0 ω = 0 := fun ω => by
+    simp [bmReal, hW0₁ ω, hW0₂ ω]
+  have key := loadings_unique_of_paths hB₁ hB₂ hW₁ hW₂ h hcont₁ hcont₂
+    (a₁ := -(βs * σs)) (a₂ := -(βi * σi)) (a₁' := -(βs' * σs)) (a₂' := -(βi' * σi))
+    (F := fun ω u => ∫ v in (0 : ℝ)..u, D v ω) (F' := fun ω u => ∫ v in (0 : ℝ)..u, D' v ω)
+    (D := fun ω x => D x ω) (D' := fun ω x => D' x ω) hF (fun ω => hD ω) hF' (fun ω => hD' ω)
+    (by
+      filter_upwards [h1, h2] with ω e1 e2 u hu
+      have a := e1 0 u le_rfl hu.1
+      have b := e2 0 u le_rfl hu.1
+      simp only [incr, (hb0 ω).1, (hb0 ω).2, sub_zero] at a b
+      linarith)
+  exact ⟨mul_right_cancel₀ hσs (by linarith [key.1]), mul_right_cancel₀ hσi (by linarith [key.2])⟩
+
+/-! ### Fiscal policy chooses unexpected inflation: two numbers -/
+
+/-- **Cochrane (2023), §5.7.5, p. 177 ("fiscal policy chooses only unexpected inflation"), with
+the book's two shocks: two levers.** Let `I` be a regular rate process, `κ, σ > 0`,
+`σ_s, σ_i ≠ 0`, and `(x, π)`, `(x', π')` regular processes adapted to the common filtration
+satisfying the `E_t` IS curve `E_t[x_T − x_t] = E_t∫_t^T σ(I − π)` and the Phillips curve on every
+path with the innovations `−β_sσ_sdW¹ − β_iσ_idW²` and `−β'_sσ_sdW¹ − β'_iσ_idW²`, with the same
+`π₀`. Then
+* if `(β_s, β_i) = (β'_s, β'_i)`, `π_t = π'_t` and `x_t = x'_t` a.s. at every date
+  (`TidyR8StochCTRules.pinned_by_innovation`), and
+* if `π_t = π'_t` and `x_t = x'_t` a.s. at every date, then `(β_s, β_i) = (β'_s, β'_i)`: fiscal
+  policy sets the two loadings separately, and each pair gives a different equilibrium. -/
+theorem fiscal_two_levers (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (h : TwoBMFiltration P W₁ W₂ 𝓕) {σ κ ρ σs σi βs βi βs' βi' : ℝ} (hκ : 0 < κ) (hσ : 0 < σ)
+    (hσs : σs ≠ 0) (hσi : σi ≠ 0) {I x infl x' infl' : ℝ → Ω → ℝ} (hI : RegProc P I)
+    (hx : RegProc P x) (hπ : RegProc P infl) (hx' : RegProc P x') (hπ' : RegProc P infl')
+    (hxm : ∀ t, 0 ≤ t → AEStronglyMeasurable[𝓕 t] (x t) P)
+    (hπm : ∀ t, 0 ≤ t → AEStronglyMeasurable[𝓕 t] (infl t) P)
+    (hxm' : ∀ t, 0 ≤ t → AEStronglyMeasurable[𝓕 t] (x' t) P)
+    (hπm' : ∀ t, 0 ≤ t → AEStronglyMeasurable[𝓕 t] (infl' t) P)
+    (hIS : ∀ t T, 0 ≤ t → t ≤ T → P[fun ω => x T ω - x t ω | 𝓕 t]
+      =ᵐ[P] P[fun ω => ∫ u in t..T, σ * (I u ω - infl u ω) | 𝓕 t])
+    (hIS' : ∀ t T, 0 ≤ t → t ≤ T → P[fun ω => x' T ω - x' t ω | 𝓕 t]
+      =ᵐ[P] P[fun ω => ∫ u in t..T, σ * (I u ω - infl' u ω) | 𝓕 t])
+    (hPC : ∀ ω t T, infl T ω - infl t ω = (∫ u in t..T, (ρ * infl u ω - κ * x u ω))
+      + (-(βs * σs) * incr W₁ t T ω - βi * σi * incr W₂ t T ω))
+    (hPC' : ∀ ω t T, infl' T ω - infl' t ω = (∫ u in t..T, (ρ * infl' u ω - κ * x' u ω))
+      + (-(βs' * σs) * incr W₁ t T ω - βi' * σi * incr W₂ t T ω))
+    (h0 : ∀ ω, infl 0 ω = infl' 0 ω) :
+    ((βs, βi) = (βs', βi') → ∀ t, 0 ≤ t → infl t =ᵐ[P] infl' t ∧ x t =ᵐ[P] x' t) ∧
+      ((∀ t, 0 ≤ t → infl t =ᵐ[P] infl' t ∧ x t =ᵐ[P] x' t) → (βs, βi) = (βs', βi')) := by
+  have : IsProbabilityMeasure P := hB₁.isGaussianProcess.isProbabilityMeasure
+  refine ⟨fun hβ t ht => ?_, fun hsame => ?_⟩
+  · obtain ⟨e1, e2⟩ := Prod.ext_iff.1 hβ
+    simp only at e1 e2
+    subst e1 e2
+    refine pinned_by_innovation (𝓕 := 𝓕) (ρ := ρ) hκ hσ hI hx hπ hx' hπ' hxm hπm hxm' hπm' hIS hIS'
+      (δ := fun u ω => -(βs * σs) * bmReal W₁ u ω - βi * σi * bmReal W₂ u ω)
+      (fun ω t T => ?_) (fun ω t T => ?_) h0 ht
+    · rw [hPC ω t T]
+      simp only [incr]
+      ring
+    · rw [hPC' ω t T]
+      simp only [incr]
+      ring
+  · have iπ := indistinguishable_of_ae_eq hπ.1 hπ'.1 fun t ht => (hsame t ht).1
+    have ix := indistinguishable_of_ae_eq hx.1 hx'.1 fun t ht => (hsame t ht).2
+    have heq : (fun ω => -(βs * σs) * incr W₁ 0 1 ω - βi * σi * incr W₂ 0 1 ω)
+        =ᵐ[P] fun ω => -(βs' * σs) * incr W₁ 0 1 ω - βi' * σi * incr W₂ 0 1 ω := by
+      filter_upwards [iπ, ix] with ω e1 e2
+      have a := hPC ω 0 1
+      have b := hPC' ω 0 1
+      have hint : (∫ u in (0 : ℝ)..1, (ρ * infl u ω - κ * x u ω))
+          = ∫ u in (0 : ℝ)..1, (ρ * infl' u ω - κ * x' u ω) := by
+        refine intervalIntegral.integral_congr fun u hu => ?_
+        rw [Set.uIcc_of_le zero_le_one] at hu
+        rw [e1 u hu.1, e2 u hu.1]
+      rw [e1 1 zero_le_one, e1 0 le_rfl] at a
+      linarith
+    obtain ⟨b1, b2⟩ := betas_identified hB₁ hB₂ hW₁ hW₂ h hσs hσi le_rfl one_pos heq
+    rw [b1, b2]
+
+/-- **Cochrane (2023), §5.7.5, p. 177, and (5.111) with ONE motion (`W¹ = W² = W`): only one
+lever.** For `σ_s ≠ 0`, any `(x, π)` whose Phillips curve has the innovation
+`−β_sσ_s dW − β_iσ_i dW` has, on every path, exactly the same Phillips curve with the DIFFERENT
+pair `(β_s + σ_i, β_i − σ_s)`: with one motion fiscal policy chooses only the combination
+`β_sσ_s + β_iσ_i`, so the converse half of `fiscal_two_levers` fails. -/
+theorem one_motion_one_lever {W : ℝ≥0 → Ω → ℝ} {κ ρ σs σi βs βi : ℝ} (hσs : σs ≠ 0)
+    {x infl : ℝ → Ω → ℝ}
+    (hPC : ∀ ω t T, infl T ω - infl t ω = (∫ u in t..T, (ρ * infl u ω - κ * x u ω))
+      + (-(βs * σs) * incr W t T ω - βi * σi * incr W t T ω)) :
+    (βs + σi, βi - σs) ≠ (βs, βi) ∧ ∀ ω t T, infl T ω - infl t ω
+      = (∫ u in t..T, (ρ * infl u ω - κ * x u ω))
+        + (-((βs + σi) * σs) * incr W t T ω - (βi - σs) * σi * incr W t T ω) := by
+  obtain ⟨hne, hall⟩ := one_motion_not_identified (Ω := Ω) (σi := σi) hσs βs βi
+  exact ⟨hne, fun ω t T => by rw [hPC ω t T, hall W t T ω]⟩
+
+/-! ### Non-vacuity -/
+
+/-- **Cochrane (2023), (5.105), (5.113), pp. 169–170 (non-vacuity on `twoGauss`)**: on the
+constructed pair `bmPath₁`, `bmPath₂` with the joint natural filtration `twoBMF`, the surplus
+disturbance is its Wiener integral on `W¹` at `T = 1`, and the bond price driven by the rate of
+Figs. 5.11–5.13 on `W²` (`r + ω > 0`) is the expected discounted rate path given both shocks. -/
+theorem twoGauss_us_bond {σs ηs R σi : ℝ} (hR : 0 < R) {t : ℝ} (ht : 0 ≤ t) :
+    usProc σs ηs bmPath₁ 1 =ᵐ[twoGauss]
+      itoInt twoGauss twoBMF bmPath₁ (fun u _ => σs * exp (-(ηs * (1 - u)))) 0 1 ∧
+    Tendsto (fun T => ∫ ω, |-twoGauss[fun ω => ∫ τ in t..T, exp (-(R * (τ - t)))
+      * rate2Proc (σi * (1 / (1 - 3 / 10))) (3 / 10) (σi * (1 / 4 - 1 / (1 - 3 / 10))) 1
+        bmPath₂ τ ω | twoBMF t] ω
+      - bondProc R (σi * (1 / (1 - 3 / 10))) (3 / 10) (σi * (1 / 4 - 1 / (1 - 3 / 10))) 1
+        bmPath₂ t ω| ∂twoGauss) atTop (𝓝 0) :=
+  ⟨us_ito isBrownianReal_bmPath₁.toIsPreBrownianReal measurable_bmPath₁
+    twoBMFiltration_bmPath_isTwoBM (fun ω => continuous_bmPath ω.1) (fun ω => bmPath_zero ω.1)
+    σs ηs zero_le_one,
+    bond_valuation_two isBrownianReal_bmPath₂.toIsPreBrownianReal measurable_bmPath₂
+      twoBMFiltration_bmPath_isTwoBM (fun ω => continuous_bmPath ω.2) (fun ω => bmPath_zero ω.2)
+      hR (by norm_num) zero_le_one ht⟩
+
+/-- **Cochrane (2023), (5.105)–(5.114), pp. 169–170 (non-vacuity of `brackets_two` on
+`twoGauss`)**: for `R + η ≠ 0`, `R + ζ ≠ 0`, the five brackets over `[0, 1]` hold a.s. on the
+constructed pair. -/
+theorem twoGauss_brackets {R c₁ η c₂ ζ σs ηs : ℝ} (h1 : R + η ≠ 0) (h2 : R + ζ ≠ 0) :
+    ∀ᵐ ω ∂twoGauss,
+      Tendsto (fun k => crossSum (dyadic one_pos k) (fun u => bondProc R c₁ η c₂ ζ bmPath₂ u ω)
+        (fun u => bmReal bmPath₁ u ω)) atTop (𝓝 0) ∧
+      Tendsto (fun k => crossSum (dyadic one_pos k) (fun u => bondProc R c₁ η c₂ ζ bmPath₂ u ω)
+        (fun u => bmReal bmPath₂ u ω)) atTop (𝓝 (bondLoading R c₁ η c₂ ζ * (1 - 0))) ∧
+      Tendsto (fun k => crossSum (dyadic one_pos k) (fun u => bondProc R c₁ η c₂ ζ bmPath₂ u ω)
+        (fun u => usProc σs ηs bmPath₁ u ω)) atTop (𝓝 0) ∧
+      Tendsto (fun k => crossSum (dyadic one_pos k) (fun u => rate2Proc c₁ η c₂ ζ bmPath₂ u ω)
+        (fun u => usProc σs ηs bmPath₁ u ω)) atTop (𝓝 0) ∧
+      Tendsto (fun k => crossSum (dyadic one_pos k) (fun u => usProc σs ηs bmPath₁ u ω)
+        (fun u => bmReal bmPath₁ u ω)) atTop (𝓝 (σs * (1 - 0))) :=
+  brackets_two isBrownianReal_bmPath₁.toIsPreBrownianReal
+    isBrownianReal_bmPath₂.toIsPreBrownianReal measurable_bmPath₁ measurable_bmPath₂
+    twoBMFiltration_bmPath_isTwoBM (fun ω => continuous_bmPath ω.1)
+    (fun ω => continuous_bmPath ω.2) h1 h2 le_rfl one_pos
+
+/-- **Cochrane (2023), §5.7.5, p. 177 (non-vacuity of `fiscal_two_levers` on `twoGauss`)**: for
+`r, κ, σ > 0`, the two-shock equilibrium of `TidyR9TwoShockEq` satisfies its hypotheses with
+`(β_s, β_i) = (betaS, betaI)`: the rate `σ_i W²`, output and inflation are regular, `x`, `π` are
+adapted, the `E_t` IS curve holds and the Phillips curve holds on every path with innovation
+`−β_sσ_s dW¹ − β_iσ_i dW²`. -/
+theorem twoGauss_two_levers_hypotheses {r σ κ ρ σi σs : ℝ} (hr : 0 < r) (hκ : 0 < κ)
+    (hσ : 0 < σ) :
+    RegProc twoGauss (iProc σi bmPath₂) ∧
+      RegProc twoGauss (x2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs) ∧
+      RegProc twoGauss (pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs) ∧
+      (∀ t, 0 ≤ t → AEStronglyMeasurable[twoBMF t] (x2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs t)
+        twoGauss) ∧
+      (∀ t, 0 ≤ t → AEStronglyMeasurable[twoBMF t] (pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs t)
+        twoGauss) ∧
+      (∀ t T, 0 ≤ t → t ≤ T → twoGauss[fun ω => x2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs T ω
+          - x2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs t ω | twoBMF t]
+        =ᵐ[twoGauss] twoGauss[fun ω => ∫ u in t..T, σ * (iProc σi bmPath₂ u ω
+          - pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs u ω) | twoBMF t]) ∧
+      ∀ ω t T, pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs T ω
+          - pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs t ω
+        = (∫ u in t..T, (ρ * pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs u ω
+          - κ * x2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs u ω))
+          + (-(betaS r σ κ ρ * σs) * incr bmPath₁ t T ω - betaI * σi * incr bmPath₂ t T ω) := by
+  obtain ⟨E, -, hinn⟩ := twoGauss_stochCTEq2 (ρ := ρ) (σi := σi) (σs := σs) hr hκ hσ
+  refine ⟨regProc_iProc isBrownianReal_bmPath₂.toIsPreBrownianReal measurable_bmPath₂
+    twoBMFiltration_bmPath_isTwoBM.bm2 (fun ω => continuous_bmPath ω.2)
+    (fun ω => bmPath_zero ω.2) σi, E.regX, E.regPi, E.adaptX, E.adaptPi, E.isCurve,
+    fun ω t T => ?_⟩
+  have := hinn ω t T
+  linarith
+
+/-- **Cochrane (2023), p. 172 (non-vacuity of `elim_stoch_two` on `twoGauss`)**: for
+`r, κ, σ > 0`, the two-shock equilibrium with the target equal to it (`v* = v`, `π* = π`,
+drift `D = ρπ − κx`) satisfies every hypothesis of `elim_stoch_two` with
+`(β_s, β_i) = (betaS, betaI)`; its conclusion is then the two-dimensional (5.111) for `π`. -/
+theorem twoGauss_elim {r σ κ ρ σi σs : ℝ} (hr : 0 < r) (hκ : 0 < κ) (hσ : 0 < σ) :
+    (∀ t, 0 ≤ t → v2Proc bmPath₁ bmPath₂ r σ κ ρ σs t =ᵐ[twoGauss]
+        v2Proc bmPath₁ bmPath₂ r σ κ ρ σs t ∧
+      pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs t =ᵐ[twoGauss]
+        pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs t) ∧
+    ∀ᵐ ω ∂twoGauss, ∀ t T, 0 ≤ t → 0 ≤ T → pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs T ω
+        - pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs t ω
+      = (∫ u in t..T, (ρ * pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs u ω
+          - κ * x2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs u ω))
+        + (-(betaS r σ κ ρ * σs) * incr bmPath₁ t T ω - betaI * σi * incr bmPath₂ t T ω) := by
+  have := isProbabilityMeasure_twoGauss
+  obtain ⟨E, -, hinn⟩ := twoGauss_stochCTEq2 (ρ := ρ) (σi := σi) (σs := σs) hr hκ hσ
+  refine elim_stoch_two (𝓕 := twoBMF) hr E.regV E.regV E.regPi E.regPi E.adaptV E.adaptV
+    E.adaptPi E.adaptPi (fun ω t T => by simp) (fun t T _ _ => ?_) (fun _ => rfl)
+    (fun ω t T => ?_)
+  · have e : (fun ω => (pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs T ω
+        - pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs T ω)
+        - (pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs t ω
+          - pi2Proc bmPath₁ bmPath₂ r σ κ ρ σi σs t ω)) = 0 := by
+      funext ω
+      simp
+    rw [e, condExp_zero]
+  · have := hinn ω t T
+    linarith
+
+end Cochrane.StickyPriceFiscal.TidyR9TwoShockRules
+
 set_option linter.style.longLine false
 #print axioms Cochrane.StickyPriceFiscal.SchurStable
 #print axioms Cochrane.StickyPriceFiscal.disc
@@ -47596,3 +50004,135 @@ set_option linter.style.longLine false
 #print axioms Cochrane.StickyPriceFiscal.TidyR8StochCTSurplus.bracket_pstar_W
 #print axioms Cochrane.StickyPriceFiscal.TidyR8StochCTSurplus.bracket_vstar_pstar
 #print axioms Cochrane.StickyPriceFiscal.TidyR8StochCTSurplus.bmPath_surplus
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.incrPair
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.TwoBMFiltration
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.TwoBMFiltration.mk
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.TwoBMFiltration.bm1
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.TwoBMFiltration.bm2
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.TwoBMFiltration.indep
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.TwoBMFiltration.incr_indep
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.interSets
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.isPiSystem_interSets
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.generateFrom_interSets
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.indep_sup_sup
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.pathSigma
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.pathSigma_le
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.bmFiltration_le_pathSigma
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.measurable_incr_pathSigma
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.twoBMFiltration
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.twoBMFiltration_isTwoBM
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.twoGauss
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.isProbabilityMeasure_twoGauss
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.bmPath₁
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.bmPath₂
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.measurable_bmPath₁
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.measurable_bmPath₂
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.isBrownianReal_bmPath₁
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.isBrownianReal_bmPath₂
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.indepFun_bmPath₁₂
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.twoBMF
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.twoBMFiltration_bmPath_isTwoBM
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMExist.exists_two_independent_bm
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.cvTerm
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.cvSum
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.wcvSum
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.wcvSum_one
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.measurable_cvTerm
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.stronglyMeasurable_cvTerm
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.indepFun_pair
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.integral_cvTerm
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.indepFun_incr_sq
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.integrable_cvTerm_sq
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.memLp_cvTerm
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.integral_cvTerm_sq
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.integral_mul_cvTerm
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.integral_mul_cvTerm_sq
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.condExp_cvTerm
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.integrable_mul_cvTerm_pair
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.integral_mul_wcvSum_sq
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.integral_wcvSum_sq
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.integral_cvSum_sq
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.integral_cvSum_sq_le
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.integral_wcvSum_sq_le
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.memLp_wcvSum
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.condExp_wcvSum
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.L2Tendsto_wcvSum
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.L2Tendsto_cvSum
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.ae_tendsto_wcvSum_of_summable_mesh
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.ae_tendsto_wcvSum_dyadic
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.ae_tendsto_cvSum_dyadic
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.integral_cvSum_sq_bmPath
+#print axioms Cochrane.StickyPriceFiscal.TidyR10TwoBMCross.ae_tendsto_cvSum_dyadic_bmPath
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.iProc_zero
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.sProc_zero
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.vProc_zero
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.continuous_iProc
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.continuous_sProc
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.condExp_incr_lin
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.StochCTEq2
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.StochCTEq2.mk
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.StochCTEq2.regX
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.StochCTEq2.regPi
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.StochCTEq2.regV
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.StochCTEq2.adaptX
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.StochCTEq2.adaptPi
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.StochCTEq2.adaptV
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.StochCTEq2.isCurve
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.StochCTEq2.phillips
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.StochCTEq2.debt
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.StochCTEq2.v0
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.x2Proc
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.pi2Proc
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.v2Proc
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.betaS
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.betaI
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.v2Proc_eq
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.fiscalLoad_eq_betaS
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.StochCTEq.two
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.StochCTEq2.sub_two
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.stochCTEq2_exists
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.stochCTEq2_unique
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.responses_ito2
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.inflation_innovation_5_111
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.x2_innovation
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.stochCTEq2_same_iff
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.x2Proc_same
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.pi2Proc_same
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.v2Proc_same
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.pi2Proc_sigmaI_zero
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockEq.twoGauss_stochCTEq2
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.integrable_cvTerm
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.integral_lin_incr_sq
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.integral_lin_incr_mul_incr₁
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.integral_lin_incr_mul_incr₂
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.loadings_unique
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.betas_identified
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.single_loading_unique
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.one_motion_combination_identified
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.one_motion_not_identified
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.one_motion_equilibrium_not_identified
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.crossSum_two_affine
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.cvSum_eq_crossSum
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.tendsto_crossSum_two
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.loadings_unique_of_paths
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.pi2Proc_decomp
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.bracket_pi2_W
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.twoGauss_betas_identified
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.twoGauss_bracket_pi2
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockInnovation.bmPath_one_motion_not_identified
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.usProc
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.us_incr
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.us_ito
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.rate_ito_two
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.bond_valuation_two
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.bond_unique_two
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.brackets_two
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.indistinguishable_of_ae_eq
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.elim_stoch_two
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.betas_identified_after_elim
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.fiscal_two_levers
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.one_motion_one_lever
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.twoGauss_us_bond
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.twoGauss_brackets
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.twoGauss_two_levers_hypotheses
+#print axioms Cochrane.StickyPriceFiscal.TidyR9TwoShockRules.twoGauss_elim

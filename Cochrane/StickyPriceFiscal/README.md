@@ -18,8 +18,8 @@ are about deterministic paths after a date-0 shock, which is how the book comput
 Brownian shocks, with the Itô integral of the Brownian and Itô modules copied from the Monetarism
 project (by way of the FiscalConstraints project).
 "Determinate" means that exactly one bounded equilibrium exists for every admissible forcing and
-initial condition. The library contains **1995 theorems**, including the shared core and 357 in
-the twelve copied Brownian and Itô modules; 1422 of them are in the fifty-one chapter modules, 108
+initial condition. The library contains **2092 theorems**, including the shared core and 399 in
+the fourteen copied Brownian and Itô modules; 1477 of them are in the fifty-four chapter modules, 108
 of these in a verbatim copy of the Woodford Chapter 4 Blanchard–Kahn theorem (`BKCopy`).
 
 The book has no labelled propositions. The source map is organised by equation number, section
@@ -225,7 +225,15 @@ All names are in the namespace `Cochrane.StickyPriceFiscal`.
   (`TidyR8StochCTRules.bond_price_level_bracket`). Given `v*₀ = v₀` (E49), the elimination
   `v = v*`, `π = π*` holds a.s. at every date (`TidyR8StochCTRules.elim_stoch`), and two solutions
   with the same rate process, the same inflation innovation and the same `π₀` agree whatever the
-  fiscal rules (`TidyR8StochCTRules.pinned_by_innovation`). As `κ → ∞` the price level converges,
+  fiscal rules (`TidyR8StochCTRules.pinned_by_innovation`). With the book's two separate shocks on two
+  independent Brownian motions (`dε_s = σ_s dW¹`, `dε_i = σ_i dW²`) the §5.7.1 equilibrium exists
+  and is unique (`TidyR9TwoShockEq.stochCTEq2_exists`, `TidyR9TwoShockEq.stochCTEq2_unique`), the
+  inflation innovation (5.111) is two-dimensional on every path
+  (`TidyR9TwoShockEq.inflation_innovation_5_111`, `TidyR9TwoShockRules.elim_stoch_two`), and
+  `β_s`, `β_i` are separately identified (`TidyR9TwoShockInnovation.betas_identified`,
+  `TidyR9TwoShockInnovation.bracket_pi2_W`), so fiscal policy chooses two numbers
+  (`TidyR9TwoShockRules.fiscal_two_levers`); with one motion only `β_sσ_s + β_iσ_i` is identified
+  (`TidyR9TwoShockInnovation.one_motion_not_identified`). As `κ → ∞` the price level converges,
   on every path and in `L²`, to the frictionless diffusion `σ_i∫W − (σ_s/r)W`, while inflation has
   no limit (`TidyR8StochCTLimit.pPath_tendsto`, `TidyR8StochCTLimit.pProc_tendsto_L2`,
   `TidyR8StochCTLimit.inflation_variance_tendsto`). **The printed integrated IS curve of p. 163 is
@@ -454,9 +462,10 @@ Not formalised:
   diffusive shocks, but existence and uniqueness of the full joint rules equilibrium
   (5.105)–(5.113) under diffusion (which needs kernel processes with three or more modes), Table
   5.2 and (5.117) under diffusion, and the Itô drift `½β_s²σ_s²dt` of the level `1/P = e^{−p*}`
-  (no Itô formula for `f(X)`) are not. One Brownian motion drives all shocks (`dε_m = σ_i dW`,
-  `dε_s = σ_s dW`), so the cross variation of two independent Brownian motions never arises; with
-  independent shocks the inflation innovation (5.111) would be two-dimensional. The general
+  (no Itô formula for `f(X)`; with the two shocks below it needs one with two drivers) are not.
+  The book's two separate shocks are also treated on two independent Brownian motions
+  (`TidyR9TwoShock*`, see the headline results); correlated shocks and more than two drivers are
+  not. The general
   operator calculus of `TidyR6OperatorCalculus` still uses jumps and bounded continuous shock
   densities;
 * `CTSimple.tvc_iff_forward` from `NonlinearCT.tvc_iff_integral` itself for interior-discontinuous
@@ -537,6 +546,11 @@ Not formalised:
 | [TidyR8StochCTIntegralForms](StickyPriceFiscal/TidyR8StochCTIntegralForms.lean) | 23 | §5.7, p. 163: the integrated IS curve with its limit term, the Fisherian counterexample to the printed form, the corrected form; with Brownian shocks the corrected IS form in `L¹`, the printed one failing by a positive `L¹` distance, and the Phillips form for `ρ > 0` (corrected at `ρ = 0`); non-vacuity |
 | [TidyR8StochCTLimit](StickyPriceFiscal/TidyR8StochCTLimit.lean) | 15 | pp. 163, 167: the frictionless limit `κ → ∞` with Brownian shocks: `Y^λ → 0`, the price level converges on every path and in `L²` (with an explicit bound) to `σ_i∫W − (σ_s/r)W`, inflation variance diverges, output tends to `0` in `L²`; non-vacuity |
 | [TidyR8StochCTRules](StickyPriceFiscal/TidyR8StochCTRules.lean) | 22 | §§5.7.3–5.7.5, (5.105)–(5.114), Figs. 5.11–5.13, with Brownian shocks: the partial-adjustment rate as a Wiener integral of its response, the bond price (increments, loading, `E_t d` form, valuation in `L¹`, uniqueness), zero bracket with a `C¹` price level, the `v − v*` elimination and "fiscal policy chooses only unexpected inflation"; non-vacuity |
+| [TidyR10TwoBMExist](StickyPriceFiscal/TidyR10TwoBMExist.lean) | 15 | Copied from Monetarism (tool): two independent Brownian motions with a common filtration, `exists_two_independent_bm`, the construction `twoGauss` |
+| [TidyR10TwoBMCross](StickyPriceFiscal/TidyR10TwoBMCross.lean) | 27 | Copied from Monetarism (tool): the cross variation of two independent Brownian motions is zero, in `L²` and a.s. on dyadic partitions |
+| [TidyR9TwoShockEq](StickyPriceFiscal/TidyR9TwoShockEq.lean) | 21 | §§5.7.1–5.7.4 with `dε_s = σ_s dW¹`, `dε_i = σ_i dW²`: the two-shock equilibrium exists and is unique, one Wiener integral per driver, the two-dimensional (5.111) on every path, links to the one-motion model; non-vacuity |
+| [TidyR9TwoShockInnovation](StickyPriceFiscal/TidyR9TwoShockInnovation.lean) | 19 | (5.111): `β_s` and `β_i` separately identified (isometry, covariances, brackets `[π, Wᵏ]`); with one motion only `β_sσ_s + β_iσ_i` (counterexample); non-vacuity |
+| [TidyR9TwoShockRules](StickyPriceFiscal/TidyR9TwoShockRules.lean) | 15 | §§5.7.3–5.7.5 with two shocks: (5.113) on `W¹`, rate and bond on `W²` with joint information, brackets, the elimination and "fiscal policy chooses two numbers"; non-vacuity |
 | [TidyR8StochCTSurplus](StickyPriceFiscal/TidyR8StochCTSurplus.lean) | 23 | §5.7.2, (5.97)–(5.101), pp. 167–169, with a Brownian surplus shock: the corrected (5.98)–(5.99) on every path, the responses as Wiener integrals, Hansen–Sargent valuation in `L¹`, the present-value innovation `L(r)σ_s dW = β_sσ_s dW`, the price-level diffusion `−β_s dε_s` and the brackets; non-vacuity |
 
 ## Modelling conventions
