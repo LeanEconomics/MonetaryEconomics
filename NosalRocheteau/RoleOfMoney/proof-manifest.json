@@ -1,0 +1,17 @@
+{
+  "library": "NRRoleOfMoney",
+  "scope": "The Role of Money (Ch 3): the mechanism with indivisible money, its incentive-feasible set and the essentiality of money; money is memory (A^M = A^PR); decentralisation with buyer take-it-or-leave-it offers and a competitive centralised market on integer holdings; stationary monetary equilibria and the efficiency condition (3.29)",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 3, pp. 47-60",
+  "modules": [
+    "NRRoleOfMoney/Mechanism.lean",
+    "NRRoleOfMoney/Decentralised.lean",
+    "NRRoleOfMoney/Equilibrium.lean",
+    "NRRoleOfMoney/MoneyIsMemory.lean"
+  ],
+  "theorem_counts": {
+    "NRRoleOfMoney/Mechanism.lean": 25,
+    "NRRoleOfMoney/Decentralised.lean": 52,
+    "NRRoleOfMoney/Equilibrium.lean": 15,
+    "NRRoleOfMoney/MoneyIsMemory.lean": 7
+  }
+}
