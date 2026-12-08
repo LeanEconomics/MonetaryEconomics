@@ -25,7 +25,7 @@ by algebra or a script (§3).
 **Target.** `LeanEconomics/MonetaryEconomics`, a new folder `NosalRocheteau/` next to `Gali/`,
 `Woodford/`, `Cochrane/`, `Bilbiie/` (decision 1).
 
-Status: decisions settled by the user 2026-12-08 ("Yes, as proposed": every §4 item as proposed); Phase 0 done 2026-12-08 (branch `nr-scaffold`, worktree `~/.cache/lean-builds/worktrees/MonetaryEconomics-nr`). Projects done: 1 (Environment, 181 theorems), 4 (MoneyInEquilibrium, 586 theorems), 2 (PureCredit, 214 theorems, 2026-12-09), 3 (RoleOfMoney, 99 theorems, 2026-12-09), 5 (PropertiesOfMoney, 344 theorems, 2026-12-09).
+Status: decisions settled by the user 2026-12-08 ("Yes, as proposed": every §4 item as proposed); Phase 0 done 2026-12-08 (branch `nr-scaffold`, worktree `~/.cache/lean-builds/worktrees/MonetaryEconomics-nr`). Projects done: 1 (Environment, 181 theorems), 4 (MoneyInEquilibrium, 586 theorems), 2 (PureCredit, 214 theorems, 2026-12-09), 3 (RoleOfMoney, 99 theorems, 2026-12-09), 5 (PropertiesOfMoney, 344 theorems, 2026-12-09), 6 (OptimumQuantity, 247 theorems, 2026-12-09).
 
 ---
 
