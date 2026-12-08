@@ -18,8 +18,8 @@ processes for §6.4.1, and i.i.d. growth processes, including a constructed logn
 an infinite coin process for Bohn's example, for §6.4.7. The continuous-time AR(1) surplus of
 §6.4.1 is an Ornstein–Uhlenbeck process driven by a Brownian motion, with the Itô integral; the
 Brownian and Itô modules are copied from the Monetarism project. The library contains
-**1272 theorems**, including the shared core and 357 in the twelve copied Brownian and Itô
-modules; 699 of them are in the thirty chapter modules.
+**1406 theorems**, including the shared core and 421 in the sixteen copied Brownian, Itô and
+Doob modules; 769 of them are in the thirty-three chapter modules.
 
 The book has no labelled propositions. The source map is organised by equation number, section
 and page, and every Lean name cites the page it formalises.
@@ -88,11 +88,24 @@ Headline results, in the namespace `Cochrane.FiscalConstraints`:
   `inf_{t ≥ 0} b_t = −∞` (`TidyR8OUDebtUnbounded.ouDebtProc_sup_inf`), and every debt limit is
   violated with probability one (`TidyR8OUDebtUnbounded.ouDebtProc_ae_not_sustainable`). At
   `r = g` it holds one-sided: `sup = +∞` a.s. if `s̄ ≤ 0`, `inf = −∞` a.s. if `s̄ ≥ 0`, both at
-  `s̄ = 0` (`TidyR8OUDebtRgEqual.rgEqual_sup_inf`). For `r > g` the claim fails: a large enough
-  mean surplus keeps debt bounded with probability at least `1/2`
-  (`TidyR8OUDebtExplosive.ouDebtProc_bounded_half`,
-  `TidyR8OUDebtExplosive.ouDebtProc_not_ae_unbounded`). The Brownian motion and the Itô integral
-  are copied, with only the namespace renamed, from the Monetarism project.
+  `s̄ = 0` (`TidyR8OUDebtRgEqual.rgEqual_sup_inf`). More precisely, from the strong law
+  `W_t / t → 0` a.s. (`TidyR9BrownianStrongLaw.tendsto_bmReal_div`, by Doob's `L²` inequality and
+  Borel–Cantelli), at `r = g` debt satisfies `b_t / t → −s̄` a.s.
+  (`TidyR9OURgEqualAS.rgEqual_tendsto_div`): **with `s̄ > 0` the book's claim fails almost
+  surely**, `b_t → −∞` and debt is bounded above (`TidyR9OURgEqualAS.rgEqual_tendsto_atBot`,
+  `TidyR9OURgEqualAS.rgEqual_book_claim_false`), and `P(b_t ≤ M for all t) → 1` as `M → ∞`
+  (`TidyR9OURgEqualAS.rgEqual_tendsto_prob_bounded`); with `s̄ < 0`, `b_t → +∞` a.s.
+  (`TidyR9OURgEqualAS.rgEqual_tendsto_atTop`). For `r > g` the claim holds with a probability
+  strictly between zero and one: a large enough mean surplus keeps debt bounded with probability
+  at least `1/2` (`TidyR8OUDebtExplosive.ouDebtProc_bounded_half`,
+  `TidyR8OUDebtExplosive.ouDebtProc_not_ae_unbounded`); exactly, `e^{−at}b_t → L = b_0 −
+  ∫_0^∞e^{−au}s_u du` a.s. (`TidyR9OUDebtLimit.tendsto_exp_mul_ouDebtProc`), `L` is Gaussian with
+  mean `m = b_0 − s̄/a − (s_0 − s̄)/(a + η)` and variance `v = σ²/(2a(a + η)²)`
+  (`TidyR9OUDebtLimit.debtLimit_hasLaw`), so a.s. debt tends to `+∞` or `−∞` with the sign of `L`
+  (`TidyR9OUDebtLimit.ae_tendsto_atTop_or_atBot`) and `P(sup_t b_t = ∞) = P(L > 0) = Φ(m/√v)`
+  (`TidyR9OUDebtLimit.prob_not_bddAbove_eq_explicit`,
+  `TidyR9OUDebtLimit.prob_not_bddAbove_pos_lt_one`). The Brownian motion, the Itô integral and
+  Doob's inequality are copied, with only the namespace renamed, from the Monetarism project.
 * **Managed surpluses and global determinacy.** For the linear rule `s̄ + u_t + φ(x_t − b̄)` with
   AR(1) shocks, the boundary-avoiding modification keeps debt within the limit on every path
   (`TidyR6ManagedSurplus.avoidPath_within_iff`), while the unmodified rule sustains no debt for
@@ -201,12 +214,11 @@ Not formalised:
   `φ > γ − 1` gives probability zero and every `φ < γ − 1` probability at least `1/2` from a low
   enough initial debt (`TidyR6LinearRuleBounds.linear_rule_zero_prob`,
   `TidyR6LinearRuleBounds.linear_rule_half_prob`);
-* for the continuous-time (Ornstein–Uhlenbeck) AR(1) surplus of p. 197, at `r = g`, with
-  `s̄ > 0`, the a.s. statements fail (`b_t → −∞`), and with `s̄ < 0` debt is not a.s. unbounded
-  below; these are not proved (they need `W_t = o(t)` path control, a maximal inequality). For
-  `r > g` only the positive-probability counterexample is proved
-  (`TidyR8OUDebtExplosive.ouDebtProc_bounded_half`), not `P(sup = ∞) = P(L > 0)` with
-  `L = b_0 − ∫_0^∞ e^{−au}s_u du`. The driving motion is assumed to start at `0` and
+* for the continuous-time (Ornstein–Uhlenbeck) AR(1) surplus of p. 197 (whose almost-sure
+  behaviour is now complete, see the headline results): the exact value of
+  `P(b_t ≤ M for all t)` at `r = g` as a function of `M` (it needs the law of the running maximum
+  of the integrated OU process), and the deterministic case `σ = 0` at `r > g`, which is not
+  stated separately. The driving motion is assumed to start at `0` and
   to have continuous paths for every `ω` (the constructed `TidyR7BrownianExist.bmPath` satisfies
   both surely), and the laws assume `η > 0` and `t > 0`;
 * the discursive passages: dynamic inefficiency, overlapping generations and demographics
@@ -265,6 +277,13 @@ Not formalised:
 | [TidyR8OURestart](FiscalConstraints/TidyR8OURestart.lean) | 14 | §6.4.1, p. 197, path by path: the OU surplus and debt (6.5) restart at any date with the shifted driving path; debt over one period as an affine recursion plus a Wiener-integral noise; a stationary kernel; the one-period variance bound and a bounded mean for `r < g` |
 | [TidyR8OUDebtUnbounded](FiscalConstraints/TidyR8OUDebtUnbounded.lean) | 25 | §6.4.1, p. 197: the sampled surplus and debt are the chain, with jointly Gaussian innovations independent across periods; for permanent `r < g` debt (6.5) a.s. exceeds and falls below every level at arbitrarily late dates (`sup = +∞`, `inf = −∞`), and every debt limit fails a.s. |
 | [TidyR8OUDebtRgEqual](FiscalConstraints/TidyR8OUDebtRgEqual.lean) | 21 | §6.4.1, p. 197, `r = g`: the 0-1 law with `γ = 1`, the debt variance growing without bound; a.s. `sup = +∞` if `s̄ ≤ 0`, `inf = −∞` if `s̄ ≥ 0`, both at `s̄ = 0` |
+| [TidyR7StieltjesVariation](FiscalConstraints/TidyR7StieltjesVariation.lean) | 21 | Copied from Monetarism (tool): measurability of the path variation of càdlàg and continuous paths via a countable dense set |
+| [TidyR7CondDominated](FiscalConstraints/TidyR7CondDominated.lean) | 14 | Copied from Monetarism (tool): conditional dominated convergence, path suprema and their measurability |
+| [TidyR10DoobDiscrete](FiscalConstraints/TidyR10DoobDiscrete.lean) | 18 | Copied from Monetarism (tool): Doob's `L²` maximal inequality in discrete time |
+| [TidyR10DoobContinuous](FiscalConstraints/TidyR10DoobContinuous.lean) | 11 | Copied from Monetarism (tool): Doob's `L²` inequality for the supremum over an interval of a right-continuous martingale |
+| [TidyR9BrownianStrongLaw](FiscalConstraints/TidyR9BrownianStrongLaw.lean) | 9 | §6.4.1, p. 197 (tool): Doob's inequality for Brownian motion, `E sup²_{[0,T]} ≤ 4T`, and the strong law `W_t / t → 0` a.s. |
+| [TidyR9OURgEqualAS](FiscalConstraints/TidyR9OURgEqualAS.lean) | 23 | §6.4.1, p. 197, `r = g`: path control of the OU noise, `b_t / t → −s̄` a.s.; `s̄ > 0`: `b_t → −∞` a.s. and the book's claim fails a.s.; `s̄ < 0`: `b_t → +∞` a.s.; non-vacuity |
+| [TidyR9OUDebtLimit](FiscalConstraints/TidyR9OUDebtLimit.lean) | 38 | §6.4.1, p. 197, `r > g`: `e^{−at}b_t → L` a.s., the Gaussian law of `L`, debt tends to `±∞` with the sign of `L`, `P(sup = ∞) = P(L > 0) = Φ(m/√v) ∈ (0, 1)`; non-vacuity |
 
 ## Modelling conventions
 

@@ -24,8 +24,10 @@ deterministic**, bond prices are those of the book, and `Λ > 0` throughout when
 ## Where a random rate is forced
 
 Within this family the positivity bound is sharp: if `|κ|e^{T/2} > 1` then `Λ_T < 0` with
-positive probability (`posSDF_not_pos`). So with a known rate the size of the positive
-inflation noise before the news date must shrink like `e^{−T/2}`; a noise of fixed size on an
+positive probability (`posSDF_not_pos`). So within this family, with a known rate the size of
+the positive inflation noise before the news date must shrink like `e^{−T/2}` (outside it the
+geometric Brownian motion is positive with a known rate for every noise size,
+`TidyR10GuidanceFixedNoise.gbm_fixed_noise`); a noise of fixed size on an
 unbounded horizon (the time-homogeneous `2 + sin W` of the Monetarism project's positive
 model) is no longer a martingale after discounting at `r`, and its drift forces the random
 rate `i = r + sin W/(2(2 + sin W))`. After the news date the rate is the announced one and

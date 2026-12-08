@@ -19,11 +19,14 @@ continuous-time forward-guidance formula of §A1.2.1 to Brownian uncertainty, wi
 motion and the Itô integral copied from the Cochrane Monetarism project (twenty modules); three
 more prove it for an announcement at any date, and three more for a continuous-valued random
 rate after the news date and for a positive diffusive discount factor, with Itô's formula also
-copied from the Monetarism project (seven more modules). The library contains **1238 theorems**,
-including the shared core; 197 of them are in the eight chapter modules, 180 in the fourteen
-further modules, 65 in the five continuous-time guidance modules, 34 in the three date-`a`
-guidance modules, 65 in the three random-rate and positive-`Λ` modules and 589 in the
-twenty-seven copied modules.
+copied from the Monetarism project (seven more modules); five more lift the bound on the
+diffusion and give a positive discount factor with a known rate for every noise size (geometric
+Brownian motion), with Doob's inequality and the SDE theory copied from the Monetarism project
+(twenty more modules, the Doob chain by way of the ZeroBound project). The library contains
+**1561 theorems**, including the shared core; 197 of them are in the eight chapter modules, 180
+in the fourteen further modules, 65 in the five continuous-time guidance modules, 34 in the three
+date-`a` guidance modules, 65 in the three random-rate and positive-`Λ` modules, 91 in the five
+unbounded-diffusion and geometric-Brownian modules and 821 in the forty-seven copied modules.
 
 The book has no labelled propositions. The source map is organised by equation number, section
 and page, and every Lean name cites the page it formalises. "Theorem W" (the general formula
@@ -118,7 +121,19 @@ Headline results, in the namespace `Cochrane.LongTermDebtDynamics`:
   (`TidyR9GuidancePositiveBM.posSDF_pos`) and not when `|κ|e^{T/2} > 1`
   (`TidyR9GuidancePositiveBM.posSDF_not_pos`), and the formula holds verbatim with `Λ, Λ' > 0`,
   at date 0 and at any date `a` (`TidyR9GuidancePositiveBM.pos_guidance_jump`,
-  `TidyR9GuidancePositiveBM.pos_guidance_jump_at`). The Brownian motion, the Itô integral,
+  `TidyR9GuidancePositiveBM.pos_guidance_jump_at`). The bound `|κ|e^{T/2} < 1` is sharp only in
+  that family: every result holds when the diffusion of `Λ` is merely mean-square continuous
+  (`TidyR10GuidanceDateTMS.guidance_jump_atMS`, `TidyR10GuidanceDateTMS.random_jump_atMS`), and
+  the geometric Brownian motion `Λ_t = exp(−R(t) − σ²t/2 + σW_t)`, positive for every `σ` and
+  horizon with an unbounded diffusion, gives the book's jump at date 0 and at date `a`
+  (`TidyR10GuidanceGBM.gbm_guidance_jump`, `TidyR10GuidanceGBM.gbm_guidance_jump_at`). With it the
+  covariance counterexample holds with `Λ, Λ' > 0`: a news rate depending on `W_T` makes the
+  formula at the expected rate miss by `(J(i₁) − J(i₂))(q − p) ≠ 0`
+  (`TidyR10GuidanceGBMNews.news_covariance`, `TidyR10GuidanceGBMNews.news_headline`). "A positive
+  noise of fixed size on an unbounded horizon forces a random rate" is false as stated
+  (`TidyR10GuidanceFixedNoise.gbm_fixed_noise`); with a known rate, a noise of fixed mean-square
+  size makes the deflated discount factor unbounded
+  (`TidyR10GuidanceFixedNoise.not_bounded_of_fixed_noise`). The Brownian motion, the Itô integral,
   Itô's product rule and Itô's formula are the Monetarism project's, copied into this project.
 * **The buffer and runs.** With no sales after date 0, `B_{−1}^{(t)}/P_t = s_t` (7.6), so
   unexpected inflation reflects only news about the current surplus while news about later
@@ -321,14 +336,12 @@ Not formalised:
   `ī + c sin W` the covariance term is zero, and no continuous-rate instance with a nonzero
   covariance term is constructed; adaptedness of `∫_T^u i`
   (`TidyR9GuidanceRandomRate.stronglyMeasurable_integral_adapted`) needs continuous paths for
-  every `ω`. Otherwise the rates are known piecewise and take finitely many values
-  (`TidyR7GuidanceSDF.SDFPiece`), and the diffusion `H` is bounded, although the drift may be
-  unbounded. Positivity of `Λ` for `κ ≠ 0` is proved for known-rate instances, at date 0 and at
-  date `a` (`TidyR9GuidancePositiveBM.posSDF_pos`, `TidyR9GuidancePositiveBM.pos_guidance_jump`,
-  `TidyR9GuidancePositiveBM.pos_guidance_jump_at`), for noise of size `|κ| < e^{−T/2}`, which is
-  sharp within the family (`TidyR9GuidancePositiveBM.posSDF_not_pos`); that a positive noise of
-  fixed size on an unbounded horizon forces a random rate is stated in text only, and the `κ ≠ 0`
-  covariance counterexample (`TidyR7GuidanceItoCex.bm_covariance`) is not redone with `Λ > 0`.
+  every `ω`. Otherwise the rates are known piecewise and take finitely many values; the diffusion of `Λ`
+  need not be bounded (`TidyR10GuidanceSDFMS.SDFPieceMS`), but such a piece cannot yet be
+  restricted to a sub-interval (adaptedness of `Λ_{s'}` only a.s.), and the deflated form used by
+  `TidyR10GuidanceFixedNoise.not_bounded_of_fixed_noise` is assumed rather than derived from
+  `dΛ = −rΛdt + HdW` (it needs an a.s. product rule for Itô processes with unbounded
+  coefficients); after the news date the news economy has no diffusion.
   The general results do not use positivity: they hold where `Λ_a ≠ 0`.
   The Jensen and covariance counterexamples are at date 0, where information is trivial
   (`TidyR7GuidanceItoCex.bmF_zero`); at `a > 0` the news-corrected jump is proved
@@ -411,6 +424,31 @@ Not formalised:
 | [TidyR9GuidancePositiveBM](LongTermDebtDynamics/TidyR9GuidancePositiveBM.lean) | 18 | §A1.2.1, p. 561: a positive diffusive discount factor with a known rate, `Λ_t = e^{−rt}(1 + κe^{t/2} sin W_t)`, its SDE by Itô's formula, positivity for `\|κ\|e^{T/2} < 1` and its sharpness; the date-0 and date-`a` formulas with `Λ, Λ' > 0` |
 | [TidyR9GuidanceRandomRate](LongTermDebtDynamics/TidyR9GuidanceRandomRate.lean) | 32 | §A1.2.1, pp. 559–561, under uncertainty with a continuous-valued random rate after the news date: bond prices `E_T[exp(−∫ i)]`, the debt value and the corrected jump under the `T`-forward measure, the book's formula for a constant rate, the covariance decomposition, Jensen, `i` as the short rate |
 | [TidyR9GuidanceRandomRateBM](LongTermDebtDynamics/TidyR9GuidanceRandomRateBM.lean) | 15 | §A1.2.1, p. 561: the rate `ī + c sin W_u` on the constructed Brownian motion, an Itô process with mean `ī`; the hypotheses verified, genuine randomness, bond prices, and the headline: the formula at the expected rate strictly understates the jump with `Λ > 0` |
+| [TidyR10GuidanceSDFMS](LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean) | 8 | §A1.2.1, pp. 559–561: discount-factor pieces with a known rate and a mean-square continuous (unbounded) diffusion; `E_sΛ_u = e^{−c(u−s)}Λ_s`; Itô processes with unbounded coefficients are pieces |
+| [TidyR10GuidanceDateTMS](LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean) | 12 | §A1.2.1, p. 561: the formula at date 0 and at date `a`, and the random-rate correction, for unbounded diffusions |
+| [TidyR10GuidanceGBM](LongTermDebtDynamics/TidyR10GuidanceGBM.lean) | 23 | §A1.2.1, p. 561: the geometric Brownian discount factor, positive for every `σ`, outside the bounded class; the book's jump at date 0 and date `a`; state-dependent debt value at `a > 0` |
+| [TidyR10GuidanceGBMNews](LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean) | 33 | §A1.2.1, p. 561: the `κ ≠ 0` covariance counterexample with `Λ, Λ' > 0`; Jensen |
+| [TidyR10GuidanceFixedNoise](LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean) | 15 | §A1.2.1, p. 561: "fixed-size noise forces a random rate" false as stated (geometric Brownian motion); the correct form with a bounded deflated factor; `c + sin W` has a deterministic rate on no interval |
+| [TidyR10DoobDiscrete](LongTermDebtDynamics/TidyR10DoobDiscrete.lean) | 18 | Copied from the Monetarism project (tool): the running maximum and Doob's `L²` maximal inequality in discrete time |
+| [TidyR10DoobContinuous](LongTermDebtDynamics/TidyR10DoobContinuous.lean) | 11 | Copied from the Monetarism project (tool): Doob's `L²` inequality for the path supremum of a right-continuous martingale |
+| [TidyR7ItoContinuity](LongTermDebtDynamics/TidyR7ItoContinuity.lean) | 16 | Copied from the Monetarism project (tool): Kolmogorov's maximal inequality; continuity of the Itô integral in its upper limit |
+| [TidyR8MonetarismItoDom](LongTermDebtDynamics/TidyR8MonetarismItoDom.lean) | 4 | Copied from the Monetarism project (tool): Itô-integral tools for mean-square integrands (additivity over intervals) |
+| [TidyR10DoobIto](LongTermDebtDynamics/TidyR10DoobIto.lean) | 9 | Copied from the Monetarism project (tool): Doob's inequality for Itô integrals and Brownian motion |
+| [TidyR10DoobVersion](LongTermDebtDynamics/TidyR10DoobVersion.lean) | 7 | Copied from the Monetarism project (tool): an a.s.-continuous version of the Itô integral process |
+| [TidyR10DoobAugment](LongTermDebtDynamics/TidyR10DoobAugment.lean) | 9 | Copied from the Monetarism project (tool): the augmented filtration and adaptedness of versions |
+| [TidyR7BrownianVariation](LongTermDebtDynamics/TidyR7BrownianVariation.lean) | 17 | Copied from the Monetarism project (tool): bounded-variation paths have zero quadratic variation; Brownian paths have infinite variation |
+| [TidyR10DoobProductStep](LongTermDebtDynamics/TidyR10DoobProductStep.lean) | 12 | Copied from the Monetarism project (tool): the product step with `M = W` and `∫K dW` |
+| [TidyR10DoobFubini](LongTermDebtDynamics/TidyR10DoobFubini.lean) | 6 | Copied from the Monetarism project (tool): the Fubini form of the Itô isometry |
+| [TidyR10DoobMSVersion](LongTermDebtDynamics/TidyR10DoobMSVersion.lean) | 7 | Copied from the Monetarism project (tool): adapted continuous versions for mean-square integrands |
+| [TidyR12SDETools](LongTermDebtDynamics/TidyR12SDETools.lean) | 13 | Copied from the Monetarism project (tool): tools for SDEs: additivity and linearity of the time integral and of Riemann sums |
+| [TidyR12SDEProcess](LongTermDebtDynamics/TidyR12SDEProcess.lean) | 6 | Copied from the Monetarism project (tool): Itô processes with mean-square (unbounded) coefficients, `ItoProcessMS` |
+| [TidyR12SDEPicard](LongTermDebtDynamics/TidyR12SDEPicard.lean) | 16 | Copied from the Monetarism project (tool): Picard iteration for Lipschitz SDEs |
+| [TidyR12SDEExist](LongTermDebtDynamics/TidyR12SDEExist.lean) | 13 | Copied from the Monetarism project (tool): existence and uniqueness for Lipschitz SDEs |
+| [TidyR12SDEGauss](LongTermDebtDynamics/TidyR12SDEGauss.lean) | 19 | Copied from the Monetarism project (tool): moments of Brownian increments: the moment generating function, conditional moments |
+| [TidyR12SDEGBM](LongTermDebtDynamics/TidyR12SDEGBM.lean) | 24 | Copied from the Monetarism project (tool): geometric Brownian motion as the SDE solution and an `ItoProcessMS` |
+| [TidyR12SDEBracket](LongTermDebtDynamics/TidyR12SDEBracket.lean) | 8 | Copied from the Monetarism project (tool): Itô integrals of constant `𝓕_a`-measurable integrands and the bracket of `ItoProcessMS` with an Itô process |
+| [TidyR12SDEProductRule](LongTermDebtDynamics/TidyR12SDEProductRule.lean) | 6 | Copied from the Monetarism project (tool): the conditional product rule for `ItoProcessMS` times a bounded Itô process |
+| [TidyR12SDEVersion](LongTermDebtDynamics/TidyR12SDEVersion.lean) | 11 | Copied from the Monetarism project (tool): adapted continuous versions of `ItoProcessMS` |
 
 ## Modelling conventions
 

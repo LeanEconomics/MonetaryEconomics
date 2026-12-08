@@ -72,3 +72,8 @@ import StickyPriceFiscal.TidyR8StochCTIntegralForms
 import StickyPriceFiscal.TidyR8StochCTLimit
 import StickyPriceFiscal.TidyR8StochCTRules
 import StickyPriceFiscal.TidyR8StochCTSurplus
+import StickyPriceFiscal.TidyR10TwoBMExist
+import StickyPriceFiscal.TidyR10TwoBMCross
+import StickyPriceFiscal.TidyR9TwoShockEq
+import StickyPriceFiscal.TidyR9TwoShockInnovation
+import StickyPriceFiscal.TidyR9TwoShockRules

@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-11-10T21:28:54.107904+00:00",
-  "theorems": 1272,
+  "checked_at_utc": "2026-12-07T23:10:23.468209+00:00",
+  "theorems": 1406,
   "module_theorems": {
     "FiscalConstraints/Determinacy.lean": 23,
     "FiscalConstraints/Expectations.lean": 20,
@@ -49,9 +49,16 @@
     "FiscalConstraints/TidyR8OUDebtExplosive.lean": 14,
     "FiscalConstraints/TidyR8OURestart.lean": 14,
     "FiscalConstraints/TidyR8OUDebtUnbounded.lean": 25,
-    "FiscalConstraints/TidyR8OUDebtRgEqual.lean": 21
+    "FiscalConstraints/TidyR8OUDebtRgEqual.lean": 21,
+    "FiscalConstraints/TidyR7StieltjesVariation.lean": 21,
+    "FiscalConstraints/TidyR7CondDominated.lean": 14,
+    "FiscalConstraints/TidyR10DoobDiscrete.lean": 18,
+    "FiscalConstraints/TidyR10DoobContinuous.lean": 11,
+    "FiscalConstraints/TidyR9BrownianStrongLaw.lean": 9,
+    "FiscalConstraints/TidyR9OURgEqualAS.lean": 23,
+    "FiscalConstraints/TidyR9OUDebtLimit.lean": 38
   },
-  "audited_declarations": 1532,
+  "audited_declarations": 1681,
   "declarations": [
     {
       "name": "Cochrane.FiscalConstraints.SchurStable",
@@ -7712,6 +7719,751 @@
       "name": "Cochrane.FiscalConstraints.TidyR8OUDebtRgEqual.bmPath_rgEqual_sup_inf",
       "kind": "theorem",
       "module": "FiscalConstraints/TidyR8OUDebtRgEqual.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.denseSet",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.countable_denseSet",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.dyadicUp",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.dyadicUp_bounds",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.dyadicUp_mono",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.dyadicUp_rat",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.pushRight",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.pushRight_mem",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.pushRight_mono",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.tendsto_pushRight",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.eVariationOn_Icc_eq_denseSet",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.extFin",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.eVariationOn_eq_iSup_fin",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.measurable_eVariationOn_countable",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.measurable_eVariationOn",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.measurable_variation_toReal",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.measurable_eVariationOn_of_isCadlag",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.measurable_eVariationOn_of_continuousOn",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.measurable_variation_toReal_of_isCadlag",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.measurable_variation_toReal_of_continuousOn",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.eVariationOn_Icc_self",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.rsInt_self",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.partition_self_n",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.rsSum_self",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.crossSum_self",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7StieltjesVariation.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.tailSup",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.tailSup_bddAbove",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.tailSup_mem",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.le_tailSup",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.tailSup_succ_le",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.tendsto_tailSup",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.measurable_tailSup",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.ae_tendsto_condExp_of_dominated",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.pathSup",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.pathSup_nonneg",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.measurable_pathSup",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.abs_le_pathSup_of_right",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.abs_le_pathSup_of_isCadlag",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.abs_le_pathSup_of_continuousOn",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.pointPartition",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.mesh_pointPartition",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR7CondDominated.exists_partition_seq",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR7CondDominated.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMaxStep",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax_zero",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax_succ",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.le_runMax",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax_nonneg",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax_le_succ",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax_le_sum",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMaxStep_zero",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMaxStep_succ",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMaxStep_nonneg",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.sum_runMaxStep",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax_mul_step",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax_sq_le",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.stronglyMeasurable_runMax",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.stronglyMeasurable_runMaxStep",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.memLp_runMax",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.memLp_runMaxStep",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.doob_sq_discrete",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.integral_mul_sub_eq_zero_of_condExp",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobContinuous.pathSup_le_of_forall_abs_le",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobContinuous.gridSeq",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobContinuous.dyadicMax",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobContinuous.dyadic_t_min_mem",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobContinuous.dyadic_t_two_mul",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobContinuous.dyadicMax_mono",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobContinuous.dyadic_ceil_mem",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobContinuous.tendsto_dyadic_ceil",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobContinuous.doob_sq_dyadic",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobContinuous.measurable_dyadicMax",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobContinuous.doob_sq_pathSup",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobContinuous.doob_sq_martingale",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR10DoobContinuous.memLp_pathSup_martingale",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.rightCont_of_continuousOn",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9BrownianStrongLaw.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.doob_sq_bm",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9BrownianStrongLaw.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.integral_bmReal_sq",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9BrownianStrongLaw.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.doob_sq_bm_zero",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9BrownianStrongLaw.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.prob_pathSup_gt_le",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9BrownianStrongLaw.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.ae_eventually_pathSup_dyadic_le",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9BrownianStrongLaw.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.tendsto_div_of_dyadic",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9BrownianStrongLaw.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.tendsto_bmReal_div",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9BrownianStrongLaw.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.bmPath_tendsto_div",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9BrownianStrongLaw.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.integral_exp_mul_eq",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.abs_ouNoise_le",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.exists_bound_of_tendsto_div",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.tendsto_div_of_bound",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.tendsto_ouNoise_div",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.integral_ouNoise",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.ouDebt_zero_eq",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.tendsto_ouDebt_zero_div",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.tendsto_atBot_of_div",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.tendsto_atTop_of_div",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.bddAbove_image_Ici_of_tendsto_atBot",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.bddBelow_image_Ici_of_tendsto_atTop",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.continuous_ouDebtProc",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.rgEqual_tendsto_div",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.rgEqual_tendsto_atBot",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.rgEqual_tendsto_atTop",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.rgEqual_bddAbove",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.rgEqual_bddBelow",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.rgEqual_book_claim_false",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.rgEqual_tendsto_prob_bounded",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.bmPath_rgEqual_tendsto_atBot",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.bmPath_rgEqual_prob_bounded",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.bmPath_rgEqual_tendsto_atTop",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OURgEqualAS.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.limMean",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.limVar",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.scaledG",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.limVar_ne_zero",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.sqrt_limVar",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.exp_mul_vocFrom",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.exp_mul_ouMean",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.integral_exp_mul_ouMean",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_debtF",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_exp_mul_debtMean",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.exp_mul_debtG",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.scaledG_nonneg",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.scaledG_le",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_natCast_add_one",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_integral_scaledG_sq",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.debtLimit",
+      "kind": "def",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.measurable_debtLimit",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.integrableOn_exp_mul_ouProc",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.ae_ouNoiseTail_lt_top",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_exp_mul_ouDebtProc",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_atTop_of_exp_mul",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_atBot_of_exp_mul",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.not_bddAbove_of_tendsto_atTop",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.not_bddBelow_of_tendsto_atBot",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.exp_mul_ouDebtProc_hasLaw",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.coe_scaled_debtVar",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.integral_gaussianReal_eq",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_integral_gaussianReal",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.debtLimit_hasLaw",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.prob_debtLimit_eq_zero",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.gaussianReal_Iio_zero",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.gaussianReal_Ioi_zero",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.ae_debtLimit_ne_zero",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.ae_tendsto_atTop_or_atBot",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.ae_not_bddAbove_iff",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.ae_not_bddBelow_iff",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.prob_not_bddAbove_eq",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.prob_not_bddBelow_eq",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.prob_not_bddAbove_eq_explicit",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.prob_not_bddAbove_pos_lt_one",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.bmPath_prob_not_bddAbove",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
+    },
+    {
+      "name": "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.bmPath_prob_not_bddAbove_pos_lt_one",
+      "kind": "theorem",
+      "module": "FiscalConstraints/TidyR9OUDebtLimit.lean"
     }
   ],
   "full_build": "passed",
@@ -15371,6 +16123,751 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.denseSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.countable_denseSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.dyadicUp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.dyadicUp_bounds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.dyadicUp_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.dyadicUp_rat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.pushRight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.pushRight_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.pushRight_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.tendsto_pushRight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.eVariationOn_Icc_eq_denseSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.extFin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.eVariationOn_eq_iSup_fin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.measurable_eVariationOn_countable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.measurable_eVariationOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.measurable_variation_toReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.measurable_eVariationOn_of_isCadlag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.measurable_eVariationOn_of_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.measurable_variation_toReal_of_isCadlag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.measurable_variation_toReal_of_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.eVariationOn_Icc_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.rsInt_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.partition_self_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.rsSum_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7StieltjesVariation.crossSum_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.tailSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.tailSup_bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.tailSup_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.le_tailSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.tailSup_succ_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.tendsto_tailSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.measurable_tailSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.ae_tendsto_condExp_of_dominated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.pathSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.pathSup_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.measurable_pathSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.abs_le_pathSup_of_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.abs_le_pathSup_of_isCadlag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.abs_le_pathSup_of_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.pointPartition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.mesh_pointPartition": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR7CondDominated.exists_partition_seq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMaxStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.le_runMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax_le_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax_le_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMaxStep_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMaxStep_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMaxStep_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.sum_runMaxStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax_mul_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.runMax_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.stronglyMeasurable_runMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.stronglyMeasurable_runMaxStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.memLp_runMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.memLp_runMaxStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.doob_sq_discrete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobDiscrete.integral_mul_sub_eq_zero_of_condExp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobContinuous.pathSup_le_of_forall_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobContinuous.gridSeq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobContinuous.dyadicMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobContinuous.dyadic_t_min_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobContinuous.dyadic_t_two_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobContinuous.dyadicMax_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobContinuous.dyadic_ceil_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobContinuous.tendsto_dyadic_ceil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobContinuous.doob_sq_dyadic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobContinuous.measurable_dyadicMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobContinuous.doob_sq_pathSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobContinuous.doob_sq_martingale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR10DoobContinuous.memLp_pathSup_martingale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.rightCont_of_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.doob_sq_bm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.integral_bmReal_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.doob_sq_bm_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.prob_pathSup_gt_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.ae_eventually_pathSup_dyadic_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.tendsto_div_of_dyadic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.tendsto_bmReal_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9BrownianStrongLaw.bmPath_tendsto_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.integral_exp_mul_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.abs_ouNoise_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.exists_bound_of_tendsto_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.tendsto_div_of_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.tendsto_ouNoise_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.integral_ouNoise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.ouDebt_zero_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.tendsto_ouDebt_zero_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.tendsto_atBot_of_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.tendsto_atTop_of_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.bddAbove_image_Ici_of_tendsto_atBot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.bddBelow_image_Ici_of_tendsto_atTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.continuous_ouDebtProc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.rgEqual_tendsto_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.rgEqual_tendsto_atBot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.rgEqual_tendsto_atTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.rgEqual_bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.rgEqual_bddBelow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.rgEqual_book_claim_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.rgEqual_tendsto_prob_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.bmPath_rgEqual_tendsto_atBot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.bmPath_rgEqual_prob_bounded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OURgEqualAS.bmPath_rgEqual_tendsto_atTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.limMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.limVar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.scaledG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.limVar_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.sqrt_limVar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.exp_mul_vocFrom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.exp_mul_ouMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.integral_exp_mul_ouMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_debtF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_exp_mul_debtMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.exp_mul_debtG": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.scaledG_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.scaledG_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_natCast_add_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_integral_scaledG_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.debtLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.measurable_debtLimit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.integrableOn_exp_mul_ouProc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.ae_ouNoiseTail_lt_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_exp_mul_ouDebtProc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_atTop_of_exp_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_atBot_of_exp_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.not_bddAbove_of_tendsto_atTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.not_bddBelow_of_tendsto_atBot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.exp_mul_ouDebtProc_hasLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.coe_scaled_debtVar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.integral_gaussianReal_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.tendsto_integral_gaussianReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.debtLimit_hasLaw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.prob_debtLimit_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.gaussianReal_Iio_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.gaussianReal_Ioi_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.ae_debtLimit_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.ae_tendsto_atTop_or_atBot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.ae_not_bddAbove_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.ae_not_bddBelow_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.prob_not_bddAbove_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.prob_not_bddBelow_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.prob_not_bddAbove_eq_explicit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.prob_not_bddAbove_pos_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.bmPath_prob_not_bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.FiscalConstraints.TidyR9OUDebtLimit.bmPath_prob_not_bddAbove_pos_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -15422,15 +16919,22 @@
     "FiscalConstraints/TidyR8OURestart.lean": "b67da2c0d6a9669edf2229ad1e617beebec58d3a1e45eb7a727c50706e37194a",
     "FiscalConstraints/TidyR8OUDebtUnbounded.lean": "a50fc2941ed2c635c79d780fa8c5486ac72281c96697aa6c0999981c81ab44f6",
     "FiscalConstraints/TidyR8OUDebtRgEqual.lean": "2327793f4b0f9f199109e09c7863bea08486e553530da34cb62c5ddfc415b3c3",
-    "FiscalConstraints.lean": "3a18216eeb7938cc4d807b01fe00fd455c6848d1408de3d75c185480c5d33cbf",
+    "FiscalConstraints/TidyR7StieltjesVariation.lean": "0979aab22d8f6fd6416c69d895e431745d497c499c665f8a42578cf8b6e5c948",
+    "FiscalConstraints/TidyR7CondDominated.lean": "b4922a381f9c5e82febe56f42a18e464677a10c9549dd88f252b7cf00bef32ee",
+    "FiscalConstraints/TidyR10DoobDiscrete.lean": "ac3eab21fcb0f28c3be65238340dfcb6db3bdba4623e8afb3443751545dfb34b",
+    "FiscalConstraints/TidyR10DoobContinuous.lean": "74acffa252225bf6dde29ede75bd6c22584f23037d11e6a9f8f3b0d8e9e3e02b",
+    "FiscalConstraints/TidyR9BrownianStrongLaw.lean": "7b44edd62de623acc3b918edc4f9740f0f2eb9c9cb2d2d94bba2a9cb4dad87ae",
+    "FiscalConstraints/TidyR9OURgEqualAS.lean": "98c94962f99477c28f32109543fe806e6e41fc9cac82f5153281f1a0d6788bd1",
+    "FiscalConstraints/TidyR9OUDebtLimit.lean": "4260ab93f9397c06feda8a9c6006265ffb91129452d786417f3f15955c2e09a7",
+    "FiscalConstraints.lean": "e708c074f8cbd4d31ee2df397be9752b35b8ece114747d4b84ed4af62663e5a5",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "2316afb07e737873c291196c3982b4bdd8780e7da7c3353143daebcc265883ed",
     "lake-manifest.json": "471395732f51621c043128672558300d914c17f1f7b01d12949738d21f9aac5f",
-    "proof-manifest.json": "e5fb5a81f75e2ce12208b26356374d47a97a5d0041b2e58397c3beab1ec887a1",
+    "proof-manifest.json": "cf7d97872ed99bfab2da993fc022412bcadf309cdd4fdbaad46fd4fbdfa45a25",
     "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "f048becdc76aefbc697a163343790413231750b3ce9e7040246ba561a053d69b",
+  "fresh_audit_sha256": "61b2038e9f2781c78f9f779d0e206fcdc4f44c562ab86a9df56d55a0ccc44dcb",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Cochrane, The Fiscal Theory of the Price Level, Chapter 6: Fiscal constraints. The present-value Laffer curve with exact elasticities; discount rates and growth (r = delta + gamma g); the Miller crash model with both regimes and comparative statics; the debt-to-GDP equation and the r versus g dichotomy (r > g: the present value is the unique bounded solution; r < g: indeterminacy, not infinity; temporary r < g restores uniqueness), continuous and discrete; a stochastic debt limit via Borel-Cantelli; growth-theory transversality; money and liquidity; return discounting; aggregate uncertainty and Bohn's example with corrected lognormal formulas. Printed errors corrected with Lean counterexamples. Genuine probability models: a measure-theoretic expectation system (Mathlib conditional expectation on a filtered probability space, bounded measurable processes, almost-sure statements, bridges both ways to the core finite-tree systems, a genuine i.i.d. infinite-product economy that is not finitely supported) and the chapter's stochastic results re-proved there.",
   "source": "John H. Cochrane, The Fiscal Theory of the Price Level, Princeton University Press, Chapter 6, pp. 187-211."
