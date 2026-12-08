@@ -1,0 +1,27 @@
+{
+  "library": "NREnvironment",
+  "modules": [
+    "NREnvironment/Prefs.lean",
+    "NREnvironment/Examples.lean",
+    "NREnvironment/Env.lean",
+    "NREnvironment/Allocations.lean",
+    "NREnvironment/CentralMarket.lean",
+    "NREnvironment/DecentralMarket.lean",
+    "NREnvironment/Bargaining.lean",
+    "NREnvironment/DiscreteConcave.lean",
+    "NREnvironment/Firm.lean"
+  ],
+  "theorem_counts": {
+    "NREnvironment/Prefs.lean": 84,
+    "NREnvironment/Examples.lean": 19,
+    "NREnvironment/Env.lean": 20,
+    "NREnvironment/Allocations.lean": 8,
+    "NREnvironment/CentralMarket.lean": 15,
+    "NREnvironment/DecentralMarket.lean": 5,
+    "NREnvironment/Bargaining.lean": 17,
+    "NREnvironment/DiscreteConcave.lean": 6,
+    "NREnvironment/Firm.lean": 7
+  },
+  "scope": "The Basic Environment (Ch 1) and the shared core: preferences and the efficient quantity, the environment's parameters and stationary values, allocation sets, the linear centralised-market value function, decentralised-market values, bargaining without a liquidity constraint, discrete concavity, the firm reinterpretation",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 1, pp. 13-19 (with the core results used in Chapters 2-4)"
+}

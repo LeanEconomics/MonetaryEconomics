@@ -76,6 +76,7 @@ the shared cores; the other projects depend on them through Lake `require`s. The
 
 | Project | Chapter | Checked results | Start here |
 | --- | --- | --- | --- |
+| [NosalRocheteau/Environment](NosalRocheteau/Environment/README.md) | Nosal–Rocheteau 1 The Basic Environment, and the shared core | 181 theorems: preferences with the efficient quantity `q*`, `q̂(k)` and the strict concavity of `u∘c⁻¹`; the book's functional forms as instances and its p. 16 example corrected; discounting, stationary values and allocation sets; the linear centralised-market value function (also for several assets, and where bounded work breaks it); decentralised-market values; Nash, take-it-or-leave-it and proportional bargaining for every `θ ∈ [0, 1]`; discrete concavity; the firm reinterpretation with the hypotheses it needs | [Chapter overview](NosalRocheteau/Environment/README.md) |
 
 Every project builds and audits with `python scripts/verify.py` from its own
 directory; GitHub Actions runs all of them.
