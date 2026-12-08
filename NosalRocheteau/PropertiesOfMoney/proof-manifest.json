@@ -1,0 +1,25 @@
+{
+  "library": "NRPropertiesOfMoney",
+  "scope": "The Properties of Money (Ch 5, with the appendix): divisibility (indivisible money with a currency shortage and match-specific shocks, the reservation equation, lotteries, divisible money); portability (carrying costs, two steady states, dynamics, commodity money); recognizability (counterfeiting and the no-counterfeiting constraint); the Shi-Trejos-Wright model",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 5, pp. 99-125",
+  "modules": [
+    "NRPropertiesOfMoney/Reservation.lean",
+    "NRPropertiesOfMoney/Lotteries.lean",
+    "NRPropertiesOfMoney/DivisibleShocks.lean",
+    "NRPropertiesOfMoney/IndivisibleHoldings.lean",
+    "NRPropertiesOfMoney/Portability.lean",
+    "NRPropertiesOfMoney/PortabilityExample.lean",
+    "NRPropertiesOfMoney/Counterfeiting.lean",
+    "NRPropertiesOfMoney/ShiTrejosWright.lean"
+  ],
+  "theorem_counts": {
+    "NRPropertiesOfMoney/Reservation.lean": 72,
+    "NRPropertiesOfMoney/Lotteries.lean": 47,
+    "NRPropertiesOfMoney/DivisibleShocks.lean": 28,
+    "NRPropertiesOfMoney/IndivisibleHoldings.lean": 26,
+    "NRPropertiesOfMoney/Portability.lean": 27,
+    "NRPropertiesOfMoney/PortabilityExample.lean": 78,
+    "NRPropertiesOfMoney/Counterfeiting.lean": 29,
+    "NRPropertiesOfMoney/ShiTrejosWright.lean": 37
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "library": "NROptimumQuantity",
+  "scope": "The Optimum Quantity of Money (Ch 6): the Friedman rule and its optimality; interest on currency; the Friedman rule and the first best under different protocols; necessity and feasibility of the Friedman rule; trading frictions, the Hosios condition and the hot-potato effect; distributional effects in an OLG variant; the welfare cost of inflation as areas under money demand",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 6, pp. 127-160",
+  "modules": [
+    "NROptimumQuantity/FriedmanRule.lean",
+    "NROptimumQuantity/InterestOnCurrency.lean",
+    "NROptimumQuantity/Protocols.lean",
+    "NROptimumQuantity/Necessity.lean",
+    "NROptimumQuantity/Feasibility.lean",
+    "NROptimumQuantity/TradingFrictions.lean",
+    "NROptimumQuantity/Distribution.lean",
+    "NROptimumQuantity/WelfareCost.lean"
+  ],
+  "theorem_counts": {
+    "NROptimumQuantity/FriedmanRule.lean": 46,
+    "NROptimumQuantity/InterestOnCurrency.lean": 28,
+    "NROptimumQuantity/Protocols.lean": 27,
+    "NROptimumQuantity/Necessity.lean": 26,
+    "NROptimumQuantity/Feasibility.lean": 17,
+    "NROptimumQuantity/TradingFrictions.lean": 43,
+    "NROptimumQuantity/Distribution.lean": 37,
+    "NROptimumQuantity/WelfareCost.lean": 23
+  }
+}

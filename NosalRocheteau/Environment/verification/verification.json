@@ -1,0 +1,2638 @@
+{
+  "checked_at_utc": "2026-12-08T05:08:56.988706+00:00",
+  "theorems": 181,
+  "module_theorems": {
+    "NREnvironment/Prefs.lean": 84,
+    "NREnvironment/Examples.lean": 19,
+    "NREnvironment/Env.lean": 20,
+    "NREnvironment/Allocations.lean": 8,
+    "NREnvironment/CentralMarket.lean": 15,
+    "NREnvironment/DecentralMarket.lean": 5,
+    "NREnvironment/Bargaining.lean": 17,
+    "NREnvironment/DiscreteConcave.lean": 6,
+    "NREnvironment/Firm.lean": 7
+  },
+  "audited_declarations": 259,
+  "declarations": [
+    {
+      "name": "NosalRocheteau.Environment.Prefs.convex_div_le_div",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.strictConcave_div_lt_div",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.lt_of_isMaxOn_strictConcave",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.strictMonoOn_of_isMaxOn_strictConcave",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.strictAntiOn_of_isMaxOn_strictConcave",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs",
+      "kind": "structure",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.mk",
+      "kind": "constructor",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.u",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.u_zero",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_zero",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.u_strictMonoOn",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.u_strictConcaveOn",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_strictMonoOn",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_convexOn",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.u_continuousOn",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_continuousOn",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.u_inada",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.exists_crossing",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.u_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.u_nonneg",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_nonneg",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.surplus",
+      "kind": "def",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_strictConcaveOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_continuousOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_zero",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qbar",
+      "kind": "def",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qbar_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_qbar",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_qbar",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_neg",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qbar_unique",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qbar_existsUnique",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_lt_u_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.exists_isMaxOn_surplus",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qstar",
+      "kind": "def",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qstar_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qstar_lt_qbar",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qstar_isMaxOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_lt_qstar",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qstar_unique",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qstar_existsUnique",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_qstar_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_strictMonoOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_strictAntiOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_div_le_div",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.u_div_lt_div",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_div_u_strictMonoOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_div_u_continuousOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.eventually_c_lt_mul_u",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.exists_c_lt_mul_u",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_eq_mul_u_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_le_mul_u_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_lt_mul_u_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.exists_root_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.exists_root_of_le_one",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.root_unique",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qhat",
+      "kind": "def",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qhat_spec",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.eq_qhat",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qhat_one",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_le_mul_u_iff_le_qhat",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_lt_mul_u_iff_lt_qhat",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.setOf_c_le_mul_u",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qhat_strictMono",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qhat_le_qbar",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.qstar_le_qhat_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_lt_mul_u_of_not_exists",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.exists_le_c",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.exists_c_eq",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.cinv",
+      "kind": "def",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_nonneg",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.c_cinv",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_c",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_zero",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_lt_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.lt_cinv_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_strictMonoOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_concaveOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.u_cinv_strictConcaveOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.u_cinv_strictMonoOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_continuousAt",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.tendsto_cinv_nhdsGT",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_continuousOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.tendsto_u_div_c",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.tendsto_u_cinv_div",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth",
+      "kind": "structure",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.mk",
+      "kind": "constructor",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.u_differentiableAt",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.c_differentiableAt",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.deriv_u_tendsto",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.BookCost",
+      "kind": "structure",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.BookCost.mk",
+      "kind": "constructor",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.BookCost.c_strictConvexOn",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.BookCost.c_slope_tendsto",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.deriv_u_qstar",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.deriv_eq_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.deriv_u_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.deriv_c_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.deriv_c_mono",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.hasDerivAt_cinv",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.hasDerivAt_u_cinv",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.tendsto_deriv_u_cinv",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.secant_tendsto_of_deriv_tendsto",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.BookCost.c_div_lt_div",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.DMPrefs.BookCost.cinv_strictConcaveOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.CMUtility",
+      "kind": "structure",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.CMUtility.mk",
+      "kind": "constructor",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.CMUtility.v",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.CMUtility.xstar",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.CMUtility.xstar_pos",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.CMUtility.v_concaveOn",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.CMUtility.hasDerivAt_xstar",
+      "kind": "projection",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.CMUtility.isMaxOn_xstar",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.CMUtility.xstar_unique",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Prefs.linear_cm_utility_indifferent",
+      "kind": "theorem",
+      "module": "NREnvironment/Prefs.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.strictConcaveOn_const_mul",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.convexOn_const_mul",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.strictConvexOn_const_mul",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.tendsto_sqrt_nhdsGT",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.sqrtLinear",
+      "kind": "def",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.sqrtLinear_qstar",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.sqrtLinear_qbar",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.sqrtLinear_smooth",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.sqrtLinear_not_slope_zero",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.powerPrefs",
+      "kind": "def",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.powerPrefs_hasDerivAt_u",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.powerPrefs_hasDerivAt_c",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.powerPrefs_smooth",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.powerPrefs_qstar",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.powerPrefs_bookCost",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.sqrtCM",
+      "kind": "def",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.printedU",
+      "kind": "def",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.correctedU",
+      "kind": "def",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.printed_not_strictMono",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.correctedU_two_one",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.corrected_strictMono_a2",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.corrected_not_inada_a2",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.corrected_not_inada_half",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Examples.correctedU_b_zero",
+      "kind": "theorem",
+      "module": "NREnvironment/Examples.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.EnvParams",
+      "kind": "structure",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.EnvParams.mk",
+      "kind": "constructor",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.EnvParams.beta",
+      "kind": "projection",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.EnvParams.sigma",
+      "kind": "projection",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.EnvParams.beta_pos",
+      "kind": "projection",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.EnvParams.beta_lt_one",
+      "kind": "projection",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.EnvParams.sigma_pos",
+      "kind": "projection",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.EnvParams.sigma_le_one",
+      "kind": "projection",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.rate",
+      "kind": "def",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.rate_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.beta_eq_inv",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.beta_div_one_sub",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.one_sub_div_beta",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.sigma_div_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.sigma_div_lt_one",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.sigma_div_strictMonoOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.sigma_div_strictAntiOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.tendsto_sigma_div",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.sigma_div_eq_beta",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.le_beta_value_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.stationary_value_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.const_solves_recursion",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.bounded_recursion_eq",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.partnership_det",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.partnership_det_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.partnership_det_lt_one",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.partnership_values_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.EnvParams.r",
+      "kind": "def",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.EnvParams.r_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.EnvParams.kPR",
+      "kind": "def",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Env.EnvParams.kPR_mem_Ioo",
+      "kind": "theorem",
+      "module": "NREnvironment/Env.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Allocations.allocSet",
+      "kind": "def",
+      "module": "NREnvironment/Allocations.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Allocations.allocSet_mono",
+      "kind": "theorem",
+      "module": "NREnvironment/Allocations.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Allocations.zero_mem_allocSet",
+      "kind": "theorem",
+      "module": "NREnvironment/Allocations.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Allocations.exists_qstar_mem_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Allocations.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Allocations.qstar_mem_allocSet_one",
+      "kind": "theorem",
+      "module": "NREnvironment/Allocations.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Allocations.allocSet_eq_singleton",
+      "kind": "theorem",
+      "module": "NREnvironment/Allocations.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Allocations.singleton_ssubset_allocSet_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Allocations.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Allocations.exists_pareto_improving",
+      "kind": "theorem",
+      "module": "NREnvironment/Allocations.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Allocations.fst_image_allocSet",
+      "kind": "theorem",
+      "module": "NREnvironment/Allocations.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.cmValues",
+      "kind": "def",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.W",
+      "kind": "def",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.contObj",
+      "kind": "def",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.cmValues_eq",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.W_eq",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.W_affine",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.W_money_linear",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.W_assets_linear",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.cmArgmax",
+      "kind": "def",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.cmArgmax_eq",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.cmArgmax_indep",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.bddAbove_contObj",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.exists_isMaxOn_nat",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.exists_isMaxOn_Ici",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.cmValuesNonneg",
+      "kind": "def",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.cmValuesNonneg_eq",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.cmValuesLab",
+      "kind": "def",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.Wlab",
+      "kind": "def",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.cmValuesLab_eq",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.Wlab_eq",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.Wlab_eq_of_interior",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.CentralMarket.Wlab_not_affine",
+      "kind": "theorem",
+      "module": "NREnvironment/CentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.DecentralMarket.Vb",
+      "kind": "def",
+      "module": "NREnvironment/DecentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.DecentralMarket.Vb_linear",
+      "kind": "theorem",
+      "module": "NREnvironment/DecentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.DecentralMarket.Vs",
+      "kind": "def",
+      "module": "NREnvironment/DecentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.DecentralMarket.Vs_linear",
+      "kind": "theorem",
+      "module": "NREnvironment/DecentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.DecentralMarket.seller_pc_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/DecentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.DecentralMarket.buyer_objective_eq",
+      "kind": "theorem",
+      "module": "NREnvironment/DecentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.DecentralMarket.Vb_sub_W",
+      "kind": "theorem",
+      "module": "NREnvironment/DecentralMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.nashConst",
+      "kind": "def",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.nashConst_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.split_le_and_eq_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.nashProduct",
+      "kind": "def",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.IRFeasible",
+      "kind": "def",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.nashPayment",
+      "kind": "def",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.nashPayment_eq",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.nashPayment_feasible",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.nashProduct_eq_split",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.nashProduct_solution",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.nashProduct_le",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.nashProduct_eq_max_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.nash_existsUnique",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.nashPayment_strictAnti",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.nashPayment_image",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.tioli_le",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.tioli_eq_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.nashPayment_one",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.propConstraint",
+      "kind": "def",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.propConstraint_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.propConstraint_buyer_surplus",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Bargaining.proportional_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Bargaining.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.DiscreteConcave.DiscConcave",
+      "kind": "def",
+      "module": "NREnvironment/DiscreteConcave.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.DiscreteConcave.incr_antitone",
+      "kind": "theorem",
+      "module": "NREnvironment/DiscreteConcave.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.DiscreteConcave.le_of_local_max",
+      "kind": "theorem",
+      "module": "NREnvironment/DiscreteConcave.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.DiscreteConcave.isMax_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/DiscreteConcave.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.DiscreteConcave.discConcave_of_concaveOn",
+      "kind": "theorem",
+      "module": "NREnvironment/DiscreteConcave.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.DiscreteConcave.nat_maximiser_mem",
+      "kind": "theorem",
+      "module": "NREnvironment/DiscreteConcave.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.DiscreteConcave.exists_nat_maximiser",
+      "kind": "theorem",
+      "module": "NREnvironment/DiscreteConcave.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.FirmTech",
+      "kind": "structure",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.FirmTech.mk",
+      "kind": "constructor",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.FirmTech.f",
+      "kind": "projection",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.FirmTech.f_zero",
+      "kind": "projection",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.FirmTech.f_strictMonoOn",
+      "kind": "projection",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.FirmTech.f_strictConcaveOn",
+      "kind": "projection",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.FirmTech.hasDerivAt_one",
+      "kind": "projection",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.FirmTech.deriv_tendsto",
+      "kind": "projection",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.firmCost",
+      "kind": "def",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.zero_profit_iff",
+      "kind": "theorem",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.FirmTech.firmCost_zero",
+      "kind": "theorem",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.FirmTech.firmCost_strictMonoOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.FirmTech.firmCost_strictConvexOn",
+      "kind": "theorem",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.FirmTech.firmCost_hasDerivAt_zero",
+      "kind": "theorem",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.FirmTech.firmCost_pos",
+      "kind": "theorem",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.sqrtFirm",
+      "kind": "def",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.badF",
+      "kind": "def",
+      "module": "NREnvironment/Firm.lean"
+    },
+    {
+      "name": "NosalRocheteau.Environment.Firm.counterexample_not_monotone",
+      "kind": "theorem",
+      "module": "NREnvironment/Firm.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "NosalRocheteau.Environment.Prefs.convex_div_le_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.strictConcave_div_lt_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.lt_of_isMaxOn_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.strictMonoOn_of_isMaxOn_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.strictAntiOn_of_isMaxOn_strictConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.u_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.u_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.u_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_convexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.u_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.u_inada": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.exists_crossing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.u_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.u_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qbar_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_qbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_qbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qbar_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qbar_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_lt_u_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.exists_isMaxOn_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qstar_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qstar_lt_qbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qstar_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_lt_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qstar_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qstar_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_qstar_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.surplus_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_div_le_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.u_div_lt_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_div_u_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_div_u_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.eventually_c_lt_mul_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.exists_c_lt_mul_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_eq_mul_u_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_le_mul_u_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_lt_mul_u_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.exists_root_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.exists_root_of_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.root_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qhat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qhat_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.eq_qhat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qhat_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_le_mul_u_iff_le_qhat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_lt_mul_u_iff_lt_qhat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.setOf_c_le_mul_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qhat_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qhat_le_qbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.qstar_le_qhat_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_lt_mul_u_of_not_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.exists_le_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.exists_c_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.cinv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.c_cinv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.lt_cinv_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.u_cinv_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.u_cinv_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.tendsto_cinv_nhdsGT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.cinv_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.tendsto_u_div_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.tendsto_u_cinv_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.u_differentiableAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.c_differentiableAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.deriv_u_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.BookCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.BookCost.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.BookCost.c_strictConvexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.BookCost.c_slope_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.deriv_u_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.deriv_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.deriv_u_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.deriv_c_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.deriv_c_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.hasDerivAt_cinv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.hasDerivAt_u_cinv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.Smooth.tendsto_deriv_u_cinv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.secant_tendsto_of_deriv_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.BookCost.c_div_lt_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.DMPrefs.BookCost.cinv_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.CMUtility": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.CMUtility.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.CMUtility.v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.CMUtility.xstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.CMUtility.xstar_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.CMUtility.v_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.CMUtility.hasDerivAt_xstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.CMUtility.isMaxOn_xstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.CMUtility.xstar_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Prefs.linear_cm_utility_indifferent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.strictConcaveOn_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.convexOn_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.strictConvexOn_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.tendsto_sqrt_nhdsGT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.sqrtLinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.sqrtLinear_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.sqrtLinear_qbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.sqrtLinear_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.sqrtLinear_not_slope_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.powerPrefs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.powerPrefs_hasDerivAt_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.powerPrefs_hasDerivAt_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.powerPrefs_smooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.powerPrefs_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.powerPrefs_bookCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.sqrtCM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.printedU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.correctedU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.printed_not_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.correctedU_two_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.corrected_strictMono_a2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.corrected_not_inada_a2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.corrected_not_inada_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Examples.correctedU_b_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.EnvParams": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.EnvParams.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.EnvParams.beta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.EnvParams.sigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.EnvParams.beta_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.EnvParams.beta_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.EnvParams.sigma_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.EnvParams.sigma_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.rate_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.beta_eq_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.beta_div_one_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.one_sub_div_beta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.sigma_div_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.sigma_div_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.sigma_div_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.sigma_div_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.tendsto_sigma_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.sigma_div_eq_beta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.le_beta_value_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.stationary_value_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.const_solves_recursion": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.bounded_recursion_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.partnership_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.partnership_det_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.partnership_det_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.partnership_values_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.EnvParams.r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.EnvParams.r_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.EnvParams.kPR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Env.EnvParams.kPR_mem_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Allocations.allocSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Allocations.allocSet_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Allocations.zero_mem_allocSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Allocations.exists_qstar_mem_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Allocations.qstar_mem_allocSet_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Allocations.allocSet_eq_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Allocations.singleton_ssubset_allocSet_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Allocations.exists_pareto_improving": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Allocations.fst_image_allocSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.cmValues": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.W": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.contObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.cmValues_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.W_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.W_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.W_money_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.W_assets_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.cmArgmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.cmArgmax_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.cmArgmax_indep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.bddAbove_contObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.exists_isMaxOn_nat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.exists_isMaxOn_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.cmValuesNonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.cmValuesNonneg_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.cmValuesLab": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.Wlab": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.cmValuesLab_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.Wlab_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.Wlab_eq_of_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.CentralMarket.Wlab_not_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.DecentralMarket.Vb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.DecentralMarket.Vb_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.DecentralMarket.Vs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.DecentralMarket.Vs_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.DecentralMarket.seller_pc_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.DecentralMarket.buyer_objective_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.DecentralMarket.Vb_sub_W": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.nashConst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.nashConst_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.split_le_and_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.nashProduct": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.IRFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.nashPayment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.nashPayment_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.nashPayment_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.nashProduct_eq_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.nashProduct_solution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.nashProduct_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.nashProduct_eq_max_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.nash_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.nashPayment_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.nashPayment_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.tioli_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.tioli_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.nashPayment_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.propConstraint": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.propConstraint_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.propConstraint_buyer_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Bargaining.proportional_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.DiscreteConcave.DiscConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.DiscreteConcave.incr_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.DiscreteConcave.le_of_local_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.DiscreteConcave.isMax_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.DiscreteConcave.discConcave_of_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.DiscreteConcave.nat_maximiser_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.DiscreteConcave.exists_nat_maximiser": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.FirmTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.FirmTech.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.FirmTech.f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.FirmTech.f_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.FirmTech.f_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.FirmTech.f_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.FirmTech.hasDerivAt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.FirmTech.deriv_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.firmCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.zero_profit_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.FirmTech.firmCost_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.FirmTech.firmCost_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.FirmTech.firmCost_strictConvexOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.FirmTech.firmCost_hasDerivAt_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.FirmTech.firmCost_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.sqrtFirm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.badF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.Environment.Firm.counterexample_not_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "NREnvironment/Prefs.lean": "a0eaf2610549617d7767abddcbdd2c409a095cf7a5519be8fe43242247775111",
+    "NREnvironment/Examples.lean": "ae8983981500ec39459ad7d07f45d2f1af058b0d265ce92b94276fdfb6b9ef6d",
+    "NREnvironment/Env.lean": "937c42cef09a711d16833412e1a7f5ca06af1fd4d2407223e5d6d8bdc2df1495",
+    "NREnvironment/Allocations.lean": "92570689684caafebbc6d7464b51c27fe718d74f61a6714dccc1674d03c0b706",
+    "NREnvironment/CentralMarket.lean": "99781cd6208bf1d8224f601e3b0859227ee644f7b41953ef0a0fdb07256e69dd",
+    "NREnvironment/DecentralMarket.lean": "ea561f62ee631bb71a0065da2800d12590dbef70ca93839bc9113e24db1c6415",
+    "NREnvironment/Bargaining.lean": "0e2af2605cd620a69aa012110fbedc77740f1e5f54455462c7aba89b3569e314",
+    "NREnvironment/DiscreteConcave.lean": "07b2c4f8b00db688d4516134014b5bd74660e93fcc0ee954a0e34156e743fd1a",
+    "NREnvironment/Firm.lean": "da81fdf38fa9dbbe46e2832f164d7de5cea7728f89431217b5924ca018f6f0a7",
+    "NREnvironment.lean": "21f5915586bb42c91d4f78a8e897e9f43feb9bc4482e34d18d0cec4d8c363635",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "0adb8f3a529cd560e42a9aa87c7c54343019c8e28073c4f29f1d2b804d8a3ae6",
+    "lake-manifest.json": "1cef00a9dd074f33ea151176bad2f12e134f1674a793adae9fbc6a50fcd4b987",
+    "proof-manifest.json": "88f79760d74d22579cd5cfbfbe0f6d5c53a2ce6a41956efc9dacde4be736d6ea",
+    "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "fb088acddf1d360b2c2c90d5d4e6faebf992431dc26897075aee7b358c045778",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "The Basic Environment (Ch 1) and the shared core: preferences and the efficient quantity, the environment's parameters and stationary values, allocation sets, the linear centralised-market value function, decentralised-market values, bargaining without a liquidity constraint, discrete concavity, the firm reinterpretation",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 1, pp. 13-19 (with the core results used in Chapters 2-4)"
+}

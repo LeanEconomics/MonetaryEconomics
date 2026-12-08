@@ -1,0 +1,1272 @@
+{
+  "checked_at_utc": "2026-12-08T19:26:42.846288+00:00",
+  "theorems": 99,
+  "module_theorems": {
+    "NRRoleOfMoney/Mechanism.lean": 25,
+    "NRRoleOfMoney/Decentralised.lean": 52,
+    "NRRoleOfMoney/Equilibrium.lean": 15,
+    "NRRoleOfMoney/MoneyIsMemory.lean": 7
+  },
+  "audited_declarations": 124,
+  "declarations": [
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.TransferFeasible",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.transferFeasible_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.transferFeasible_one_one",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.transferFeasible_zero",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.transferFeasible_neg",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.holdings_restored",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.BuyerBellman",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.SellerBellman",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.PrintedSellerBellman",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.vb",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.vsVal",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.stationary_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.buyerBellman_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.sellerBellman_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.printed_eq_3_2_fails",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.IC",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.AM",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.IC_iff_of_bellman",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.eq_3_3_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.eq_3_4_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.c_le_le_u_of_pc",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.eq_3_6_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.eq_3_6_of_eq_3_4",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.eq_3_7",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.eq_3_3_of_eq_3_5",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.AM_eq_allocSet",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.mem_AM_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.NoMoneyIF",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.noMoneySet",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.noMoneySet_eq",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.money_essential",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.envPatient",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.envImpatient",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.envPatient_kPR",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.envImpatient_kPR",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.qstar_mem_AM_envPatient",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Mechanism.qstar_not_mem_AM_envImpatient",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Mechanism.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.natH",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.natH_nonempty",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.W_linear_nat",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.cmArgmax_indep_nat",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.exists_cm_choice_nat",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.Feasible",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.IsOffer",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.RFeasible",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.IsROffer",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.feasible_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.pc_binds",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.isOffer_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.d_nonneg",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.isOffer_neg_phi_zero",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.hval",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.S",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.canon",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.hval_le_S",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.exists_hval_eq_S",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.S_mono",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.S_le_surplus",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.hval_phi_zero",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.S_phi_zero",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.value_canon",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.rfeasible_canon",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.eq_canon_of_rfeasible",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.isROffer_value",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.isROffer_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.isROffer_indep_ms",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.exists_isROffer",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.isROffer_surplus",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.eq_3_20",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.VsDist",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.eq_3_22",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.eq_3_23",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.seller_contObj",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.seller_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.seller_isMaxOn_phi_zero",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.seller_bddAbove",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.seller_values_zero",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.seller_values_exist",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.obj",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.G",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.beta_mul_r",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.G_nat",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.G_zero",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.buyer_contObj",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.buyer_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.spend_all",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.S_eq_hval_of_max",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.obj_isMax_iff_G",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.G_strictConcaveOn",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.G_concaveOn",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.G_discConcave",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.exists_G_pos",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.existsUnique_mstar",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.mstar_pos",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.nat_maximiser_mem_floor",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.exists_obj_max",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.buyer_bddAbove",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.buyer_cmArgmax",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.Wb_zero_eq",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Decentralised.buyer_values_exist",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Decentralised.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.IsStationaryEq",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.IsBookEq",
+      "kind": "def",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.isStationaryEq_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.book_conditions_insufficient",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.isStationaryEq_zero",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.obj_max_of_eq",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.buyer_spends_unit",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.market_clears",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.eq_allocation_mem_AM",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.eq_3_27_at_qstar",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.qstar_eq_iff",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.cinv_c_qstar",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.qstar_eq_iff_mem_AM",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.best_IF_decentralised",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.eq_quantity_le_qhat",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.envPatient_qstar_eq",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.Equilibrium.envImpatient_eq",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/Equilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.MoneyIsMemory.AM_eq_APR",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/MoneyIsMemory.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.MoneyIsMemory.vb_one_eq",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/MoneyIsMemory.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.MoneyIsMemory.vsVal_eq",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/MoneyIsMemory.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.MoneyIsMemory.IC_iff_PR_constraints",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/MoneyIsMemory.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.MoneyIsMemory.constraints_identical",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/MoneyIsMemory.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.MoneyIsMemory.mem_AM_iff_PR_autarky",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/MoneyIsMemory.lean"
+    },
+    {
+      "name": "NosalRocheteau.RoleOfMoney.MoneyIsMemory.mem_AM_iff_PR_commitment",
+      "kind": "theorem",
+      "module": "NRRoleOfMoney/MoneyIsMemory.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "NosalRocheteau.RoleOfMoney.Mechanism.TransferFeasible": [],
+    "NosalRocheteau.RoleOfMoney.Mechanism.transferFeasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.transferFeasible_one_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.transferFeasible_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.transferFeasible_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.holdings_restored": [
+      "propext"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.BuyerBellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.SellerBellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.PrintedSellerBellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.vb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.vsVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.stationary_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.buyerBellman_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.sellerBellman_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.printed_eq_3_2_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.IC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.AM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.IC_iff_of_bellman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.eq_3_3_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.eq_3_4_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.c_le_le_u_of_pc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.eq_3_6_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.eq_3_6_of_eq_3_4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.eq_3_7": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.eq_3_3_of_eq_3_5": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.AM_eq_allocSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.mem_AM_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.NoMoneyIF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.noMoneySet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.noMoneySet_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.money_essential": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.envPatient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.envImpatient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.envPatient_kPR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.envImpatient_kPR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.qstar_mem_AM_envPatient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Mechanism.qstar_not_mem_AM_envImpatient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.natH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.natH_nonempty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.W_linear_nat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.cmArgmax_indep_nat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.exists_cm_choice_nat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.Feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.IsOffer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.RFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.IsROffer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.pc_binds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.isOffer_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.d_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.isOffer_neg_phi_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.hval": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.S": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.canon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.hval_le_S": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.exists_hval_eq_S": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.S_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.S_le_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.hval_phi_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.S_phi_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.value_canon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.rfeasible_canon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.eq_canon_of_rfeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.isROffer_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.isROffer_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.isROffer_indep_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.exists_isROffer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.isROffer_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.eq_3_20": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.VsDist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.eq_3_22": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.eq_3_23": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.seller_contObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.seller_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.seller_isMaxOn_phi_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.seller_bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.seller_values_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.seller_values_exist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.obj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.G": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.beta_mul_r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.G_nat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.G_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.buyer_contObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.buyer_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.spend_all": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.S_eq_hval_of_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.obj_isMax_iff_G": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.G_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.G_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.G_discConcave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.exists_G_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.existsUnique_mstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.mstar_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.nat_maximiser_mem_floor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.exists_obj_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.buyer_bddAbove": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.buyer_cmArgmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.Wb_zero_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Decentralised.buyer_values_exist": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.IsStationaryEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.IsBookEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.isStationaryEq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.book_conditions_insufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.isStationaryEq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.obj_max_of_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.buyer_spends_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.market_clears": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.eq_allocation_mem_AM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.eq_3_27_at_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.qstar_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.cinv_c_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.qstar_eq_iff_mem_AM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.best_IF_decentralised": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.eq_quantity_le_qhat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.envPatient_qstar_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.Equilibrium.envImpatient_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.MoneyIsMemory.AM_eq_APR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.MoneyIsMemory.vb_one_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.MoneyIsMemory.vsVal_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.MoneyIsMemory.IC_iff_PR_constraints": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.MoneyIsMemory.constraints_identical": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.MoneyIsMemory.mem_AM_iff_PR_autarky": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.RoleOfMoney.MoneyIsMemory.mem_AM_iff_PR_commitment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "NRRoleOfMoney/Mechanism.lean": "2140ec96db9e7e51309706506394ad41665c26e0a45c8192bab617b88bceb133",
+    "NRRoleOfMoney/Decentralised.lean": "e74d2aa99f4a321cbd5748c4d10634880702afd2e087cc2acd77f1fcda3af859",
+    "NRRoleOfMoney/Equilibrium.lean": "8776aa57e7bea4dd4123b97eb1c14ee74cb1c99252d2534846a5ae07f562a8c3",
+    "NRRoleOfMoney/MoneyIsMemory.lean": "57bca168e90fd1b8a07bbbc5bf0a4aaa923e5d2ec53e724162948b4826bacbcf",
+    "NRRoleOfMoney.lean": "0087d828d602d0e4dd9a403b931c37326b180e397a644a7ae0d66ecd317febaf",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "19d9fcad1777520d80094569ffdc9d852e820475318d0503c425a1501b354a7a",
+    "lake-manifest.json": "4775aac975ac43948624e8d0bda974003ea5648c2be50007139bf8504fe0ab5c",
+    "proof-manifest.json": "bb0107635b48d44f14e2da8b4892877c26e295a6f08710c88a711c644aefedfc",
+    "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "33f8544de72e32d19f2a81da3aca36bbea725bb98cca97f28f8c0acda2f171c7",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "The Role of Money (Ch 3): the mechanism with indivisible money, its incentive-feasible set and the essentiality of money; money is memory (A^M = A^PR); decentralisation with buyer take-it-or-leave-it offers and a competitive centralised market on integer holdings; stationary monetary equilibria and the efficiency condition (3.29)",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 3, pp. 47-60"
+}

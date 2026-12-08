@@ -1,0 +1,2926 @@
+{
+  "checked_at_utc": "2026-12-08T20:26:03.298863+00:00",
+  "theorems": 247,
+  "module_theorems": {
+    "NROptimumQuantity/FriedmanRule.lean": 46,
+    "NROptimumQuantity/InterestOnCurrency.lean": 28,
+    "NROptimumQuantity/Protocols.lean": 27,
+    "NROptimumQuantity/Necessity.lean": 26,
+    "NROptimumQuantity/Feasibility.lean": 17,
+    "NROptimumQuantity/TradingFrictions.lean": 43,
+    "NROptimumQuantity/Distribution.lean": 37,
+    "NROptimumQuantity/WelfareCost.lean": 23
+  },
+  "audited_declarations": 288,
+  "declarations": [
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.transfer",
+      "kind": "def",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.transfer_eq",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.phi_eq_of_steady",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.return_eq_of_steady",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.cm_objective_eq",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.dm_value_eq",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate",
+      "kind": "def",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.one_add_nominalRate",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate_eq_one_add_rate_mul_sub",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate_eq_div",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.bondPrice",
+      "kind": "def",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.bondPrice_spec",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.eq_bondPrice",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate_eq_bondPrice",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.printed_nominalRate_false",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate_nonneg_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate_pos_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate_strictMono",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.inner_eq_demandObj",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.isMaxOn_affine_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.isMaxOn_inner_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.not_exists_of_gamma_lt",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.not_exists_inner_of_gamma_lt",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.obj67",
+      "kind": "def",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.demandObj_c_eq",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.obj67_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.existsUnique_obj67",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.ratio_qD_68",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.existsUnique_68",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.ratio_gamma",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate_one",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.qEq",
+      "kind": "def",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.zD_zero_spec",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.tq_of_isMaxOn_zero",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.qEq_zero",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.qEq_of_pos",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.qEq_mem_of_pos",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.eq_qEq_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.qEq_mem",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.qEq_strictAntiOn",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.tendsto_qEq_nhdsGT",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.tendsto_qEq",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.tendsto_qEq_gamma",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.welfare",
+      "kind": "def",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.welfare_zero",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.welfare_strictAntiOn",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.friedman_rule_optimal",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.friedman_rule_gamma",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.welfareGamma",
+      "kind": "def",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.welfareGamma_strictAntiOn",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.efficient_iff_gamma",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.sqrtLinear_qEq",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.FriedmanRule.sqrtLinear_welfare",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/FriedmanRule.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.transfer_ioc",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.transfer_zero_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.cm_objective_ioc",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.dm_value_ioc",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.obj615",
+      "kind": "def",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.obj616",
+      "kind": "def",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.iEff",
+      "kind": "def",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.obj615_eq",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.isMaxOn_obj615_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.obj616_eq_demandObj",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.isMaxOn_comp_mul_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.isMaxOn_obj616_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.iEff_nonneg_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.iEff_pos_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.iEff_eq_zero_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.not_exists_of_lt",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.isMaxOn_obj616_iff_of_lt",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.ratio_617",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.eq_617_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.printedRatio617",
+      "kind": "def",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.printed_617_false",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.sqrtLinear_617",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.efficient_iff_618",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.traded_eq_qstar_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.im_zero_618",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.gamma_one_618",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.returnOnCurrency",
+      "kind": "def",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.returnOnCurrency_618",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.iEff_T_zero",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.ratio_T_zero",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.traded_T_zero",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.ratio_T_zero_eq_one_add_r_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.InterestOnCurrency.printed_T_zero_false",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/InterestOnCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.zN_eq_620",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.nash_619",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.demandObj_eq_621",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.nash_exists",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.nash_argmax_antitone",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.nash_fr_pos",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.nash_fr_lt_qstar",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.nash_lt_fr",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.nash_welfare_lt_fr",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.nash_welfare_antitone",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.nash_fr_inefficient",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.nash_one_fr_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.sqrtLinear_nash_fr",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.prop_buyer_surplus",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.prop_obj_622",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.prop_fr_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.prop_fr_demand_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.prop_fr_traded",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.qProp_strictAntiOn_i",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.prop_tendsto",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.prop_welfare_lt_fr",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.walras_68",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.walras_ratio_68",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.walras_fr_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.posting_68",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.posting_eq_68",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Protocols.posting_fr_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Protocols.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.uinv",
+      "kind": "def",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.mq",
+      "kind": "def",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.md",
+      "kind": "def",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.uinv_mem",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.u_uinv",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.c_qstar_lt_u",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.mech_of_le",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.mech_of_lt",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.mech",
+      "kind": "def",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.mech_ir",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.mech_Sb",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.mech_seller",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.MechFeasible",
+      "kind": "def",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.PairwiseEfficient",
+      "kind": "def",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.mech_pairwiseEfficient",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.obj623",
+      "kind": "def",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.delta",
+      "kind": "def",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.demandObj_mech",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.obj623_of_lt",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.obj623_of_le",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.isMaxOn_623_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.isMaxOn_623_zero_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.exists_monetary_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.superneutral",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.delta_nonneg_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.gammaBar",
+      "kind": "def",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.gammaBar_eq",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.delta_nonneg_iff_624",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.exists_monetary_gamma_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.superneutral_gamma",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.gammaBar_ge_one_iff_625",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.price_stability_625",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.tioli_price_stability_lt",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.sqrtLinear_gammaBar",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Necessity.sqrtLinear_625",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Necessity.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.contValue",
+      "kind": "def",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.PaysTax",
+      "kind": "def",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.netSurplus",
+      "kind": "def",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.paysTax_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.contValue_eq",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.isMaxOn_contValue_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.paysTax_iff_627",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.eqmSlack",
+      "kind": "def",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.eqmSlack_eq",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.eqmSlack_indep",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.eqm_627_iff_628",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.qOf",
+      "kind": "def",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.IncentiveFeasible",
+      "kind": "def",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.friedmanRule_feasible_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.cond629_iff_gammabar",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.cond629_iff_r_le",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.demandValue_pos",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.demandValue_pos_q",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.feasible_one_strict",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.exists_gamma_low",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.sqrtLinear_friedmanRule_feasible_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.sqrtLinear_feasible_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Feasibility.sqrtLinear_cond629_fails",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Feasibility.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.nOf",
+      "kind": "def",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.wb_eq_ws_iff_634",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.indiff_iff_635",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.nOf_strictAnti",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.nOf_zero",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.IsEqm",
+      "kind": "def",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.isMaxOn_fr_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.isEqm_unique_fr",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.foc_fr",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.focFn",
+      "kind": "def",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.welfare",
+      "kind": "def",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.hasDerivAt_n_path",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.deriv_eq_of_foc_zero",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.hasDerivAt_q_637",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.hasDerivAt_n_638",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.hasDerivAt_W_641",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.hasDerivAt_n_eff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.dn_di_neg",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.hasDerivAt_W_eff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.deviation_optimal_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.eventually_gt_of_hasDerivAt_pos",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.eventually_W_gt_of_half_lt",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.hasDerivAt_matching",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.matching_elasticity",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.matching_elasticity_n",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.hosios_iff_half",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.cond639_iff_half",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.matches_le",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.matches_eq_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.matches_strictMonoOn",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.nOf_prop",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.nOf_prop_lt",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.prop_fr_isEqm",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.prop_fr_optimal",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.prop_deviation_optimal",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.toy_deriv_u",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.toy_deriv_z",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.toy_prop_deviation",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.pathA",
+      "kind": "def",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.pathB",
+      "kind": "def",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.pathC",
+      "kind": "def",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.pathS",
+      "kind": "def",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.qPath",
+      "kind": "def",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.pathS_zero",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.pathS_differentiableAt",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.pathS_quad",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.sqrtLinear_hasDerivAt_u",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.sqrtLinear_hasDerivAt_z",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.sqrtLinear_hasDerivAt_du",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.sqrtLinear_hasDerivAt_dz",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.sqrtLinear_prop_path",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.TradingFrictions.sqrtLinear_prop_deviation",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/TradingFrictions.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.obj_642_eq_643",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.qPr",
+      "kind": "def",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.kappa",
+      "kind": "def",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.qUn",
+      "kind": "def",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.welfare",
+      "kind": "def",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.qPr_one",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.qPr_of_gt",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.foc_644",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.isMaxOn_643_iff",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.isMaxOn_643_one",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.qPr_mem",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.qPr_strictAntiOn",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.qPr_mem_Icc",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.transfer_645",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.m_647",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.tau_648",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.kappa_mem",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.tau_lt_m",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.c_qUn_eq_of_prices",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.c_qUn_649",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.tq_unproductive",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.qUn_lt_qPr",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.dispersion_eq",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.dispersion_strictAntiOn",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.qUn_one",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.welfare_one",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.productive_loss",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.tendsto_sub_one",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.tendsto_c_qPr",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.tendsto_y_quot",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.tendsto_y",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.tendsto_unproductive_quot",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.tendsto_welfare_quot",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.welfare_rises",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.not_hasDerivWithinAt_of_quot",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.not_hasDerivWithinAt_welfare",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.tendsto_qUn_quot",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.not_hasDerivWithinAt_qUn",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.powerPrefs_deriv_c_zero",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.printed_dqtilde_false",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.Distribution.sqrtLinear_welfare_rises",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/Distribution.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.area_eq_of_concave",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.iInv",
+      "kind": "def",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.iInv_zD",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.tioli_value_concaveOn",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.hasDerivAt_tioli_value",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.area_tioli_le",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.area_tioli",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.area_tioli_qD",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.area_q",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.area_tioli_eq_q",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.hasDerivAt_value_general",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.area_general",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.hasDerivAt_zP",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.deriv_zP_pos",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.qP_pos",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.hasDerivAt_value_prop",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.value_prop_concaveOn",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.area_prop_general",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.area_prop",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.hasDerivAt_social_prop",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.private_eq_theta_social",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.surplus_cinv_strictMonoOn",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.printed_area_lower_limit_false",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    },
+    {
+      "name": "NosalRocheteau.OptimumQuantity.WelfareCost.sqrtLinear_printed_area_false",
+      "kind": "theorem",
+      "module": "NROptimumQuantity/WelfareCost.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.transfer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.transfer_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.phi_eq_of_steady": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.return_eq_of_steady": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.cm_objective_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.dm_value_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.one_add_nominalRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate_eq_one_add_rate_mul_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate_eq_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.bondPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.bondPrice_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.eq_bondPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate_eq_bondPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.printed_nominalRate_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate_nonneg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.inner_eq_demandObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.isMaxOn_affine_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.isMaxOn_inner_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.not_exists_of_gamma_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.not_exists_inner_of_gamma_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.obj67": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.demandObj_c_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.obj67_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.existsUnique_obj67": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.ratio_qD_68": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.existsUnique_68": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.ratio_gamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.nominalRate_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.qEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.zD_zero_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.tq_of_isMaxOn_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.qEq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.qEq_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.qEq_mem_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.eq_qEq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.qEq_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.qEq_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.tendsto_qEq_nhdsGT": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.tendsto_qEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.tendsto_qEq_gamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.welfare_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.welfare_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.friedman_rule_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.friedman_rule_gamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.welfareGamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.welfareGamma_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.efficient_iff_gamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.sqrtLinear_qEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.FriedmanRule.sqrtLinear_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.transfer_ioc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.transfer_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.cm_objective_ioc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.dm_value_ioc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.obj615": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.obj616": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.iEff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.obj615_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.isMaxOn_obj615_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.obj616_eq_demandObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.isMaxOn_comp_mul_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.isMaxOn_obj616_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.iEff_nonneg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.iEff_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.iEff_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.not_exists_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.isMaxOn_obj616_iff_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.ratio_617": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.eq_617_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.printedRatio617": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.printed_617_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.sqrtLinear_617": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.efficient_iff_618": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.traded_eq_qstar_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.im_zero_618": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.gamma_one_618": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.returnOnCurrency": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.returnOnCurrency_618": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.iEff_T_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.ratio_T_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.traded_T_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.ratio_T_zero_eq_one_add_r_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.InterestOnCurrency.printed_T_zero_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.zN_eq_620": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.nash_619": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.demandObj_eq_621": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.nash_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.nash_argmax_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.nash_fr_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.nash_fr_lt_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.nash_lt_fr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.nash_welfare_lt_fr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.nash_welfare_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.nash_fr_inefficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.nash_one_fr_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.sqrtLinear_nash_fr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.prop_buyer_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.prop_obj_622": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.prop_fr_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.prop_fr_demand_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.prop_fr_traded": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.qProp_strictAntiOn_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.prop_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.prop_welfare_lt_fr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.walras_68": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.walras_ratio_68": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.walras_fr_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.posting_68": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.posting_eq_68": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Protocols.posting_fr_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.uinv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.mq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.md": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.uinv_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.u_uinv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.c_qstar_lt_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.mech_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.mech_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.mech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.mech_ir": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.mech_Sb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.mech_seller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.MechFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.PairwiseEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.mech_pairwiseEfficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.obj623": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.delta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.demandObj_mech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.obj623_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.obj623_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.isMaxOn_623_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.isMaxOn_623_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.exists_monetary_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.superneutral": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.delta_nonneg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.gammaBar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.gammaBar_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.delta_nonneg_iff_624": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.exists_monetary_gamma_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.superneutral_gamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.gammaBar_ge_one_iff_625": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.price_stability_625": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.tioli_price_stability_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.sqrtLinear_gammaBar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Necessity.sqrtLinear_625": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.contValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.PaysTax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.netSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.paysTax_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.contValue_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.isMaxOn_contValue_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.paysTax_iff_627": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.eqmSlack": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.eqmSlack_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.eqmSlack_indep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.eqm_627_iff_628": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.qOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.IncentiveFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.friedmanRule_feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.cond629_iff_gammabar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.cond629_iff_r_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.demandValue_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.demandValue_pos_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.feasible_one_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.exists_gamma_low": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.sqrtLinear_friedmanRule_feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.sqrtLinear_feasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Feasibility.sqrtLinear_cond629_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.nOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.wb_eq_ws_iff_634": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.indiff_iff_635": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.nOf_strictAnti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.nOf_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.IsEqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.isMaxOn_fr_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.isEqm_unique_fr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.foc_fr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.focFn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.hasDerivAt_n_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.deriv_eq_of_foc_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.hasDerivAt_q_637": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.hasDerivAt_n_638": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.hasDerivAt_W_641": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.hasDerivAt_n_eff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.dn_di_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.hasDerivAt_W_eff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.deviation_optimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.eventually_gt_of_hasDerivAt_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.eventually_W_gt_of_half_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.hasDerivAt_matching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.matching_elasticity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.matching_elasticity_n": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.hosios_iff_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.cond639_iff_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.matches_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.matches_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.matches_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.nOf_prop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.nOf_prop_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.prop_fr_isEqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.prop_fr_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.prop_deviation_optimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.toy_deriv_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.toy_deriv_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.toy_prop_deviation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.pathA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.pathB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.pathC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.pathS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.qPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.pathS_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.pathS_differentiableAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.pathS_quad": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.sqrtLinear_hasDerivAt_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.sqrtLinear_hasDerivAt_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.sqrtLinear_hasDerivAt_du": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.sqrtLinear_hasDerivAt_dz": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.sqrtLinear_prop_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.TradingFrictions.sqrtLinear_prop_deviation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.obj_642_eq_643": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.qPr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.kappa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.qUn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.qPr_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.qPr_of_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.foc_644": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.isMaxOn_643_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.isMaxOn_643_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.qPr_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.qPr_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.qPr_mem_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.transfer_645": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.m_647": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.tau_648": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.kappa_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.tau_lt_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.c_qUn_eq_of_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.c_qUn_649": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.tq_unproductive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.qUn_lt_qPr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.dispersion_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.dispersion_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.qUn_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.welfare_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.productive_loss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.tendsto_sub_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.tendsto_c_qPr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.tendsto_y_quot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.tendsto_y": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.tendsto_unproductive_quot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.tendsto_welfare_quot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.welfare_rises": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.not_hasDerivWithinAt_of_quot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.not_hasDerivWithinAt_welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.tendsto_qUn_quot": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.not_hasDerivWithinAt_qUn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.powerPrefs_deriv_c_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.printed_dqtilde_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.Distribution.sqrtLinear_welfare_rises": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.area_eq_of_concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.iInv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.iInv_zD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.tioli_value_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.hasDerivAt_tioli_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.area_tioli_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.area_tioli": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.area_tioli_qD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.area_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.area_tioli_eq_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.hasDerivAt_value_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.area_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.hasDerivAt_zP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.deriv_zP_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.qP_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.hasDerivAt_value_prop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.value_prop_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.area_prop_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.area_prop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.hasDerivAt_social_prop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.private_eq_theta_social": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.surplus_cinv_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.printed_area_lower_limit_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OptimumQuantity.WelfareCost.sqrtLinear_printed_area_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "NROptimumQuantity/FriedmanRule.lean": "7c8de2adbb34aa93d634904144783c1a2e4435cb92b55992c13646245a7b5c4b",
+    "NROptimumQuantity/InterestOnCurrency.lean": "b3966e8f80cc87b1e92addd32b4218fb44d711bde37ffc2ee86103e0a9226ee0",
+    "NROptimumQuantity/Protocols.lean": "525d0f48bc9361340057326551457f3809ac35922614805934de04d5e7322db4",
+    "NROptimumQuantity/Necessity.lean": "8c593cc94a60c8b0c7df40c3bf5ba93654f01f39eb1c3f99d897ee18f62bdc79",
+    "NROptimumQuantity/Feasibility.lean": "92d69a7a44d269f7e3cbc9d5564e75b02b6d8d7994bbb28bff51dc62fd1ccc3c",
+    "NROptimumQuantity/TradingFrictions.lean": "ecb3640eab11bbf471fae889c9e2903a56c49a6516c3025229f538406e9d0210",
+    "NROptimumQuantity/Distribution.lean": "7d2342b2eed57514ebdb5d099c25fb1d5dd194259b8616e3ca2add384f1b6164",
+    "NROptimumQuantity/WelfareCost.lean": "7eb487ba957479d2a72bb2f916f84deb6511e20ad89da6309ee5fe86f13e5fef",
+    "NROptimumQuantity.lean": "838ffc8bd918c8509dde64d94211b2c6b1e2eac52bf8462683e2185a1a1d5841",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "d364b1f549521e3b2fb615eb8d0f58529558c6d600d77528140e6e1f3bcf8d62",
+    "lake-manifest.json": "22fe8a37ac74bc00223cc4e585bbecc3373544420f17aff381b8127c3aaf707a",
+    "proof-manifest.json": "efcd89214925524912dab6bd0f502b7299d5fb3df0dd17216bfe2ba8fc853b54",
+    "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "48d512438f5344d200841edaa3d454f7deda3770e43bf8679aadf4ee448ffbea",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "The Optimum Quantity of Money (Ch 6): the Friedman rule and its optimality; interest on currency; the Friedman rule and the first best under different protocols; necessity and feasibility of the Friedman rule; trading frictions, the Hosios condition and the hot-potato effect; distributional effects in an OLG variant; the welfare cost of inflation as areas under money demand",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 6, pp. 127-160"
+}

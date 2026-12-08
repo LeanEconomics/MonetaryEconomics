@@ -1,0 +1,3720 @@
+{
+  "checked_at_utc": "2026-12-08T21:16:51.613643+00:00",
+  "theorems": 288,
+  "module_theorems": {
+    "NRMoneyCredit/Dichotomy.lean": 28,
+    "NRMoneyCredit/RecordKeeping.lean": 94,
+    "NRMoneyCredit/Complementarities.lean": 86,
+    "NRMoneyCredit/LoanMarket.lean": 40,
+    "NRMoneyCredit/Partnerships.lean": 40
+  },
+  "audited_declarations": 368,
+  "declarations": [
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.CM.Wb",
+      "kind": "def",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.CM.Ws",
+      "kind": "def",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.CM.cmValues_iff_budget",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.CM.Wb_linear",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.CM.Wb_argmax_indep",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.CM.Ws_linear",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.dm2_offer",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.tS_monotoneOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.tS_lt_of_lt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.V2b",
+      "kind": "def",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.DM1Feasible",
+      "kind": "def",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.seller_ir_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.dm1Obj",
+      "kind": "def",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.dm1_payoff_eq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.creditOffer",
+      "kind": "def",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.cashOffer",
+      "kind": "def",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.dm1Obj_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.dm1_isMaxOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.dm1_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.dm1_unique_of_lt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.dm1_cash_isMaxOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.kkt_89",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.kkt_810_neg_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.Vb",
+      "kind": "def",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.Vb_eq_812",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.cm_isMaxOn_iff_813",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.eq_814",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.IsEquilibrium",
+      "kind": "def",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.isEquilibrium_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.existsUnique_equilibrium",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.phi_ratio",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.q1_indep",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.q2_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.tendsto_q2",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.credit_and_money",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.indifferent_at_zero",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Dichotomy.sqrtLinear_equilibrium",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Dichotomy.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.abs_slope_sub_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.hasDerivAt_of_supporting",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.qstarEps_of_nonpos",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.qstarEps_nonneg",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.qstarEps_monotone",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smax",
+      "kind": "def",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smax_of_nonpos",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.le_smax",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smax_pos",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smax_supporting",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smax_monotone",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.qstarEps_continuousAt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.hasDerivAt_smax",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.qEps",
+      "kind": "def",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smon",
+      "kind": "def",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.Sb",
+      "kind": "def",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.qEps_mem",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smon_of_nonpos",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smon_isMaxOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smon_nonneg",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smon_le_smax",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smon_eq_smax_of_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smon_eq_of_ge",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smon_lt_smax",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smon_supporting",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smon_monotone",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smon_monotoneOn_z",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.hasDerivAt_smon",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_monotone",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_measurable",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_mem",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_monotoneOn_z",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smon_continuousOn_z",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_continuousOn_z",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.offerObj",
+      "kind": "def",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.OfferFeasible",
+      "kind": "def",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.offer_le_Sb",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.exists_offer_eq_Sb",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.epsBar",
+      "kind": "def",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.epsBar_pos",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.qstarEps_lt_cinv_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.cinv_lt_qstarEps_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.qstarEps_epsBar",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.epsBar_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.epsBar_c_qstarEps",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.D",
+      "kind": "def",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.D_of_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.D_of_ge",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.D_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smax_continuousOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.D_continuousOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.exists_D_pos",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.exists_root",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.epsC",
+      "kind": "def",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.epsC_spec",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.D_neg_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.D_pos_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.existsUnique_epsC",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.eq_816",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_of_le_epsC",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_of_epsC_lt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.money_only_of_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.D_continuousAt_z",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.epsC_continuousAt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.gder",
+      "kind": "def",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.epsC_num_den_pos",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.hasDerivAt_epsC",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.deriv_epsC_pos",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.epsC_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.credit_share_antitoneOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.ShockOn",
+      "kind": "structure",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.ShockOn.mk",
+      "kind": "constructor",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.ShockOn.isProb",
+      "kind": "projection",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.ShockOn.supp",
+      "kind": "projection",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.ShockOn.emax_pos",
+      "kind": "projection",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.shockOn_dirac",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.ES",
+      "kind": "def",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.zmax",
+      "kind": "def",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_integrable",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.ES_continuousOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.ES_monotoneOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_of_zmax_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.ES_of_zmax_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.cm_isMaxOn_iff_818",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.le_zmax_of_isMaxOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.exists_isMaxOn_818",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.le_of_lt_818",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.lt_of_isMaxOn_of_lt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.fprime",
+      "kind": "def",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.g_sub_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.smon_sub_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.eventually_D_neg_epsBar",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.hasDerivAt_Sb_z",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.hasDerivAt_ES",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.integral_fprime",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.eq_819",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.lt_of_lt_818",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.credit_rises_with_i",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.epsBar_zmax",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.epsC_zmax_gt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.ES_lt_zmax",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.tendsto_zmax",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.sqrtLinear_cinv",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.sqrtLinear_smax",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.sqrtLinear_smon",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.sqrtLinear_epsBar",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.sqrtLinear_epsC",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.sqrtLinear_epsC_gt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.sqrtLinear_Sb_two",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.kink_counterexample",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.zero_demand_counterexample",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.RecordKeeping.standing_instance",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/RecordKeeping.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.CreditFeasible",
+      "kind": "def",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.creditFeasible_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.credit_terms_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.credit_terms_credit_only",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.nocredit_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.nocredit_terms_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.zP_eq_825",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.qP_lt_qstar",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.qP_zero",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_zero",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_monotone",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_continuous",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_of_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_lt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_pos",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_nonneg",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.lt_iff_surplus_qP_lt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_lt_of_lt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.sellerNo",
+      "kind": "def",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.sellerYes",
+      "kind": "def",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.sellerNo_zero",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.sellerNo_monotone",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.sellerNo_of_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.buyer_gain_eq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.zc",
+      "kind": "def",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.zc_existsUnique_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.zc_spec",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.sellerYes_sub_sellerNo",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.sellerNo_lt_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.sellerYes_lt_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.SellerBR",
+      "kind": "def",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.sellerBR_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.not_invest_dominant",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.sellerBR_iff_of_bound_lt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.sellerBR_iff_of_eq_bound",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.buyerObj",
+      "kind": "def",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.buyerObj_eq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.isMaxOn_buyerObj_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.isMaxOn_buyerObj_one_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.buyer_existsUnique",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.zB",
+      "kind": "def",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.zB_spec",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.isMaxOn_iff_eq_zB",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.lamC",
+      "kind": "def",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.wedge_nonpos_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.lamC_le_one",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.lamC_lt_one",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.lamC_pos_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.not_isMaxOn_zero",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.zB_eq_zero_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.zB_pos_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.zB_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.zB_antitoneOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.num830",
+      "kind": "def",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.den830",
+      "kind": "def",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.den830_pos",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.hasDerivAt_buyerObj",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.num830_neg",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.wedge_pos_of_lt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.zB_eq_of_lt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.qP_zB",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.ratio_eq_831",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.numerator_830_eq_zero",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.rhs831_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.zB_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.IsEquilibrium",
+      "kind": "def",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.isEquilibrium_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.isEquilibrium_iff_of_bound_lt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.zB_one",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.isEquilibrium_one_zero",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.isEquilibrium_zero_z0",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.qP_mem_Ioo",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.exists_zB_eq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.equilibria_eq_three",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.equilibria_ncard_three",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.isEquilibrium_iff_of_z0_lt",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.isEquilibrium_iff_of_eq_bound",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.equilibria_infinite_of_eq_bound",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.isEquilibrium_iff_of_z0_eq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.eventually_zc_lt_z0",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.z0_lt_zc_of_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.welfare",
+      "kind": "def",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.welfare_zero",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.welfare_one",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.welfare_gap_at_zc",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.eventually_welfare_zero_lt_one",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.tendsto_welfare_z0",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.eventually_welfare_one_lt_zero",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.eventually_inferior_credit",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.SqrtLinear.surplus_sq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.SqrtLinear.surplus_qstar",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.SqrtLinear.qP_z0",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.SqrtLinear.z0_eq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.SqrtLinear.sqrtLinear_three_equilibria",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.SqrtLinear.sqrtLinear_unique_credit",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Complementarities.SqrtLinear.sqrtLinear_unique_monetary",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Complementarities.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.Wb",
+      "kind": "def",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.Vhat",
+      "kind": "def",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.Vhat_borrow",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.Wb_lend",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.borrowObj",
+      "kind": "def",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.borrowObj_eq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.isMaxOn_borrowObj_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.xStar",
+      "kind": "def",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.xStar_spec",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.demandObj_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.borrow_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.borrow_zero_rate_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.tS_monotoneOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.borrow_not_isMaxOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.eq_836",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.xStar_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.loanDemand_antitoneOn",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.lend_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.lend_zero_rate",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.lend_nominal_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.bVal",
+      "kind": "def",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.lVal",
+      "kind": "def",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.cmObj",
+      "kind": "def",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.bVal_eq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.bVal_zero_rate",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.lVal_eq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.IsLoanEq",
+      "kind": "def",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.cmObj_of_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.cmObj_of_ge",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.isLoanEq_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.isLoanEq_active",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.not_isLoanEq_inactive",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.noloan_violates_836",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.eq_832",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.eq_838_general",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.eq_838",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.eq_839",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.eq_837",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.qloan_gt_qnoloan",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.loan_size",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.eq_840",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.phi_strictMono_sigma",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.seller_lend_indifferent",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.fisher_identity",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.hasDerivAt_fisher",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.sqrtLinear_xStar_one",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.sqrtLinear_isLoanEq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.LoanMarket.sqrtLinear_qnoloan",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/LoanMarket.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.LTFeasible",
+      "kind": "def",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.lt_terms_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.lt_terms_credit_only",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.qstar_all_z_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.WLs",
+      "kind": "def",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.seller_participation_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem",
+      "kind": "structure",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.mk",
+      "kind": "constructor",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.Wus",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.Vus",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.VLs",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.VSs",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.eq_843",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.eq_844",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.eq_846",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.eq_850",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.cmVal",
+      "kind": "def",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem",
+      "kind": "structure",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.mk",
+      "kind": "constructor",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.Wu",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.Vu",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.VL",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.VS",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.WL",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zu",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zl",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zu_nonneg",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zl_nonneg",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zu_max",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zl_max",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_841",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_842",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_845",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_848",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_849",
+      "kind": "projection",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.values_zero",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.exists_sellerSystem",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.Wu_linear",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.WL_linear",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.ic_iff",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.VS_eq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.VL_eq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.Vu_eq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.cmVal_Vu",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.cmVal_VL",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zl_eq_zero",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zu_isMaxOn_854",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.c_qS",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_855",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zu_eq_zero_of_sigmaS",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_858",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_859",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_860",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_appendix_Vu",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_appendix_main",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_856_iff_857",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.ic_iff_mem_AR",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.exists_buyerSystem",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.mVal",
+      "kind": "def",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.rhs857",
+      "kind": "def",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.le_mVal",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.rhs_eq",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.mVal_strictMonoOn_sigma",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.mVal_antitoneOn_i",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.mVal_strictAntiOn_i",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.rhs857_strictAntiOn_sigmaS",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.rhs857_strictMonoOn_i",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.ic857_of_sigmaS_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.ic857_of_i_le",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.lt_terms_of_857",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.zu_strictMonoOn_sigmaS",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.sqrtLinear_mVal",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    },
+    {
+      "name": "NosalRocheteau.MoneyCredit.Partnerships.sqrtLinear_ic857",
+      "kind": "theorem",
+      "module": "NRMoneyCredit/Partnerships.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "NosalRocheteau.MoneyCredit.Dichotomy.CM.Wb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.CM.Ws": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.CM.cmValues_iff_budget": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.CM.Wb_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.CM.Wb_argmax_indep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.CM.Ws_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.dm2_offer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.tS_monotoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.tS_lt_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.V2b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.DM1Feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.seller_ir_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.dm1Obj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.dm1_payoff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.creditOffer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.cashOffer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.dm1Obj_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.dm1_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.dm1_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.dm1_unique_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.dm1_cash_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.kkt_89": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.kkt_810_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.Vb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.Vb_eq_812": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.cm_isMaxOn_iff_813": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.eq_814": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.IsEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.isEquilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.existsUnique_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.phi_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.q1_indep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.q2_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.tendsto_q2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.credit_and_money": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.indifferent_at_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Dichotomy.sqrtLinear_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.abs_slope_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.hasDerivAt_of_supporting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.qstarEps_of_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.qstarEps_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.qstarEps_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smax_of_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.le_smax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smax_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smax_supporting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smax_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.qstarEps_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.hasDerivAt_smax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.qEps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.Sb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.qEps_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smon_of_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smon_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smon_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smon_le_smax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smon_eq_smax_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smon_eq_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smon_lt_smax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smon_supporting": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smon_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smon_monotoneOn_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.hasDerivAt_smon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_measurable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_monotoneOn_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smon_continuousOn_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_continuousOn_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.offerObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.OfferFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.offer_le_Sb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.exists_offer_eq_Sb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.epsBar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.epsBar_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.qstarEps_lt_cinv_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.cinv_lt_qstarEps_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.qstarEps_epsBar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.epsBar_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.epsBar_c_qstarEps": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.D": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.D_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.D_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.D_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smax_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.D_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.exists_D_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.exists_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.epsC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.epsC_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.D_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.D_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.existsUnique_epsC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.eq_816": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_of_le_epsC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_of_epsC_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.money_only_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.D_continuousAt_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.epsC_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.gder": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.epsC_num_den_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.hasDerivAt_epsC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.deriv_epsC_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.epsC_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.credit_share_antitoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.ShockOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.ShockOn.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.ShockOn.isProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.ShockOn.supp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.ShockOn.emax_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.shockOn_dirac": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.ES": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.zmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_integrable": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.ES_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.ES_monotoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.Sb_of_zmax_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.ES_of_zmax_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.cm_isMaxOn_iff_818": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.le_zmax_of_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.exists_isMaxOn_818": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.le_of_lt_818": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.lt_of_isMaxOn_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.fprime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.g_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.smon_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.eventually_D_neg_epsBar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.hasDerivAt_Sb_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.hasDerivAt_ES": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.integral_fprime": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.eq_819": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.lt_of_lt_818": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.credit_rises_with_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.epsBar_zmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.epsC_zmax_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.ES_lt_zmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.tendsto_zmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.sqrtLinear_cinv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.sqrtLinear_smax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.sqrtLinear_smon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.sqrtLinear_epsBar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.sqrtLinear_epsC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.sqrtLinear_epsC_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.sqrtLinear_Sb_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.kink_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.zero_demand_counterexample": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.RecordKeeping.standing_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.CreditFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.creditFeasible_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.credit_terms_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.credit_terms_credit_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.nocredit_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.nocredit_terms_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.zP_eq_825": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.qP_lt_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.qP_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.lt_iff_surplus_qP_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.surplus_qP_lt_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.sellerNo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.sellerYes": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.sellerNo_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.sellerNo_monotone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.sellerNo_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.buyer_gain_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.zc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.zc_existsUnique_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.zc_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.sellerYes_sub_sellerNo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.sellerNo_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.sellerYes_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.SellerBR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.sellerBR_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.not_invest_dominant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.sellerBR_iff_of_bound_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.sellerBR_iff_of_eq_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.buyerObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.buyerObj_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.isMaxOn_buyerObj_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.isMaxOn_buyerObj_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.buyer_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.zB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.zB_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.isMaxOn_iff_eq_zB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.lamC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.wedge_nonpos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.lamC_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.lamC_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.lamC_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.not_isMaxOn_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.zB_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.zB_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.zB_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.zB_antitoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.num830": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.den830": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.den830_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.hasDerivAt_buyerObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.num830_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.wedge_pos_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.zB_eq_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.qP_zB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.ratio_eq_831": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.numerator_830_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.rhs831_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.zB_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.IsEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.isEquilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.isEquilibrium_iff_of_bound_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.zB_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.isEquilibrium_one_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.isEquilibrium_zero_z0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.qP_mem_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.exists_zB_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.equilibria_eq_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.equilibria_ncard_three": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.isEquilibrium_iff_of_z0_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.isEquilibrium_iff_of_eq_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.equilibria_infinite_of_eq_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.isEquilibrium_iff_of_z0_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.eventually_zc_lt_z0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.z0_lt_zc_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.welfare": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.welfare_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.welfare_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.welfare_gap_at_zc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.eventually_welfare_zero_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.tendsto_welfare_z0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.eventually_welfare_one_lt_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.eventually_inferior_credit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.SqrtLinear.surplus_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.SqrtLinear.surplus_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.SqrtLinear.qP_z0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.SqrtLinear.z0_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.SqrtLinear.sqrtLinear_three_equilibria": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.SqrtLinear.sqrtLinear_unique_credit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Complementarities.SqrtLinear.sqrtLinear_unique_monetary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.Wb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.Vhat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.Vhat_borrow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.Wb_lend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.borrowObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.borrowObj_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.isMaxOn_borrowObj_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.xStar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.xStar_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.demandObj_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.borrow_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.borrow_zero_rate_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.tS_monotoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.borrow_not_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.eq_836": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.xStar_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.loanDemand_antitoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.lend_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.lend_zero_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.lend_nominal_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.bVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.lVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.cmObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.bVal_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.bVal_zero_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.lVal_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.IsLoanEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.cmObj_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.cmObj_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.isLoanEq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.isLoanEq_active": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.not_isLoanEq_inactive": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.noloan_violates_836": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.eq_832": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.eq_838_general": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.eq_838": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.eq_839": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.eq_837": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.qloan_gt_qnoloan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.loan_size": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.eq_840": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.phi_strictMono_sigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.seller_lend_indifferent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.fisher_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.hasDerivAt_fisher": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.sqrtLinear_xStar_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.sqrtLinear_isLoanEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.LoanMarket.sqrtLinear_qnoloan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.LTFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.lt_terms_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.lt_terms_credit_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.qstar_all_z_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.WLs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.seller_participation_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.Wus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.Vus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.VLs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.VSs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.eq_843": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.eq_844": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.eq_846": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.eq_850": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.cmVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.Wu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.Vu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.VL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.VS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.WL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zu_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zl_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zu_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zl_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_841": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_842": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_845": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_848": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_849": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.SellerSystem.values_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.exists_sellerSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.Wu_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.WL_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.ic_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.VS_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.VL_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.Vu_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.cmVal_Vu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.cmVal_VL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zl_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zu_isMaxOn_854": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.c_qS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_855": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.zu_eq_zero_of_sigmaS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_858": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_859": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_860": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_appendix_Vu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_appendix_main": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.eq_856_iff_857": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.ic_iff_mem_AR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.exists_buyerSystem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.mVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.rhs857": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.le_mVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.BuyerSystem.rhs_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.mVal_strictMonoOn_sigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.mVal_antitoneOn_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.mVal_strictAntiOn_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.rhs857_strictAntiOn_sigmaS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.rhs857_strictMonoOn_i": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.ic857_of_sigmaS_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.ic857_of_i_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.lt_terms_of_857": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.zu_strictMonoOn_sigmaS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.sqrtLinear_mVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.MoneyCredit.Partnerships.sqrtLinear_ic857": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "NRMoneyCredit/Dichotomy.lean": "9d06598be8293b1b754fb920fe17a61e13ea19d22f9e9fb81089c4eba916318b",
+    "NRMoneyCredit/RecordKeeping.lean": "de859cf4ff480ea49c61072612afe83c87f347a55cb7246e00a6e4e8e5a47c84",
+    "NRMoneyCredit/Complementarities.lean": "839cf5421da0b483cc4249ce11e19bd8df7ff5e68ea07f423e651c828b5b17ca",
+    "NRMoneyCredit/LoanMarket.lean": "f617eee9cb675e2ca7ab907dddef63345d6dc5ae300a66f05c6ae59944989aa2",
+    "NRMoneyCredit/Partnerships.lean": "4347060cd1b54ff73ba7b75e011363cb7e84aba012753d90dec0dc93d48b9631",
+    "NRMoneyCredit.lean": "b695a921a19b3cda0f799874de435ea8728e2b023c84e2c77b809c947eb1a61c",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "fb3da76e988bbb76f5d024a076e98f890679c9c63c46ccea59b731bd1a3493e2",
+    "lake-manifest.json": "daed55104cea15b5ba4e53b87d6dd944ba7ebd6ee92efc9d26a18033cabce2e2",
+    "proof-manifest.json": "12ad8d023771cef95a23021557e519aa39a289563ca9b582380d9acd0894f9db",
+    "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "be5493e0b6685450521d55c476129f6e2dfbbc1568ea6be541b30f767578b4c4",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Money and Credit (Ch 8, with the appendix): the dichotomy between money and credit; costly record keeping with match-specific shocks; strategic complementarities in record-keeping investment; a loan market reallocating liquidity; short-term and long-term partnerships",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 8, pp. 195-228"
+}

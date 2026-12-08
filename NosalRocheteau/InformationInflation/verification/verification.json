@@ -1,0 +1,5190 @@
+{
+  "checked_at_utc": "2026-12-08T21:21:00.543613+00:00",
+  "theorems": 390,
+  "module_theorems": {
+    "NRInformationInflation/Uninformed.lean": 30,
+    "NRInformationInflation/SeparatingOffer.lean": 52,
+    "NRInformationInflation/SignallingGame.lean": 28,
+    "NRInformationInflation/NoPooling.lean": 18,
+    "NRInformationInflation/SeparatingPBE.lean": 23,
+    "NRInformationInflation/SignallingEquilibrium.lean": 64,
+    "NRInformationInflation/TradeOff.lean": 39,
+    "NRInformationInflation/Screening.lean": 20,
+    "NRInformationInflation/ScreeningReduction.lean": 73,
+    "NRInformationInflation/ScreeningEquilibrium.lean": 43
+  },
+  "audited_declarations": 514,
+  "declarations": [
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.Rbar",
+      "kind": "def",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.ihat",
+      "kind": "def",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.iU",
+      "kind": "def",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.Rbar_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.Rbar_mem_Ioo",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.iU_mul_Rbar",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.iU_pos_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.iU_eq_zero_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.ihat_eq_zero_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.friedman_rule_existsUnique",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.obj73",
+      "kind": "def",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.obj73_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.obj73_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.demandObj_c_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.uninformed_existsUnique",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.uninformed_q_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.uninformed_foc",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.uninformed_q_eq_qstar_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.sqrtLinear_uninformed_q",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.qHm",
+      "kind": "def",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.qLm",
+      "kind": "def",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.qL_le_qH",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.Sinf",
+      "kind": "def",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.obj75",
+      "kind": "def",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.obj75_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.obj75_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.ratio_qstar",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.hasDerivAt_tS_of_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.strictConcaveOn_comp_div",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.concaveOn_comp_div",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.Sinf_demandShape",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.foc76",
+      "kind": "def",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.hasDerivAt_Sinf",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.Sinf_demandSmooth",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.informed_existsUnique",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.informed_isMaxOn_iff_foc",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.foc76_unique",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.foc76_existsUnique",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Uninformed.informed_friedman_rule",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Uninformed.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.lhs717",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.lhs717_zero",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.lhs717_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.lhs717_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.lhs717_continuousOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.surplus_le_lhs717",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.hinv",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.hinv_spec",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.hinv_lhs717",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.eq_hinv",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qHof",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.surplus_mem_range",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qHof_spec",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.lhs717_qHof",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qHof_nonneg",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qHof_le",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qHof_mem_Ioo",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qHof_unique",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qHof_le_of_root",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qHof_one",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qL",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.dL",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.UL",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.Accept",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qL_eq_min",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qL_mem",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qL_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.dL_eq_min",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.dL_le_m",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.offerL_isMaxOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.offerL_unique",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.UL_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.UL_nonneg",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.UL_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qH",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.dH",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.HSet",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.ratio_le_one",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qH_717",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.dH_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.ic_binds",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.pc_binds",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qH_mem",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.dH_le_dL",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.offerH_mem",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.UH_eq_of_ic_binds",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.payoff_strictAnti_of_ic_binds",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.UH_eq_719",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.offerH_isMaxOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.offerH_unique",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.offerH_binds",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.completeInfo_violates_ic",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.relaxed_violates_pc",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qH_mem_Ioo",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qH_unique_root",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qH_le_of_root",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.c_qH_lt",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.dH_lt_dL",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qH720",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.sqrtLinear_qL",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.sqrtLinear_qHof",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.sqrtLinear_qH",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingOffer.qH720_one",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingOffer.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame",
+      "kind": "structure",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.mk",
+      "kind": "constructor",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.P",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.\u03c6L",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.\u03c6H",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.m",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.prior",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.\u03c6L_pos",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.\u03c6L_lt_\u03c6H",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.m_nonneg",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.prior_pos",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.prior_lt_one",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.val",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.val_false",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.val_true",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.\u03c6H_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.offers",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.zero_mem_offers",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.postVal",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.postVal_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.postVal_zero",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.postVal_one",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.\u03c6L_le_postVal",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.postVal_le_\u03c6H",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.postVal_lt_\u03c6H",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.sellerGain",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.acceptSet",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.SellerRational",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.acceptSet_sellerRational",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.subset_acceptSet",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.sellerGain_pos_of_c_lt",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.sellerGain_le",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.buyerPayoff",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.buyerPayoff_of_mem",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.buyerPayoff_of_notMem",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.buyerPayoff_zero",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.Profile",
+      "kind": "structure",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.Profile.mk",
+      "kind": "constructor",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.Profile.offerL",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.Profile.offerH",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.Profile.acc",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.Profile.bel",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE",
+      "kind": "structure",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.mk",
+      "kind": "constructor",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.offerL_mem",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.offerH_mem",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.bel_nonneg",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.bel_le_one",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.seller",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.optL",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.optH",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.bayes_pool",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.bayes_sepL",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.bayes_sepH",
+      "kind": "projection",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.UL",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.UH",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.BreaksIC",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.SatisfiesIC",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.ic_gap",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.satisfiesIC_of_UL_le_UH",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.UL_nonneg",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.UH_nonneg",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.mem_acc_of_c_lt",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.c_le_of_mem_acc",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.exists_offer_strict",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.UL_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.UH_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.offerL_mem_acc",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.offerH_mem_acc",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingGame.SigGame.sqrtGame",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingGame.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.exists_u_close_below",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.pooling_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.pooling_c_lt",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.pooling_breaksIC",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.not_isPBE_of_offerL_zero",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.no_pooling_of_m_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.eq_zero_of_mem_acc",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.zeroMoney_payoffs",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.zeroMoney_satisfiesIC",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.zeroPooling",
+      "kind": "def",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.zeroMoney_pooling_isPBE",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.pooling_survives_of_m_zero",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.sqrtGameNoMoney",
+      "kind": "def",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.sqrtGameNoMoney_pooling",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.ciL",
+      "kind": "def",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.le_ciL",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.ciL_nonneg",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.ciL_le_UL",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.UL_le_ciL_of_separating",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.UL_eq_ciL_of_separating",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.NoPooling.offerL_eq_of_separating",
+      "kind": "theorem",
+      "module": "NRInformationInflation/NoPooling.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.offerLci",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.c_offerLci",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.offerLci_mem",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.payoffL_offerLci",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.hFeasible",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.hPayoff",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.IsHSolution",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.offerLci_mem_hFeasible",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.zero_mem_hFeasible",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.mem_hFeasible_of_c_le",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.hPayoff_nonneg",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.hPayoff_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.sepBel",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.sepProfile",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.sepBel_zero_or_one",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.mem_hFeasible_of_accepted",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.sepProfile_isPBE",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.sepProfile_payoffs",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.sepProfile_satisfiesIC",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.separating_UH_le",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.outcome_of_satisfiesIC",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.offers_unique_of_satisfiesIC",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.offerHsep",
+      "kind": "def",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.hFeasible_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.offerHsep_isHSolution",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.offerHsep_unique",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.offerHsep_ne",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.separating_isPBE_satisfiesIC",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.unique_IC_offers",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SeparatingPBE.sqrtGame_separating",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SeparatingPBE.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.deriv_sub_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.one_le_ratio",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.deriv_sub_nonneg",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.deriv_sub_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.deriv_sub_qstar",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.tendsto_ratio",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.hasDerivAt_SL",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.hasDerivAt_lhs717",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.deriv_lhs717_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.hinv_monotoneOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.hinv_image",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.hinv_continuousAt",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.hasDerivAt_hinv",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.surplus_lt_lhs717",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.surplus_mem_Ioo",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.hasDerivAt_qHof",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.dqH_nonneg",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.qHof_zero",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.qHof_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.qHof_continuousOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.Rfun",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.Rfun_eq_ratio",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.Rfun_nonneg",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.Rfun_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.Rfun_lt_one",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.Rfun_antitoneOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.SL_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.SH_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.hasDerivAt_SH",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.printed_725_false",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.sqrtLinear_printed_725_false",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.SH_deriv_le",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.SH_deriv_lt_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.SH_concaveOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj727",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.dobj727",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.rhs728",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.k_lt_one",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.hasDerivAt_obj727",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.bracket_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.rhs728_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.dobj727_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.dobj727_eq_zero_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.rhs728_ge",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.tendsto_rhs728",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.rhs728_qstar",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.rhs728_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.rhs728_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj727_strictConcaveOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj727_isMaxOn_of_root",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.exists_root728",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.rhs728_existsUnique",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj727_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj727_existsUnique",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj727_isMaxOn_zero_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.qLeq",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.qLeq_spec",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.qLeq_of_nonpos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.qLeq_isMaxOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj723",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj721",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj721_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj721_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj174",
+      "kind": "def",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj721_eq_obj174_add",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.printed_174_ne",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.sqrtLinear_printed_174_ne",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.tq_c",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj723_eq_obj727",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj723_lt_of_gt",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj723_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.SignallingEquilibrium.phi_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/SignallingEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.phillips_velocity",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.linear_prices",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.sqrtLinear_prices",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.Gam",
+      "kind": "def",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.GammaA",
+      "kind": "def",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.Gam_affine",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.hasDerivAt_Gam_alpha",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.Gam_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.GammaA_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.GammaA_bound",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.GammaA_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.tendsto_GammaA",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.qL_lt_of_GammaA_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.ihat_strictMono",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.qL_strictAnti_alpha",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.tendsto_qstar_of_ratio",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.ratio_sub_one_le",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.tendsto_qLeq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.friedman_rule_gamma",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.qLeq_friedman",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.qH_730",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.qH_730_smallest",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.efficient_iff_731",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.hasDerivWithinAt_update",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.ihat_beta",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.qLa",
+      "kind": "def",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.qHa",
+      "kind": "def",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.qHt",
+      "kind": "def",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.Ya",
+      "kind": "def",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.Wa",
+      "kind": "def",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.qLa_spec",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.qHt_lt_qstar",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.ratio_qLa_le",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.tendsto_qLa",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.tendsto_qHa",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.surplus_gap_le",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.tendsto_slope_SL",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.surplus_qLa_isLittleO",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.tendsto_slope_qHa",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.tendsto_slope_SH",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.tendsto_slope_Y",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.tendsto_slope_W",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.hasDerivWithinAt_Y_W",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.alpha_zero_q_eq_qstar",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.discontinuity_at_zero",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.TradeOff.sqrtLinear_slope_Y_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/TradeOff.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Menu",
+      "kind": "structure",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Menu.mk",
+      "kind": "constructor",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Menu.qL",
+      "kind": "projection",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Menu.dL",
+      "kind": "projection",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Menu.qH",
+      "kind": "projection",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Menu.dH",
+      "kind": "projection",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.buyerObj",
+      "kind": "def",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Feasible",
+      "kind": "structure",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Feasible.mk",
+      "kind": "constructor",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Feasible.qL_nonneg",
+      "kind": "projection",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Feasible.qH_nonneg",
+      "kind": "projection",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Feasible.dL_nonneg",
+      "kind": "projection",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Feasible.dL_le",
+      "kind": "projection",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Feasible.dH_nonneg",
+      "kind": "projection",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Feasible.dH_le",
+      "kind": "projection",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Feasible.ir_L",
+      "kind": "projection",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Feasible.ir_H",
+      "kind": "projection",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Feasible.ic_L",
+      "kind": "projection",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.Feasible.ic_H",
+      "kind": "projection",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.IsOptimal",
+      "kind": "def",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.buyerObj_eq_732",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.exists_gt_c_lt",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.not_ir_H_lt_and_ic_H_lt",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.not_ir_L_lt_and_ic_L_lt",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.ic_H_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.pooled_cut_payment",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.ir_L_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.binding_747_748",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.rent_739",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.rent_pos_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.ineq_749",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.dL_le_dH",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.qL_le_qH",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.pooling_or_separating",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.feasible_of_binding",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.ic_L_iff_of_binding",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.substitute_750",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.lower_q_lowers_buyerObj",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.lower_q_raises_seller",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.Screening.printed_deviation_fails",
+      "kind": "theorem",
+      "module": "NRInformationInflation/Screening.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.concave_le_tangent",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.exists_left_gt_of_deriv_neg",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.exists_right_gt_of_deriv_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.tendsto_ratio",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.ratio_qstar",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.deriv_u_eq_ratio_mul",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.tS_monotoneOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.hasDerivAt_tS_ratio",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.budgetH",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.qHof",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.dHof",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.SHb",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.budgetH_ge",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.budgetH_c_div",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.SHb_attained",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.le_SHb",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.SHb_unique",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.SHb_eq_752",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.SHb_eq_753",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.qHof_antitoneOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.SHb_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.SHb_concaveOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.hasDerivAt_SHb",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.hasDerivAt_SHb_752",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.hasDerivAt_SHb_753",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.Fobj",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.Qmax",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.menuOf",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.Fderiv",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.mem_Icc_Qmax_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.c_div_mem",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.Qmax_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.c_Qmax_div",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.tq_c_of_le",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.Fobj_continuousOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.exists_isMaxOn_Fobj",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.Fobj_strictConcaveOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.Fobj_lt_qstar",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.menuOf_feasible",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.buyerObj_le_Fobj",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.isOptimal_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.exists_isOptimal",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.hasDerivAt_Fobj",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.Fderiv_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.budgetH_pos_of_mem",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.ratio_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.pos_of_isMaxOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.foc_757",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.isMaxOn_of_foc",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.isMaxOn_unique",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.Fderiv_Qmax",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.isMaxOn_Qmax_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.not_case3_of_qstar_le",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.case3_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.qtilde",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.qbar3",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.qtilde_mem",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.ratio_qtilde",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.eq_qtilde_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.case1_condition_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.case1",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.case1_converse",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.case2_759",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.root_759_unique",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.root_759_lt_qstar",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.case2_dL_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.ratio_quotient_759",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.never_case3",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.threshold_rate_pos",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.threshold_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.case3_iff_threshold",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.threshold_exists_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.le_qHof",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.le_qstar_of_isMaxOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.qL_mono_m",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.qH_mono_m",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.rent_pos_of_isOptimal",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.sqrtLinear_qtilde",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.sqrtLinear_qtilde_num",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.sqrtLinear_qbar3_num",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.sqrtLinear_case1",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.sqrtLinear_case3_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningReduction.sqrtLinear_never_case3",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningReduction.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.tendsto_of_value",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.ihat",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.obj740",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.objL",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.qL740",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.obj760",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.dom760",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.qH760",
+      "kind": "def",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.ihat_eq_zero_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.kappa_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.phi_lt",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.budget760",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.qH760_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.obj760_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.obj740_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.obj732_eq_740",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.objL_strictConcaveOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.hasDerivAt_objL",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.ratio_qL740",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.eq_qL740_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.isMaxOn_objL",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.isMaxOn_740_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.isMaxOn_740_iff_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.qL_lt_qstar_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.efficient_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.Fobj760_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.mem_dom760_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.Fobj_le_Wstar",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.Fobj_at_case1",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.isMaxOn_ihat_zero_iff",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.not_isMaxOn_of_ihat_neg",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.Fobj_le_sstar",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.Fobj_zero",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.exists_isMaxOn_760",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.Fobj_diag",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.pos_z_of_isMaxOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.isMaxOn_Fobj_of_isMaxOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.pos_qL_of_isMaxOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.budget_le_of_isMaxOn",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.c_tq_eq",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.dH_binds",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.foc_761_interior",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.foc_761",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.tendsto_ihat_zero",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.exists_selection",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.output_velocity_order",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.limit_qL_lt_qH",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.sqrtLinear_qL740",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.sqrtLinear_ihat_zero",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    },
+    {
+      "name": "NosalRocheteau.InformationInflation.ScreeningEquilibrium.sqrtLinear_tendsto",
+      "kind": "theorem",
+      "module": "NRInformationInflation/ScreeningEquilibrium.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "NosalRocheteau.InformationInflation.Uninformed.Rbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.ihat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.iU": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.Rbar_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.Rbar_mem_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.iU_mul_Rbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.iU_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.iU_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.ihat_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.friedman_rule_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.obj73": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.obj73_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.obj73_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.demandObj_c_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.uninformed_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.uninformed_q_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.uninformed_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.uninformed_q_eq_qstar_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.sqrtLinear_uninformed_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.qHm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.qLm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.qL_le_qH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.Sinf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.obj75": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.obj75_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.obj75_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.ratio_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.hasDerivAt_tS_of_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.strictConcaveOn_comp_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.concaveOn_comp_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.Sinf_demandShape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.foc76": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.hasDerivAt_Sinf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.Sinf_demandSmooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.informed_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.informed_isMaxOn_iff_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.foc76_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.foc76_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Uninformed.informed_friedman_rule": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.lhs717": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.lhs717_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.lhs717_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.lhs717_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.lhs717_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.surplus_le_lhs717": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.hinv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.hinv_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.hinv_lhs717": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.eq_hinv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qHof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.surplus_mem_range": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qHof_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.lhs717_qHof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qHof_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qHof_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qHof_mem_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qHof_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qHof_le_of_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qHof_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.dL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.UL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.Accept": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qL_eq_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qL_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qL_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.dL_eq_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.dL_le_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.offerL_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.offerL_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.UL_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.UL_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.UL_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.dH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.HSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.ratio_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qH_717": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.dH_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.ic_binds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.pc_binds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qH_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.dH_le_dL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.offerH_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.UH_eq_of_ic_binds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.payoff_strictAnti_of_ic_binds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.UH_eq_719": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.offerH_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.offerH_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.offerH_binds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.completeInfo_violates_ic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.relaxed_violates_pc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qH_mem_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qH_unique_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qH_le_of_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.c_qH_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.dH_lt_dL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qH720": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.sqrtLinear_qL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.sqrtLinear_qHof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.sqrtLinear_qH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingOffer.qH720_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.P": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.\u03c6L": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.\u03c6H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.prior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.\u03c6L_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.\u03c6L_lt_\u03c6H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.m_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.prior_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.prior_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.val": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.val_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.val_true": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.\u03c6H_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.offers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.zero_mem_offers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.postVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.postVal_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.postVal_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.postVal_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.\u03c6L_le_postVal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.postVal_le_\u03c6H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.postVal_lt_\u03c6H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.sellerGain": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.acceptSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.SellerRational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.acceptSet_sellerRational": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.subset_acceptSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.sellerGain_pos_of_c_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.sellerGain_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.buyerPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.buyerPayoff_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.buyerPayoff_of_notMem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.buyerPayoff_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.Profile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.Profile.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.Profile.offerL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.Profile.offerH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.Profile.acc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.Profile.bel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.offerL_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.offerH_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.bel_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.bel_le_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.seller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.optL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.optH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.bayes_pool": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.bayes_sepL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.bayes_sepH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.UL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.UH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.BreaksIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.SatisfiesIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.ic_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.satisfiesIC_of_UL_le_UH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.UL_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.UH_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.mem_acc_of_c_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.c_le_of_mem_acc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.exists_offer_strict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.UL_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.UH_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.offerL_mem_acc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.IsPBE.offerH_mem_acc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingGame.SigGame.sqrtGame": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.exists_u_close_below": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.pooling_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.pooling_c_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.pooling_breaksIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.not_isPBE_of_offerL_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.no_pooling_of_m_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.eq_zero_of_mem_acc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.zeroMoney_payoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.zeroMoney_satisfiesIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.zeroPooling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.zeroMoney_pooling_isPBE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.pooling_survives_of_m_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.sqrtGameNoMoney": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.sqrtGameNoMoney_pooling": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.ciL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.le_ciL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.ciL_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.ciL_le_UL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.UL_le_ciL_of_separating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.UL_eq_ciL_of_separating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.NoPooling.offerL_eq_of_separating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.offerLci": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.c_offerLci": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.offerLci_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.payoffL_offerLci": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.hFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.hPayoff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.IsHSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.offerLci_mem_hFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.zero_mem_hFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.mem_hFeasible_of_c_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.hPayoff_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.hPayoff_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.sepBel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.sepProfile": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.sepBel_zero_or_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.mem_hFeasible_of_accepted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.sepProfile_isPBE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.sepProfile_payoffs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.sepProfile_satisfiesIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.separating_UH_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.outcome_of_satisfiesIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.offers_unique_of_satisfiesIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.offerHsep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.hFeasible_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.offerHsep_isHSolution": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.offerHsep_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.offerHsep_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.separating_isPBE_satisfiesIC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.unique_IC_offers": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SeparatingPBE.sqrtGame_separating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.deriv_sub_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.one_le_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.deriv_sub_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.deriv_sub_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.deriv_sub_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.tendsto_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.hasDerivAt_SL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.hasDerivAt_lhs717": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.deriv_lhs717_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.hinv_monotoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.hinv_image": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.hinv_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.hasDerivAt_hinv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.surplus_lt_lhs717": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.surplus_mem_Ioo": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.hasDerivAt_qHof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.dqH_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.qHof_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.qHof_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.qHof_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.Rfun": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.Rfun_eq_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.Rfun_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.Rfun_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.Rfun_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.Rfun_antitoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.SL_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.SH_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.hasDerivAt_SH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.printed_725_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.sqrtLinear_printed_725_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.SH_deriv_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.SH_deriv_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.SH_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj727": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.dobj727": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.rhs728": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.k_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.hasDerivAt_obj727": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.bracket_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.rhs728_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.dobj727_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.dobj727_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.rhs728_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.tendsto_rhs728": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.rhs728_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.rhs728_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.rhs728_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj727_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj727_isMaxOn_of_root": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.exists_root728": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.rhs728_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj727_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj727_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj727_isMaxOn_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.qLeq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.qLeq_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.qLeq_of_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.qLeq_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj723": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj721": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj721_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj721_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj174": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj721_eq_obj174_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.printed_174_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.sqrtLinear_printed_174_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.tq_c": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj723_eq_obj727": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj723_lt_of_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.obj723_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.SignallingEquilibrium.phi_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.phillips_velocity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.linear_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.sqrtLinear_prices": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.Gam": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.GammaA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.Gam_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.hasDerivAt_Gam_alpha": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.Gam_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.GammaA_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.GammaA_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.GammaA_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.tendsto_GammaA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.qL_lt_of_GammaA_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.ihat_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.qL_strictAnti_alpha": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.tendsto_qstar_of_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.ratio_sub_one_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.tendsto_qLeq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.friedman_rule_gamma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.qLeq_friedman": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.qH_730": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.qH_730_smallest": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.efficient_iff_731": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.hasDerivWithinAt_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.ihat_beta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.qLa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.qHa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.qHt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.Ya": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.Wa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.qLa_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.qHt_lt_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.ratio_qLa_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.tendsto_qLa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.tendsto_qHa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.surplus_gap_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.tendsto_slope_SL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.surplus_qLa_isLittleO": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.tendsto_slope_qHa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.tendsto_slope_SH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.tendsto_slope_Y": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.tendsto_slope_W": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.hasDerivWithinAt_Y_W": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.alpha_zero_q_eq_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.discontinuity_at_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.TradeOff.sqrtLinear_slope_Y_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Menu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Menu.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Menu.qL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Menu.dL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Menu.qH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Menu.dH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.buyerObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Feasible.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Feasible.qL_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Feasible.qH_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Feasible.dL_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Feasible.dL_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Feasible.dH_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Feasible.dH_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Feasible.ir_L": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Feasible.ir_H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Feasible.ic_L": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.Feasible.ic_H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.IsOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.buyerObj_eq_732": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.exists_gt_c_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.not_ir_H_lt_and_ic_H_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.not_ir_L_lt_and_ic_L_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.ic_H_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.pooled_cut_payment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.ir_L_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.binding_747_748": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.rent_739": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.rent_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.ineq_749": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.dL_le_dH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.qL_le_qH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.pooling_or_separating": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.feasible_of_binding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.ic_L_iff_of_binding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.substitute_750": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.lower_q_lowers_buyerObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.lower_q_raises_seller": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.Screening.printed_deviation_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.concave_le_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.exists_left_gt_of_deriv_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.exists_right_gt_of_deriv_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.tendsto_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.ratio_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.deriv_u_eq_ratio_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.tS_monotoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.hasDerivAt_tS_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.budgetH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.qHof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.dHof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.SHb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.budgetH_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.budgetH_c_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.SHb_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.le_SHb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.SHb_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.SHb_eq_752": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.SHb_eq_753": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.qHof_antitoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.SHb_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.SHb_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.hasDerivAt_SHb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.hasDerivAt_SHb_752": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.hasDerivAt_SHb_753": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.Fobj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.Qmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.menuOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.Fderiv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.mem_Icc_Qmax_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.c_div_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.Qmax_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.c_Qmax_div": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.tq_c_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.Fobj_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.exists_isMaxOn_Fobj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.Fobj_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.Fobj_lt_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.menuOf_feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.buyerObj_le_Fobj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.isOptimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.exists_isOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.hasDerivAt_Fobj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.Fderiv_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.budgetH_pos_of_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.ratio_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.pos_of_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.foc_757": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.isMaxOn_of_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.isMaxOn_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.Fderiv_Qmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.isMaxOn_Qmax_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.not_case3_of_qstar_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.case3_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.qtilde": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.qbar3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.qtilde_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.ratio_qtilde": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.eq_qtilde_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.case1_condition_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.case1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.case1_converse": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.case2_759": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.root_759_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.root_759_lt_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.case2_dL_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.ratio_quotient_759": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.never_case3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.threshold_rate_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.threshold_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.case3_iff_threshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.threshold_exists_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.le_qHof": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.le_qstar_of_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.qL_mono_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.qH_mono_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.rent_pos_of_isOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.sqrtLinear_qtilde": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.sqrtLinear_qtilde_num": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.sqrtLinear_qbar3_num": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.sqrtLinear_case1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.sqrtLinear_case3_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningReduction.sqrtLinear_never_case3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.tendsto_of_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.ihat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.obj740": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.objL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.qL740": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.obj760": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.dom760": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.qH760": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.ihat_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.kappa_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.phi_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.budget760": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.qH760_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.obj760_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.obj740_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.obj732_eq_740": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.objL_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.hasDerivAt_objL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.ratio_qL740": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.eq_qL740_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.isMaxOn_objL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.isMaxOn_740_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.isMaxOn_740_iff_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.qL_lt_qstar_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.efficient_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.Fobj760_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.mem_dom760_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.Fobj_le_Wstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.Fobj_at_case1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.isMaxOn_ihat_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.not_isMaxOn_of_ihat_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.Fobj_le_sstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.Fobj_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.exists_isMaxOn_760": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.Fobj_diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.pos_z_of_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.isMaxOn_Fobj_of_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.pos_qL_of_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.budget_le_of_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.c_tq_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.dH_binds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.foc_761_interior": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.foc_761": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.tendsto_ihat_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.exists_selection": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.output_velocity_order": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.limit_qL_lt_qH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.sqrtLinear_qL740": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.sqrtLinear_ihat_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.InformationInflation.ScreeningEquilibrium.sqrtLinear_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "NRInformationInflation/Uninformed.lean": "7e7b77c09d166865778c691b8b5df0d5e0cb95cf5bca238e9b5ae69b9b03a952",
+    "NRInformationInflation/SeparatingOffer.lean": "1ce4a4b37fdb73c1fa9d1a210aef92a4ac644c3866dfc76eabca5347e25039b8",
+    "NRInformationInflation/SignallingGame.lean": "c53f5ac5731a9a66133236200fae6b6860db88b9913c1ad841b1c0cb4e979e86",
+    "NRInformationInflation/NoPooling.lean": "f84889f6b346db05f41fbcef61e6c5711de30862e90559818932d487b4b1c2ec",
+    "NRInformationInflation/SeparatingPBE.lean": "2a42867b518983bef2c1bc3b2685d8448a482dbd73ea4fdac0d65e695cf0b44a",
+    "NRInformationInflation/SignallingEquilibrium.lean": "e9f44ce901af46582b023bde34513f5acbb39e4387564af971886bf012da10c7",
+    "NRInformationInflation/TradeOff.lean": "e69db41a55cd827d17e29cac7ec7219c2099402442a78f179261823979c0db84",
+    "NRInformationInflation/Screening.lean": "12f1db10dab2dce9ffd205299216f1e0ae32b8392d35680ae1aa52f3efc3c949",
+    "NRInformationInflation/ScreeningReduction.lean": "cf40f3f09a13f854a40ffb15bc90383f7a4ac278b58a7d94ea41b1f6128bd1a6",
+    "NRInformationInflation/ScreeningEquilibrium.lean": "53ab6a56d2c8eccb1b2036198f5a355e7ddd9989b3a1b8e459f9a3fe9acebc48",
+    "NRInformationInflation.lean": "2b2f22b5f4fb8da1928402612b2e116f278d5a3a98c487cccc520af0c97c92ed",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "278f0b6643e3cbb6cc9f4e64c73a25ed2df826ada3ca8c476b590dd4a1b91828",
+    "lake-manifest.json": "6f3080611d468304a45b95e36b109b27eb16432a804dfb0f183664cd6082172b",
+    "proof-manifest.json": "20c62db9d7627e7cbf5220cefd0d7a799950bec55c3d7ee5e3935dae944c2702",
+    "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "55b9c6427d0abadbca5e7b54604812bd0b9138150998dddccf2431d3b558056d",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Information, Monetary Policy, and the Inflation-Output Trade-Off (Ch 7, with the appendix): stochastic money growth with uninformed and informed agents; bargaining under asymmetric information as a signalling game refined by the intuitive criterion; equilibrium and the inflation-output trade-off; the alternative information structure with informed sellers (screening)",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 7, pp. 161-193"
+}

@@ -1,0 +1,4282 @@
+{
+  "checked_at_utc": "2026-12-08T22:36:25.533318+00:00",
+  "theorems": 343,
+  "module_theorems": {
+    "NRAssetPrices/LucasTree.lean": 77,
+    "NRAssetPrices/MonetaryPolicy.lean": 59,
+    "NRAssetPrices/RiskLiquidity.lean": 54,
+    "NRAssetPrices/YieldStructure.lean": 38,
+    "NRAssetPrices/ProportionalSurplus.lean": 63,
+    "NRAssetPrices/Recognizability.lean": 52
+  },
+  "audited_declarations": 424,
+  "declarations": [
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.pstar",
+      "kind": "def",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.buyerObj",
+      "kind": "def",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.cm_objective_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.c_tq_eq_min",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.tioliSurplus_eq_tq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.Vb_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.cm_choice_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.cm_choice_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.liqCost",
+      "kind": "def",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.mul_sub_pstar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.liqCost_eq_sub",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.hasDerivAt_liqCost",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.liqCost_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.liqCost_neg_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.liqCost_eq_zero_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.liqCost_pos_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.pstar_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.add_pos_of_pstar_le",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.buyerObj_eq_reduced",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.isMaxOn_buyerObj_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.reduced_tioli_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.liq",
+      "kind": "def",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.liq_eq_zD",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.liq_mem",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.zD_continuousAt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.liq_continuousAt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.qD_continuousAt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.liq_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.liq_strictMonoOn_sigma",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.tendsto_liq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.not_isMaxOn_of_lt_pstar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.isMaxOn_pstar_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.tq_eq_qstar_of_le",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.demand",
+      "kind": "def",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.isMaxOn_iff_eq_demand",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.existsUnique_isMaxOn_of_gt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.demand_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.foc_demand",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.isMaxOn_iff_foc",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.demand_lt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.demand_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.sellerObj",
+      "kind": "def",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.seller_isMaxOn_iff_of_gt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.seller_isMaxOn_pstar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.seller_not_isMaxOn_of_lt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.aggOf",
+      "kind": "def",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.aggOf_empty",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.aggOf_singleton",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.aggOf_Ici",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.buyerDemand",
+      "kind": "def",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.aggDemand",
+      "kind": "def",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.aggDemand_of_lt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.aggDemand_pstar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.aggDemand_of_gt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.MarketClears",
+      "kind": "def",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.satThreshold",
+      "kind": "def",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.satThreshold_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.satThreshold_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.satThreshold_lt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.marketClears_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.exists_demand_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.existsUnique_marketClears",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.pe",
+      "kind": "def",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.pe_spec",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.pe_eq_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.pe_cases",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.pstar_le_pe",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.pe_eq_pstar_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.pstar_lt_pe_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.demand_pe",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.qe",
+      "kind": "def",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.c_qe",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.qe_eq_qD",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.qe_lt_qstar_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.pe_eq_118",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.liquidityPremium_pos_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.pe_strictMonoOn_sigma",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.pe_strictAntiOn_r",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.pe_sigma_eq_of_le",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.hasDerivAt_pstar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.tendsto_pstar_kappa",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.lt_satThreshold_of_kappa",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.liqCost_pe_spec",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.tendsto_liqCost_kappa",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.tendsto_qe_kappa",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.qss_foc",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.tendsto_pe_kappa",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.sqrt_satThreshold",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.sqrt_pe",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.LucasTree.sqrt_pe_satiated",
+      "kind": "theorem",
+      "module": "NRAssetPrices/LucasTree.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.nominalRate",
+      "kind": "def",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.nominalRate_lt_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.portfolioObj",
+      "kind": "def",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.cm_objective_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.Vb_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.cm_choice_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.relCost",
+      "kind": "def",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.relCost_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.portfolioObj_eq_1112",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.costs",
+      "kind": "def",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.liquidity",
+      "kind": "def",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.aggregate_liquidity",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.portfolioObj_eq_objective",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.liquidity_nonneg",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.relCost_eq_mul",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.isBestRatio_asset",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.isBestRatio_money",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.isOptimal_iff_of_relCost_neg",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.isOptimal_iff_of_relCost_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.isOptimal_iff_of_relCost_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.ell",
+      "kind": "def",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.eq_ell_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.ell_mem",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.isMaxOn_reduced_iff_ell",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.ell_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.tendsto_ell",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.tendsto_q",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.pm",
+      "kind": "def",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.relCost_eq_mul_pm",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.relCost_eq_zero_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.relCost_neg_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.relCost_pos_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.pstar_lt_pm",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.pm_add",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.liqCost_pm",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.monThreshold",
+      "kind": "def",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.demand_pm",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.monThreshold_lt_satThreshold",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.monThreshold_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.assetDemand",
+      "kind": "def",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.assetDemand_of_lt_pstar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.isOptimal_pstar_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.assetDemand_pstar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.assetDemand_of_lt_pm",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.isOptimal_pm_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.assetDemand_pm",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.assetDemand_of_gt_pm",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.aggOf_Icc",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.aggAssetDemand",
+      "kind": "def",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.mem_aggAssetDemand_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.existsUnique_marketClears",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.IsMonetaryEq",
+      "kind": "def",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.IsMonetaryEq.tie",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.IsMonetaryEq.lt_r",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.IsMonetaryEq.gamma_lt_one",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.IsMonetaryEq.price_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.IsMonetaryEq.z_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.exists_monetaryEq_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.IsMonetaryEq.assetReturn_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.assetReturn_eq_gamma_inv",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.assetReturn_gt_one",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.hasDerivAt_pm",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.pm_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.tendsto_pm",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.tendsto_assetReturn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.tendsto_realBalances",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.sqrt_ell",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.sqrt_monThreshold",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.sqrt_monetaryEq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.MonetaryPolicy.sqrt_not_sufficient",
+      "kind": "theorem",
+      "module": "NRAssetPrices/MonetaryPolicy.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv",
+      "kind": "structure",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.mk",
+      "kind": "constructor",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.r",
+      "kind": "projection",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03c3",
+      "kind": "projection",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03c0H",
+      "kind": "projection",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03baH",
+      "kind": "projection",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03baL",
+      "kind": "projection",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.r_pos",
+      "kind": "projection",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03c3_pos",
+      "kind": "projection",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03c0H_pos",
+      "kind": "projection",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03c0H_lt_one",
+      "kind": "projection",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03baL_nonneg",
+      "kind": "projection",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03baL_lt_\u03baH",
+      "kind": "projection",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03c0L",
+      "kind": "def",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03babar",
+      "kind": "def",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.pstar",
+      "kind": "def",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03c0L_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03baH_sub_\u03babar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03baL_sub_\u03babar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.sum_dev_eq_zero",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03baL_lt_\u03babar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03babar_lt_\u03baH",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03babar_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.pstar_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.r_mul_pstar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.r_mul_sub_pstar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.Vb_eq_1117",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.obj",
+      "kind": "def",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.cm_objective_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.IsOpt",
+      "kind": "def",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.foc18",
+      "kind": "def",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.foc19",
+      "kind": "def",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.ratio_qstar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.one_le_ratio",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.tq_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.tq_mono",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.tq_lt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.tq_eq_qstar_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.hasDerivAt_tS_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.tS_le_add_mul",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.deriv_nonpos_of_right_le",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.hasDerivAt_obj_z",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.hasDerivAt_obj_a",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.isOpt_iff_foc",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.foc19_eq_zero",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.foc18_eq_zero",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.price_eq_1120",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.efficient_price_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.isOpt_of_1121",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.necessary_1121",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.isOpt_at_zero",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.not_necessary_1121_at_zero",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.premium_of_not_1121",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.monetary_rate_bound",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.gamma_lt_one_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.rho",
+      "kind": "def",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.rho_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.rho_eq_bracket",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.rho_neg_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.rho_self",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.eq_1153",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.eq_1154",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.price_identity",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.price_1123_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.price_1123",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.return_eq_1124",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.return_gt_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.monetary_eq_return_gt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.riskless_price_gt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.tendsto_of_foc",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.tendsto_eq_of_monetary",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.sqrtEnv",
+      "kind": "def",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.sqrt_ratio",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.instance_isOpt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.instance_rho",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.RiskLiquidity.instance_return_gt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/RiskLiquidity.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.liquidPortfolio",
+      "kind": "def",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.OfferFeasible",
+      "kind": "def",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.offer_le",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.offer_attained",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.Ub_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.liquidPortfolio_update",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.hasDerivAt_Ub_z",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.hasDerivAt_Ub_a",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.marginal_ratio",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.holdCost",
+      "kind": "def",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.liqWeight",
+      "kind": "def",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.portfolio",
+      "kind": "def",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.objective_eq_1130",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.eq_1131",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.price_1133",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.price_add_dividend",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.tie_of_price",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.isOptimal_of_1134",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.money_valued_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.hasDerivAt_log_price",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.price_illiquid",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.dlogPrice_pos_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.dlogPrice_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.ret",
+      "kind": "def",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.return_eq_1135",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.returns_ordered",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.return_lt_of_lt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.printed_1136_trivial",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.printed_1136_insufficient",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.ratio_gt_one_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.return_ratio_gt_one",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.hasDerivAt_log_return",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.dlogReturn_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.return_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.log_return_diff_approx",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.premium_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.premium_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.hasDerivAt_log_premium",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.dlogPremium_pos_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.dlogPremium_pos_of_illiquid",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.premium_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.premium_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.sqrt_tS_isMaxOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.YieldStructure.instance_positive_inflation",
+      "kind": "theorem",
+      "module": "NRAssetPrices/YieldStructure.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.S",
+      "kind": "def",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.liq",
+      "kind": "def",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.zP'",
+      "kind": "def",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.curv",
+      "kind": "def",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.Psi",
+      "kind": "def",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.theta_mul_S",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.zP_qP_eq_min",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.eq_qP_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.S_of_le",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.S_le",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.S_zero",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.S_surplusShape",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.S_concaveOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.S_strictConcaveOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.S_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.S_not_strictConcaveOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.zP'_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_zP",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.liq_qstar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.liq_eq_ratio",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.liq_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.liq_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.liq_qProp",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.eq_qProp_of_liq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.qE",
+      "kind": "def",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.qE_mem",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.zP_qE",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.zP_qstar_lt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.qE_eq_qP",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.qP_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_qE",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_qP",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivWithinAt_S_Iic",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_S",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.S_le_tangent",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.S_lt_tangent",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_liq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.liq_continuousOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_liq_qP",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.curv_neg",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.sqrtLinear_curv",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.region",
+      "kind": "def",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.Psi_concaveOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.convex_region",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.Psi_strictConcaveOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.PsiZ",
+      "kind": "def",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.PsiA",
+      "kind": "def",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_Psi_z",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_Psi_a",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_PsiZ_z",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_PsiZ_a",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_PsiA_z",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_PsiA_a",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hessian",
+      "kind": "def",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.det_hessian",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.det_hessian_pos_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.det_hessian_nu_one",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hessian_za_neg_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hessian_aa_neg_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.hessian_zz_neg",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.isMaxOn_snd",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.isMaxOn_fst",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.le_sat_of_isMaxOn_Psi",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.isMaxOn_Psi_nu_zero",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.buyer_unique",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.Psi_nu_one_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.isMaxOn_Psi_nu_one_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.sqrt_one_ninth",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.buyer_not_unique_nu_one",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.isMaxOn_Psi_pstar_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.lt_sat_of_isMaxOn_Psi",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.qP_eq_qstar_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.ProportionalSurplus.PsiA_of_le",
+      "kind": "theorem",
+      "module": "NRAssetPrices/ProportionalSurplus.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.Vb",
+      "kind": "def",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.cm_objective_eq",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.u_sub_omega",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.Foc1141",
+      "kind": "def",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.Foc1142",
+      "kind": "def",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.kkt_scale_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.kkt_of_isMaxOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium",
+      "kind": "structure",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.mk",
+      "kind": "constructor",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.nu_mem",
+      "kind": "projection",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.z_nonneg",
+      "kind": "projection",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.eq_1137",
+      "kind": "projection",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.eq_1138",
+      "kind": "projection",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.buyer",
+      "kind": "projection",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.seller_informed",
+      "kind": "projection",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.seller_uninformed",
+      "kind": "projection",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.S_nonneg",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.pstar_le_of_isMaxOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.seller_choice_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.hasDerivAt_Psi_z_one",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.isMaxOn_iff_foc",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.p1",
+      "kind": "def",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.z1",
+      "kind": "def",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.qu1",
+      "kind": "def",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.psi1",
+      "kind": "def",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.p1_identity",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.p1_unique",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.pstar_lt_p1",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.p1_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.wedge_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.qProp_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.zP_mem",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.zP_qProp_lt",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.z1_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.tendsto_z1_zero",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.tendsto_z1_r",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.exists_ibar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.z1_neg_of_le",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.qP_of_nonpos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.isEquilibrium_one_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.isEquilibrium_one_unique",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.psi1_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.isEquilibrium_one_nonmonetary_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.not_isEquilibrium_one_monetary",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.isEquilibrium_one_satiated_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.z0",
+      "kind": "def",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.q0",
+      "kind": "def",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.psi0",
+      "kind": "def",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.foc_1148",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.isEquilibrium_zero_iff",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.isEquilibrium_zero_unique",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.tendsto_q0u",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.tendsto_z0",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.tendsto_q0",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.surplus_continuousAt_qstar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.tendsto_psi0",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.q0u_lt_qstar",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.psi0_pos",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.z1_add_eq_z0",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.ineq_1150",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.ineq_1151",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.psi0_lt_psi1",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.multiple_equilibria",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.S_continuous",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.tendsto_qu1",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.tendsto_psi1",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.special_case_one",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.printed_qu1_limit_wrong",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.special_case_two",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.equilibria_sqrtLinear",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    },
+    {
+      "name": "NosalRocheteau.AssetPrices.Recognizability.exists_ibar_sqrtLinear",
+      "kind": "theorem",
+      "module": "NRAssetPrices/Recognizability.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "NosalRocheteau.AssetPrices.LucasTree.pstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.buyerObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.cm_objective_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.c_tq_eq_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.tioliSurplus_eq_tq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.Vb_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.cm_choice_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.cm_choice_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.liqCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.mul_sub_pstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.liqCost_eq_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.hasDerivAt_liqCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.liqCost_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.liqCost_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.liqCost_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.liqCost_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.pstar_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.add_pos_of_pstar_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.buyerObj_eq_reduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.isMaxOn_buyerObj_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.reduced_tioli_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.liq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.liq_eq_zD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.liq_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.zD_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.liq_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.qD_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.liq_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.liq_strictMonoOn_sigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.tendsto_liq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.not_isMaxOn_of_lt_pstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.isMaxOn_pstar_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.tq_eq_qstar_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.isMaxOn_iff_eq_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.existsUnique_isMaxOn_of_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.demand_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.foc_demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.isMaxOn_iff_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.demand_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.demand_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.sellerObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.seller_isMaxOn_iff_of_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.seller_isMaxOn_pstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.seller_not_isMaxOn_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.aggOf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.aggOf_empty": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.aggOf_singleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.aggOf_Ici": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.buyerDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.aggDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.aggDemand_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.aggDemand_pstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.aggDemand_of_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.MarketClears": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.satThreshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.satThreshold_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.satThreshold_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.satThreshold_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.marketClears_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.exists_demand_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.existsUnique_marketClears": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.pe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.pe_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.pe_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.pe_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.pstar_le_pe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.pe_eq_pstar_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.pstar_lt_pe_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.demand_pe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.qe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.c_qe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.qe_eq_qD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.qe_lt_qstar_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.pe_eq_118": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.liquidityPremium_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.pe_strictMonoOn_sigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.pe_strictAntiOn_r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.pe_sigma_eq_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.hasDerivAt_pstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.tendsto_pstar_kappa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.lt_satThreshold_of_kappa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.liqCost_pe_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.tendsto_liqCost_kappa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.tendsto_qe_kappa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.qss_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.tendsto_pe_kappa": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.sqrt_satThreshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.sqrt_pe": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.LucasTree.sqrt_pe_satiated": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.nominalRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.nominalRate_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.portfolioObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.cm_objective_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.Vb_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.cm_choice_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.relCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.relCost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.portfolioObj_eq_1112": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.costs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.liquidity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.aggregate_liquidity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.portfolioObj_eq_objective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.liquidity_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.relCost_eq_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.isBestRatio_asset": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.isBestRatio_money": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.isOptimal_iff_of_relCost_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.isOptimal_iff_of_relCost_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.isOptimal_iff_of_relCost_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.ell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.eq_ell_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.ell_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.isMaxOn_reduced_iff_ell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.ell_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.tendsto_ell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.tendsto_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.pm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.relCost_eq_mul_pm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.relCost_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.relCost_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.relCost_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.pstar_lt_pm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.pm_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.liqCost_pm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.monThreshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.demand_pm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.monThreshold_lt_satThreshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.monThreshold_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.assetDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.assetDemand_of_lt_pstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.isOptimal_pstar_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.assetDemand_pstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.assetDemand_of_lt_pm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.isOptimal_pm_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.assetDemand_pm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.assetDemand_of_gt_pm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.aggOf_Icc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.aggAssetDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.mem_aggAssetDemand_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.existsUnique_marketClears": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.IsMonetaryEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.IsMonetaryEq.tie": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.IsMonetaryEq.lt_r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.IsMonetaryEq.gamma_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.IsMonetaryEq.price_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.IsMonetaryEq.z_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.exists_monetaryEq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.IsMonetaryEq.assetReturn_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.assetReturn_eq_gamma_inv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.assetReturn_gt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.hasDerivAt_pm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.pm_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.tendsto_pm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.tendsto_assetReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.tendsto_realBalances": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.sqrt_ell": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.sqrt_monThreshold": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.sqrt_monetaryEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.MonetaryPolicy.sqrt_not_sufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03c3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03c0H": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03baH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03baL": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.r_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03c3_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03c0H_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03c0H_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03baL_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03baL_lt_\u03baH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03c0L": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03babar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.pstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03c0L_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03baH_sub_\u03babar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03baL_sub_\u03babar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.sum_dev_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03baL_lt_\u03babar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03babar_lt_\u03baH": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.\u03babar_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.pstar_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.r_mul_pstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.RiskEnv.r_mul_sub_pstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.Vb_eq_1117": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.obj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.cm_objective_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.IsOpt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.foc18": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.foc19": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.ratio_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.one_le_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.tq_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.tq_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.tq_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.tq_eq_qstar_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.hasDerivAt_tS_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.tS_le_add_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.deriv_nonpos_of_right_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.hasDerivAt_obj_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.hasDerivAt_obj_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.isOpt_iff_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.foc19_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.foc18_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.price_eq_1120": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.efficient_price_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.isOpt_of_1121": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.necessary_1121": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.isOpt_at_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.not_necessary_1121_at_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.premium_of_not_1121": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.monetary_rate_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.gamma_lt_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.rho": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.rho_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.rho_eq_bracket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.rho_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.rho_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.eq_1153": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.eq_1154": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.price_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.price_1123_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.price_1123": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.return_eq_1124": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.return_gt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.monetary_eq_return_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.riskless_price_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.tendsto_of_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.tendsto_eq_of_monetary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.sqrtEnv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.sqrt_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.instance_isOpt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.instance_rho": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.RiskLiquidity.instance_return_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.liquidPortfolio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.OfferFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.offer_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.offer_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.Ub_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.liquidPortfolio_update": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.hasDerivAt_Ub_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.hasDerivAt_Ub_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.marginal_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.holdCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.liqWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.portfolio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.objective_eq_1130": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.eq_1131": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.price_1133": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.price_add_dividend": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.tie_of_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.isOptimal_of_1134": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.money_valued_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.hasDerivAt_log_price": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.price_illiquid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.dlogPrice_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.dlogPrice_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.ret": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.return_eq_1135": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.returns_ordered": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.return_lt_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.printed_1136_trivial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.printed_1136_insufficient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.ratio_gt_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.return_ratio_gt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.hasDerivAt_log_return": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.dlogReturn_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.return_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.log_return_diff_approx": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.premium_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.premium_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.hasDerivAt_log_premium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.dlogPremium_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.dlogPremium_pos_of_illiquid": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.premium_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.premium_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.sqrt_tS_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.YieldStructure.instance_positive_inflation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.S": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.liq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.zP'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.curv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.Psi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.theta_mul_S": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.zP_qP_eq_min": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.eq_qP_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.S_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.S_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.S_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.S_surplusShape": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.S_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.S_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.S_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.S_not_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.zP'_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_zP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.liq_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.liq_eq_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.liq_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.liq_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.liq_qProp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.eq_qProp_of_liq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.qE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.qE_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.zP_qE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.zP_qstar_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.qE_eq_qP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.qP_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_qE": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_qP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivWithinAt_S_Iic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_S": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.S_le_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.S_lt_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_liq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.liq_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_liq_qP": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.curv_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.sqrtLinear_curv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.region": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.Psi_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.convex_region": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.Psi_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.PsiZ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.PsiA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_Psi_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_Psi_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_PsiZ_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_PsiZ_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_PsiA_z": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hasDerivAt_PsiA_a": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hessian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.det_hessian": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.det_hessian_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.det_hessian_nu_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hessian_za_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hessian_aa_neg_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.hessian_zz_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.isMaxOn_snd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.isMaxOn_fst": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.le_sat_of_isMaxOn_Psi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.isMaxOn_Psi_nu_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.buyer_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.Psi_nu_one_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.isMaxOn_Psi_nu_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.sqrt_one_ninth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.buyer_not_unique_nu_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.isMaxOn_Psi_pstar_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.lt_sat_of_isMaxOn_Psi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.qP_eq_qstar_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.ProportionalSurplus.PsiA_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.Vb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.cm_objective_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.u_sub_omega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.Foc1141": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.Foc1142": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.kkt_scale_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.kkt_of_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.nu_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.z_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.eq_1137": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.eq_1138": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.buyer": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.seller_informed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.EqmDef.IsEquilibrium.seller_uninformed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.S_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.pstar_le_of_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.seller_choice_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.hasDerivAt_Psi_z_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.isMaxOn_iff_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.z1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.qu1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.psi1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.p1_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.p1_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.pstar_lt_p1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.p1_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.wedge_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.qProp_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.zP_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.zP_qProp_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.z1_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.tendsto_z1_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.tendsto_z1_r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.exists_ibar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.z1_neg_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.qP_of_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.isEquilibrium_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.isEquilibrium_one_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.psi1_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.isEquilibrium_one_nonmonetary_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.not_isEquilibrium_one_monetary": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.isEquilibrium_one_satiated_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.z0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.q0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.psi0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.foc_1148": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.isEquilibrium_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.isEquilibrium_zero_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.tendsto_q0u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.tendsto_z0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.tendsto_q0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.surplus_continuousAt_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.tendsto_psi0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.q0u_lt_qstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.psi0_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.z1_add_eq_z0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.ineq_1150": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.ineq_1151": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.psi0_lt_psi1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.multiple_equilibria": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.S_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.tendsto_qu1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.tendsto_psi1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.special_case_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.printed_qu1_limit_wrong": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.special_case_two": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.equilibria_sqrtLinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.AssetPrices.Recognizability.exists_ibar_sqrtLinear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "NRAssetPrices/LucasTree.lean": "ac0eecf131499b9e113ab2a96f0ce5a03d6d611c274723e7c1b0a0af02c85efb",
+    "NRAssetPrices/MonetaryPolicy.lean": "a6dc360356782c86d34781136a36b8c037d15d88525acac6c277b7b9d251c2bf",
+    "NRAssetPrices/RiskLiquidity.lean": "da3706f6140da71e03183af144d0c46dab3334f7e5e63975cc7c8bc8d8b5ed5b",
+    "NRAssetPrices/YieldStructure.lean": "e700e0c986cd8c2df09bd51e25a9288dc7eb6d00e09df21c553705da67e1fa1c",
+    "NRAssetPrices/ProportionalSurplus.lean": "1a235d97b54507957093262e1fa28727c8b5a37aa380c4c36218f678eaf8a4cc",
+    "NRAssetPrices/Recognizability.lean": "b38c4f238ded4cbf7f24bcc2decacdfde07bbcd306e65d5ed4bd565ff5c5d759",
+    "NRAssetPrices.lean": "94510fadcfd153993a4bf1ccdbc758c78eba14a15223b10fc204b9fb953d638b",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "a1819b4fa42731e80369750e807a5dd9e2b50536ec56240d47a947b52e6debca",
+    "lake-manifest.json": "c54e5ba597f8e8df537e20ac0bf9c0060d6863038652bd94056edc7aa82b9561",
+    "proof-manifest.json": "4c8770ae70052d18d5c498c500f3f4b9e86010ac4719b5de97dbdf6143fadee9",
+    "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "039a2574142641c662c09b35eb3ac574bcb2b0234e381b52b41f8c190fbf8c85",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Liquidity, Monetary Policy, and Asset Prices (Ch 11, with the appendix): a Lucas tree as means of payment and its liquidity premium; monetary policy and asset prices; risk and liquidity; the liquidity structure of yields with several assets; endogenous recognizability and multiple monetary equilibria",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 11, pp. 285-316"
+}
