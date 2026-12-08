@@ -1,0 +1,19 @@
+{
+  "library": "NRMoneyCredit",
+  "scope": "Money and Credit (Ch 8, with the appendix): the dichotomy between money and credit; costly record keeping with match-specific shocks; strategic complementarities in record-keeping investment; a loan market reallocating liquidity; short-term and long-term partnerships",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 8, pp. 195-228",
+  "modules": [
+    "NRMoneyCredit/Dichotomy.lean",
+    "NRMoneyCredit/RecordKeeping.lean",
+    "NRMoneyCredit/Complementarities.lean",
+    "NRMoneyCredit/LoanMarket.lean",
+    "NRMoneyCredit/Partnerships.lean"
+  ],
+  "theorem_counts": {
+    "NRMoneyCredit/Dichotomy.lean": 28,
+    "NRMoneyCredit/RecordKeeping.lean": 94,
+    "NRMoneyCredit/Complementarities.lean": 86,
+    "NRMoneyCredit/LoanMarket.lean": 40,
+    "NRMoneyCredit/Partnerships.lean": 40
+  }
+}
