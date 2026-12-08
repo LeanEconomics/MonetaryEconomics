@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-11-11T00:02:49.325216+00:00",
-  "theorems": 1238,
+  "checked_at_utc": "2026-12-08T00:52:17.883257+00:00",
+  "theorems": 1561,
   "module_theorems": {
     "LongTermDebtDynamics/Determinacy.lean": 23,
     "LongTermDebtDynamics/Expectations.lean": 20,
@@ -65,9 +65,34 @@
     "LongTermDebtDynamics/TidyR9ItoFormulaVariants.lean": 17,
     "LongTermDebtDynamics/TidyR9GuidancePositiveBM.lean": 18,
     "LongTermDebtDynamics/TidyR9GuidanceRandomRate.lean": 32,
-    "LongTermDebtDynamics/TidyR9GuidanceRandomRateBM.lean": 15
+    "LongTermDebtDynamics/TidyR9GuidanceRandomRateBM.lean": 15,
+    "LongTermDebtDynamics/TidyR10DoobDiscrete.lean": 18,
+    "LongTermDebtDynamics/TidyR10DoobContinuous.lean": 11,
+    "LongTermDebtDynamics/TidyR7ItoContinuity.lean": 16,
+    "LongTermDebtDynamics/TidyR8MonetarismItoDom.lean": 4,
+    "LongTermDebtDynamics/TidyR10DoobIto.lean": 9,
+    "LongTermDebtDynamics/TidyR10DoobVersion.lean": 7,
+    "LongTermDebtDynamics/TidyR10DoobAugment.lean": 9,
+    "LongTermDebtDynamics/TidyR7BrownianVariation.lean": 17,
+    "LongTermDebtDynamics/TidyR10DoobProductStep.lean": 12,
+    "LongTermDebtDynamics/TidyR10DoobFubini.lean": 6,
+    "LongTermDebtDynamics/TidyR10DoobMSVersion.lean": 7,
+    "LongTermDebtDynamics/TidyR12SDETools.lean": 13,
+    "LongTermDebtDynamics/TidyR12SDEProcess.lean": 6,
+    "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean": 8,
+    "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean": 12,
+    "LongTermDebtDynamics/TidyR12SDEPicard.lean": 16,
+    "LongTermDebtDynamics/TidyR12SDEExist.lean": 13,
+    "LongTermDebtDynamics/TidyR12SDEGauss.lean": 19,
+    "LongTermDebtDynamics/TidyR12SDEGBM.lean": 24,
+    "LongTermDebtDynamics/TidyR10GuidanceGBM.lean": 23,
+    "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean": 15,
+    "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean": 33,
+    "LongTermDebtDynamics/TidyR12SDEBracket.lean": 8,
+    "LongTermDebtDynamics/TidyR12SDEProductRule.lean": 6,
+    "LongTermDebtDynamics/TidyR12SDEVersion.lean": 11
   },
-  "audited_declarations": 1545,
+  "audited_declarations": 1924,
   "declarations": [
     {
       "name": "Cochrane.LongTermDebtDynamics.SchurStable",
@@ -7793,6 +7818,1901 @@
       "name": "Cochrane.LongTermDebtDynamics.TidyR9GuidanceRandomRateBM.bm_bondPrice_sinRate",
       "kind": "theorem",
       "module": "LongTermDebtDynamics/TidyR9GuidanceRandomRateBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMaxStep",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax_zero",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax_succ",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.le_runMax",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax_nonneg",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax_le_succ",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax_le_sum",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMaxStep_zero",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMaxStep_succ",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMaxStep_nonneg",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.sum_runMaxStep",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax_mul_step",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax_sq_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.stronglyMeasurable_runMax",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.stronglyMeasurable_runMaxStep",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.memLp_runMax",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.memLp_runMaxStep",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.doob_sq_discrete",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.integral_mul_sub_eq_zero_of_condExp",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobDiscrete.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.pathSup_le_of_forall_abs_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.gridSeq",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.dyadicMax",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.dyadic_t_min_mem",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.dyadic_t_two_mul",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.dyadicMax_mono",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.dyadic_ceil_mem",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.tendsto_dyadic_ceil",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.doob_sq_dyadic",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.measurable_dyadicMax",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.doob_sq_pathSup",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.doob_sq_martingale",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.memLp_pathSup_martingale",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobContinuous.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.kolmogorov_maximal",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.four_point",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.stronglyMeasurable_cellSum_trunc",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.integral_mul_cellSum_trunc_sub",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.maximal_cellSum_trunc",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.truncSum",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.truncSum_of_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.truncSum_of_le_start",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.continuous_truncSum",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.truncSum_sub_truncSum",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.cutIndex",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.cutIndex_spec",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.restrict",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.restrict_t_of_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.restrict_t_succ",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.truncSum_eq_itoSum_restrict",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.mesh_restrict_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.abs_le_of_dyadic",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.exists_continuous_modification",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7ItoContinuity.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR8MonetarismItoDom.itoInt_add_itoInt_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR8MonetarismItoDom.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR8MonetarismItoDom.itoInt_ae_zero_of_vanish",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR8MonetarismItoDom.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR8MonetarismItoDom.itoInt_eventually_const",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR8MonetarismItoDom.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR8MonetarismItoDom.abs_intervalIntegral_le_Ioi",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR8MonetarismItoDom.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.rightCont_of_continuousOn",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobIto.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.doob_sq_bm",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobIto.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.doob_sq_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobIto.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.integral_mul_itoInt_sub_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobIto.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.doob_sq_itoInt_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobIto.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.doob_sq_itoInt",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobIto.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.exists_continuous_modification_doob",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobIto.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.itoIntegrand_id_unit",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobIto.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.doob_sq_itoInt_id_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobIto.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.dyadicFloor",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10DoobVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.dyadicFloor_of_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.dyadicFloor_mem",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.tendsto_dyadicFloor",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.dyadicLim",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10DoobVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.dyadicLim_of_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.stronglyMeasurable_dyadicLim",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.exists_adapted_continuous_version",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.exists_adapted_continuous_itoInt",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.augSigma",
+      "kind": "abbrev",
+      "module": "LongTermDebtDynamics/TidyR10DoobAugment.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.augment",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10DoobAugment.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.measurableSet_augment_iff",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobAugment.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.le_augment",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobAugment.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.measurableSet_augment_of_null",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobAugment.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.stronglyMeasurable_augment_of_ae_eq",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobAugment.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.bmFiltration_augment",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobAugment.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.condExp_augment",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobAugment.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.itoIntegrand_augment",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobAugment.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.itoInt_augment",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobAugment.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.exists_continuous_itoInt_augment",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobAugment.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.isCadlag_bmReal",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.tendsto_qvSum_zero_of_bv",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.ae_not_bv",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.ae_forall_not_bv",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.ae_forall_eVariationOn_eq_top",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.not_productStepData_bm",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.tendsto_crossSum_bm_bv",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.ae_tendsto_sumCross_bm_bv",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.bv_id",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.tendsto_crossSum_bm_id",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.integral_qvSum_sub_sq_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.condExp_qvSum_sub_sq_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.tendstoInMeasure_qvSum_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.ae_tendsto_qvSum_dyadic_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.ae_forall_not_bv_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.not_productStepData_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.tendsto_crossSum_bmPath_id",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR7BrownianVariation.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.pathVar_zero",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobProductStep.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.addProc_zero_left",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobProductStep.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.intRS_zero_right",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobProductStep.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.productStepData_of_martingale",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobProductStep.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.martingale_bmReal_of_bmFiltration",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobProductStep.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.productStepData_bm",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobProductStep.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.productStepData_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobProductStep.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.pathSup_le_pathSup",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobProductStep.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.exists_productStepData_itoInt",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobProductStep.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.product_step_itoInt",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobProductStep.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.itoIntegrand_cos_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobProductStep.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.exists_productStepData_itoInt_cos_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobProductStep.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobFubini.continuousOn_integral_sq_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobFubini.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobFubini.integral_itoInt_sq_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobFubini.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobFubini.integral_integral_sq_comm",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobFubini.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobFubini.doob_sq_itoInt_fubini_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobFubini.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobFubini.integral_itoInt_bm_sq_fubini_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobFubini.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobFubini.integral_integral_cos_sq_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobFubini.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobMSVersion.stronglyMeasurable_truncSum",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobMSVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobMSVersion.memLp_truncSum_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobMSVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobMSVersion.integral_mul_truncSum_sub_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobMSVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobMSVersion.exists_continuous_modification_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobMSVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobMSVersion.martingale_itoInt_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobMSVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobMSVersion.exists_adapted_continuous_itoInt_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobMSVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10DoobMSVersion.exists_adapted_continuous_itoInt_bm_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10DoobMSVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDETools.dtSum_concat",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDETools.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDETools.dtInt_add_dtInt",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDETools.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDETools.MSIntegrand.sub",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDETools.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDETools.dtInt_sub",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDETools.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDETools.itoInt_add_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDETools.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDETools.itoInt_sub_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDETools.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDETools.sq_dtSum_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDETools.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDETools.integral_dtSum_sq",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDETools.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDETools.integral_dtInt_sq_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDETools.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDETools.exists_bound_integral_sq_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDETools.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDETools.intervalIntegral_integral_sq_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDETools.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDETools.integral_dtInt_sq_le_const",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDETools.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDETools.integral_itoInt_sq_le_const",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDETools.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS",
+      "kind": "structure",
+      "module": "LongTermDebtDynamics/TidyR12SDEProcess.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.mk",
+      "kind": "constructor",
+      "module": "LongTermDebtDynamics/TidyR12SDEProcess.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.adapted",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR12SDEProcess.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.init",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR12SDEProcess.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.drift",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR12SDEProcess.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.diff",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR12SDEProcess.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.eq",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR12SDEProcess.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcess.toItoProcessMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEProcess.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.memLp",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEProcess.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.incr_eq",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEProcess.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.integral_incr_sq_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEProcess.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.toMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEProcess.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.mono",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEProcess.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS",
+      "kind": "structure",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.mk",
+      "kind": "constructor",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.adapted",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.rate",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.rate_finite",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.integ",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.integ_at",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.diff",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.eq",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPiece.toMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.of_itoProcessMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.setIntegral_itoInt_eq_zero_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.integrable_window",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.setIntegral_eq_sub_integral_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.setIntegral_sdfMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.condExp_sdfMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.condExp_sdfMS_const",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.GuidanceSDFAtMS",
+      "kind": "structure",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.GuidanceSDFAtMS.mk",
+      "kind": "constructor",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.GuidanceSDFAtMS.pre",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.GuidanceSDFAtMS.post",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.GuidanceSDFAt.toMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.GuidanceSDF.toMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.condExp_guidanceAtMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.condExp_debtValueAtMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.condExp_debtValueAt_IoiMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.debtValueAt_guidanceMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.guidance_jump_atMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.condExp_debtValueAt_randomMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.random_jump_atMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.shift_zero",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.guidance_jump_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.random_jump_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff",
+      "kind": "structure",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.mk",
+      "kind": "constructor",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.lip",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.bound0",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.time",
+      "kind": "projection",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.continuous",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.abs_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.sq_sub_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.memLp_comp",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.integral_sq_sub_comp_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.msIntegrand_comp",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.sdeCoeff_linear",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.sdeCoeff_const_mul",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.picard",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.picard_self",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.picard_itoProcessMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.picard_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.picard_sub_sq_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.iterate_bound",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.eq_zero_of_le_pow_div_factorial",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.ae_eq_of_integral_sq_sub_eq_zero",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.sde_unique",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEPicard.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.picardSeq",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.picardSeq_self",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.picardSeq_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.picardSeq_diff_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sq_sum_le_geom",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.picardSeq_cauchy",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.tendsto_geom_mul",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sdeSol",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sdeSol_spec",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sdeSol_err",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sdeSol_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sdeSol_init",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sdeSol_fixed",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sde_existsUnique",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sdeSol_itoProcessMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEExist.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.mgf_incr",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_exp_mul_incr",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integrable_exp_mul_incr",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_incr_mul_exp",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_mul_fun_incr",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integrable_mul_fun_incr",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.memLp_mul_fun_incr",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.gbmRem",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.gbmMean",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.gbmSq",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.continuous_gbmRem",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.memLp_exp_incr",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.memLp_gbmRem",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.exp_affine",
+      "kind": "lemma",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_exp_incr",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_exp_incr_sq",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_gbmRem",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_gbmRem_sq",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_exp_incr_sub_one_sq",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.exists_abs_le_of_hasDerivAt_zero",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.gbmMean_littleO",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.gbmSq_littleO",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGauss.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_self",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_step",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.stronglyMeasurable_gbm",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.memLp_gbm",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.integral_gbm_sq",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.integral_gbm_sub_sq",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbmRemSum",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_sub_eq_sum",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.dyadic_step",
+      "kind": "lemma",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.integral_gbmRemSum_sq_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.L2Tendsto_gbmRemSum",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_eq",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_itoProcessMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.SDECoeff.mono_lip",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_eq_sdeSol",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_pos",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.condExp_gbm",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.expMart_eq",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.condExp_expMart",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.itoIntegrand_id",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.itoProcessMS_mul_bm",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_itoProcessMS_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.expMart_eq_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_eq_sdeSol_bmPath",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.rateInt",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbmSDF",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.rateInt_of_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.rateInt_of_ge",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.rateInt_nonneg",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbmSDF_pos",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbmSDF_zero",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbmSDF_eq_mul",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.memLp_gbmSDF",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.integral_gbmSDF",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.stronglyMeasurable_gbmSDF",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.continuous_rateInt",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.measurable_gbmSDF",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.continuous_gbmSDF",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.continuous_gbm",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbmSDF_eq_gbm",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.integrable_prod_gbmSDF",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbm_piece",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.guidanceSDFAt_gbm",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.integrable_debtAt_gbm",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbm_guidance_jump",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.condExp_debtAt_gbm",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.condExp_debtAt_gbm_not_const",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbm_guidance_jump_at",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.not_itoIntegrand_gbm",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBM.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.known_rate_condExp",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.integral_noise_sq_eq",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.integral_noise_sq_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.not_bounded_of_fixed_noise",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.expMart",
+      "kind": "abbrev",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.gbmSDF_eq_expMart",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.msIntegrand_expMart",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.expMart_rep",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.gbm_known_rate",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.integral_noise_expMart",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.gbm_fixed_noise",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.sinSDF",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.sinSDF_pos_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.condExp_sin_bmW",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.condExp_sinSDF",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.sinSDF_not_known_rate",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.sinSDF_not_sdfPieceMS",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.SDFPieceMS.congr",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.newsGBM",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdWeight",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdSet",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdRate",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdProb",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdMass",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.newsGBM_of_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.newsGBM_of_ge",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.newsGBM_pos",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.newsGBM_zero",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdWeight_eq",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdWeight_eq_gbmSDF",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdWeight_pos",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.integrable_fwdWeight",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.integral_fwdWeight",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.measurableSet_fwdSet_T",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.measurableSet_fwdSet",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.stronglyMeasurable_fwdRate",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdRate_finite",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdRate_nonneg",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.measurable_newsGBM",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_pre",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_post",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.guidanceSDF_news",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.integrable_debt_news",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.integral_fwd",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.integral_fwdRate",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdSet_ne_zero",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdSet_compl_ne_zero",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdProb_mem",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdMass_mem",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdMass_sub_fwdProb_pos",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_debtValue",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_jump",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_valuation",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_cov_identity",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_covariance",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_headline",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.itoInt_const_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEBracket.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.dtInt_const",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEBracket.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.ItoProcessMS.incr_decomp",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEBracket.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.tendsto_sum_integral_dtInt_sq",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEBracket.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.tendsto_sum_integral_itoInt_sub_sq_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEBracket.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.sum_integral_mul_incr_sq_le_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEBracket.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.tendsto_integral_wqvSum_sq_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEBracket.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.tendsto_integral_abs_sumCross_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEBracket.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProductRule.msIntegrand_itoIntegrand_mul",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEProductRule.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProductRule.L2Tendsto_sumYA",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEProductRule.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProductRule.condExp_sum_mul_itoInt_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEProductRule.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProductRule.tendsto_integral_abs_condExp_var",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEProductRule.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProductRule.condExp_product_rule_ms",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEProductRule.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEProductRule.condExp_product_rule_ms_bookForm_iff",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEProductRule.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.idPath",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR12SDEVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.incr_idPath",
+      "kind": "lemma",
+      "module": "LongTermDebtDynamics/TidyR12SDEVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.abs_incr_idPath_min_le",
+      "kind": "lemma",
+      "module": "LongTermDebtDynamics/TidyR12SDEVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.itoSum_idPath",
+      "kind": "lemma",
+      "module": "LongTermDebtDynamics/TidyR12SDEVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.continuous_truncSum_idPath",
+      "kind": "lemma",
+      "module": "LongTermDebtDynamics/TidyR12SDEVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.dtBound",
+      "kind": "def",
+      "module": "LongTermDebtDynamics/TidyR12SDEVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.abs_truncSum_idPath_sub_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.memLp_dtBound",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.integral_dtBound_sq_le",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.exists_continuous_modification_dtInt",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.stronglyMeasurable_sdeSol",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.exists_continuous_modification_sdeSol",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEVersion.lean"
+    },
+    {
+      "name": "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.exists_adapted_continuous_sdeSol",
+      "kind": "theorem",
+      "module": "LongTermDebtDynamics/TidyR12SDEVersion.lean"
     }
   ],
   "full_build": "passed",
@@ -15518,6 +17438,1901 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMaxStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.le_runMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax_le_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax_le_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMaxStep_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMaxStep_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMaxStep_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.sum_runMaxStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax_mul_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.runMax_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.stronglyMeasurable_runMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.stronglyMeasurable_runMaxStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.memLp_runMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.memLp_runMaxStep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.doob_sq_discrete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobDiscrete.integral_mul_sub_eq_zero_of_condExp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.pathSup_le_of_forall_abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.gridSeq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.dyadicMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.dyadic_t_min_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.dyadic_t_two_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.dyadicMax_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.dyadic_ceil_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.tendsto_dyadic_ceil": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.doob_sq_dyadic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.measurable_dyadicMax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.doob_sq_pathSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.doob_sq_martingale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobContinuous.memLp_pathSup_martingale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.kolmogorov_maximal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.four_point": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.stronglyMeasurable_cellSum_trunc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.integral_mul_cellSum_trunc_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.maximal_cellSum_trunc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.truncSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.truncSum_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.truncSum_of_le_start": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.continuous_truncSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.truncSum_sub_truncSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.cutIndex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.cutIndex_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.restrict_t_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.restrict_t_succ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.truncSum_eq_itoSum_restrict": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.mesh_restrict_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.abs_le_of_dyadic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7ItoContinuity.exists_continuous_modification": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR8MonetarismItoDom.itoInt_add_itoInt_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR8MonetarismItoDom.itoInt_ae_zero_of_vanish": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR8MonetarismItoDom.itoInt_eventually_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR8MonetarismItoDom.abs_intervalIntegral_le_Ioi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.rightCont_of_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.doob_sq_bm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.doob_sq_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.integral_mul_itoInt_sub_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.doob_sq_itoInt_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.doob_sq_itoInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.exists_continuous_modification_doob": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.itoIntegrand_id_unit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobIto.doob_sq_itoInt_id_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.dyadicFloor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.dyadicFloor_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.dyadicFloor_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.tendsto_dyadicFloor": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.dyadicLim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.dyadicLim_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.stronglyMeasurable_dyadicLim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.exists_adapted_continuous_version": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobVersion.exists_adapted_continuous_itoInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.augSigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.augment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.measurableSet_augment_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.le_augment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.measurableSet_augment_of_null": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.stronglyMeasurable_augment_of_ae_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.bmFiltration_augment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.condExp_augment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.itoIntegrand_augment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.itoInt_augment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobAugment.exists_continuous_itoInt_augment": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.isCadlag_bmReal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.tendsto_qvSum_zero_of_bv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.ae_not_bv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.ae_forall_not_bv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.ae_forall_eVariationOn_eq_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.not_productStepData_bm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.tendsto_crossSum_bm_bv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.ae_tendsto_sumCross_bm_bv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.bv_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.tendsto_crossSum_bm_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.integral_qvSum_sub_sq_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.condExp_qvSum_sub_sq_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.tendstoInMeasure_qvSum_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.ae_tendsto_qvSum_dyadic_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.ae_forall_not_bv_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.not_productStepData_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR7BrownianVariation.tendsto_crossSum_bmPath_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.pathVar_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.addProc_zero_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.intRS_zero_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.productStepData_of_martingale": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.martingale_bmReal_of_bmFiltration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.productStepData_bm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.productStepData_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.pathSup_le_pathSup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.exists_productStepData_itoInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.product_step_itoInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.itoIntegrand_cos_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobProductStep.exists_productStepData_itoInt_cos_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobFubini.continuousOn_integral_sq_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobFubini.integral_itoInt_sq_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobFubini.integral_integral_sq_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobFubini.doob_sq_itoInt_fubini_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobFubini.integral_itoInt_bm_sq_fubini_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobFubini.integral_integral_cos_sq_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobMSVersion.stronglyMeasurable_truncSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobMSVersion.memLp_truncSum_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobMSVersion.integral_mul_truncSum_sub_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobMSVersion.exists_continuous_modification_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobMSVersion.martingale_itoInt_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobMSVersion.exists_adapted_continuous_itoInt_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10DoobMSVersion.exists_adapted_continuous_itoInt_bm_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDETools.dtSum_concat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDETools.dtInt_add_dtInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDETools.MSIntegrand.sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDETools.dtInt_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDETools.itoInt_add_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDETools.itoInt_sub_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDETools.sq_dtSum_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDETools.integral_dtSum_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDETools.integral_dtInt_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDETools.exists_bound_integral_sq_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDETools.intervalIntegral_integral_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDETools.integral_dtInt_sq_le_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDETools.integral_itoInt_sq_le_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.adapted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.init": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.drift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcess.toItoProcessMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.memLp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.incr_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.integral_incr_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.toMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProcess.ItoProcessMS.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.adapted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.rate_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.integ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.integ_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPiece.toMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.of_itoProcessMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.setIntegral_itoInt_eq_zero_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.SDFPieceMS.integrable_window": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.setIntegral_eq_sub_integral_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.setIntegral_sdfMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.condExp_sdfMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceSDFMS.condExp_sdfMS_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.GuidanceSDFAtMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.GuidanceSDFAtMS.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.GuidanceSDFAtMS.pre": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.GuidanceSDFAtMS.post": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.GuidanceSDFAt.toMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.GuidanceSDF.toMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.condExp_guidanceAtMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.condExp_debtValueAtMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.condExp_debtValueAt_IoiMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.debtValueAt_guidanceMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.guidance_jump_atMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.condExp_debtValueAt_randomMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.random_jump_atMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.shift_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.guidance_jump_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceDateTMS.random_jump_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.lip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.bound0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.time": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.abs_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.sq_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.memLp_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.integral_sq_sub_comp_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.SDECoeff.msIntegrand_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.sdeCoeff_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.sdeCoeff_const_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.picard": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.picard_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.picard_itoProcessMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.picard_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.picard_sub_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.iterate_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.eq_zero_of_le_pow_div_factorial": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.ae_eq_of_integral_sq_sub_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEPicard.sde_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.picardSeq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.picardSeq_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.picardSeq_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.picardSeq_diff_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sq_sum_le_geom": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.picardSeq_cauchy": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.tendsto_geom_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sdeSol": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sdeSol_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sdeSol_err": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sdeSol_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sdeSol_init": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sdeSol_fixed": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sde_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEExist.sdeSol_itoProcessMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.mgf_incr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_exp_mul_incr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integrable_exp_mul_incr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_incr_mul_exp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_mul_fun_incr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integrable_mul_fun_incr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.memLp_mul_fun_incr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.gbmRem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.gbmMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.gbmSq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.continuous_gbmRem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.memLp_exp_incr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.memLp_gbmRem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.exp_affine": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_exp_incr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_exp_incr_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_gbmRem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_gbmRem_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.integral_exp_incr_sub_one_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.exists_abs_le_of_hasDerivAt_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.gbmMean_littleO": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGauss.gbmSq_littleO": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.stronglyMeasurable_gbm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.memLp_gbm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.integral_gbm_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.integral_gbm_sub_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbmRemSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_sub_eq_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.dyadic_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.integral_gbmRemSum_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.L2Tendsto_gbmRemSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_itoProcessMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.SDECoeff.mono_lip": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_eq_sdeSol": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.condExp_gbm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.expMart_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.condExp_expMart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.itoIntegrand_id": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.itoProcessMS_mul_bm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_itoProcessMS_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.expMart_eq_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEGBM.gbm_eq_sdeSol_bmPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.rateInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbmSDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.rateInt_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.rateInt_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.rateInt_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbmSDF_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbmSDF_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbmSDF_eq_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.memLp_gbmSDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.integral_gbmSDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.stronglyMeasurable_gbmSDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.continuous_rateInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.measurable_gbmSDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.continuous_gbmSDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.continuous_gbm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbmSDF_eq_gbm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.integrable_prod_gbmSDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbm_piece": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.guidanceSDFAt_gbm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.integrable_debtAt_gbm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbm_guidance_jump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.condExp_debtAt_gbm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.condExp_debtAt_gbm_not_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.gbm_guidance_jump_at": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBM.not_itoIntegrand_gbm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.known_rate_condExp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.integral_noise_sq_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.integral_noise_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.not_bounded_of_fixed_noise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.expMart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.gbmSDF_eq_expMart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.msIntegrand_expMart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.expMart_rep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.gbm_known_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.integral_noise_expMart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.gbm_fixed_noise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.sinSDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.sinSDF_pos_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.condExp_sin_bmW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.condExp_sinSDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.sinSDF_not_known_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceFixedNoise.sinSDF_not_sdfPieceMS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.SDFPieceMS.congr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.newsGBM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdProb": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdMass": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.newsGBM_of_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.newsGBM_of_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.newsGBM_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.newsGBM_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdWeight_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdWeight_eq_gbmSDF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdWeight_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.integrable_fwdWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.integral_fwdWeight": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.measurableSet_fwdSet_T": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.measurableSet_fwdSet": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.stronglyMeasurable_fwdRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdRate_finite": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdRate_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.measurable_newsGBM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_pre": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_post": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.guidanceSDF_news": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.integrable_debt_news": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.integral_fwd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.integral_fwdRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdSet_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdSet_compl_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdProb_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdMass_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.fwdMass_sub_fwdProb_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_debtValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_jump": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_valuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_cov_identity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_covariance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR10GuidanceGBMNews.news_headline": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.itoInt_const_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.dtInt_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.ItoProcessMS.incr_decomp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.tendsto_sum_integral_dtInt_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.tendsto_sum_integral_itoInt_sub_sq_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.sum_integral_mul_incr_sq_le_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.tendsto_integral_wqvSum_sq_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEBracket.tendsto_integral_abs_sumCross_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProductRule.msIntegrand_itoIntegrand_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProductRule.L2Tendsto_sumYA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProductRule.condExp_sum_mul_itoInt_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProductRule.tendsto_integral_abs_condExp_var": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProductRule.condExp_product_rule_ms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEProductRule.condExp_product_rule_ms_bookForm_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.idPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.incr_idPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.abs_incr_idPath_min_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.itoSum_idPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.continuous_truncSum_idPath": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.dtBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.abs_truncSum_idPath_sub_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.memLp_dtBound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.integral_dtBound_sq_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.exists_continuous_modification_dtInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.stronglyMeasurable_sdeSol": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.exists_continuous_modification_sdeSol": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.LongTermDebtDynamics.TidyR12SDEVersion.exists_adapted_continuous_sdeSol": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -15582,18 +19397,43 @@
     "LongTermDebtDynamics/TidyR9ItoWeightedBracket.lean": "aaee7717b1aa5b77f36d23be42b4a2862273f869829462d980aecca8790449f4",
     "LongTermDebtDynamics/TidyR9ItoFormula.lean": "499b6be13229e177e02e08c8512bae319c886402daca1123137bacfd4dc93e9b",
     "LongTermDebtDynamics/TidyR9ItoFormulaVariants.lean": "79a2ee1ac6a2e3cedefce640c0d425b6cc3c4c3cf6434256f17d477d433cea4a",
-    "LongTermDebtDynamics/TidyR9GuidancePositiveBM.lean": "f2189b4caf474659e2d1834c7214c39717b495861a8a65bc9c77323829f90bf8",
+    "LongTermDebtDynamics/TidyR9GuidancePositiveBM.lean": "f6f10e908202955901e6746d5f6cbf2a15fcdf15bc876b905a26d11e7f490004",
     "LongTermDebtDynamics/TidyR9GuidanceRandomRate.lean": "98a2176ce511cc78fe09d03e3ef6c536df83d7687f32d1b0ca1c893d69c13559",
     "LongTermDebtDynamics/TidyR9GuidanceRandomRateBM.lean": "812a3ed5c25ccb37579f7b881d0cc494b029f8ba728dd7e583e11aa9c83efb5c",
-    "LongTermDebtDynamics.lean": "67c99f7bc072ce209078160c4afbc2aa274e101fb1b73f7cdbf174fa21faba4b",
+    "LongTermDebtDynamics/TidyR10DoobDiscrete.lean": "e2f9d8a0e0ad713ca39f7e3f630fe4b9f83ad3b4652a40f47c6a27ca73065b5f",
+    "LongTermDebtDynamics/TidyR10DoobContinuous.lean": "d69b6f5a5d5aa545d3f47347cf2339ee07f55e911791cda0ba1398180d58eb9e",
+    "LongTermDebtDynamics/TidyR7ItoContinuity.lean": "902a34bdc0dcd5f35e985821313139a56e6d0684d136b93d04fb7e9e0fd9dec3",
+    "LongTermDebtDynamics/TidyR8MonetarismItoDom.lean": "0f2931e17fa0176530de53e0801875effa827e10a5b6b280369aa5292250422b",
+    "LongTermDebtDynamics/TidyR10DoobIto.lean": "aa3c6dc396c5895d12d66c584af4bbaadbfabf6994d1b28dc690097a1aa0acf5",
+    "LongTermDebtDynamics/TidyR10DoobVersion.lean": "39d77de3aad3d5f28a831f638fad83cea32bdab76cbae85e2c31ab21c32f4d29",
+    "LongTermDebtDynamics/TidyR10DoobAugment.lean": "c518612aca4d2e40d9559562dc02a0ec16e9e7814db557c3a18c2d5fb524e765",
+    "LongTermDebtDynamics/TidyR7BrownianVariation.lean": "a6618cf510454e43ada1afb9b8237929f9fc702c9228c4063dccc71aa4c27eaf",
+    "LongTermDebtDynamics/TidyR10DoobProductStep.lean": "c7ae824d7566ad9571431aa0c5f56dcd637648876e0e3b9ee1262fca5beaadf5",
+    "LongTermDebtDynamics/TidyR10DoobFubini.lean": "00db2b397f0418be4c9a3cd7a8e601c08c46a6d2671e7d845c79d53e3c5edf89",
+    "LongTermDebtDynamics/TidyR10DoobMSVersion.lean": "01ae938b9113b470bd46443a6995fc1f904ab94b8feb4ba3d011f04902578468",
+    "LongTermDebtDynamics/TidyR12SDETools.lean": "ffa8d4ca63f0099f357c726eab228feaae91762e50f7fe12ad8dbd0d0a1c217b",
+    "LongTermDebtDynamics/TidyR12SDEProcess.lean": "980b76ffe0a1425283afc28fef7577c214bd9c38597216b825efcd2c9e5ab510",
+    "LongTermDebtDynamics/TidyR10GuidanceSDFMS.lean": "9a117dce2b23a1125c835d1fabb21cb1f758411dfd2e3ad02e6216cf2399c7ec",
+    "LongTermDebtDynamics/TidyR10GuidanceDateTMS.lean": "099391a9c395999f049fa6049322b0a930c33c1eef32f5fc2a9b79461311a9ec",
+    "LongTermDebtDynamics/TidyR12SDEPicard.lean": "4c78f540e1ad0ae9cd60bcab891e7ddf4920fa2b2d47689723e76d459052671b",
+    "LongTermDebtDynamics/TidyR12SDEExist.lean": "f14bfb18b72f7d4c913959659f3fadb870c8c1cdd1e1aeaa64f04fa0e729e833",
+    "LongTermDebtDynamics/TidyR12SDEGauss.lean": "b3e0a993e776a9120a9b3dc62f8ef13924fc9ad64c905dc3d30ced1059fdde14",
+    "LongTermDebtDynamics/TidyR12SDEGBM.lean": "bde3969e459ad7a0cb0ad11e58fab8702de96fcf8b0e88181944ec9d2117fb29",
+    "LongTermDebtDynamics/TidyR10GuidanceGBM.lean": "40a8c87d6a97aaed1f24287ff5240c668cfd0b3553a932488b5925ad2f6f32a9",
+    "LongTermDebtDynamics/TidyR10GuidanceFixedNoise.lean": "61de2ddb6eca12032dd8fa4596930bc3829b691fa9b3028049f46e3c55d0b42a",
+    "LongTermDebtDynamics/TidyR10GuidanceGBMNews.lean": "ae2353cf50acfa68e450c0bafcdc915b9fc7538783396e191b35b96ba9d16cee",
+    "LongTermDebtDynamics/TidyR12SDEBracket.lean": "1f52af2b9a15e9ede15fe98268530aa0469886751f9dff4236a102fe2634af53",
+    "LongTermDebtDynamics/TidyR12SDEProductRule.lean": "458d0d9d45f8ddbd1e844de957f7c3262b4fff7f163594b6eb63c0982de82941",
+    "LongTermDebtDynamics/TidyR12SDEVersion.lean": "784085753663ebe1a04f00a84749f272136accf20b8f137d4baa29762a0642ea",
+    "LongTermDebtDynamics.lean": "28ad2d187dd532c5a1cf96230e488b7863a4e6ec3f9d09b86ea62bb94b264055",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "32aee420ad61a418c3baff9176097c8a6d10510372f4662944e87c82cef2f13e",
     "lake-manifest.json": "8640ffa3c8aa40400a34f2948821c84266e5f806da8619b2b23a9c93b580304f",
-    "proof-manifest.json": "b044959beb7d09e61e3a425dde998369e3e0191c0e3451b1f11da1eb362b138b",
+    "proof-manifest.json": "a10bfa3d9aee7d6b3e5c72a89df4d6dd60fcca26a229c6de505551c36f7964a9",
     "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "eca8eea3a4444ecae19c7b3de0655e6151bf805126f39d97898fe844cc8fe91c",
+  "fresh_audit_sha256": "7c710e6e9dd7612f21096104f732eb8743a289c581a953dca5e14063db40f03c",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Cochrane, The Fiscal Theory of the Price Level, Chapter 7 (with Online Appendix A1.2.1, A1.14): Long-term debt dynamics. The maturity structure with flow and present-value relations (equivalent under transversality); forward guidance and bond-price targets (T >= k sharp), with discrete and continuous closed forms; maturing debt as a buffer; bond sales, dilution and unit elasticity; future sales in three periods; the general formula (7.17) with the explicit chain-sum weights, its convergence under a row condition, uniqueness of the price level without buy-backs, and a counterexample showing the present-value system need not determine the price level; policy constraints (Theorem P), QE trade-offs; quantitative easing with existence and uniqueness of the required purchases. Printed errors corrected with Lean counterexamples.",
   "source": "John H. Cochrane, The Fiscal Theory of the Price Level, Princeton University Press, Chapter 7, pp. 212-236, and Online Appendix A1.2.1 and A1.14."
