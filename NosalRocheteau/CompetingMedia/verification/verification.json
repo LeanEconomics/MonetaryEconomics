@@ -1,0 +1,3052 @@
+{
+  "checked_at_utc": "2026-12-08T21:59:51.814660+00:00",
+  "theorems": 242,
+  "module_theorems": {
+    "NRCompetingMedia/LinearStorage.lean": 37,
+    "NRCompetingMedia/ConcaveStorage.lean": 61,
+    "NRCompetingMedia/DualCurrency.lean": 38,
+    "NRCompetingMedia/Bonds.lean": 35,
+    "NRCompetingMedia/CounterfeitBonds.lean": 42,
+    "NRCompetingMedia/PairwiseTrade.lean": 29
+  },
+  "audited_declarations": 301,
+  "declarations": [
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.Feasible103",
+      "kind": "def",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.payoff103",
+      "kind": "def",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.payoff103_le",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.exists_offer103",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.liqReturn",
+      "kind": "def",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.tq_pos",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.hasDerivAt_tioliSurplus",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.liqReturn_eq_max",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.liqReturn_nonneg",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.liqReturn_pos_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.liqReturn_antitoneOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.isMaxOn_reduced_tioli_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.tq_c_qD",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.aggregate_pos",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.cost104",
+      "kind": "def",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.cost104_zero",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.cost104_one",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.obj104",
+      "kind": "def",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.cm_objective_eq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.obj104_eq_objective",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.isMaxOn_obj104_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.isOptimal_iff_kkt",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.isOptimal_iff_105_106",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.coexist_R_eq_one",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.phi_eq_zero_of_one_lt",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.capital_zero_of_lt_one",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.exists_isOptimal_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.not_isOptimal_of_one_lt",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.qK",
+      "kind": "def",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.returnCost_pos",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.ratio_qK",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.eq_qK_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.capital_only_107",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.isOptimal_capital_only",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.qK_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.tendsto_qK",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.coexist_isOptimal",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.coexist_phi_mem",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.seller_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.hasDerivAt_q_m",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.hasDerivAt_q_k",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.sqrtLinear_qK",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.LinearStorage.sqrtLinear_qK_value",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/LinearStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech",
+      "kind": "structure",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.mk",
+      "kind": "constructor",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.map_zero",
+      "kind": "projection",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.continuousOn",
+      "kind": "projection",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.strictConcaveOn",
+      "kind": "projection",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.differentiableAt",
+      "kind": "projection",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.deriv_pos",
+      "kind": "projection",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.inada_zero",
+      "kind": "projection",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.inada_top",
+      "kind": "projection",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.concave_le_tangent",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.strictMonoOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.nonneg",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.pos",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.deriv_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.hasDerivAt",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.exists_lt_mul",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.exists_bound",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.capObj",
+      "kind": "def",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.exists_isMaxOn_capObj",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.pos_of_isMaxOn_capObj",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.isMaxOn_capObj_unique",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.isMaxOn_capObj_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.kOpt",
+      "kind": "def",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.kObj_eq_capObj",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.kOpt_spec",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.isMaxOn_kObj_iff_deriv",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.deriv_kOpt",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.eq_kOpt_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.seller_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.kOpt_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.kOpt_continuousAt",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.obj1014",
+      "kind": "def",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.tioliSurplus_eq_surplus",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.cm_objective_1014",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.capObj_eq_obj1014",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.kn",
+      "kind": "def",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.kn_spec",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.isMaxOn_kn_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.existsUnique_kn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.foc_iff_1011",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.eq_kn_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.kn_1011",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.lhs_kstar",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.kstar_le_kn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.kn_eq_kstar_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.kstar_lt_kn_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.lhs1011",
+      "kind": "def",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.rhs1011",
+      "kind": "def",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.lhs1011_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.tendsto_lhs1011_zero",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.tendsto_lhs1011_top",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.lhs1011_kstar",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.rhs1011_antitoneOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.rhs1011_eq_zero_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.tendsto_rhs1011_zero",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.foc_of_isMaxOn_1014",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.isMaxOn_1014_of_foc",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.lhs_km",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.isMaxOn_monetary_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.Cond1012",
+      "kind": "def",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.exists_monetary_iff_1012",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.iff_1012_1013",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.iff_1012_kn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.deriv_kn_lt",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.kstar_lt_kn_of_1012",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.km_strictMonoOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.qm_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.tendsto_km",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.tendsto_kstar_one",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.tendsto_qm",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.friedman_isMaxOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.friedman_foc",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.planner_isMaxOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.hasDerivAt_sqrtTech",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.sqrtTech",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.sqrt_kOpt",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.ConcaveStorage.sqrt_monetary_instance",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/ConcaveStorage.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.cm_objective_1020",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.obj1020_eq_objective",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.q_unique_1021",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.indeterminate",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.indeterminate_both_valued",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.indeterminate_phi2_zero",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.Stage1Feasible",
+      "kind": "def",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.U1b",
+      "kind": "def",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.stage1_le",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.stage1_attained",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.U1b_nonneg",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.Stage2Feasible",
+      "kind": "def",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.stage2_payment_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.exists_stage2_isMaxOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.stage2_binding",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.stage2_pareto",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.stage2_seller_nonneg",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.buyer_payoff_eq_U1b",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.exists_mechanism",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.foreign_marginal_lt_domestic",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.cm_objective_twoCountry",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.objective_twoCountry_eq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.foreign_not_held",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.domestic_1027",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.isOptimal_domestic",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.exchangeRate_1029",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.twoCountry_equilibrium",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.hasDerivAt_crra_u",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.crra_ratio",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.qCRRA",
+      "kind": "def",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.crra_foc_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.qCRRA_pos",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.eps1030",
+      "kind": "def",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.exchangeRate_1030",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.exchangeRate_1030_prefs",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.eps1030_strictAntiOn_A1",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.eps1030_strictMonoOn_sigma1",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.eps1030_strictAntiOn_M1",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.nominalRate_pos_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.exchangeRate_growth",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.eps1030_growth",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.powerPrefs_qss",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.DualCurrency.eps1030_half",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/DualCurrency.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.bondRate",
+      "kind": "def",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.bondCost",
+      "kind": "def",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.illiquidRate",
+      "kind": "def",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.cmObj",
+      "kind": "def",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.IsBondEq",
+      "kind": "def",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.bondRate_pos_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.bondRate_eq_zero_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.bondRate_gt",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.tax_eq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.bondCost_rate",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.bondCost_lt_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.bondCost_le_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.dmSurplus_eq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.cmObj_eq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.isBondEq_iff_isOptimal",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.hasDerivAt_tioliSurplus",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.kkt_tioli",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.money_zero_of_discount",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.IsBondEq.bondRate_eq_zero",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.one_add_illiquidRate",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.bondCost_illiquidRate",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.isBondEq_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.omega_eq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.existsUnique_isBondEq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.isBondEq_liquid_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.pureMoney_isOptimal_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.isBondEq_liquid_iff_pureMoney",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.omo_irrelevant",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.IsBondEq.foc",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.illiquidRate_one",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.illiquidRate_zero",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.illiquidRate_pos_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.illiquidRate_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.illiquidRate_mem",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.phi_strictMonoOn_bonds",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.phi_strictAntiOn_liquidity",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.sqrt_isMaxOn_rate",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.liquid_instance",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.illiquid_instance",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.Bonds.illiquid_instance_foc",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/Bonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.noCounterfeit_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.Plan",
+      "kind": "structure",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.Plan.mk",
+      "kind": "constructor",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.Plan.q",
+      "kind": "projection",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.Plan.dm",
+      "kind": "projection",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.Plan.db",
+      "kind": "projection",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.Plan.b",
+      "kind": "projection",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.Feasible",
+      "kind": "def",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.obj",
+      "kind": "def",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq",
+      "kind": "def",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.netValue",
+      "kind": "def",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.lam",
+      "kind": "def",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.mu",
+      "kind": "def",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.relPrice",
+      "kind": "def",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.obj_eq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.u_le_u_cinv",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.obj_le_bound",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.obj_eq_of_pay",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.netValue_concaveOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.netValue_le_reduced",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.netValue_eq_reduced",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.netValue_le_of_isMaxOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.eq_of_netValue_le",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.ratio_eq_of_isMaxOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.beta_mul_le",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.pay_eq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.db_eq_of_lt",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.netValue_le",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.le_of_lt",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.cf_binds",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.cases",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.isCfEq_of_cases",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.db_pos",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.isCfEq_iff_regime1",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.isCfEq_iff_regime2",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.isCfEq_iff_regime3",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.relPrice_regime3",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.existsUnique_isCfEq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.lam_add_mu",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.kkt",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.not_lam_mu_zero",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.relPrice_eq_max",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.relPrice_continuous",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.relPrice_antitone",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.relPrice_strictAntiOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.relPrice_lt_one_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.relPrice_eq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.bondRate_pos_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.bondRate_eq_rate",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.phi_lt_of_kappa_lt",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.phi_kappa_zero",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.printed_db_zero_false",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.regime1_instance",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.regime2_instance",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.CounterfeitBonds.regime3_instance",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/CounterfeitBonds.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.Terms",
+      "kind": "structure",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.Terms.mk",
+      "kind": "constructor",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.Terms.q",
+      "kind": "projection",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.Terms.dm",
+      "kind": "projection",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.Terms.db",
+      "kind": "projection",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.Feasible1",
+      "kind": "def",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.values1",
+      "kind": "def",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.Ub",
+      "kind": "def",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.Feasible2",
+      "kind": "def",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.values2",
+      "kind": "def",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.Us",
+      "kind": "def",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.IsStep2Opt",
+      "kind": "def",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.exists_split",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.tioliSurplus_nonneg",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.tioliSurplus_le",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.isGreatest_values1",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.Ub_eq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.Ub_eq_piecewise",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.step1_unique",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.exists_u_eq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.u_injOn",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.seller_le_case1",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.seller_le_case2",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.isStep2Opt_iff_case1",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.isStep2Opt_iff_case2",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.step2_composition_not_unique",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.IsStep2Opt.buyer_eq_and_unique",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.IsStep2Opt.buyer_eq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.IsStep2Opt.pareto",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.Us_nonneg",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.pairwiseObj",
+      "kind": "def",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.IsPairwiseEq",
+      "kind": "def",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.pairwiseObj_eq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.pairwiseObj_eq_objective",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.isPairwiseEq_iff_isBondEq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.isPairwiseEq_iff",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.existsUnique_isPairwiseEq",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.hasDerivAt_Ub_money",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.hasDerivAt_Ub_bonds",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.Ub_sqrt_instance",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.step2_case2_instance",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.step2_case1_instance",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    },
+    {
+      "name": "NosalRocheteau.CompetingMedia.PairwiseTrade.pairwise_instance",
+      "kind": "theorem",
+      "module": "NRCompetingMedia/PairwiseTrade.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "NosalRocheteau.CompetingMedia.LinearStorage.Feasible103": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.payoff103": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.payoff103_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.exists_offer103": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.liqReturn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.tq_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.hasDerivAt_tioliSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.liqReturn_eq_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.liqReturn_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.liqReturn_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.liqReturn_antitoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.isMaxOn_reduced_tioli_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.tq_c_qD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.aggregate_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.cost104": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.cost104_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.cost104_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.obj104": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.cm_objective_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.obj104_eq_objective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.isMaxOn_obj104_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.isOptimal_iff_kkt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.isOptimal_iff_105_106": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.coexist_R_eq_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.phi_eq_zero_of_one_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.capital_zero_of_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.exists_isOptimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.not_isOptimal_of_one_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.qK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.returnCost_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.ratio_qK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.eq_qK_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.capital_only_107": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.isOptimal_capital_only": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.qK_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.tendsto_qK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.coexist_isOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.coexist_phi_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.seller_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.hasDerivAt_q_m": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.hasDerivAt_q_k": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.sqrtLinear_qK": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.LinearStorage.sqrtLinear_qK_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.map_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.differentiableAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.deriv_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.inada_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.inada_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.concave_le_tangent": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.deriv_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.exists_lt_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.StorageTech.exists_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.capObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.exists_isMaxOn_capObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.pos_of_isMaxOn_capObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.isMaxOn_capObj_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.isMaxOn_capObj_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.kOpt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.kObj_eq_capObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.kOpt_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.isMaxOn_kObj_iff_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.deriv_kOpt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.eq_kOpt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.seller_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.kOpt_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.kOpt_continuousAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.obj1014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.tioliSurplus_eq_surplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.cm_objective_1014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.capObj_eq_obj1014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.kn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.kn_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.isMaxOn_kn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.existsUnique_kn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.foc_iff_1011": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.eq_kn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.kn_1011": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.lhs_kstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.kstar_le_kn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.kn_eq_kstar_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.kstar_lt_kn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.lhs1011": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.rhs1011": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.lhs1011_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.tendsto_lhs1011_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.tendsto_lhs1011_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.lhs1011_kstar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.rhs1011_antitoneOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.rhs1011_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.tendsto_rhs1011_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.foc_of_isMaxOn_1014": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.isMaxOn_1014_of_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.lhs_km": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.isMaxOn_monetary_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.Cond1012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.exists_monetary_iff_1012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.iff_1012_1013": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.iff_1012_kn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.deriv_kn_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.kstar_lt_kn_of_1012": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.km_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.qm_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.tendsto_km": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.tendsto_kstar_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.tendsto_qm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.friedman_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.friedman_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.planner_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.hasDerivAt_sqrtTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.sqrtTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.sqrt_kOpt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.ConcaveStorage.sqrt_monetary_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.cm_objective_1020": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.obj1020_eq_objective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.q_unique_1021": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.indeterminate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.indeterminate_both_valued": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.indeterminate_phi2_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.Stage1Feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.U1b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.stage1_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.stage1_attained": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.U1b_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.Stage2Feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.stage2_payment_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.exists_stage2_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.stage2_binding": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.stage2_pareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.stage2_seller_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.buyer_payoff_eq_U1b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.exists_mechanism": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.foreign_marginal_lt_domestic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.cm_objective_twoCountry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.objective_twoCountry_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.foreign_not_held": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.domestic_1027": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.isOptimal_domestic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.exchangeRate_1029": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.twoCountry_equilibrium": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.hasDerivAt_crra_u": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.crra_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.qCRRA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.crra_foc_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.qCRRA_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.eps1030": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.exchangeRate_1030": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.exchangeRate_1030_prefs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.eps1030_strictAntiOn_A1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.eps1030_strictMonoOn_sigma1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.eps1030_strictAntiOn_M1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.nominalRate_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.exchangeRate_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.eps1030_growth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.powerPrefs_qss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.DualCurrency.eps1030_half": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.bondRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.bondCost": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.illiquidRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.cmObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.IsBondEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.bondRate_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.bondRate_eq_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.bondRate_gt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.tax_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.bondCost_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.bondCost_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.bondCost_le_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.dmSurplus_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.cmObj_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.isBondEq_iff_isOptimal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.hasDerivAt_tioliSurplus": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.kkt_tioli": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.money_zero_of_discount": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.IsBondEq.bondRate_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.one_add_illiquidRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.bondCost_illiquidRate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.isBondEq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.omega_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.existsUnique_isBondEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.isBondEq_liquid_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.pureMoney_isOptimal_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.isBondEq_liquid_iff_pureMoney": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.omo_irrelevant": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.IsBondEq.foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.illiquidRate_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.illiquidRate_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.illiquidRate_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.illiquidRate_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.illiquidRate_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.phi_strictMonoOn_bonds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.phi_strictAntiOn_liquidity": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.sqrt_isMaxOn_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.liquid_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.illiquid_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.Bonds.illiquid_instance_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.noCounterfeit_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.Plan": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.Plan.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.Plan.q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.Plan.dm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.Plan.db": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.Plan.b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.Feasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.obj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.netValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.lam": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.mu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.relPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.obj_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.u_le_u_cinv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.obj_le_bound": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.obj_eq_of_pay": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.netValue_concaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.netValue_le_reduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.netValue_eq_reduced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.netValue_le_of_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.eq_of_netValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.ratio_eq_of_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.beta_mul_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.pay_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.db_eq_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.netValue_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.le_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.cf_binds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.isCfEq_of_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.db_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.isCfEq_iff_regime1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.isCfEq_iff_regime2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.isCfEq_iff_regime3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.relPrice_regime3": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.existsUnique_isCfEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.lam_add_mu": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.kkt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.not_lam_mu_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.relPrice_eq_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.relPrice_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.relPrice_antitone": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.relPrice_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.relPrice_lt_one_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.relPrice_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.bondRate_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.bondRate_eq_rate": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.phi_lt_of_kappa_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.IsCfEq.phi_kappa_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.printed_db_zero_false": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.regime1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.regime2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.CounterfeitBonds.regime3_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.Terms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.Terms.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.Terms.q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.Terms.dm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.Terms.db": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.Feasible1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.values1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.Ub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.Feasible2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.values2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.Us": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.IsStep2Opt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.exists_split": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.tioliSurplus_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.tioliSurplus_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.isGreatest_values1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.Ub_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.Ub_eq_piecewise": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.step1_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.exists_u_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.u_injOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.seller_le_case1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.seller_le_case2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.isStep2Opt_iff_case1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.isStep2Opt_iff_case2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.step2_composition_not_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.IsStep2Opt.buyer_eq_and_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.IsStep2Opt.buyer_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.IsStep2Opt.pareto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.Us_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.pairwiseObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.IsPairwiseEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.pairwiseObj_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.pairwiseObj_eq_objective": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.isPairwiseEq_iff_isBondEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.isPairwiseEq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.existsUnique_isPairwiseEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.hasDerivAt_Ub_money": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.hasDerivAt_Ub_bonds": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.Ub_sqrt_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.step2_case2_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.step2_case1_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.CompetingMedia.PairwiseTrade.pairwise_instance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "NRCompetingMedia/LinearStorage.lean": "f6fbc5fd0c1b8af7a8eaf3dcb97298efad6b3272c521f2ceea3ca8ad1d316b2f",
+    "NRCompetingMedia/ConcaveStorage.lean": "323701dad3d409a0f754abb594155825f5692513394ba8841f47df06ff08a47c",
+    "NRCompetingMedia/DualCurrency.lean": "b731710420006ca530c84465d5877bea384c66f3803417e9497b43416fcb9a20",
+    "NRCompetingMedia/Bonds.lean": "c7b39e11d6d84f1a93ec1a2056d15b63b985e74b3c52974573e3f9e7a150c99d",
+    "NRCompetingMedia/CounterfeitBonds.lean": "14b0ff785cccaf75d5c2d14bf64c648e54bd94fda02487aaa062ee7932adf938",
+    "NRCompetingMedia/PairwiseTrade.lean": "07474e1974a13e10a76e860669de4ee3ea308d8c359a854551e70df1f5b700c0",
+    "NRCompetingMedia.lean": "23008196dd3a49e81f58407b9bd0aca574b0f7dfe67fe1e96f13913095f9e42c",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "3fcb8ee8b6404a05303d10928d31a0e6e3defac403c7ceb5a4553ac967f6f168",
+    "lake-manifest.json": "1ae6e9e5665633fe1000ce36d2086f98dd962e635d0639b12f12d5fd159f8f6d",
+    "proof-manifest.json": "e0f89c2b487d82179e64d4334535d0c4ff9cd1c8a2118d80193ae703796e2524",
+    "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "0f363dc9d3f7d1965ad8c9a7deebb2c36d86626cc60db2c268820be2291a57f8",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Competing Media of Exchange (Ch 10): money and capital with linear and concave storage, the Tobin effect; two fiat monies, exchange-rate indeterminacy and a two-stage mechanism; money and nominal bonds, rate-of-return dominance and illiquid bonds; counterfeitable bonds; pairwise trade with a mechanism",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 10, pp. 251-284"
+}

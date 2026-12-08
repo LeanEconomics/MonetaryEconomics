@@ -1,0 +1,21 @@
+{
+  "library": "NRCompetingMedia",
+  "scope": "Competing Media of Exchange (Ch 10): money and capital with linear and concave storage, the Tobin effect; two fiat monies, exchange-rate indeterminacy and a two-stage mechanism; money and nominal bonds, rate-of-return dominance and illiquid bonds; counterfeitable bonds; pairwise trade with a mechanism",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 10, pp. 251-284",
+  "modules": [
+    "NRCompetingMedia/LinearStorage.lean",
+    "NRCompetingMedia/ConcaveStorage.lean",
+    "NRCompetingMedia/DualCurrency.lean",
+    "NRCompetingMedia/Bonds.lean",
+    "NRCompetingMedia/CounterfeitBonds.lean",
+    "NRCompetingMedia/PairwiseTrade.lean"
+  ],
+  "theorem_counts": {
+    "NRCompetingMedia/LinearStorage.lean": 37,
+    "NRCompetingMedia/ConcaveStorage.lean": 61,
+    "NRCompetingMedia/DualCurrency.lean": 38,
+    "NRCompetingMedia/Bonds.lean": 35,
+    "NRCompetingMedia/CounterfeitBonds.lean": 42,
+    "NRCompetingMedia/PairwiseTrade.lean": 29
+  }
+}
