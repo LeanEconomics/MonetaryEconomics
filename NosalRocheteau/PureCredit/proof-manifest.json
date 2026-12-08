@@ -1,0 +1,21 @@
+{
+  "library": "NRPureCredit",
+  "scope": "Pure Credit Economies (Ch 2, with the appendix): commitment and generalised Nash bargaining; exogenous default, pooling and separating menus; public record keeping, the threshold discount factor and buyer take-it-or-leave-it credit equilibria; reputation in long-term partnerships, the endogenous borrowing limit and the welfare-maximising matching rate",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 2, pp. 21-46",
+  "modules": [
+    "NRPureCredit/Commitment.lean",
+    "NRPureCredit/PublicRecord.lean",
+    "NRPureCredit/Default.lean",
+    "NRPureCredit/Partnership.lean",
+    "NRPureCredit/Reputation.lean",
+    "NRPureCredit/OptimalSigma.lean"
+  ],
+  "theorem_counts": {
+    "NRPureCredit/Commitment.lean": 28,
+    "NRPureCredit/PublicRecord.lean": 60,
+    "NRPureCredit/Default.lean": 35,
+    "NRPureCredit/Partnership.lean": 26,
+    "NRPureCredit/Reputation.lean": 35,
+    "NRPureCredit/OptimalSigma.lean": 30
+  }
+}
