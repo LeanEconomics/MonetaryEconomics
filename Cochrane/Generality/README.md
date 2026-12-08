@@ -19,9 +19,9 @@ by a Brownian motion and with càdlàg martingales; the Brownian, Itô, Itô-for
 modules are copied from the Monetarism project. The common thread is one theorem in many settings: **the flow
 condition plus the transversality condition at every date hold iff the real value of the debt
 equals the present value of surpluses at every date**, and then the valuation equation determines
-the price level. The library contains **1688 theorems**, including the shared core and 711 in the
-thirty-one copied Brownian, Itô, Itô-formula and jump modules; 757 of them are in the twenty-one
-chapter modules.
+the price level. The library contains **1966 theorems**, including the shared core and 943 in the
+fifty-one copied Brownian, Itô, Itô-formula, jump, Doob and SDE modules; 803 of them are in the
+twenty-five chapter modules.
 
 The book has no labelled propositions. The source map is organised by equation number, section
 and page, and every Lean name cites the page it formalises.
@@ -145,11 +145,21 @@ Headline results, in the namespace `Cochrane.Generality`:
   factors exist: `Λ = 2 + sin B` with zero surplus (`TidyR9PositiveDiscount.pwModel`),
   `Λ = e^{−u}(2 + sin B)` with surplus, in which valuation holds
   (`TidyR9PositiveDiscount.pv_valuation`), and the real form of A1.4 holds with the fully
-  diffusive `Λ = e^{−ru}(2 + sin B)` (`TidyR9PositiveRealForm.realForm_positive`). With jumps, `dΛdW` is the jump covariation `ΔΛΔW`
+  diffusive `Λ = e^{−ru}(2 + sin B)` (`TidyR9PositiveRealForm.realForm_positive`). With a known
+  constant rate `r`, the geometric Brownian motion `Λ = e^{−ru}exp(σB − σ²u/2)` solves
+  `dΛ = −rΛdt + σΛdW` and is positive for every `σ` (`TidyR10PositiveGBM.gbmΛ_itoProcessMS`,
+  `TidyR10PositiveGBM.gbmΛ_pos`); with it `ΛW` is a positive martingale that is not constant
+  (`TidyR10PositiveGBM.gw_not_const`), the bracket-free step fails on every `[s, t] ⊆ [0, T]`
+  (`TidyR10PositiveGBM.gw_bookForm_fails`), and the real form of A1.4 and its transversality
+  condition hold (`TidyR10PositiveGBMRealForm.realForm_gbm`). The converse holds at every date
+  along almost every path for adapted continuous versions of `Λ` and `W`
+  (`TidyR10DriftVersion.drift_pathwise_zero_of_martingale_version`) and fails for a modification
+  of `Λ` with discontinuous paths (`TidyR10DriftVersion.pathwise_fails_without_version`). With jumps, `dΛdW` is the jump covariation `ΔΛΔW`
   (`TidyR7JumpDiscountFactor.jump_pricing_iff`), and dropping it fails on a coin
   (`TidyR7JumpDiscountFactor.coin_jump_bookForm_fails`). The Brownian, Itô, Itô-formula (Itô's
   formula for `f(u, X_u)`, `1/X` and `exp X`) and jump modules are copied, with only the namespace
-  renamed, from the Monetarism project.
+  renamed, from the Monetarism project, and so are the Doob and SDE modules (the Doob chain by
+  way of the ZeroBound project).
 * **The simplest model by undetermined coefficients (A1.9.1).** The bounded-debt equilibrium
   exists and is unique, and bounded debt holds iff debt is the forward solution
   (`MSV.msv_exists`, `MSV.msv_unique`, `MSV.msv_determinacy`). Inflation is
@@ -241,8 +251,7 @@ Not formalised:
   general and verified in the AR(1) example. The pathwise `d(V/W) = −(s/W)dt` and (1.28) with
   diffusions are proved for returns bounded below by a positive constant (`TidyR9ReturnRatio`;
   `1/W` for a return that can hit `0` needs stopping times). A martingale `ΛW` forces the
-  coefficient identity almost surely (`TidyR9MartingaleDrift`). Positive diffusive discount
-  factors are in `TidyR9PositiveDiscount` and `TidyR9PositiveRealForm`; there the positive martingale `ΛW` of economy W⁺ is constant, the bracket-free failures are shown on `[0, t]` only, the converse along whole paths needs a.s. continuous paths, and the positive real-form instance needs a random rate. Remaining: with jumps, an instance with `E_t[d(ΛW)] = 0` and a nonzero jump
+  coefficient identity almost surely (`TidyR9MartingaleDrift`). Positive discount factors with a known constant rate are the geometric Brownian motion of `TidyR10PositiveGBM`, an Itô process with unbounded coefficients; its economy `W` is positive with bounded coefficients only on a finite horizon `[0, T]`, the conditional product rule covers only an unbounded factor times a bounded one, and the pathwise converse with versions is for bounded coefficients. Remaining: with jumps, an instance with `E_t[d(ΛW)] = 0` and a nonzero jump
   covariation, and any jump-diffusion model; a derivation of the forecast-path property from a
   general Itô-process model; a theorem identifying the value revision in (3.46) with the
   `dW`-part of the bond return; an instance with a nonzero bond-price innovation (`σ_R ≠ 0`);
@@ -330,6 +339,30 @@ Stated limits of the results that are formalised:
 | [TidyR9ReturnRatio](Generality/TidyR9ReturnRatio.lean) | 7 | A1.5, (1.27)–(1.28), pp. 565–566: the book's quotient rule for `d(V/W)` with its bracket terms, for `R ≥ c > 0`; the brackets cancel under (1.27); `d(V/W) = −(s/W)dt` pathwise; dropping `dV·d(1/W)` iff `∫σ_Vσ_R/R² = 0`; (1.28) with diffusions iff the transversality condition |
 | [TidyR9PositiveDiscount](Generality/TidyR9PositiveDiscount.lean) | 27 | A1.5, (1.27)–(1.28), (3.35), pp. 74, 565–566: positive diffusive discount factors on `bmPath`: economy W⁺ (`Λ = 2 + sin B`, `ΛW = 1`, bracket negative), economy V⁺ (`Λ = e^{−u}(2 + sin B)`, transversality, valuation `4`, bracket positive), the bracket-free step failing in both; the return-ratio economy: `d(V/W) = −(s/W)dt`, (1.28) for `r > 0`, E23 with diffusions for `r = 0` |
 | [TidyR9PositiveRealForm](Generality/TidyR9PositiveRealForm.lean) | 10 | A1.4, (1.26), pp. 564–565: the real form `B_t/P_t = E_t∫_t^∞(Λ_τ/Λ_t)s_τdτ` with the positive, fully diffusive `Λ = e^{−ru}(2 + sin B)` and the random rate `i = r + sin B/(2(2 + sin B))` forced by (1.26) |
+| [TidyR10DoobDiscrete](Generality/TidyR10DoobDiscrete.lean) | 18 | Copied from the Monetarism project (tool): the running maximum and Doob's `L²` maximal inequality in discrete time |
+| [TidyR10DoobContinuous](Generality/TidyR10DoobContinuous.lean) | 11 | Copied from the Monetarism project (tool): Doob's `L²` inequality for the path supremum of a right-continuous martingale |
+| [TidyR7ItoContinuity](Generality/TidyR7ItoContinuity.lean) | 16 | Copied from the Monetarism project (tool): Kolmogorov's maximal inequality; continuity of the Itô integral in its upper limit |
+| [TidyR8MonetarismItoDom](Generality/TidyR8MonetarismItoDom.lean) | 4 | Copied from the Monetarism project (tool): Itô-integral tools for mean-square integrands (additivity over intervals) |
+| [TidyR10DoobIto](Generality/TidyR10DoobIto.lean) | 9 | Copied from the Monetarism project (tool): Doob's inequality for Itô integrals and Brownian motion |
+| [TidyR10DoobVersion](Generality/TidyR10DoobVersion.lean) | 7 | Copied from the Monetarism project (tool): an a.s.-continuous version of the Itô integral process |
+| [TidyR10DoobAugment](Generality/TidyR10DoobAugment.lean) | 9 | Copied from the Monetarism project (tool): the augmented filtration and adaptedness of versions |
+| [TidyR7BrownianVariation](Generality/TidyR7BrownianVariation.lean) | 17 | Copied from the Monetarism project (tool): bounded-variation paths have zero quadratic variation; Brownian paths have infinite variation |
+| [TidyR10DoobProductStep](Generality/TidyR10DoobProductStep.lean) | 12 | Copied from the Monetarism project (tool): the product step with `M = W` and `∫K dW` |
+| [TidyR10DoobFubini](Generality/TidyR10DoobFubini.lean) | 6 | Copied from the Monetarism project (tool): the Fubini form of the Itô isometry |
+| [TidyR10DoobMSVersion](Generality/TidyR10DoobMSVersion.lean) | 7 | Copied from the Monetarism project (tool): adapted continuous versions for mean-square integrands |
+| [TidyR12SDETools](Generality/TidyR12SDETools.lean) | 13 | Copied from the Monetarism project (tool): tools for SDEs: additivity and linearity of the time integral and of Riemann sums |
+| [TidyR12SDEProcess](Generality/TidyR12SDEProcess.lean) | 6 | Copied from the Monetarism project (tool): Itô processes with mean-square (unbounded) coefficients, `ItoProcessMS` |
+| [TidyR12SDEPicard](Generality/TidyR12SDEPicard.lean) | 16 | Copied from the Monetarism project (tool): Picard iteration for Lipschitz SDEs |
+| [TidyR12SDEExist](Generality/TidyR12SDEExist.lean) | 13 | Copied from the Monetarism project (tool): existence and uniqueness for Lipschitz SDEs |
+| [TidyR12SDEGauss](Generality/TidyR12SDEGauss.lean) | 19 | Copied from the Monetarism project (tool): moments of Brownian increments: the moment generating function, conditional moments |
+| [TidyR12SDEBracket](Generality/TidyR12SDEBracket.lean) | 8 | Copied from the Monetarism project (tool): Itô integrals of constant `𝓕_a`-measurable integrands and the bracket of `ItoProcessMS` with an Itô process |
+| [TidyR12SDEProductRule](Generality/TidyR12SDEProductRule.lean) | 6 | Copied from the Monetarism project (tool): the conditional product rule for `ItoProcessMS` times a bounded Itô process |
+| [TidyR12SDEVersion](Generality/TidyR12SDEVersion.lean) | 11 | Copied from the Monetarism project (tool): adapted continuous versions of `ItoProcessMS` |
+| [TidyR12SDEGBM](Generality/TidyR12SDEGBM.lean) | 24 | Copied from the Monetarism project (tool): geometric Brownian motion as the SDE solution and an `ItoProcessMS` |
+| [TidyR10DiscountMS](Generality/TidyR10DiscountMS.lean) | 8 | A1.5, p. 566: the model with an `ItoProcessMS` discount factor; the product step, the bracket-free iff, `ΛW` a martingale |
+| [TidyR10PositiveGBM](Generality/TidyR10PositiveGBM.lean) | 23 | A1.5, (3.35), pp. 74, 566: geometric Brownian `Λ` with a known rate, positive for every `σ`; a non-constant positive martingale `ΛW`; the bracket-free step fails on every `[s, t]`; non-vacuity |
+| [TidyR10PositiveGBMRealForm](Generality/TidyR10PositiveGBMRealForm.lean) | 5 | A1.4, (1.26), pp. 564–565: the real form and transversality with the geometric Brownian `Λ` and a known rate |
+| [TidyR10DriftVersion](Generality/TidyR10DriftVersion.lean) | 10 | A1.5, p. 566: adapted continuous versions of `ItoProcessMS`; the pathwise converse for versions; counterexample without a version |
 
 ## Modelling conventions
 
