@@ -4,14 +4,16 @@ Checked monetary economics, following three textbooks: Jordi Galí, *Monetary
 Policy, Inflation, and the Business Cycle: An Introduction to the New Keynesian
 Framework and Its Applications* (2nd ed., 2015); Michael Woodford, *Interest and
 Prices: Foundations of a Theory of Monetary Policy* (2003); John H. Cochrane,
-*The Fiscal Theory of the Price Level* (Princeton University Press); and Florin O. Bilbiie,
+*The Fiscal Theory of the Price Level* (Princeton University Press); Florin O. Bilbiie,
 *Heterogeneous Agent Macroeconomics: A Tractable New Keynesian Framework* (forthcoming, MIT
-Press). Each folder is
+Press); and Ed Nosal and Guillaume Rocheteau, *Money, Payments, and Liquidity* (MIT Press, 2011).
+Each folder is
 an independent Lean/Mathlib project for one chapter (or a small group of chapters),
 with precise statements, a source map to the book's equations, propositions and
 pages, a record of where the printed text had to be corrected, and reproducible
 proof checks. Galí projects live under `Gali/`, Woodford projects under `Woodford/`,
-Cochrane projects under `Cochrane/`, Bilbiie projects under `Bilbiie/`. Galí's Chapters 1 and 9 are discursive and have
+Cochrane projects under `Cochrane/`, Bilbiie projects under `Bilbiie/`, Nosal–Rocheteau
+projects under `NosalRocheteau/`. Galí's Chapters 1 and 9 are discursive and have
 no formal content, so they have no project; Cochrane's discursive chapters have no
 project of their own, and their precise claims are formalised in the project that
 owns the relevant model.
@@ -63,6 +65,17 @@ Lake `require`s. The plan is in [PROPOSAL-Bilbiie.md](PROPOSAL-Bilbiie.md).
 | [Bilbiie/Liquidity](Bilbiie/Liquidity/README.md) | Bilbiie 5 Introducing Liquidity: Precautionary Savings and iMPCs | 86 theorems: bonds and budgets, the closed-form bond demand B(R) with condition (1) and its limit, increasing and convex on the relevant interval, the debt dynamics (2)–(5) with the roots x_b and (βx_b)⁻¹, stability iff (1 − s)/λ > 1 − β, and (4) as the unique bounded predetermined solution, oscillating THANK with its liquidity demand and iMPCs, the proposition on intertemporal MPCs (6) with its parts (i)–(ii) and the χ = 1 case, and determinacy under a debt quantity rule (derived: saddle iff (1)). Depends on Chapters 3–4 and Cochrane KeynesianStickyPrices. Lean counterexamples: the p. 9 calibration (MPCs 0.55 and 0.15 are unattainable; at most 1/(1 + β)), the p. 8 denominator, the χ = 1, t = 0 iMPC (p. 11), part (ii) at t = T without compensation, the p. 13 debt-rule Euler in p. 7 notation, the p. 4 display | [Chapter overview](Bilbiie/Liquidity/README.md) |
 | [Bilbiie/MultiplierAccelerator](Bilbiie/MultiplierAccelerator/README.md) | Bilbiie 6 Illiquidity, Unequal Saving, and Investment: Multiplier-Accelerator Redux | 64 theorems: the simple model with capital as TANK/THANK at effective cyclicality χa, its steady state and aggregate Euler equations, amplification iff η > 1 and the Keynesian-cross reading, the multiplier of the multiplier exactly when (χ − 1)(η − 1) > 0, income and consumption inequality with their cyclicality, THANK with capital (Θ, Ω, compounding, forward guidance Θ^TΩ, determinacy with both branches), perfect redistribution iff τ^D = τ^K = λ, and the text's arithmetic on the tables. Depends on Chapter 4. Lean counterexamples: "Ω > 1" for Θ > 1 (p. 10), the transfer budget without D_t (p. 12), "consumption inequality more countercyclical if η > 1" (p. 8), the p. 6 iff without its positivity conditions | [Chapter overview](Bilbiie/MultiplierAccelerator/README.md) |
 | [Bilbiie/OptimalPolicy](Bilbiie/OptimalPolicy/README.md) | Bilbiie 8 Optimal Monetary and Fiscal Policy with Inequality | 103 theorems: the Ramsey problem in a two-agent economy with zero steady-state inflation, one discretionary LQ framework reduced to Galí's by completing the square, THANK optimal policy (divine coincidence, the output weight rising iff χ ≠ 1, the targeting rule, commitment as price-level targeting, risk irrelevance), liquidity and the Friedman rule, transfers with the aggregate Euler and the AD equivalence, optimal policy with exogenous transfers (all five coefficients) and with an exogenous rate (the fiscal reaction function), the separation results, and government spending with exogenous and endogenous spending. Depends on Chapters 3–4 and Galí DiscretionCommitment. Lean counterexamples: profits (p. 3), the Ξ4 bracket and sign (p. 3), the H budget without n^H and γ ≡ c^S − c^S (p. 12), γ_f (p. 16), T^H for T^S (p. 19), the c^H step (p. 20), the π formula (p. 21), "χ < 1" for χ > 1 (pp. 22–23), the inflation units (pp. 8–9) | [Chapter overview](Bilbiie/OptimalPolicy/README.md) |
+
+## Nosal and Rocheteau
+
+Ed Nosal and Guillaume Rocheteau, *Money, Payments, and Liquidity* (MIT Press, 2011), one project
+per chapter under `NosalRocheteau/`, cited by book page and equation. The Introduction is
+discursive and has no project. Chapter 1 (`Environment`) and Chapter 4 (`MoneyInEquilibrium`) are
+the shared cores; the other projects depend on them through Lake `require`s. The plan is in
+[PROPOSAL-NosalRocheteau.md](PROPOSAL-NosalRocheteau.md).
+
+| Project | Chapter | Checked results | Start here |
+| --- | --- | --- | --- |
 
 Every project builds and audits with `python scripts/verify.py` from its own
 directory; GitHub Actions runs all of them.
