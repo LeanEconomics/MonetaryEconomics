@@ -44007,6 +44007,3038 @@ theorem realForm_gbm_headline {ι : ℝ} (hι : 0 < ι) (σ b : ℝ) {s : ℝ} (
 
 end Cochrane.Generality.TidyR10PositiveGBMRealForm
 
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Two independent Brownian motions and a common admissible filtration
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Online Appendix A1, §1.6, "Money in
+continuous time", pp. 567–568, eqs. (1.31)–(1.34). Infrastructure for (1.32) when bonds and the
+deflated price `Λ/P` load on different shocks (Track 3, chunk B2): two independent Brownian
+motions `W¹`, `W²` on one probability space, with one filtration that is admissible for both.
+
+## Main definitions
+
+* `TwoBMFiltration P W₁ W₂ 𝓕`: `𝓕` is admissible for each motion
+  (`TidyR7BrownianQV.BMFiltration`), the PAIR of increments `(W¹_v − W¹_u, W²_v − W²_u)`
+  (`incrPair`) is independent of `𝓕_u`, and the two increments over a common interval are
+  independent.
+* `twoBMFiltration W₁ W₂`: the joint natural filtration
+  `𝓕_u = σ(W¹_r, r ≤ u) ⊔ σ(W²_r, r ≤ u)` on the time index `ℝ` (through `max u 0`).
+* `twoGauss`: the product `gaussSeq ⊗ gaussSeq` of two copies of the Gaussian sequence space;
+  `bmPath₁ t ω = bmPath t ω.1`, `bmPath₂ t ω = bmPath t ω.2`.
+
+## Main results
+
+* `indep_sup_sup`: if `𝒜₁ ⊥ ℬ₁`, `𝒜₂ ⊥ ℬ₂` and `𝒢₁ ⊥ 𝒢₂` with `𝒜ᵢ, ℬᵢ ≤ 𝒢ᵢ`, then
+  `ℬ₁ ⊔ ℬ₂ ⊥ 𝒜₁ ⊔ 𝒜₂` (by π-systems of intersections, `generateFrom_interSets`).
+* `twoBMFiltration_isTwoBM` (**the common filtration is admissible for both motions**): for any
+  two pre-Brownian motions with measurable values whose paths are independent as path-valued
+  random variables, the joint natural filtration is a `TwoBMFiltration`.
+* Existence on `twoGauss`: `isBrownianReal_bmPath₁`, `isBrownianReal_bmPath₂` (each is a
+  Brownian motion, every path continuous), `indepFun_bmPath₁₂` (independent as processes),
+  `twoBMFiltration_bmPath_isTwoBM`, and the packaged `exists_two_independent_bm`.
+-/
+
+namespace Cochrane.Generality.TidyR10TwoBMExist
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.Generality.TidyR7BrownianTools Cochrane.Generality.TidyR7BrownianQV
+  Cochrane.Generality.TidyR7BrownianSchauder Cochrane.Generality.TidyR7BrownianExist
+open scoped ENNReal NNReal
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
+
+/-! ## The definition -/
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the pair of increments
+`(W¹_v − W¹_u, W²_v − W²_u)`.
+Restated from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR10TwoBMExist.incrPair). -/
+def incrPair (W₁ W₂ : ℝ≥0 → Ω → ℝ) (u v : ℝ) (ω : Ω) : ℝ × ℝ := (incr W₁ u v ω, incr W₂ u v ω)
+
+variable (P) (W₁ W₂ : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ mΩ)
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568 (the information `E_t` of (1.32) when bonds and `Λ/P`
+load on two shocks): a common admissible filtration for two Brownian motions.** `𝓕` is
+admissible for `W¹` and for `W²`, the pair of increments over `[u, v]` is independent of `𝓕_u`,
+and the two increments over a common interval are independent of each other.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.TwoBMFiltration). -/
+structure TwoBMFiltration where
+  bm1 : BMFiltration P W₁ 𝓕
+  bm2 : BMFiltration P W₂ 𝓕
+  indep : ∀ u v, u ≤ v → Indep (MeasurableSpace.comap (incrPair W₁ W₂ u v) inferInstance) (𝓕 u) P
+  incr_indep : ∀ u v, IndepFun (incr W₁ u v) (incr W₂ u v) P
+
+variable {P W₁ W₂ 𝓕}
+
+/-! ## Independence of joins -/
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the intersections `a ∩ b` with `a` measurable for
+`m₁` and `b` for `m₂`, a π-system generating `m₁ ⊔ m₂`.
+Restated from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR10TwoBMExist.interSets). -/
+def interSets (m₁ m₂ : MeasurableSpace Ω) : Set (Set Ω) :=
+  {s | ∃ a b, MeasurableSet[m₁] a ∧ MeasurableSet[m₂] b ∧ s = a ∩ b}
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: `interSets m₁ m₂` is a π-system.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.isPiSystem_interSets). -/
+theorem isPiSystem_interSets (m₁ m₂ : MeasurableSpace Ω) : IsPiSystem (interSets m₁ m₂) := by
+  rintro _ ⟨a, b, ha, hb, rfl⟩ _ ⟨a', b', ha', hb', rfl⟩ _
+  refine ⟨a ∩ a', b ∩ b', ha.inter ha', hb.inter hb', ?_⟩
+  ext ω
+  simp only [Set.mem_inter_iff]
+  tauto
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: `interSets m₁ m₂` generates `m₁ ⊔ m₂`.
+The two-family case of Mathlib `generateFrom_piiUnionInter_measurableSet`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.generateFrom_interSets). -/
+theorem generateFrom_interSets (m₁ m₂ : MeasurableSpace Ω) :
+    MeasurableSpace.generateFrom (interSets m₁ m₂) = m₁ ⊔ m₂ := by
+  refine le_antisymm (MeasurableSpace.generateFrom_le ?_) (sup_le ?_ ?_)
+  · rintro _ ⟨a, b, ha, hb, rfl⟩
+    exact ((le_sup_left : m₁ ≤ m₁ ⊔ m₂) a ha).inter ((le_sup_right : m₂ ≤ m₁ ⊔ m₂) b hb)
+  · intro a ha
+    refine MeasurableSpace.measurableSet_generateFrom ⟨a, Set.univ, ha,
+      MeasurableSet.univ, ?_⟩
+    rw [Set.inter_univ]
+  · intro b hb
+    refine MeasurableSpace.measurableSet_generateFrom ⟨Set.univ, b, MeasurableSet.univ,
+      hb, ?_⟩
+    rw [Set.univ_inter]
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: independence of joins.** If `ℬ₁ ⊥ 𝒜₁`,
+`ℬ₂ ⊥ 𝒜₂`, and `𝒢₁ ⊥ 𝒢₂` with `𝒜₁, ℬ₁ ≤ 𝒢₁` and `𝒜₂, ℬ₂ ≤ 𝒢₂`, then
+`ℬ₁ ⊔ ℬ₂ ⊥ 𝒜₁ ⊔ 𝒜₂` (future increments of two independent motions are independent of their
+joint past).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.indep_sup_sup). -/
+theorem indep_sup_sup [IsProbabilityMeasure P] {a₁ b₁ a₂ b₂ g₁ g₂ : MeasurableSpace Ω}
+    (h₁ : Indep b₁ a₁ P) (h₂ : Indep b₂ a₂ P) (hg : Indep g₁ g₂ P) (ha₁ : a₁ ≤ g₁)
+    (hb₁ : b₁ ≤ g₁) (ha₂ : a₂ ≤ g₂) (hb₂ : b₂ ≤ g₂) (hg₁ : g₁ ≤ mΩ) (hg₂ : g₂ ≤ mΩ) :
+    Indep (b₁ ⊔ b₂) (a₁ ⊔ a₂) P := by
+  rw [← generateFrom_interSets b₁ b₂, ← generateFrom_interSets a₁ a₂]
+  refine IndepSets.indep' ?_ ?_ (isPiSystem_interSets _ _) (isPiSystem_interSets _ _) ?_
+  · rintro _ ⟨a, b, ha, hb, rfl⟩
+    exact (hg₁ a (hb₁ a ha)).inter (hg₂ b (hb₂ b hb))
+  · rintro _ ⟨a, b, ha, hb, rfl⟩
+    exact (hg₁ a (ha₁ a ha)).inter (hg₂ b (ha₂ b hb))
+  rw [IndepSets_iff]
+  rintro _ _ ⟨B₁, B₂, hB₁, hB₂, rfl⟩ ⟨A₁, A₂, hA₁, hA₂, rfl⟩
+  have e1 := (Indep_iff _ _ _).1 h₁ B₁ A₁ hB₁ hA₁
+  have e2 := (Indep_iff _ _ _).1 h₂ B₂ A₂ hB₂ hA₂
+  have e3 := (Indep_iff _ _ _).1 hg (B₁ ∩ A₁) (B₂ ∩ A₂) ((hb₁ _ hB₁).inter (ha₁ _ hA₁))
+    ((hb₂ _ hB₂).inter (ha₂ _ hA₂))
+  have e4 := (Indep_iff _ _ _).1 hg B₁ B₂ (hb₁ _ hB₁) (hb₂ _ hB₂)
+  have e5 := (Indep_iff _ _ _).1 hg A₁ A₂ (ha₁ _ hA₁) (ha₂ _ hA₂)
+  have hset : B₁ ∩ B₂ ∩ (A₁ ∩ A₂) = B₁ ∩ A₁ ∩ (B₂ ∩ A₂) := by
+    ext ω
+    simp only [Set.mem_inter_iff]
+    tauto
+  rw [hset, e3, e1, e2, e4, e5]
+  ring
+
+/-! ## The joint natural filtration -/
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the σ-algebra of the whole path `(W_t)_{t ≥ 0}`.
+Restated from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR10TwoBMExist.pathSigma). -/
+abbrev pathSigma (W : ℝ≥0 → Ω → ℝ) : MeasurableSpace Ω :=
+  MeasurableSpace.comap (fun ω t => W t ω) MeasurableSpace.pi
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the path σ-algebra of a process with measurable values
+is a sub-σ-algebra.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.pathSigma_le). -/
+theorem pathSigma_le {W : ℝ≥0 → Ω → ℝ} (hW : ∀ t, Measurable (W t)) : pathSigma W ≤ mΩ :=
+  (Measurable.of_eval hW).comap_le
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the past `𝓕^W_a` is part of the path σ-algebra.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.bmFiltration_le_pathSigma). -/
+theorem bmFiltration_le_pathSigma {W : ℝ≥0 → Ω → ℝ} (hW : ∀ t, Measurable (W t)) (a : ℝ≥0) :
+    bmFiltration W hW a ≤ pathSigma W := by
+  rw [bmFiltration_eq_comap]
+  have h1 : Measurable fun (f : ℝ≥0 → ℝ) (r : Set.Iic a) => f r := by fun_prop
+  have hm : Measurable[pathSigma W] (fun ω (r : Set.Iic a) => W r ω) :=
+    h1.comp (comap_measurable (fun ω t => W t ω))
+  exact hm.comap_le
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: an increment is measurable for the path σ-algebra.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.measurable_incr_pathSigma). -/
+theorem measurable_incr_pathSigma (W : ℝ≥0 → Ω → ℝ) (u v : ℝ) :
+    Measurable[pathSigma W] (incr W u v) := by
+  have h1 : Measurable fun f : ℝ≥0 → ℝ => f v.toNNReal - f u.toNNReal := by fun_prop
+  have h : Measurable[pathSigma W] (fun ω => (fun f : ℝ≥0 → ℝ => f v.toNNReal - f u.toNNReal)
+      ((fun ω t => W t ω) ω)) :=
+    h1.comp (comap_measurable (fun ω t => W t ω))
+  exact h
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **the joint natural filtration**
+`𝓕_u = σ(W¹_r, r ≤ max u 0) ⊔ σ(W²_r, r ≤ max u 0)` on the time index `ℝ`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.twoBMFiltration). -/
+noncomputable def twoBMFiltration (W₁ W₂ : ℝ≥0 → Ω → ℝ) (hW₁ : ∀ t, Measurable (W₁ t))
+    (hW₂ : ∀ t, Measurable (W₂ t)) : Filtration ℝ mΩ where
+  seq u := bmFiltration W₁ hW₁ u.toNNReal ⊔ bmFiltration W₂ hW₂ u.toNNReal
+  mono' _ _ h := sup_le_sup ((bmFiltration W₁ hW₁).mono (Real.toNNReal_le_toNNReal h))
+    ((bmFiltration W₂ hW₂).mono (Real.toNNReal_le_toNNReal h))
+  le' u := sup_le ((bmFiltration W₁ hW₁).le u.toNNReal) ((bmFiltration W₂ hW₂).le u.toNNReal)
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: the joint natural filtration of two independent
+pre-Brownian motions is a common admissible filtration.** If `W¹`, `W²` are pre-Brownian with
+measurable values and their paths are independent (as random elements of `ℝ≥0 → ℝ`), then
+`twoBMFiltration W¹ W²` is a `TwoBMFiltration`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.twoBMFiltration_isTwoBM). -/
+theorem twoBMFiltration_isTwoBM (hB₁ : IsPreBrownianReal W₁ P) (hB₂ : IsPreBrownianReal W₂ P)
+    (hW₁ : ∀ t, Measurable (W₁ t)) (hW₂ : ∀ t, Measurable (W₂ t))
+    (hI : IndepFun (fun ω t => W₁ t ω) (fun ω t => W₂ t ω) P) :
+    TwoBMFiltration P W₁ W₂ (twoBMFiltration W₁ W₂ hW₁ hW₂) := by
+  have : IsProbabilityMeasure P := hB₁.isGaussianProcess.isProbabilityMeasure
+  have hg : Indep (pathSigma W₁) (pathSigma W₂) P := (IndepFun_iff_Indep _ _ _).1 hI
+  have hind : ∀ u v, u ≤ v → Indep (MeasurableSpace.comap (incr W₁ u v) inferInstance
+      ⊔ MeasurableSpace.comap (incr W₂ u v) inferInstance)
+      (twoBMFiltration W₁ W₂ hW₁ hW₂ u) P := fun u v huv =>
+    indep_sup_sup (indep_increment_bmFiltration hB₁ hW₁ (Real.toNNReal_le_toNNReal huv))
+      (indep_increment_bmFiltration hB₂ hW₂ (Real.toNNReal_le_toNNReal huv)) hg
+      (bmFiltration_le_pathSigma hW₁ _) (measurable_incr_pathSigma W₁ u v).comap_le
+      (bmFiltration_le_pathSigma hW₂ _) (measurable_incr_pathSigma W₂ u v).comap_le
+      (pathSigma_le hW₁) (pathSigma_le hW₂)
+  refine ⟨⟨fun u => ?_, fun u v huv => ?_⟩, ⟨fun u => ?_, fun u v huv => ?_⟩,
+    fun u v huv => ?_, fun u v => ?_⟩
+  · exact (stronglyAdapted_bmFiltration hW₁ u.toNNReal).mono le_sup_left
+  · exact indep_of_indep_of_le_left (hind u v huv) le_sup_left
+  · exact (stronglyAdapted_bmFiltration hW₂ u.toNNReal).mono le_sup_right
+  · exact indep_of_indep_of_le_left (hind u v huv) le_sup_right
+  · change Indep (MeasurableSpace.comap (fun ω => (incr W₁ u v ω, incr W₂ u v ω))
+      inferInstance) _ P
+    have e := MeasurableSpace.comap_prodMk (mβ := (inferInstance : MeasurableSpace ℝ))
+      (mγ := (inferInstance : MeasurableSpace ℝ)) (incr W₁ u v) (incr W₂ u v)
+    rw [show (inferInstance : MeasurableSpace (ℝ × ℝ))
+      = (inferInstance : MeasurableSpace ℝ).prod inferInstance from rfl, e]
+    exact hind u v huv
+  · have h1 : Measurable fun f : ℝ≥0 → ℝ => f v.toNNReal - f u.toNNReal := by fun_prop
+    exact hI.comp h1 h1
+
+/-! ## Existence on the product of two Gaussian sequence spaces -/
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568 (infrastructure for two shocks): **the product of two
+copies of the Gaussian sequence space**, `gaussSeq ⊗ gaussSeq` on `(ℕ → ℝ) × (ℕ → ℝ)`.
+Restated from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR10TwoBMExist.twoGauss). -/
+noncomputable def twoGauss : Measure ((ℕ → ℝ) × (ℕ → ℝ)) := gaussSeq.prod gaussSeq
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: `twoGauss` is a probability measure.
+Restates the Mathlib instance `MeasureTheory.Measure.prod.instIsProbabilityMeasure`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.isProbabilityMeasure_twoGauss). -/
+theorem isProbabilityMeasure_twoGauss : IsProbabilityMeasure twoGauss := by
+  have := isProbabilityMeasure_gaussSeq
+  unfold twoGauss
+  infer_instance
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **the first Brownian motion** `W¹_t(ω) = bmPath t ω.1`,
+built from the first coordinate sequence.
+Restated from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR10TwoBMExist.bmPath₁). -/
+noncomputable def bmPath₁ (t : ℝ≥0) (ω : (ℕ → ℝ) × (ℕ → ℝ)) : ℝ := bmPath t ω.1
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **the second Brownian motion**
+`W²_t(ω) = bmPath t ω.2`, built from the second coordinate sequence.
+Restated from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR10TwoBMExist.bmPath₂). -/
+noncomputable def bmPath₂ (t : ℝ≥0) (ω : (ℕ → ℝ) × (ℕ → ℝ)) : ℝ := bmPath t ω.2
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: each `W¹_t` is measurable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.measurable_bmPath₁). -/
+theorem measurable_bmPath₁ (t : ℝ≥0) : Measurable (bmPath₁ t) :=
+  (measurable_bmPath t).comp measurable_fst
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: each `W²_t` is measurable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.measurable_bmPath₂). -/
+theorem measurable_bmPath₂ (t : ℝ≥0) : Measurable (bmPath₂ t) :=
+  (measurable_bmPath t).comp measurable_snd
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **`W¹` is a Brownian motion** on `twoGauss`, with every
+path continuous: the first projection carries `twoGauss` to `gaussSeq`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.isBrownianReal_bmPath₁). -/
+theorem isBrownianReal_bmPath₁ : IsBrownianReal bmPath₁ twoGauss := by
+  have := isProbabilityMeasure_gaussSeq
+  have hfst : HasLaw Prod.fst gaussSeq twoGauss := measurePreserving_fst.hasLaw
+  exact ⟨⟨fun I => (isBrownianReal_bmPath.hasLaw I).comp hfst⟩,
+    Eventually.of_forall fun ω => continuous_bmPath ω.1⟩
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **`W²` is a Brownian motion** on `twoGauss`, with
+every path continuous.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.isBrownianReal_bmPath₂). -/
+theorem isBrownianReal_bmPath₂ : IsBrownianReal bmPath₂ twoGauss := by
+  have := isProbabilityMeasure_gaussSeq
+  have hsnd : HasLaw Prod.snd gaussSeq twoGauss := measurePreserving_snd.hasLaw
+  exact ⟨⟨fun I => (isBrownianReal_bmPath.hasLaw I).comp hsnd⟩,
+    Eventually.of_forall fun ω => continuous_bmPath ω.2⟩
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **`W¹` and `W²` are independent as processes**: their
+paths, as random elements of `ℝ≥0 → ℝ`, are independent (Mathlib `indepFun_prod`).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.indepFun_bmPath₁₂). -/
+theorem indepFun_bmPath₁₂ :
+    IndepFun (fun ω t => bmPath₁ t ω) (fun ω t => bmPath₂ t ω) twoGauss := by
+  have := isProbabilityMeasure_gaussSeq
+  exact indepFun_prod (X := fun ω t => bmPath t ω) (Y := fun ω t => bmPath t ω)
+    (Measurable.of_eval measurable_bmPath) (Measurable.of_eval measurable_bmPath)
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the joint natural filtration of `W¹`, `W²` on
+`twoGauss`.
+Restated from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR10TwoBMExist.twoBMF). -/
+noncomputable def twoBMF : Filtration ℝ (inferInstance : MeasurableSpace ((ℕ → ℝ) × (ℕ → ℝ))) :=
+  twoBMFiltration bmPath₁ bmPath₂ measurable_bmPath₁ measurable_bmPath₂
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568 (non-vacuity): the constructed pair has a common
+admissible filtration**, `twoBMF`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.twoBMFiltration_bmPath_isTwoBM). -/
+theorem twoBMFiltration_bmPath_isTwoBM : TwoBMFiltration twoGauss bmPath₁ bmPath₂ twoBMF :=
+  twoBMFiltration_isTwoBM isBrownianReal_bmPath₁.toIsPreBrownianReal
+    isBrownianReal_bmPath₂.toIsPreBrownianReal measurable_bmPath₁ measurable_bmPath₂
+    indepFun_bmPath₁₂
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: two independent Brownian motions with a common
+admissible filtration exist**: on a probability space, two Brownian motions (Mathlib
+`IsBrownianReal`) with measurable values and every path continuous and starting at `0`,
+independent as processes, and a filtration that is a `TwoBMFiltration` for the pair.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR10TwoBMExist.exists_two_independent_bm). -/
+theorem exists_two_independent_bm :
+    ∃ (Ω : Type) (_ : MeasurableSpace Ω) (P : Measure Ω) (_ : IsProbabilityMeasure P)
+      (W₁ W₂ : ℝ≥0 → Ω → ℝ) (𝓕 : Filtration ℝ (inferInstance : MeasurableSpace Ω)),
+      IsBrownianReal W₁ P ∧ IsBrownianReal W₂ P ∧ (∀ t, Measurable (W₁ t)) ∧
+      (∀ t, Measurable (W₂ t)) ∧ (∀ ω, Continuous (fun t => W₁ t ω) ∧ W₁ 0 ω = 0) ∧
+      (∀ ω, Continuous (fun t => W₂ t ω) ∧ W₂ 0 ω = 0) ∧
+      IndepFun (fun ω t => W₁ t ω) (fun ω t => W₂ t ω) P ∧ TwoBMFiltration P W₁ W₂ 𝓕 :=
+  ⟨_, inferInstance, twoGauss, isProbabilityMeasure_twoGauss, bmPath₁, bmPath₂, twoBMF,
+    isBrownianReal_bmPath₁, isBrownianReal_bmPath₂, measurable_bmPath₁, measurable_bmPath₂,
+    fun ω => ⟨continuous_bmPath ω.1, bmPath_zero ω.1⟩,
+    fun ω => ⟨continuous_bmPath ω.2, bmPath_zero ω.2⟩, indepFun_bmPath₁₂,
+    twoBMFiltration_bmPath_isTwoBM⟩
+
+end Cochrane.Generality.TidyR10TwoBMExist
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# Special cases of the product step of (1.32)
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Online Appendix A1, §1.6, "Money in
+continuous time", pp. 567–568, eqs. (1.31)–(1.34). Corollaries of the product step
+`TidyR7ProductStep.ProductStepData.product_step`,
+`E_s[B_tX_t − B_sX_s] = E_s[∫_s^t X dB] + E_s[∫_s^t B dA]` (`X = A + M`).
+
+## Main results
+
+* `product_step_deterministic`: **deterministic bonds** `B_u = b(u)` (`b` continuous of bounded
+  variation): the domination conditions reduce to integrability of `sup_{[s,t]}|X|` and of
+  `Var_{[s,t]}(A)`.
+* `product_step_fv`: **`X` of bounded variation** (`M = 0`): the headline, and its agreement with
+  the conditional expectation of the pathwise integration by parts
+  `TidyR7StieltjesCalculus.integration_by_parts_of_isCadlag`.
+  `integration_by_parts_of_product_step`: conversely, the pathwise integration by parts (for `f`
+  càdlàg of bounded variation, `g` continuous of bounded variation, `s ≤ t`) is RECOVERED from the
+  headline on a one-point probability space with the constant filtration.
+* `bv_of_hasDerivAt`, `rsInt_eq_integral_mul_deriv`: for a `C¹` integrator `g`,
+  `∫_a^b f dg = ∫_a^b f g'` (Lebesgue), `f` continuous.
+* `productStepData_C1`, `product_step_C1`: the **`C¹` case**: for `C¹` paths `n` (`X = n`, `M = 0`)
+  and `B`, `E_s[B_tn_t − B_sn_s] = E_s∫_s^t nḂ + E_s∫_s^t Bṅ`, and `B·E_s dn = E_s∫_s^t Bṅ`.
+* `product_step_1_32_C1`: with the hypotheses of the Monetarism project's
+  TidyR6StochasticDrift.drift_1_32_fv
+  (`ṅ = −in`, `Ḃ = iB − Ps − Ṁ`): `B·E_s d(Λ/P) = −E_s∫_s^t i(Λ/P)B` (the book's
+  `E_t d(Λ/P) = −i(Λ/P)dt`) and `E_s[n_tB_t − n_sB_s] = −E_s∫_s^t n(Ps + Ṁ)`.
+
+## Copy note (Generality)
+
+Copied from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR7ProductStepCases) with
+every declaration verbatim EXCEPT its last theorem, drift_1_32_link, which links the `C¹` case to
+the Monetarism project's TidyR6StochasticDrift.drift_1_32_fv (money-in-utility economics of
+Cochrane (2023) §1.6). That theorem, and the import of TidyR6StochasticDrift it needed, are
+omitted here; no other declaration of the module uses that import.
+-/
+
+namespace Cochrane.Generality.TidyR7ProductStepCases
+
+open MeasureTheory Filter Topology
+open Cochrane.Generality.TidyR7StieltjesIntegral Cochrane.Generality.TidyR7StieltjesSums
+  Cochrane.Generality.TidyR7StieltjesCalculus Cochrane.Generality.TidyR7CondDominated
+  Cochrane.Generality.TidyR7ProductStep
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {𝓕 : Filtration ℝ mΩ} {s t : ℝ}
+
+/-! ## Deterministic bonds -/
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567, with deterministic bonds.** Let `B_u = b(u)`
+with `b` continuous and of bounded variation on `[s, t]`, `A` measurable on `[s, t]`, càdlàg, of
+bounded variation, `M` a càdlàg martingale, and `sup_{[s,t]}|A + M|`, `Var_{[s,t]}(A)` integrable.
+Then `E_s[b_tX_t − b_sX_s] = E_s[∫_s^t X db] + E_s[∫_s^t b dA]` a.s.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR7ProductStepCases.product_step_deterministic). -/
+theorem product_step_deterministic [IsFiniteMeasure μ] {b : ℝ → ℝ} {A M : ℝ → Ω → ℝ}
+    (hst : s ≤ t) (hbc : ContinuousOn b (Set.Icc s t)) (hbv : BoundedVariationOn b (Set.Icc s t))
+    (hAm : ∀ u ∈ Set.Icc s t, Measurable (A u)) (hAc : ∀ ω, IsCadlag fun u => A u ω)
+    (hAv : ∀ ω, BoundedVariationOn (fun u => A u ω) (Set.Icc s t)) (hM : Martingale M 𝓕 μ)
+    (hMc : ∀ ω, IsCadlag fun u => M u ω) (hXi : Integrable (pathSup s t (addProc A M)) μ)
+    (hAi : Integrable (pathVar s t A) μ) :
+    μ[fun ω => b t * addProc A M t ω - b s * addProc A M s ω | 𝓕 s] =ᵐ[μ]
+      μ[intRS s t (addProc A M) (fun u _ => b u) | 𝓕 s] +
+        μ[intRS s t (fun u _ => b u) A | 𝓕 s] := by
+  obtain ⟨K, hK⟩ := isCompact_Icc.exists_bound_of_continuousOn hbc
+  have hd : ProductStepData μ 𝓕 s t (fun u _ => b u) A M :=
+    { le := hst
+      B_adapted := fun _ _ => stronglyMeasurable_const
+      B_cont := fun _ => hbc
+      B_bv := fun _ => hbv
+      A_meas := hAm
+      A_cadlag := hAc
+      A_bv := hAv
+      M_mart := hM
+      M_cadlag := hMc
+      int_XB := hXi.mul_const _
+      int_BA := hAi.const_mul _
+      int_BM := integrable_mul_incr_of_bound (K := K)
+        (fun u hu _ => by rw [← Real.norm_eq_abs]; exact hK u hu)
+        (fun _ _ => measurable_const) hM.integrable }
+  exact hd.product_step
+
+/-! ## `X` of bounded variation (`M = 0`) -/
+
+/-- Cochrane (2023), A1 §1.6, p. 567: `X = A + 0` is `A`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR7ProductStepCases.addProc_zero). -/
+theorem addProc_zero (A : ℝ → Ω → ℝ) : addProc A (fun _ _ => (0 : ℝ)) = A := by
+  funext u ω
+  simp [addProc]
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567, `X` of bounded variation.** With `M = 0`
+(`X = A` càdlàg of bounded variation), the headline reads
+`E_s[B_tA_t − B_sA_s] = E_s[∫_s^t A dB] + E_s[∫_s^t B dA]`, and for `s < t` this is the
+conditional expectation of the pathwise integration by parts
+`TidyR7StieltjesCalculus.integration_by_parts_of_isCadlag`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR7ProductStepCases.product_step_fv). -/
+theorem product_step_fv [IsFiniteMeasure μ] {B A : ℝ → Ω → ℝ}
+    (hd : ProductStepData μ 𝓕 s t B A fun _ _ => 0) :
+    μ[fun ω => B t ω * A t ω - B s ω * A s ω | 𝓕 s] =ᵐ[μ]
+        μ[intRS s t A B | 𝓕 s] + μ[intRS s t B A | 𝓕 s] ∧
+      (s < t → μ[fun ω => B t ω * A t ω - B s ω * A s ω | 𝓕 s] =
+        μ[fun ω => intRS s t A B ω + intRS s t B A ω | 𝓕 s]) := by
+  have h := hd.product_step
+  rw [addProc_zero] at h
+  refine ⟨h, fun hst => ?_⟩
+  congr 1
+  funext ω
+  have := integration_by_parts_of_isCadlag hst (hd.A_cadlag ω) (hd.A_bv ω) (hd.B_cont ω)
+    (hd.B_bv ω)
+  simp only [intRS]
+  linarith
+
+/-- **Cochrane (2023), A1 §1.6, p. 567: pathwise integration by parts recovered from the product
+step.** For `f` càdlàg of bounded variation on `[s, t]`, `g` continuous of bounded variation on
+`[s, t]`, `s ≤ t`: `g(t)f(t) − g(s)f(s) = ∫_s^t f dg + ∫_s^t g df`. Proof: the headline on the
+one-point space `Unit` with the Dirac measure and the constant filtration (`E_s` is then the
+identity), `B = g`, `A = f`, `M = 0`. For `s < t` this is
+`TidyR7StieltjesCalculus.integration_by_parts_of_isCadlag`; the case `s = t` is included.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR7ProductStepCases.integration_by_parts_of_product_step). -/
+theorem integration_by_parts_of_product_step {f g : ℝ → ℝ} (hst : s ≤ t) (hf : IsCadlag f)
+    (hfv : BoundedVariationOn f (Set.Icc s t)) (hgc : ContinuousOn g (Set.Icc s t))
+    (hgv : BoundedVariationOn g (Set.Icc s t)) :
+    g t * f t - g s * f s = rsInt s t f g + rsInt s t g f := by
+  let 𝓖 : Filtration ℝ (inferInstance : MeasurableSpace Unit) :=
+    Filtration.const ℝ (inferInstance : MeasurableSpace Unit) le_rfl
+  let ν : Measure Unit := Measure.dirac ()
+  have hd : ProductStepData ν 𝓖 s t (fun u _ => g u) (fun u _ => f u) fun _ _ => 0 :=
+    { le := hst
+      B_adapted := fun _ _ => stronglyMeasurable_const
+      B_cont := fun _ => hgc
+      B_bv := fun _ => hgv
+      A_meas := fun _ _ => measurable_const
+      A_cadlag := fun _ => hf
+      A_bv := fun _ => hfv
+      M_mart := martingale_const 𝓖 ν 0
+      M_cadlag := fun _ => IsCadlag.const
+      int_XB := Integrable.of_finite
+      int_BA := Integrable.of_finite
+      int_BM := fun _ _ _ _ _ => Integrable.of_finite }
+  have h := hd.product_step
+  have e : ∀ F : Unit → ℝ, ν[F | 𝓖 s] = F := fun F =>
+    condExp_of_stronglyMeasurable (𝓖.le s) StronglyMeasurable.of_subsingleton_dom
+      Integrable.of_finite
+  rw [e, e, e] at h
+  obtain ⟨ω, hω⟩ := h.exists
+  simp only [addProc, add_zero, Pi.add_apply, intRS] at hω
+  exact hω
+
+/-! ## The `C¹` case -/
+
+/-- Cochrane (2023), A1 §1.6, p. 568: a `C¹` function (derivative continuous) has bounded
+variation on every `[a, b]` (it is Lipschitz there, by the mean value theorem).
+Compare Mathlib `LipschitzOnWith.comp_boundedVariationOn`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR7ProductStepCases.bv_of_hasDerivAt). -/
+theorem bv_of_hasDerivAt {a b : ℝ} {g g' : ℝ → ℝ} (hg : ∀ x, HasDerivAt g (g' x) x)
+    (hg' : Continuous g') : BoundedVariationOn g (Set.Icc a b) := by
+  obtain ⟨C, hC⟩ := isCompact_Icc.exists_bound_of_continuousOn (hg'.continuousOn (s := Set.Icc a b))
+  have hL : LipschitzOnWith C.toNNReal g (Set.Icc a b) :=
+    Convex.lipschitzOnWith_of_nnnorm_hasDerivWithin_le (convex_Icc a b)
+      (fun x _ => (hg x).hasDerivWithinAt) fun x hx => by
+        rw [← NNReal.coe_le_coe, coe_nnnorm, Real.coe_toNNReal']
+        exact (hC x hx).trans (le_max_left _ _)
+  exact hL.comp_boundedVariationOn (Set.mapsTo_id _) (BoundedVariationOn.id_Icc a b)
+
+/-- **Cochrane (2023), A1 §1.6, p. 568: the Stieltjes integral against a `C¹` integrator.** For
+`f` continuous on `[a, b]` and `g` with continuous derivative `g'`,
+`∫_a^b f dg = ∫_a^b f(x)g'(x) dx`. Proof: each left-point sum is
+`Σ ∫_{t_i}^{t_{i+1}} f(t_i)g'`, within `ε·sup|g'|·(b − a)` of `∫_a^b f g'` when `f` oscillates by
+`≤ ε` over the mesh; the sums also converge to `∫ f dg`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR7ProductStepCases.rsInt_eq_integral_mul_deriv). -/
+theorem rsInt_eq_integral_mul_deriv {a b : ℝ} {f g g' : ℝ → ℝ} (hab : a ≤ b)
+    (hf : ContinuousOn f (Set.Icc a b)) (hg : ∀ x, HasDerivAt g (g' x) x) (hg' : Continuous g') :
+    rsInt a b f g = ∫ x in a..b, f x * g' x := by
+  rcases hab.lt_or_eq with hlt | rfl
+  swap
+  · rw [TidyR7StieltjesVariation.rsInt_self, intervalIntegral.integral_same]
+  have hbv := bv_of_hasDerivAt (a := a) (b := b) hg hg'
+  obtain ⟨G, hG⟩ := isCompact_Icc.exists_bound_of_continuousOn (hg'.continuousOn (s := Set.Icc a b))
+  set G' := max G 0 with hG'def
+  have hG' : ∀ x ∈ Set.Icc a b, |g' x| ≤ G' := fun x hx =>
+    (by rw [← Real.norm_eq_abs]; exact hG x hx : |g' x| ≤ G).trans (le_max_left _ _)
+  have hG0 : 0 ≤ G' := le_max_right _ _
+  have hest : ∀ (P : Partition a b) (ε : ℝ), 0 ≤ ε →
+      (∀ x ∈ Set.Icc a b, ∀ y ∈ Set.Icc a b, |x - y| ≤ mesh P → |f x - f y| ≤ ε) →
+      |rsSum P f g - ∫ x in a..b, f x * g' x| ≤ ε * G' * (b - a) := by
+    intro P ε hε hfε
+    have hsub : ∀ i < P.n, Set.Icc (P.t i) (P.t (i + 1)) ⊆ Set.Icc a b := fun i hi =>
+      Set.Icc_subset_Icc (t_mem P hi.le).1 (t_mem P hi).2
+    have hlt : ∀ i, P.t i < P.t (i + 1) := fun i => P.strictMono (Nat.lt_succ_self i)
+    have hint : ∀ i < P.n, IntervalIntegrable (fun x => f x * g' x) MeasureSpace.volume
+        (P.t i) (P.t (i + 1)) := fun i hi =>
+      ((hf.mono (hsub i hi)).mul hg'.continuousOn).intervalIntegrable_of_Icc (hlt i).le
+    have e1 : rsSum P f g =
+        ∑ i ∈ Finset.range P.n, ∫ x in P.t i..P.t (i + 1), f (P.t i) * g' x := by
+      refine Finset.sum_congr rfl fun i _ => ?_
+      rw [intervalIntegral.integral_const_mul,
+        intervalIntegral.integral_eq_sub_of_hasDerivAt (fun x _ => hg x)
+          (hg'.intervalIntegrable _ _)]
+    have e2 : ∫ x in a..b, f x * g' x =
+        ∑ i ∈ Finset.range P.n, ∫ x in P.t i..P.t (i + 1), f x * g' x := by
+      rw [intervalIntegral.sum_integral_adjacent_intervals hint, P.first, P.last]
+    rw [e1, e2, ← Finset.sum_sub_distrib]
+    calc |∑ i ∈ Finset.range P.n, ((∫ x in P.t i..P.t (i + 1), f (P.t i) * g' x) -
+          ∫ x in P.t i..P.t (i + 1), f x * g' x)|
+        ≤ ∑ i ∈ Finset.range P.n, |(∫ x in P.t i..P.t (i + 1), f (P.t i) * g' x) -
+          ∫ x in P.t i..P.t (i + 1), f x * g' x| := Finset.abs_sum_le_sum_abs _ _
+      _ ≤ ∑ i ∈ Finset.range P.n, ε * G' * (P.t (i + 1) - P.t i) := by
+          refine Finset.sum_le_sum fun i hi => ?_
+          have hi' := Finset.mem_range.1 hi
+          rw [← intervalIntegral.integral_sub ((hg'.intervalIntegrable _ _).const_mul _)
+            (hint i hi')]
+          have hb := intervalIntegral.norm_integral_le_of_norm_le_const (a := P.t i)
+            (b := P.t (i + 1)) (C := ε * G')
+            (f := fun x => f (P.t i) * g' x - f x * g' x) fun x hx => by
+              rw [Set.uIoc_of_le (hlt i).le] at hx
+              have hx' : x ∈ Set.Icc a b := hsub i hi' ⟨hx.1.le, hx.2⟩
+              rw [Real.norm_eq_abs, ← sub_mul, abs_mul]
+              have hm := le_mesh P hi'
+              have h1 : |f (P.t i) - f x| ≤ ε := hfε _ (t_mem P hi'.le) _ hx' (by
+                rw [abs_sub_comm, abs_of_nonneg (by linarith [hx.1])]
+                linarith [hx.2])
+              exact mul_le_mul h1 (hG' x hx') (abs_nonneg _) hε
+          rw [Real.norm_eq_abs, abs_of_pos (sub_pos.2 (hlt i))] at hb
+          exact hb
+      _ = ε * G' * (b - a) := by
+          rw [← Finset.mul_sum, Finset.sum_range_sub (fun i => P.t i), P.last, P.first]
+  have hlim : Tendsto (fun k => rsSum (dyadic hlt k) f g) atTop
+      (𝓝 (∫ x in a..b, f x * g' x)) := by
+    rw [Metric.tendsto_atTop]
+    intro η hη
+    have hden : 0 < G' * (b - a) + 1 := by nlinarith [mul_nonneg hG0 (sub_pos.2 hlt).le]
+    set ε := η / (G' * (b - a) + 1) with hεdef
+    have hε : 0 < ε := div_pos hη hden
+    obtain ⟨δ, hδ, hδf⟩ := Metric.uniformContinuousOn_iff.1
+      (isCompact_Icc.uniformContinuousOn_of_continuous hf) ε hε
+    obtain ⟨N, hN⟩ := Metric.tendsto_atTop.1 (tendsto_mesh_dyadic hlt) δ hδ
+    refine ⟨N, fun k hk => ?_⟩
+    have hmk : mesh (dyadic hlt k) < δ := by
+      have := hN k hk
+      rw [Real.dist_eq, sub_zero] at this
+      exact lt_of_le_of_lt (le_abs_self _) this
+    rw [Real.dist_eq]
+    refine lt_of_le_of_lt (hest _ ε hε.le fun x hx y hy hxy =>
+      (hδf x hx y hy (by rw [Real.dist_eq]; linarith)).le) ?_
+    have : ε * (G' * (b - a)) < η := by
+      rw [hεdef, div_mul_eq_mul_div, div_lt_iff₀ hden]
+      nlinarith
+    linarith [mul_assoc ε G' (b - a)]
+  exact tendsto_nhds_unique (tendsto_rsSum_dyadic_of_continuousOn hlt hf hbv) hlim
+
+/-- Cochrane (2023), A1 §1.6, p. 568: a path with a derivative everywhere is continuous.
+From Mathlib `HasDerivAt.continuousAt`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR7ProductStepCases.continuous_of_hasDerivAt). -/
+theorem continuous_of_hasDerivAt {g g' : ℝ → ℝ} (hg : ∀ x, HasDerivAt g (g' x) x) :
+    Continuous g :=
+  continuous_iff_continuousAt.2 fun x => (hg x).continuousAt
+
+/-- Cochrane (2023), A1 §1.6, (1.32), p. 568: **the data of the product step for `C¹` paths**
+`n` (`X = n`, `A = n`, `M = 0`) and `B`: `B` adapted on `[s, t]`, `n` measurable on `[s, t]`, and
+`sup|n|·Var(B)`, `sup|B|·Var(n)` integrable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR7ProductStepCases.productStepData_C1). -/
+theorem productStepData_C1 {n n' B B' : ℝ → Ω → ℝ} (hst : s ≤ t)
+    (hn : ∀ ω r, HasDerivAt (fun u => n u ω) (n' r ω) r) (hn' : ∀ ω, Continuous fun r => n' r ω)
+    (hB : ∀ ω r, HasDerivAt (fun u => B u ω) (B' r ω) r) (hB' : ∀ ω, Continuous fun r => B' r ω)
+    (hBad : ∀ u ∈ Set.Icc s t, StronglyMeasurable[𝓕 u] (B u))
+    (hnm : ∀ u ∈ Set.Icc s t, Measurable (n u))
+    (hi1 : Integrable (fun ω => pathSup s t n ω * pathVar s t B ω) μ)
+    (hi2 : Integrable (fun ω => pathSup s t B ω * pathVar s t n ω) μ) [IsFiniteMeasure μ] :
+    ProductStepData μ 𝓕 s t B n fun _ _ => 0 where
+  le := hst
+  B_adapted := hBad
+  B_cont := fun ω => (continuous_of_hasDerivAt (hB ω)).continuousOn
+  B_bv := fun ω => bv_of_hasDerivAt (hB ω) (hB' ω)
+  A_meas := hnm
+  A_cadlag := fun ω => (continuous_of_hasDerivAt (hn ω)).isCadlag
+  A_bv := fun ω => bv_of_hasDerivAt (hn ω) (hn' ω)
+  M_mart := martingale_const 𝓕 μ 0
+  M_cadlag := fun _ => IsCadlag.const
+  int_XB := by rw [addProc_zero]; exact hi1
+  int_BA := hi2
+  int_BM := fun _ _ _ _ _ => by simp only [sub_self, mul_zero]; exact integrable_zero _ _ _
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 568, the `C¹` case.** For `C¹` paths `n` and `B` as in
+`productStepData_C1`: a.s.
+`E_s[B_tn_t − B_sn_s] = E_s[∫_s^t n Ḃ] + E_s[∫_s^t B ṅ]`, and the expected-increment integral
+`B·E_s dn` (`TidyR7ProductStep.ExpIncrLimit`) is `E_s[∫_s^t B ṅ]`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR7ProductStepCases.product_step_C1). -/
+theorem product_step_C1 [IsFiniteMeasure μ] {n n' B B' : ℝ → Ω → ℝ} (hst : s ≤ t)
+    (hn : ∀ ω r, HasDerivAt (fun u => n u ω) (n' r ω) r) (hn' : ∀ ω, Continuous fun r => n' r ω)
+    (hB : ∀ ω r, HasDerivAt (fun u => B u ω) (B' r ω) r) (hB' : ∀ ω, Continuous fun r => B' r ω)
+    (hBad : ∀ u ∈ Set.Icc s t, StronglyMeasurable[𝓕 u] (B u))
+    (hnm : ∀ u ∈ Set.Icc s t, Measurable (n u))
+    (hi1 : Integrable (fun ω => pathSup s t n ω * pathVar s t B ω) μ)
+    (hi2 : Integrable (fun ω => pathSup s t B ω * pathVar s t n ω) μ) :
+    μ[fun ω => B t ω * n t ω - B s ω * n s ω | 𝓕 s] =ᵐ[μ]
+        μ[fun ω => ∫ r in s..t, n r ω * B' r ω | 𝓕 s] +
+          μ[fun ω => ∫ r in s..t, B r ω * n' r ω | 𝓕 s] ∧
+      ExpIncrLimit μ 𝓕 s t B n (μ[fun ω => ∫ r in s..t, B r ω * n' r ω | 𝓕 s]) := by
+  have hd := productStepData_C1 hst hn hn' hB hB' hBad hnm hi1 hi2 (μ := μ) (𝓕 := 𝓕)
+  have e1 : intRS s t n B = fun ω => ∫ r in s..t, n r ω * B' r ω := funext fun ω =>
+    rsInt_eq_integral_mul_deriv hst (continuous_of_hasDerivAt (hn ω)).continuousOn (hB ω) (hB' ω)
+  have e2 : intRS s t B n = fun ω => ∫ r in s..t, B r ω * n' r ω := funext fun ω =>
+    rsInt_eq_integral_mul_deriv hst (continuous_of_hasDerivAt (hB ω)).continuousOn (hn ω) (hn' ω)
+  have h := hd.product_step
+  have hL := expIncrLimit_condExp_rsInt hd
+  rw [addProc_zero, e1, e2] at h
+  rw [addProc_zero, e2] at hL
+  exact ⟨h, hL⟩
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567, the `C¹` case in the book's form.** Let
+`n = Λ/P` and `B` have `C¹` paths with `ṅ = −in` (the nominal rate as the expected rate of decline
+of `Λ/P`) and the flow (1.31) with `i^m = 0`, `Ḃ = iB − Ps − Ṁ`, all derivatives continuous, `B`
+adapted, `n` measurable, with the domination of `productStepData_C1`. Then a.s.
+(i) `B·E_s d(Λ/P) = −E_s∫_s^t i(Λ/P)B` (`E_t d(Λ/P) = −i(Λ/P) dt`), and
+(ii) `E_s[n_tB_t − n_sB_s] = −E_s∫_s^t n(Ps + Ṁ)`, the integrated
+`E_t d(ΛB/P) = −Λ(s + Ṁ/P) dt`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR7ProductStepCases.product_step_1_32_C1). -/
+theorem product_step_1_32_C1 [IsFiniteMeasure μ] {n B Pr sp i dM : ℝ → Ω → ℝ} (hst : s ≤ t)
+    (hn : ∀ ω r, HasDerivAt (fun u => n u ω) (-(i r ω * n r ω)) r)
+    (hB : ∀ ω r, HasDerivAt (fun u => B u ω) (i r ω * B r ω - Pr r ω * sp r ω - dM r ω) r)
+    (hic : ∀ ω, Continuous fun r => i r ω)
+    (hfc : ∀ ω, Continuous fun r => Pr r ω * sp r ω + dM r ω)
+    (hBad : ∀ u ∈ Set.Icc s t, StronglyMeasurable[𝓕 u] (B u))
+    (hnm : ∀ u ∈ Set.Icc s t, Measurable (n u))
+    (hi1 : Integrable (fun ω => pathSup s t n ω * pathVar s t B ω) μ)
+    (hi2 : Integrable (fun ω => pathSup s t B ω * pathVar s t n ω) μ) :
+    ExpIncrLimit μ 𝓕 s t B n (μ[fun ω => -∫ r in s..t, i r ω * n r ω * B r ω | 𝓕 s]) ∧
+      μ[fun ω => n t ω * B t ω - n s ω * B s ω | 𝓕 s] =ᵐ[μ]
+        μ[fun ω => ∫ r in s..t, -(n r ω * (Pr r ω * sp r ω + dM r ω)) | 𝓕 s] := by
+  have hnc : ∀ ω, Continuous fun r => n r ω := fun ω => continuous_of_hasDerivAt (hn ω)
+  have hBc : ∀ ω, Continuous fun r => B r ω := fun ω => continuous_of_hasDerivAt (hB ω)
+  have hn' : ∀ ω, Continuous fun r => -(i r ω * n r ω) := fun ω => ((hic ω).mul (hnc ω)).neg
+  have hB' : ∀ ω, Continuous fun r => i r ω * B r ω - Pr r ω * sp r ω - dM r ω := fun ω => by
+    have h1 : Continuous fun r => i r ω * B r ω - (Pr r ω * sp r ω + dM r ω) :=
+      ((hic ω).mul (hBc ω)).sub (hfc ω)
+    exact h1.congr fun r => by ring
+  obtain ⟨h, hL⟩ := product_step_C1 (μ := μ) (𝓕 := 𝓕) hst hn hn' hB hB' hBad hnm hi1 hi2
+  have eI : ∀ ω, ∫ r in s..t, B r ω * -(i r ω * n r ω) = -∫ r in s..t, i r ω * n r ω * B r ω :=
+    fun ω => by
+      rw [← intervalIntegral.integral_neg]
+      exact intervalIntegral.integral_congr fun r _ => by ring
+  simp only [eI] at hL
+  refine ⟨hL, ?_⟩
+  have hd := productStepData_C1 hst hn hn' hB hB' hBad hnm hi1 hi2 (μ := μ) (𝓕 := 𝓕)
+  have e1 : intRS s t n B = fun ω => ∫ r in s..t, n r ω * (i r ω * B r ω - Pr r ω * sp r ω -
+      dM r ω) := funext fun ω =>
+    rsInt_eq_integral_mul_deriv hst (hnc ω).continuousOn (hB ω) (hB' ω)
+  have e2 : intRS s t B n = fun ω => ∫ r in s..t, B r ω * -(i r ω * n r ω) := funext fun ω =>
+    rsInt_eq_integral_mul_deriv hst (hBc ω).continuousOn (hn ω) (hn' ω)
+  have i1 := hd.integrable_intXB
+  have i2 := hd.integrable_intBA
+  rw [addProc_zero, e1] at i1
+  rw [e2] at i2
+  have hsum : (fun ω => ∫ r in s..t, -(n r ω * (Pr r ω * sp r ω + dM r ω))) =
+      (fun ω => ∫ r in s..t, n r ω * (i r ω * B r ω - Pr r ω * sp r ω - dM r ω)) +
+        fun ω => ∫ r in s..t, B r ω * -(i r ω * n r ω) := by
+    funext ω
+    have c1 : Continuous fun r => n r ω * (i r ω * B r ω - Pr r ω * sp r ω - dM r ω) :=
+      (hnc ω).mul (hB' ω)
+    have c2 : Continuous fun r => B r ω * -(i r ω * n r ω) := (hBc ω).mul (hn' ω)
+    rw [Pi.add_apply, ← intervalIntegral.integral_add (c1.intervalIntegrable _ _)
+      (c2.intervalIntegrable _ _)]
+    exact intervalIntegral.integral_congr fun r _ => by ring
+  have eL : (fun ω => n t ω * B t ω - n s ω * B s ω) =
+      fun ω => B t ω * n t ω - B s ω * n s ω := funext fun ω => by ring
+  rw [eL, hsum]
+  filter_upwards [h, condExp_add i1 i2 (𝓕 s)] with ω h1 h2
+  rw [h1, h2]
+
+end Cochrane.Generality.TidyR7ProductStepCases
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# The product step of (1.32) for jump-diffusion bonds and prices
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Online Appendix A1, §1.6, "Money in
+continuous time", pp. 567–568, eqs. (1.31)–(1.34). The middle step of (1.32),
+`Λ/P · dB + E_t d(Λ/P)·B = E_t d(ΛB/P)`, misses the covariation of bonds and `Λ/P`. Its jump part
+was found in `TidyR7ProductStepJump` (bounded-variation bonds that jump with `Λ/P`), its
+continuous part in `TidyR7ItoBondStep` (Itô bonds against an Itô `Λ/P`). Here both are present at
+once: one product step for jumps and diffusion together.
+
+## Setting (`JumpDiffData`)
+
+`X = Λ/P = A + M_d + M_c` and `B = B_bv + B_c` on `[s, t]`, where
+* `A` is adapted, càdlàg, of bounded variation (it may jump);
+* `M_d` is a càdlàg martingale of bounded variation (a compensated jump martingale, e.g. a coin
+  revealed at a fixed date);
+* `B_bv` is adapted, càdlàg, of bounded variation (bonds may jump);
+* `M_c = ∫K dW` and `B_c = ∫σ_B dW` are Itô processes without drift
+  (`TidyR7ItoProcess.ItoProcess`) with every path continuous and martingales;
+* the integrability conditions of `TidyR7ProductStepJump.JumpStepData` for the three
+  bounded-variation factors (`B_bv` against `X`, `A` and `M_d` against `B_c`), and
+  `B_c(u)(M_d(v) − M_d(u))` integrable.
+
+## Main results
+
+* `JumpDiffData.jump_diff_step` (**the unified corrected step**): almost surely
+  `E_s[B_tX_t − B_sX_s] = E_s[∫_{(s,t]} X_− dB_bv] + E_s[∫_{(s,t]} B_− dA]`
+  `+ E_s[∫_s^t σ_B K du] + E_s[Σ_{s<u≤t} ΔB_uΔX_u]`.
+  The last two terms are the full covariation `E_s([B, X]_t − [B, X]_s)`: continuous part
+  `σ_BK dt`, jump part `ΔBΔX`. The proof splits `BX = B_bv X + A B_c + M_d B_c + B_c M_c`:
+  I4's jump step (`TidyR7ProductStepJump.JumpStepData.jump_step`) for the first three products,
+  I5d's product rule (`TidyR7ItoProductRule.condExp_product_rule`) for the last; the martingale
+  integrals `∫ B_c dM_d` (`JumpDiffData.condExp_intLeft_Bc_Md_zero`) and the diffusive integrals
+  `∫ X K dW`, `∫ B σ_B dW` have zero conditional mean.
+* `JumpDiffData.jump_diff_step_fullCov`, `JumpDiffData.jd_book_iff`: the book's two-term step holds
+  iff `E_s` of the full covariation `∫σ_BK du + ΣΔBΔX` (`fullCov`) vanishes.
+* Reductions: `JumpDiffData.jd_recovers_jump_step` (`σ_B = K = 0`, `B_c = M_c = 0`: I4's
+  `TidyR7ProductStepJump.JumpStepData.jump_step`), `JumpDiffData.jd_continuous_step` and
+  `JumpDiffData.jd_recovers_bond_step` (no jumps: the continuous Itô form of I5e's
+  `TidyR7ItoBondStep.bond_step`, with `C¹` drifts `∫Xβ + ∫Bν + ∫σ_BK`),
+  `JumpDiffData.jd_recovers_product_step` (both: I2's
+  `TidyR7ProductStep.ProductStepData.product_step`).
+* `jump_diff_step_1_32`: the step in the book's notation with `Λ/P = X`.
+-/
+
+namespace Cochrane.Generality.TidyR11JumpDiffStep
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.Generality.TidyR7StieltjesIntegral Cochrane.Generality.TidyR7StieltjesSums
+  Cochrane.Generality.TidyR7CondDominated Cochrane.Generality.TidyR7ProductStep
+  Cochrane.Generality.TidyR7JumpSums Cochrane.Generality.TidyR7ProductStepJump
+  Cochrane.Generality.TidyR7BrownianTools Cochrane.Generality.TidyR7BrownianQV
+  Cochrane.Generality.TidyR7ItoIntegral Cochrane.Generality.TidyR7ItoProducts
+  Cochrane.Generality.TidyR7ItoProcess Cochrane.Generality.TidyR7ItoProductRule
+  Cochrane.Generality.TidyR7ProductStepCases
+open scoped NNReal
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω}
+
+/-! ## Tools -/
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: left-point sums against a martingale have zero
+conditional mean.** For `Y` adapted on `[s, t]`, `N` a martingale and `Y_u(N_v − N_u)` integrable,
+`E_s[Σ Y_iΔN_i] = 0` a.s. at every partition. As
+`TidyR7ProductStepJump.JumpStepData.condExp_sumBM_zero`, without bounded variation of `Y`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.condExp_sumRS_martingale_zero). -/
+theorem condExp_sumRS_martingale_zero {μ : Measure Ω} [IsFiniteMeasure μ]
+    {𝓕 : Filtration ℝ mΩ} {s t : ℝ} {Y N : ℝ → Ω → ℝ}
+    (hY : ∀ u ∈ Set.Icc s t, StronglyMeasurable[𝓕 u] (Y u)) (hN : Martingale N 𝓕 μ)
+    (hint : ∀ u v, s ≤ u → u ≤ v → v ≤ t → Integrable (fun ω => Y u ω * (N v ω - N u ω)) μ)
+    (P : Partition s t) : μ[sumRS P Y N | 𝓕 s] =ᵐ[μ] 0 := by
+  have hterm : ∀ u v, s ≤ u → u ≤ v → v ≤ t →
+      μ[fun ω => Y u ω * (N v ω - N u ω) | 𝓕 s] =ᵐ[μ] 0 := by
+    intro u v hsu huv hvt
+    have hu : u ∈ Set.Icc s t := ⟨hsu, huv.trans hvt⟩
+    have hNi := hN.integrable
+    have h1 : μ[fun ω => Y u ω * (N v ω - N u ω) | 𝓕 u] =ᵐ[μ] 0 := by
+      have e := condExp_mul_of_stronglyMeasurable_left (m := 𝓕 u) (f := Y u) (g := N v - N u)
+        (hY u hu) (hint u v hsu huv hvt) ((hNi v).sub (hNi u))
+      have e2 := condExp_sub (m := 𝓕 u) (hNi v) (hNi u)
+      have e3 := hN.2 u v huv
+      have e4 : μ[N u | 𝓕 u] = N u :=
+        condExp_of_stronglyMeasurable (𝓕.le u) (hN.1 u) (hNi u)
+      filter_upwards [e, e2, e3] with ω h1 h2 h3
+      have h1' : μ[fun ω => Y u ω * (N v ω - N u ω) | 𝓕 u] ω =
+          Y u ω * μ[N v - N u | 𝓕 u] ω := h1
+      rw [h1', h2, Pi.sub_apply, h3, e4]
+      simp
+    calc μ[fun ω => Y u ω * (N v ω - N u ω) | 𝓕 s]
+        =ᵐ[μ] μ[μ[fun ω => Y u ω * (N v ω - N u ω) | 𝓕 u] | 𝓕 s] :=
+          (condExp_condExp_of_le (𝓕.mono hsu) (𝓕.le u)).symm
+      _ =ᵐ[μ] μ[(0 : Ω → ℝ) | 𝓕 s] := condExp_congr_ae h1
+      _ = 0 := condExp_zero
+  have e : sumRS P Y N = ∑ i ∈ Finset.range P.n,
+      fun ω => Y (P.t i) ω * (N (P.t (i + 1)) ω - N (P.t i) ω) := by
+    funext ω
+    simp only [sumRS, rsSum, Finset.sum_apply]
+  have h : ∀ᵐ ω ∂μ, ∀ i ∈ Finset.range P.n,
+      μ[fun ω => Y (P.t i) ω * (N (P.t (i + 1)) ω - N (P.t i) ω) | 𝓕 s] ω = 0 :=
+    (eventually_all_finset _).2 fun i hi => by
+      have hi' := Finset.mem_range.1 hi
+      filter_upwards [hterm _ _ (t_mem P hi'.le).1
+        (P.strictMono (Nat.lt_succ_self i)).le (t_mem P hi').2] with ω hω
+      exact hω
+  rw [e]
+  filter_upwards [condExp_finsetSum (fun i hi => hint _ _ (t_mem P (Finset.mem_range.1 hi).le).1
+    (P.strictMono (Nat.lt_succ_self i)).le (t_mem P (Finset.mem_range.1 hi)).2) (𝓕 s), h]
+    with ω h1 h2
+  rw [h1, Finset.sum_apply, Finset.sum_eq_zero h2]
+  rfl
+
+/-- Cochrane (2023), A1 §1.6, p. 567: `0 + Y = Y` for processes.
+Restates `TidyR10DoobProductStep.addProc_zero_left`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jd_addProc_zero_left). -/
+theorem jd_addProc_zero_left (Y : ℝ → Ω → ℝ) : addProc (fun _ _ => (0 : ℝ)) Y = Y := by
+  funext u ω
+  simp [addProc]
+
+/-- Cochrane (2023), A1 §1.6, p. 567: `Y + 0 = Y` for processes.
+Restates `TidyR7ProductStepCases.addProc_zero`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jd_addProc_zero_right). -/
+theorem jd_addProc_zero_right (Y : ℝ → Ω → ℝ) : addProc Y (fun _ _ => (0 : ℝ)) = Y := by
+  funext u ω
+  simp [addProc]
+
+/-- Cochrane (2023), A1 §1.6, (1.32), p. 567: **adding a continuous path does not change left
+limits' defect**: for `f` càdlàg and `g` continuous, `(f + g)(x−) = f(x−) + g(x)`.
+A continuous-summand analogue of `TidyR7StieltjesIntegral.leftLim_add_sub`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jd_leftLim_add_continuous). -/
+theorem jd_leftLim_add_continuous {f g : ℝ → ℝ} (hf : IsCadlag f) (hg : Continuous g) (x : ℝ) :
+    Function.leftLim (fun u => f u + g u) x = Function.leftLim f x + g x :=
+  leftLim_eq_of_tendsto ((hf.tendsto_nhdsLT_leftLim x).add
+    ((hg.tendsto x).mono_left nhdsWithin_le_nhds))
+
+/-- Cochrane (2023), A1 §1.6, (1.32), p. 567: **a continuous summand does not jump**:
+`Δ(f + g)_x = Δf_x` for `f` càdlàg and `g` continuous.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jd_jump_add_continuous). -/
+theorem jd_jump_add_continuous {f g : ℝ → ℝ} (hf : IsCadlag f) (hg : Continuous g) (x : ℝ) :
+    jump (fun u => f u + g u) x = jump f x := by
+  simp only [jump, jd_leftLim_add_continuous hf hg x]
+  ring
+
+/-- Cochrane (2023), A1 §1.6, (1.32), p. 567: the jump covariation ignores continuous summands
+of the second factor: `Σ ΔY Δ(Z + G) = Σ ΔY ΔZ` for `Z` càdlàg and `G` continuous.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jumpCov_add_continuous_right). -/
+theorem jumpCov_add_continuous_right {s t : ℝ} {Y Z G : ℝ → Ω → ℝ} (ω : Ω)
+    (hZ : IsCadlag fun u => Z u ω) (hG : Continuous fun u => G u ω) :
+    jumpCov s t Y (addProc Z G) ω = jumpCov s t Y Z ω := by
+  have h : ∀ u, jump (fun v => addProc Z G v ω) u = jump (fun v => Z v ω) u :=
+    jd_jump_add_continuous hZ hG
+  simp only [jumpCov, jumpSum, h]
+
+/-- Cochrane (2023), A1 §1.6, (1.32), p. 567: the jump covariation ignores continuous summands
+of the first factor: `Σ Δ(Y + G) ΔZ = Σ ΔY ΔZ` for `Y` càdlàg and `G` continuous.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jumpCov_add_continuous_left). -/
+theorem jumpCov_add_continuous_left {s t : ℝ} {Y Z G : ℝ → Ω → ℝ} (ω : Ω)
+    (hY : IsCadlag fun u => Y u ω) (hG : Continuous fun u => G u ω) :
+    jumpCov s t (addProc Y G) Z ω = jumpCov s t Y Z ω := by
+  have h : ∀ u, jump (fun v => addProc Y G v ω) u = jump (fun v => Y v ω) u :=
+    jd_jump_add_continuous hY hG
+  simp only [jumpCov, jumpSum, h]
+
+/-- Cochrane (2023), A1 §1.6, (1.32), p. 567: **the full covariation** of `B` and `X = Λ/P` over
+`(s, t]`: the continuous part `∫_s^t σ_B K du` plus the jump part `Σ_{s<u≤t} ΔB_uΔX_u`.
+Restated from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR11JumpDiffStep.fullCov). -/
+noncomputable def fullCov (s t : ℝ) (σB K X B : ℝ → Ω → ℝ) (ω : Ω) : ℝ :=
+  (∫ u in s..t, σB u ω * K u ω) + jumpCov s t X B ω
+
+variable (μ : Measure Ω) (𝓕 : Filtration ℝ mΩ) (W : ℝ≥0 → Ω → ℝ) (s t : ℝ)
+  (Bbv Bc A Md Mc σB K : ℝ → Ω → ℝ) (Cσ CK : ℝ)
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: the setting of the jump-diffusion product step.**
+`X = Λ/P = A + M_d + M_c`, `B = B_bv + B_c` on `[s, t]`: the hypotheses of
+`TidyR7ProductStepJump.JumpStepData` for `B_bv` against `X`, for `A` against `B_c` and for `M_d`
+against `B_c`; `M_d` a martingale with `B_c(u)(M_d(v) − M_d(u))` integrable; `B_c = ∫σ_B dW` and
+`M_c = ∫K dW` driftless Itô processes (`TidyR7ItoProcess.ItoProcess`) with every path
+continuous.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.JumpDiffData). -/
+structure JumpDiffData where
+  bv : JumpStepData μ 𝓕 s t Bbv A (addProc Md Mc)
+  cA : JumpStepData μ 𝓕 s t A (fun _ _ => 0) Bc
+  cM : JumpStepData μ 𝓕 s t Md (fun _ _ => 0) Bc
+  Md_mart : Martingale Md 𝓕 μ
+  int_cM : ∀ u v, s ≤ u → u ≤ v → v ≤ t → Integrable (fun ω => Bc u ω * (Md v ω - Md u ω)) μ
+  Bc_cont : ∀ ω, Continuous fun u => Bc u ω
+  Mc_cont : ∀ ω, Continuous fun u => Mc u ω
+  Bc_ito : ItoProcess μ 𝓕 W Bc (fun _ _ => 0) σB s t 0 Cσ
+  Mc_ito : ItoProcess μ 𝓕 W Mc (fun _ _ => 0) K s t 0 CK
+
+variable {μ 𝓕 W s t Bbv Bc A Md Mc σB K Cσ CK}
+
+namespace JumpDiffData
+
+variable (hd : JumpDiffData μ 𝓕 W s t Bbv Bc A Md Mc σB K Cσ CK)
+include hd
+
+/-- Cochrane (2023), A1 §1.6, (1.32), p. 567: `ΔB = ΔB_bv` and `ΔX = Δ(A + M_d)`: the jump
+covariation of `B` and `X` is that of their bounded-variation parts.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jumpCov_eq_bv). -/
+theorem jumpCov_eq_bv (ω : Ω) :
+    jumpCov s t (addProc A (addProc Md Mc)) (addProc Bbv Bc) ω =
+      jumpCov s t (addProc A Md) Bbv ω := by
+  rw [jumpCov_add_continuous_right ω (hd.bv.B_cadlag ω) (hd.Bc_cont ω)]
+  have e : addProc A (addProc Md Mc) = addProc (addProc A Md) Mc := by
+    funext u ω
+    simp only [addProc]
+    ring
+  rw [e]
+  exact jumpCov_add_continuous_left ω ((hd.bv.A_cadlag ω).fun_add (hd.cM.B_cadlag ω))
+    (hd.Mc_cont ω)
+
+/-- Cochrane (2023), A1 §1.6, (1.32), p. 567: path by path,
+`∫_{(s,t]} B_− dA = ∫_{(s,t]} (B_bv)_− dA + ∫_s^t B_c dA` (`B_c` is continuous).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jd_intLeft_B_A). -/
+theorem jd_intLeft_B_A (ω : Ω) :
+    intLeft s t (addProc Bbv Bc) A ω = intLeft s t Bbv A ω + intRS s t Bc A ω := by
+  have e : Function.leftLim (fun u => addProc Bbv Bc u ω) =
+      fun x => Function.leftLim (fun u => Bbv u ω) x + Bc x ω :=
+    funext (jd_leftLim_add_continuous (hd.bv.B_cadlag ω) (hd.Bc_cont ω))
+  simp only [intLeft, intRS, e]
+  exact rsInt_add_left (rsIntegrable_leftLim (hd.bv.B_cadlag ω))
+    (rsIntegrable_of_continuousOn (hd.Bc_cont ω).continuousOn)
+
+/-- Cochrane (2023), A1 §1.6, (1.32), p. 567: path by path `∫_{(s,t]} (B_c)_− dA = ∫_s^t B_c dA`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jd_intLeft_Bc_A). -/
+theorem jd_intLeft_Bc_A (ω : Ω) : intLeft s t Bc A ω = intRS s t Bc A ω :=
+  rsInt_leftLim_of_continuousOn hd.bv.le (hd.cA.B_bv ω) (hd.cA.B_cadlag ω)
+    (hd.Bc_cont ω).continuousOn
+
+/-- Cochrane (2023), A1 §1.6, p. 567: `ω ↦ ∫_s^t B_c dA` is integrable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.integrable_intRS_Bc_A). -/
+theorem integrable_intRS_Bc_A : Integrable (intRS s t Bc A) μ := by
+  have h := hd.cA.integrable_intLeftXB
+  rw [jd_addProc_zero_left] at h
+  exact h.congr (Eventually.of_forall hd.jd_intLeft_Bc_A)
+
+variable [IsFiniteMeasure μ]
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: `E_s[∫ B_c dM_d] = 0`.** The integral of the
+continuous Itô bond component against the jump martingale has zero conditional mean: it is the
+limit of the left-point sums `Σ B_c(t_i)ΔM_d`, each of conditional mean zero
+(`condExp_sumRS_martingale_zero`).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.condExp_intLeft_Bc_Md_zero). -/
+theorem condExp_intLeft_Bc_Md_zero : μ[intLeft s t Bc Md | 𝓕 s] =ᵐ[μ] 0 := by
+  obtain ⟨P, hP⟩ := exists_partition_seq hd.bv.le
+  have ht := hd.cM.tendsto_condExp_sumXB P hP
+  rw [jd_addProc_zero_left] at ht
+  have hBa : ∀ u ∈ Set.Icc s t, StronglyMeasurable[𝓕 u] (Bc u) := fun u _ => hd.cA.M_mart.1 u
+  have h0 := ae_all_iff.2 fun k =>
+    condExp_sumRS_martingale_zero hBa hd.Md_mart hd.int_cM (P k)
+  filter_upwards [ht, h0] with ω h1 h2
+  have h3 : Tendsto (fun k => μ[sumRS (P k) Bc Md | 𝓕 s] ω) atTop (𝓝 0) :=
+    tendsto_const_nhds.congr fun k => (h2 k).symm
+  exact tendsto_nhds_unique h1 h3
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: `E_s[Δ(A B_c)] = E_s[∫ B_c dA]`** (I4's step for
+the bounded-variation `A` against the martingale `B_c`; no jump term since `B_c` is
+continuous).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.condExp_incr_A_Bc). -/
+theorem condExp_incr_A_Bc :
+    μ[fun ω => A t ω * Bc t ω - A s ω * Bc s ω | 𝓕 s] =ᵐ[μ] μ[intRS s t Bc A | 𝓕 s] := by
+  have h := hd.cA.jump_step
+  rw [jd_addProc_zero_left] at h
+  have e1 : intLeft s t A (fun _ _ => (0 : ℝ)) = 0 :=
+    funext fun ω => rsInt_const_right hd.bv.le _ 0
+  have e2 : jumpCov s t Bc A = 0 := funext fun ω =>
+    jumpSum_eq_zero_of_continuousOn_left hd.bv.le (hd.cA.M_cadlag ω) (hd.cA.B_bv ω)
+      (hd.cA.B_cadlag ω) (hd.Bc_cont ω).continuousOn
+  have e3 : intLeft s t Bc A = intRS s t Bc A := funext hd.jd_intLeft_Bc_A
+  rw [e1, e2, e3, condExp_zero, add_zero, add_zero] at h
+  exact h
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: `E_s[Δ(M_d B_c)] = 0`**: the product of the jump
+martingale and the continuous martingale has zero conditional drift (no common jumps, no
+continuous covariation).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.condExp_incr_Md_Bc). -/
+theorem condExp_incr_Md_Bc :
+    μ[fun ω => Md t ω * Bc t ω - Md s ω * Bc s ω | 𝓕 s] =ᵐ[μ] 0 := by
+  have h := hd.cM.jump_step
+  rw [jd_addProc_zero_left] at h
+  have e1 : intLeft s t Md (fun _ _ => (0 : ℝ)) = 0 :=
+    funext fun ω => rsInt_const_right hd.bv.le _ 0
+  have e2 : jumpCov s t Bc Md = 0 := funext fun ω =>
+    jumpSum_eq_zero_of_continuousOn_left hd.bv.le (hd.cM.M_cadlag ω) (hd.cM.B_bv ω)
+      (hd.cM.B_cadlag ω) (hd.Bc_cont ω).continuousOn
+  rw [e1, e2, condExp_zero, add_zero, add_zero] at h
+  filter_upwards [h, hd.condExp_intLeft_Bc_Md_zero] with ω h1 h2
+  rw [h1, h2]
+
+omit [IsFiniteMeasure μ] in
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: `E_s[Δ(B_c M_c)] = E_s[∫ σ_B K du]`** (I5d's
+product rule `TidyR7ItoProductRule.condExp_product_rule` for two driftless Itô processes; the
+diffusive integrals `∫ B_c K dW`, `∫ M_c σ_B dW` have zero conditional mean).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.condExp_incr_Bc_Mc). -/
+theorem condExp_incr_Bc_Mc (hB : IsPreBrownianReal W μ) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration μ W 𝓕) (hs : 0 ≤ s) (hst : s < t) :
+    μ[fun ω => Bc t ω * Mc t ω - Bc s ω * Mc s ω | 𝓕 s] =ᵐ[μ]
+      μ[fun ω => ∫ u in s..t, σB u ω * K u ω | 𝓕 s] := by
+  have h := condExp_product_rule hB hW h𝓕 hs hst hd.Bc_ito hd.Mc_ito
+  refine h.trans (condExp_congr_ae ?_)
+  have z1 := dtInt_of_eq_zero (P := μ) (𝓕 := 𝓕) (s := s) (t := t)
+    (G := fun u ω => Bc u ω * 0) fun _ _ _ => mul_zero _
+  have z2 := dtInt_of_eq_zero (P := μ) (𝓕 := 𝓕) (s := s) (t := t)
+    (G := fun u ω => Mc u ω * 0) fun _ _ _ => mul_zero _
+  filter_upwards [z1, z2] with ω h1 h2
+  simp only [Pi.zero_apply] at h1 h2
+  rw [h1, h2, zero_add, zero_add]
+
+/-- Cochrane (2023), A1 §1.6, p. 567: `ω ↦ ∫_s^t σ_B K du` is integrable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jd_integrable_contCov). -/
+theorem jd_integrable_contCov (hst : s ≤ t) :
+    Integrable (fun ω => ∫ u in s..t, σB u ω * K u ω) μ :=
+  (memLp_integral_drift (itoIntegrand_mul hd.Bc_ito.diff hd.Mc_ito.diff) le_rfl hst
+    le_rfl).integrable one_le_two
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: the product step for jump-diffusion bonds and
+prices (the unified corrected (1.32) step).** Almost surely,
+`E_s[B_tX_t − B_sX_s] = E_s[∫_{(s,t]} X_− dB_bv] + E_s[∫_{(s,t]} B_− dA]`
+`+ E_s[∫_s^t σ_B K du] + E_s[Σ_{s<u≤t} ΔB_uΔX_u]`,
+with `X = A + M_d + M_c` and `B = B_bv + B_c`: the full covariation `E_s d[B, X]` (continuous
+part `σ_BK dt`, jump part `ΔBΔX`) is the term the book's step omits.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jump_diff_step). -/
+theorem jump_diff_step (hB : IsPreBrownianReal W μ) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration μ W 𝓕) (hs : 0 ≤ s) (hst : s < t) :
+    μ[fun ω => addProc Bbv Bc t ω * addProc A (addProc Md Mc) t ω -
+        addProc Bbv Bc s ω * addProc A (addProc Md Mc) s ω | 𝓕 s] =ᵐ[μ]
+      μ[intLeft s t (addProc A (addProc Md Mc)) Bbv | 𝓕 s]
+        + μ[intLeft s t (addProc Bbv Bc) A | 𝓕 s]
+        + μ[fun ω => ∫ u in s..t, σB u ω * K u ω | 𝓕 s]
+        + μ[jumpCov s t (addProc A (addProc Md Mc)) (addProc Bbv Bc) | 𝓕 s] := by
+  set X := addProc A (addProc Md Mc) with hX
+  set f1 : Ω → ℝ := fun ω => Bbv t ω * X t ω - Bbv s ω * X s ω with hf1
+  set f2 : Ω → ℝ := fun ω => A t ω * Bc t ω - A s ω * Bc s ω with hf2
+  set f3 : Ω → ℝ := fun ω => Md t ω * Bc t ω - Md s ω * Bc s ω with hf3
+  set f4 : Ω → ℝ := fun ω => Bc t ω * Mc t ω - Bc s ω * Mc s ω with hf4
+  have hsplit : (fun ω => addProc Bbv Bc t ω * X t ω - addProc Bbv Bc s ω * X s ω) =
+      f1 + f2 + f3 + f4 := by
+    funext ω
+    simp only [hf1, hf2, hf3, hf4, hX, addProc, Pi.add_apply]
+    ring
+  have i1 : Integrable f1 μ := hd.bv.integrable_lhs
+  have i2 : Integrable f2 μ := by
+    have h := hd.cA.integrable_lhs
+    rw [jd_addProc_zero_left] at h
+    exact h
+  have i3 : Integrable f3 μ := by
+    have h := hd.cM.integrable_lhs
+    rw [jd_addProc_zero_left] at h
+    exact h
+  have i4 : Integrable f4 μ := by
+    have mB := fun u (hu : u ∈ Set.Icc s t) => hd.Bc_ito.memLp hB hW h𝓕 hs hu
+    have mM := fun u (hu : u ∈ Set.Icc s t) => hd.Mc_ito.memLp hB hW h𝓕 hs hu
+    exact ((mB t ⟨hst.le, le_rfl⟩).integrable_mul (mM t ⟨hst.le, le_rfl⟩)).sub
+      ((mB s ⟨le_rfl, hst.le⟩).integrable_mul (mM s ⟨le_rfl, hst.le⟩))
+  have iL : Integrable (intLeft s t Bbv A) μ := hd.bv.integrable_intLeftBA
+  have iR : Integrable (intRS s t Bc A) μ := hd.integrable_intRS_Bc_A
+  have eBA : intLeft s t (addProc Bbv Bc) A = intLeft s t Bbv A + intRS s t Bc A :=
+    funext hd.jd_intLeft_B_A
+  have eJ : jumpCov s t X (addProc Bbv Bc) = jumpCov s t X Bbv :=
+    funext fun ω => jumpCov_add_continuous_right ω (hd.bv.B_cadlag ω) (hd.Bc_cont ω)
+  rw [hsplit, eBA, eJ]
+  filter_upwards [condExp_add ((i1.add i2).add i3) i4 (𝓕 s), condExp_add (i1.add i2) i3 (𝓕 s),
+    condExp_add i1 i2 (𝓕 s), condExp_add iL iR (𝓕 s), hd.bv.jump_step, hd.condExp_incr_A_Bc,
+    hd.condExp_incr_Md_Bc, hd.condExp_incr_Bc_Mc hB hW h𝓕 hs hst]
+    with ω h1 h2 h3 h4 h5 h6 h7 h8
+  simp only [Pi.add_apply, Pi.zero_apply] at h1 h2 h3 h4 h5 h6 h7 h8 ⊢
+  rw [h1, h2, h3, h4, h5, h6, h7, h8]
+  ring
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: the unified step with the full covariation.**
+Almost surely `E_s[B_tX_t − B_sX_s] = E_s[∫ X_− dB_bv] + E_s[∫ B_− dA] + E_s[[B, X]_t − [B, X]_s]`,
+`[B, X]_t − [B, X]_s = ∫_s^t σ_BK du + Σ_{s<u≤t} ΔB_uΔX_u` (`fullCov`).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jump_diff_step_fullCov). -/
+theorem jump_diff_step_fullCov (hB : IsPreBrownianReal W μ) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration μ W 𝓕) (hs : 0 ≤ s) (hst : s < t) :
+    μ[fun ω => addProc Bbv Bc t ω * addProc A (addProc Md Mc) t ω -
+        addProc Bbv Bc s ω * addProc A (addProc Md Mc) s ω | 𝓕 s] =ᵐ[μ]
+      μ[intLeft s t (addProc A (addProc Md Mc)) Bbv | 𝓕 s]
+        + μ[intLeft s t (addProc Bbv Bc) A | 𝓕 s]
+        + μ[fullCov s t σB K (addProc A (addProc Md Mc)) (addProc Bbv Bc) | 𝓕 s] := by
+  have iC := hd.jd_integrable_contCov hst.le
+  have iJ : Integrable (jumpCov s t (addProc A (addProc Md Mc)) (addProc Bbv Bc)) μ := by
+    have e : jumpCov s t (addProc A (addProc Md Mc)) (addProc Bbv Bc) =
+        jumpCov s t (addProc A (addProc Md Mc)) Bbv :=
+      funext fun ω => jumpCov_add_continuous_right ω (hd.bv.B_cadlag ω) (hd.Bc_cont ω)
+    rw [e]
+    exact hd.bv.integrable_jumpCov
+  have e : fullCov s t σB K (addProc A (addProc Md Mc)) (addProc Bbv Bc) =
+      (fun ω => ∫ u in s..t, σB u ω * K u ω) +
+        jumpCov s t (addProc A (addProc Md Mc)) (addProc Bbv Bc) := rfl
+  rw [e]
+  filter_upwards [hd.jump_diff_step hB hW h𝓕 hs hst, condExp_add iC iJ (𝓕 s)] with ω h1 h2
+  simp only [Pi.add_apply] at h1 h2 ⊢
+  rw [h1, h2]
+  ring
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: the book's step holds iff the expected full
+covariation vanishes.** The two-term form
+`E_s[B_tX_t − B_sX_s] = E_s[∫ X_− dB_bv] + E_s[∫ B_− dA]` holds a.s. if and only if
+`E_s[∫_s^t σ_BK du + Σ_{s<u≤t} ΔB_uΔX_u] = 0` a.s.: neither part need vanish on its own.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jd_book_iff). -/
+theorem jd_book_iff (hB : IsPreBrownianReal W μ) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration μ W 𝓕) (hs : 0 ≤ s) (hst : s < t) :
+    (μ[fun ω => addProc Bbv Bc t ω * addProc A (addProc Md Mc) t ω -
+        addProc Bbv Bc s ω * addProc A (addProc Md Mc) s ω | 𝓕 s] =ᵐ[μ]
+      μ[intLeft s t (addProc A (addProc Md Mc)) Bbv | 𝓕 s]
+        + μ[intLeft s t (addProc Bbv Bc) A | 𝓕 s]) ↔
+      μ[fullCov s t σB K (addProc A (addProc Md Mc)) (addProc Bbv Bc) | 𝓕 s] =ᵐ[μ] 0 := by
+  have hmain := hd.jump_diff_step_fullCov hB hW h𝓕 hs hst
+  constructor
+  · intro h
+    filter_upwards [hmain, h] with ω h1 h2
+    simp only [Pi.add_apply, Pi.zero_apply] at h1 h2 ⊢
+    linarith
+  · intro h
+    filter_upwards [hmain, h] with ω h1 h2
+    simp only [Pi.add_apply, Pi.zero_apply] at h1 h2 ⊢
+    linarith
+
+/-! ## Reductions -/
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: with no diffusion (`σ_B = 0`, `B_c = M_c = 0`)
+the unified step is I4's jump step** (`TidyR7ProductStepJump.JumpStepData.jump_step` for `B_bv`
+against `X = A + M_d`): a.s.
+`E_s[B_tX_t − B_sX_s] = E_s[∫ X_− dB] + E_s[∫ B_− dA] + E_s[Σ ΔBΔX]`, derived from
+`JumpDiffData.jump_diff_step`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jd_recovers_jump_step). -/
+theorem jd_recovers_jump_step (hB : IsPreBrownianReal W μ) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration μ W 𝓕) (hs : 0 ≤ s) (hst : s < t) (hσ : ∀ u ω, σB u ω = 0)
+    (hBc : ∀ u ω, Bc u ω = 0) (hMc : ∀ u ω, Mc u ω = 0) :
+    μ[fun ω => Bbv t ω * addProc A Md t ω - Bbv s ω * addProc A Md s ω | 𝓕 s] =ᵐ[μ]
+      μ[intLeft s t (addProc A Md) Bbv | 𝓕 s] + μ[intLeft s t Bbv A | 𝓕 s]
+        + μ[jumpCov s t (addProc A Md) Bbv | 𝓕 s] := by
+  have h := hd.jump_diff_step hB hW h𝓕 hs hst
+  have eB : Bc = fun _ _ => 0 := funext fun u => funext (hBc u)
+  have eM : Mc = fun _ _ => 0 := funext fun u => funext (hMc u)
+  have eσ : (fun ω => ∫ u in s..t, σB u ω * K u ω) = 0 := funext fun ω => by simp [hσ]
+  rw [eB, eM, jd_addProc_zero_right, jd_addProc_zero_right, eσ, condExp_zero, add_zero] at h
+  exact h
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: with no jumps the unified step is the continuous
+Itô form.** If `B_bv`, `A` and `M_d` have paths continuous on `[s, t]`, left limits drop and the
+jump term vanishes: a.s. `E_s[B_tX_t − B_sX_s] = E_s[∫ X dB_bv] + E_s[∫ B dA] + E_s[∫ σ_BK du]`
+(the form of `TidyR7ItoBondStep.bond_step`, with pathwise Stieltjes integrals for the drifts).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jd_continuous_step). -/
+theorem jd_continuous_step (hB : IsPreBrownianReal W μ) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration μ W 𝓕) (hs : 0 ≤ s) (hst : s < t)
+    (hBc : ∀ ω, ContinuousOn (fun u => Bbv u ω) (Set.Icc s t))
+    (hAc : ∀ ω, ContinuousOn (fun u => A u ω) (Set.Icc s t))
+    (hMd : ∀ ω, ContinuousOn (fun u => Md u ω) (Set.Icc s t)) :
+    μ[fun ω => addProc Bbv Bc t ω * addProc A (addProc Md Mc) t ω -
+        addProc Bbv Bc s ω * addProc A (addProc Md Mc) s ω | 𝓕 s] =ᵐ[μ]
+      μ[intRS s t (addProc A (addProc Md Mc)) Bbv | 𝓕 s]
+        + μ[intRS s t (addProc Bbv Bc) A | 𝓕 s]
+        + μ[fun ω => ∫ u in s..t, σB u ω * K u ω | 𝓕 s] := by
+  have h := hd.jump_diff_step hB hW h𝓕 hs hst
+  have hle := hst.le
+  have e1 : intLeft s t (addProc A (addProc Md Mc)) Bbv =
+      intRS s t (addProc A (addProc Md Mc)) Bbv := funext fun ω =>
+    (rsInt_eq_rsInt_leftLim hle (hd.bv.X_cadlag ω) (hd.bv.B_bv ω) (hBc ω)).symm
+  have e2 : intLeft s t (addProc Bbv Bc) A = intRS s t (addProc Bbv Bc) A := funext fun ω => by
+    have hcont : ContinuousOn (fun u => addProc Bbv Bc u ω) (Set.Icc s t) :=
+      (hBc ω).add (hd.Bc_cont ω).continuousOn
+    exact rsInt_leftLim_of_continuousOn hle (hd.bv.A_bv ω) (hd.bv.A_cadlag ω) hcont
+  have e3 : jumpCov s t (addProc A (addProc Md Mc)) (addProc Bbv Bc) = 0 := funext fun ω => by
+    rw [hd.jumpCov_eq_bv ω]
+    exact jumpSum_eq_zero_of_continuousOn_left hle
+      ((hd.bv.A_cadlag ω).fun_add (hd.cM.B_cadlag ω)) (hd.bv.B_bv ω) (hd.bv.B_cadlag ω)
+      ((hAc ω).add (hMd ω))
+  rw [e1, e2, e3, condExp_zero, add_zero] at h
+  exact h
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: with no jumps and `C¹` drifts the unified step is
+I5e's bond step.** If moreover `B_bv(·, ω)` and `A(·, ω)` have continuous derivatives `β`, `ν`
+(`dB_bv = β du`, `dA = ν du`), then a.s.
+`E_s[B_tX_t − B_sX_s] = E_s[∫_s^t X β du] + E_s[∫_s^t B ν du] + E_s[∫_s^t σ_BK du]`: the form of
+`TidyR7ItoBondStep.bond_step` (drifts as pathwise time integrals,
+`TidyR7ProductStepCases.rsInt_eq_integral_mul_deriv`).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jd_recovers_bond_step). -/
+theorem jd_recovers_bond_step (hB : IsPreBrownianReal W μ) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration μ W 𝓕) (hs : 0 ≤ s) (hst : s < t) {β ν : ℝ → Ω → ℝ}
+    (hβ : ∀ ω x, HasDerivAt (fun u => Bbv u ω) (β x ω) x) (hβc : ∀ ω, Continuous fun u => β u ω)
+    (hν : ∀ ω x, HasDerivAt (fun u => A u ω) (ν x ω) x) (hνc : ∀ ω, Continuous fun u => ν u ω)
+    (hMd : ∀ ω, ContinuousOn (fun u => Md u ω) (Set.Icc s t)) :
+    μ[fun ω => addProc Bbv Bc t ω * addProc A (addProc Md Mc) t ω -
+        addProc Bbv Bc s ω * addProc A (addProc Md Mc) s ω | 𝓕 s] =ᵐ[μ]
+      μ[fun ω => ∫ u in s..t, addProc A (addProc Md Mc) u ω * β u ω | 𝓕 s]
+        + μ[fun ω => ∫ u in s..t, addProc Bbv Bc u ω * ν u ω | 𝓕 s]
+        + μ[fun ω => ∫ u in s..t, σB u ω * K u ω | 𝓕 s] := by
+  have hBcont : ∀ ω, ContinuousOn (fun u => Bbv u ω) (Set.Icc s t) := fun ω =>
+    (continuous_iff_continuousAt.2 fun x => (hβ ω x).continuousAt).continuousOn
+  have hAcont : ∀ ω, ContinuousOn (fun u => A u ω) (Set.Icc s t) := fun ω =>
+    (continuous_iff_continuousAt.2 fun x => (hν ω x).continuousAt).continuousOn
+  have h := hd.jd_continuous_step hB hW h𝓕 hs hst hBcont hAcont hMd
+  have e1 : intRS s t (addProc A (addProc Md Mc)) Bbv =
+      fun ω => ∫ u in s..t, addProc A (addProc Md Mc) u ω * β u ω := funext fun ω =>
+    rsInt_eq_integral_mul_deriv hst.le
+      ((hAcont ω).add ((hMd ω).add (hd.Mc_cont ω).continuousOn)) (hβ ω) (hβc ω)
+  have e2 : intRS s t (addProc Bbv Bc) A = fun ω => ∫ u in s..t, addProc Bbv Bc u ω * ν u ω :=
+    funext fun ω => rsInt_eq_integral_mul_deriv hst.le
+      ((hBcont ω).add (hd.Bc_cont ω).continuousOn) (hν ω) (hνc ω)
+  rw [e1, e2] at h
+  exact h
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: with neither jumps nor diffusion the unified step
+is I2's product step** (`TidyR7ProductStep.ProductStepData.product_step`): for `σ_B = 0`,
+`B_c = M_c = 0` and `B_bv` continuous on `[s, t]`, a.s.
+`E_s[B_tX_t − B_sX_s] = E_s[∫ X dB] + E_s[∫ B dA]`, `X = A + M_d`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jd_recovers_product_step). -/
+theorem jd_recovers_product_step (hB : IsPreBrownianReal W μ) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration μ W 𝓕) (hs : 0 ≤ s) (hst : s < t) (hσ : ∀ u ω, σB u ω = 0)
+    (hBc : ∀ u ω, Bc u ω = 0) (hMc : ∀ u ω, Mc u ω = 0)
+    (hcont : ∀ ω, ContinuousOn (fun u => Bbv u ω) (Set.Icc s t)) :
+    μ[fun ω => Bbv t ω * addProc A Md t ω - Bbv s ω * addProc A Md s ω | 𝓕 s] =ᵐ[μ]
+      μ[intRS s t (addProc A Md) Bbv | 𝓕 s] + μ[intRS s t Bbv A | 𝓕 s] := by
+  have h := hd.jd_recovers_jump_step hB hW h𝓕 hs hst hσ hBc hMc
+  have eM : Mc = fun _ _ => 0 := funext fun u => funext (hMc u)
+  have hj := hd.bv
+  rw [eM, jd_addProc_zero_right] at hj
+  rw [hj.rhs_eq_of_continuousOn hcont] at h
+  exact h
+
+end JumpDiffData
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567, in the book's notation, for jump-diffusion bonds
+and prices.** With `Λ_u/P_u = A_u + M_d(u) + M_c(u)` and bonds `B = B_bv + B_c` as in
+`JumpDiffData`, a.s.
+`E_s[Λ_tB_t/P_t − Λ_sB_s/P_s] = E_s[∫ (Λ/P)_− dB_bv] + E_s[∫ B_− dA] + E_s[[B, Λ/P]_t − [B, Λ/P]_s]`
+with `E_t d[B, Λ/P] = σ_Bσ_X dt + ΔBΔ(Λ/P)` (`fullCov`); the book's two-term step holds iff the
+last term vanishes (`JumpDiffData.jd_book_iff`).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffStep.jump_diff_step_1_32). -/
+theorem jump_diff_step_1_32 {Λ Pr : ℝ → Ω → ℝ}
+    (hd : JumpDiffData μ 𝓕 W s t Bbv Bc A Md Mc σB K Cσ CK)
+    (hΛ : ∀ u ω, Λ u ω / Pr u ω = addProc A (addProc Md Mc) u ω)
+    (hB : IsPreBrownianReal W μ) (hW : ∀ t, Measurable (W t))
+    (h𝓕 : BMFiltration μ W 𝓕) (hs : 0 ≤ s) (hst : s < t) :
+    μ[fun ω => Λ t ω * addProc Bbv Bc t ω / Pr t ω - Λ s ω * addProc Bbv Bc s ω / Pr s ω
+        | 𝓕 s] =ᵐ[μ]
+      μ[intLeft s t (fun u ω => Λ u ω / Pr u ω) Bbv | 𝓕 s]
+        + μ[intLeft s t (addProc Bbv Bc) A | 𝓕 s]
+        + μ[fullCov s t σB K (fun u ω => Λ u ω / Pr u ω) (addProc Bbv Bc) | 𝓕 s] := by
+  have : IsProbabilityMeasure μ := hB.isGaussianProcess.isProbabilityMeasure
+  have eX : (fun u ω => Λ u ω / Pr u ω) = addProc A (addProc Md Mc) :=
+    funext fun u => funext (hΛ u)
+  have eL : (fun ω => Λ t ω * addProc Bbv Bc t ω / Pr t ω -
+      Λ s ω * addProc Bbv Bc s ω / Pr s ω) = fun ω =>
+        addProc Bbv Bc t ω * addProc A (addProc Md Mc) t ω -
+          addProc Bbv Bc s ω * addProc A (addProc Md Mc) s ω := funext fun ω => by
+    rw [← hΛ t ω, ← hΛ s ω]
+    ring
+  rw [eL, eX]
+  exact hd.jump_diff_step_fullCov hB hW h𝓕 hs hst
+
+end Cochrane.Generality.TidyR11JumpDiffStep
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# A1.5 with jumps and diffusion together: `E_t[d(ΛV)]` and the valuation it gives
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Online Appendix A1.5, "Continuous time
+with long-term debt", pp. 565–566 (the basic pricing relation `E_t[d(Λ_tW_t)] = 0`, its expanded
+form `E_t[dΛ/Λ + dW/W + dΛdW/(ΛW)] = 0`, `E_t[d(Λ_tV_t)] = −Λ_ts_t dt` and
+`V_tΛ_t = ∫_t^∞ Λ_τs_τ dτ`), and Chapter 3, §3.6.3, eqs. (3.44)–(3.45), pp. 76–77 (`dz_t` "can be
+a compensated jump or a diffusion").
+
+The one-Brownian-motion version is `TidyR7ItoDiscountFactor` (Itô processes, no jumps); the
+pure-jump version is `TidyR7JumpDiscountFactor` (bounded-variation return, `Λ = A + M`). Here both
+are present at once, using the jump-diffusion product step of
+`TidyR11JumpDiffStep.JumpDiffData` (copied from the Monetarism project). The Brownian motion is
+`Z` (the book's `dz`).
+
+## Setting
+
+On `[s, t]`, `0 ≤ s < t`: the discount factor `Λ = A + M_d + M_c` (`A` adapted càdlàg of bounded
+variation, `M_d` a càdlàg martingale of bounded variation, `M_c = ∫K dZ` a driftless Itô process
+with every path continuous) and the value of debt (or, with no surplus, the cumulative return
+`W`) `V = V_bv + V_c` (`V_bv` adapted càdlàg of bounded variation, `V_c = ∫σ_V dZ` driftless Itô,
+every path continuous), with the integrability hypotheses of `TidyR11JumpDiffStep.JumpDiffData`.
+The full covariation over `(s, t]` is
+`[Λ, V]_t − [Λ, V]_s = ∫_s^t σ_VK du + Σ_{s<u≤t} ΔΛ_uΔV_u` (`TidyR11JumpDiffStep.fullCov`).
+
+## Main results
+
+* `a15_step` (**`E_t[d(ΛV)]` with jumps and diffusion**): a.s.
+  `E_s[Λ_tV_t − Λ_sV_s] = E_s∫_{(s,t]} Λ_− dV_bv + E_s∫_{(s,t]} V_− dA + E_s([Λ, V]_t − [Λ, V]_s)`:
+  the drift terms plus the FULL covariation, diffusive bracket plus jump covariation.
+* `a15_pricing_iff`: `E_s[Λ_tW_t − Λ_sW_s] = 0` iff the three terms sum to zero in conditional
+  mean: the book's `dΛ dW` is the full covariation `σ_Λσ_W dt + ΔΛΔW`.
+* `a15_bookForm_iff`: the bracket-free step (dropping `dΛ dW`) holds iff `E_s` of the full
+  covariation vanishes; `a15_pricing_bookForm_iff`: when `ΛW` is priced, the bracket-free pricing
+  equation holds iff `E_s` of the full covariation vanishes.
+* `JumpDiffValuation` (**a jump-diffusion model of A1.5 on `[s, t]`**): `Λ` and `V` as above and
+  the pricing condition in the book's expanded form `E_t[dΛ/Λ + dV/V + dΛdV/(ΛV)] = −(s/V)dt`,
+  multiplied by `ΛV` and integrated: the drift terms plus the full covariation have conditional
+  mean `−E_s∫_s^t Λ_us_u du`. `JumpDiffValuation.step`: `E_s[Λ_tV_t − Λ_sV_s] = −E_s∫_s^tΛs`;
+  `JumpDiffValuation.iff_step`: the expanded-form condition is equivalent to that step;
+  `JumpDiffValuation.valuation` (**the (1.28)-type identity on `[s, t]`**):
+  `Λ_sV_s = E_s[Λ_tV_t] + E_s∫_s^t Λ_us_u du` a.s.; `JumpDiffValuation.valuation_return`
+  (no surplus): `Λ_sW_s = E_s[Λ_tW_t]`; `JumpDiffValuation.bookForm_iff`: the bracket-free
+  version of the pricing condition holds iff `E_s` of the full covariation vanishes.
+
+Non-vacuity: `TidyR11A15JumpPriced` (a positive pure-jump `Λ` and `W` with `ΛW` priced at every
+date and a jump covariation `≥ 1/8` on every path) and `TidyR11A15JumpDiffCoinBM` (a Brownian
+motion with an independent coin: `JumpDiffValuation` holds iff `2cd + e² = 0`, so the diffusive
+and jump covariations cancel, with the jump covariation `1` on every path).
+-/
+
+namespace Cochrane.Generality.TidyR11A15JumpDiff
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.Generality.TidyR7StieltjesIntegral Cochrane.Generality.TidyR7StieltjesSums
+  Cochrane.Generality.TidyR7ProductStep Cochrane.Generality.TidyR7ProductStepJump
+  Cochrane.Generality.TidyR7BrownianTools Cochrane.Generality.TidyR7BrownianQV
+  Cochrane.Generality.TidyR7ItoProcess Cochrane.Generality.TidyR11JumpDiffStep
+  Cochrane.Generality.TidyR7ItoDiscountFactor
+open scoped NNReal
+
+variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} {𝓕 : Filtration ℝ mΩ}
+  {Z : ℝ≥0 → Ω → ℝ} {s t : ℝ} {Vbv Vc A Md Mc σV K : ℝ → Ω → ℝ} {Cσ CK : ℝ}
+
+/-! ## The A1.5 product step with jumps and diffusion -/
+
+/-- Cochrane (2023), A1.5, p. 566: `Λ_tV_t − Λ_sV_s = V_tΛ_t − V_sΛ_s` (the order of the factors
+in the product step of `TidyR11JumpDiffStep.JumpDiffData`). -/
+theorem lamV_comm (Λ V : ℝ → Ω → ℝ) :
+    (fun ω => Λ t ω * V t ω - Λ s ω * V s ω) = fun ω => V t ω * Λ t ω - V s ω * Λ s ω :=
+  funext fun ω => by ring
+
+/-- **Cochrane (2023), A1.5, p. 566, with jumps and diffusion: `E_t[d(ΛV)]` is the drift terms
+plus the full covariation.** For `Λ = A + M_d + M_c` and `V = V_bv + V_c` as in
+`TidyR11JumpDiffStep.JumpDiffData` (Brownian motion `Z`, `0 ≤ s < t`), a.s.
+`E_s[Λ_tV_t − Λ_sV_s] = E_s∫_{(s,t]} Λ_− dV_bv + E_s∫_{(s,t]} V_− dA`
+`+ E_s[∫_s^t σ_VK du + Σ_{s<u≤t} ΔΛ_uΔV_u]`.
+The A1.5 reading of `TidyR11JumpDiffStep.JumpDiffData.jump_diff_step_fullCov`. -/
+theorem a15_step (hd : JumpDiffData μ 𝓕 Z s t Vbv Vc A Md Mc σV K Cσ CK)
+    (hZ : IsPreBrownianReal Z μ) (hZm : ∀ t, Measurable (Z t)) (h𝓕 : BMFiltration μ Z 𝓕)
+    (hs : 0 ≤ s) (hst : s < t) :
+    μ[fun ω => addProc A (addProc Md Mc) t ω * addProc Vbv Vc t ω -
+        addProc A (addProc Md Mc) s ω * addProc Vbv Vc s ω | 𝓕 s] =ᵐ[μ]
+      μ[intLeft s t (addProc A (addProc Md Mc)) Vbv | 𝓕 s]
+        + μ[intLeft s t (addProc Vbv Vc) A | 𝓕 s]
+        + μ[fullCov s t σV K (addProc A (addProc Md Mc)) (addProc Vbv Vc) | 𝓕 s] := by
+  have : IsProbabilityMeasure μ := hZ.isGaussianProcess.isProbabilityMeasure
+  rw [lamV_comm]
+  exact hd.jump_diff_step_fullCov hZ hZm h𝓕 hs hst
+
+/-- **Cochrane (2023), A1.5, p. 566, with jumps and diffusion: `E_t[d(Λ_tW_t)] = 0` iff the drift
+terms and the full covariation sum to zero.** a.s. `E_s[Λ_tW_t − Λ_sW_s] = 0` iff
+`E_s∫Λ_− dW_bv + E_s∫W_− dA + E_s[∫σ_WK du + ΣΔΛΔW] = 0` a.s.: the book's expanded form
+`E_t[dΛ/Λ + dW/W + dΛdW/(ΛW)] = 0` with `dΛ dW` read as `σ_Λσ_W dt + ΔΛΔW`. -/
+theorem a15_pricing_iff (hd : JumpDiffData μ 𝓕 Z s t Vbv Vc A Md Mc σV K Cσ CK)
+    (hZ : IsPreBrownianReal Z μ) (hZm : ∀ t, Measurable (Z t)) (h𝓕 : BMFiltration μ Z 𝓕)
+    (hs : 0 ≤ s) (hst : s < t) :
+    μ[fun ω => addProc A (addProc Md Mc) t ω * addProc Vbv Vc t ω -
+        addProc A (addProc Md Mc) s ω * addProc Vbv Vc s ω | 𝓕 s] =ᵐ[μ] 0 ↔
+      μ[intLeft s t (addProc A (addProc Md Mc)) Vbv | 𝓕 s]
+        + μ[intLeft s t (addProc Vbv Vc) A | 𝓕 s]
+        + μ[fullCov s t σV K (addProc A (addProc Md Mc)) (addProc Vbv Vc) | 𝓕 s] =ᵐ[μ] 0 :=
+  ⟨fun h => (a15_step hd hZ hZm h𝓕 hs hst).symm.trans h,
+    fun h => (a15_step hd hZ hZm h𝓕 hs hst).trans h⟩
+
+/-- **Cochrane (2023), A1.5, p. 566, with jumps and diffusion: dropping `dΛ dV` is right iff the
+full covariation has conditional mean zero.** The bracket-free step
+`E_s[Λ_tV_t − Λ_sV_s] = E_s∫Λ_− dV_bv + E_s∫V_− dA` holds a.s. iff
+`E_s[∫_s^t σ_VK du + Σ_{s<u≤t} ΔΛ_uΔV_u] = 0` a.s.: neither part need vanish on its own.
+The A1.5 reading of `TidyR11JumpDiffStep.JumpDiffData.jd_book_iff`. -/
+theorem a15_bookForm_iff (hd : JumpDiffData μ 𝓕 Z s t Vbv Vc A Md Mc σV K Cσ CK)
+    (hZ : IsPreBrownianReal Z μ) (hZm : ∀ t, Measurable (Z t)) (h𝓕 : BMFiltration μ Z 𝓕)
+    (hs : 0 ≤ s) (hst : s < t) :
+    (μ[fun ω => addProc A (addProc Md Mc) t ω * addProc Vbv Vc t ω -
+        addProc A (addProc Md Mc) s ω * addProc Vbv Vc s ω | 𝓕 s] =ᵐ[μ]
+      μ[intLeft s t (addProc A (addProc Md Mc)) Vbv | 𝓕 s]
+        + μ[intLeft s t (addProc Vbv Vc) A | 𝓕 s]) ↔
+      μ[fullCov s t σV K (addProc A (addProc Md Mc)) (addProc Vbv Vc) | 𝓕 s] =ᵐ[μ] 0 := by
+  have : IsProbabilityMeasure μ := hZ.isGaussianProcess.isProbabilityMeasure
+  rw [lamV_comm]
+  exact hd.jd_book_iff hZ hZm h𝓕 hs hst
+
+/-- **Cochrane (2023), A1.5, p. 566, with jumps and diffusion: when `ΛW` is priced, the
+bracket-free pricing equation holds iff the full covariation has conditional mean zero.** If
+`E_s[Λ_tW_t − Λ_sW_s] = 0` a.s., then `E_s∫Λ_− dW_bv + E_s∫W_− dA = 0` a.s. (the book's
+`E_t[dΛ/Λ + dW/W] = 0`, dropping `dΛdW/(ΛW)`) iff `E_s[∫σ_WK du + ΣΔΛΔW] = 0` a.s. -/
+theorem a15_pricing_bookForm_iff (hd : JumpDiffData μ 𝓕 Z s t Vbv Vc A Md Mc σV K Cσ CK)
+    (hZ : IsPreBrownianReal Z μ) (hZm : ∀ t, Measurable (Z t)) (h𝓕 : BMFiltration μ Z 𝓕)
+    (hs : 0 ≤ s) (hst : s < t)
+    (hp : μ[fun ω => addProc A (addProc Md Mc) t ω * addProc Vbv Vc t ω -
+        addProc A (addProc Md Mc) s ω * addProc Vbv Vc s ω | 𝓕 s] =ᵐ[μ] 0) :
+    (μ[intLeft s t (addProc A (addProc Md Mc)) Vbv | 𝓕 s]
+        + μ[intLeft s t (addProc Vbv Vc) A | 𝓕 s] =ᵐ[μ] 0) ↔
+      μ[fullCov s t σV K (addProc A (addProc Md Mc)) (addProc Vbv Vc) | 𝓕 s] =ᵐ[μ] 0 := by
+  have h := a15_step hd hZ hZm h𝓕 hs hst
+  constructor
+  · intro h0
+    filter_upwards [h, hp, h0] with ω h1 h2 h3
+    simp only [Pi.add_apply, Pi.zero_apply] at h1 h2 h3 ⊢
+    linarith
+  · intro h0
+    filter_upwards [h, hp, h0] with ω h1 h2 h3
+    simp only [Pi.add_apply, Pi.zero_apply] at h1 h2 h3 ⊢
+    linarith
+
+/-! ## A jump-diffusion model of A1.5 on `[s, t]` -/
+
+variable (μ 𝓕 Z s t Vbv Vc A Md Mc σV K Cσ CK) (sp : ℝ → Ω → ℝ)
+
+/-- **Cochrane (2023), A1.5, pp. 565–566, and §3.6.3, (3.44), pp. 76–77: a jump-diffusion model
+of the discount factor and the value of debt on `[s, t]`.** The discount factor
+`Λ = A + M_d + M_c` and the value of debt `V = V_bv + V_c` are jump-diffusions in the sense of
+`TidyR11JumpDiffStep.JumpDiffData` (both may jump, both may diffuse), `s` is the surplus, and the
+pricing condition is the book's expanded form `E_t[dΛ/Λ + dV/V + dΛdV/(ΛV)] = −(s/V) dt`
+multiplied by `ΛV` and integrated over `[s, t]`, with `dΛ dV` the full covariation:
+`E_s∫Λ_− dV_bv + E_s∫V_− dA + E_s[∫σ_VK du + ΣΔΛΔV] = −E_s∫_s^t Λ_us_u du` a.s. Also `Λ_sV_s`
+and `Λ_tV_t` are integrable. With `s = 0`, `V` is the cumulative return `W` and the condition is
+`E_t[d(ΛW)] = 0`. -/
+structure JumpDiffValuation where
+  data : JumpDiffData μ 𝓕 Z s t Vbv Vc A Md Mc σV K Cσ CK
+  pricing : μ[intLeft s t (addProc A (addProc Md Mc)) Vbv | 𝓕 s]
+      + μ[intLeft s t (addProc Vbv Vc) A | 𝓕 s]
+      + μ[fullCov s t σV K (addProc A (addProc Md Mc)) (addProc Vbv Vc) | 𝓕 s] =ᵐ[μ]
+    μ[fun ω => -∫ u in s..t, addProc A (addProc Md Mc) u ω * sp u ω | 𝓕 s]
+  int_s : Integrable (fun ω => addProc A (addProc Md Mc) s ω * addProc Vbv Vc s ω) μ
+  int_t : Integrable (fun ω => addProc A (addProc Md Mc) t ω * addProc Vbv Vc t ω) μ
+
+variable {μ 𝓕 Z s t Vbv Vc A Md Mc σV K Cσ CK sp}
+
+namespace JumpDiffValuation
+
+/-- **Cochrane (2023), A1.5, p. 566: `E_t[d(Λ_tV_t)] = −Λ_ts_t dt` with jumps and diffusion.**
+In a `JumpDiffValuation`, a.s. `E_s[Λ_tV_t − Λ_sV_s] = −E_s∫_s^t Λ_us_u du`: the expanded
+pricing condition and the product step `a15_step` give the book's line. -/
+theorem step (hm : JumpDiffValuation μ 𝓕 Z s t Vbv Vc A Md Mc σV K Cσ CK sp)
+    (hZ : IsPreBrownianReal Z μ) (hZm : ∀ t, Measurable (Z t)) (h𝓕 : BMFiltration μ Z 𝓕)
+    (hs : 0 ≤ s) (hst : s < t) :
+    μ[fun ω => addProc A (addProc Md Mc) t ω * addProc Vbv Vc t ω -
+        addProc A (addProc Md Mc) s ω * addProc Vbv Vc s ω | 𝓕 s] =ᵐ[μ]
+      μ[fun ω => -∫ u in s..t, addProc A (addProc Md Mc) u ω * sp u ω | 𝓕 s] :=
+  (a15_step hm.data hZ hZm h𝓕 hs hst).trans hm.pricing
+
+/-- **Cochrane (2023), A1.5, p. 566: the expanded pricing condition is equivalent to
+`E_t[d(Λ_tV_t)] = −Λ_ts_t dt`.** Given the jump-diffusion data and the integrability of
+`Λ_sV_s`, `Λ_tV_t`: `JumpDiffValuation` holds iff a.s.
+`E_s[Λ_tV_t − Λ_sV_s] = −E_s∫_s^t Λ_us_u du` (the book's "hence" in both directions). -/
+theorem iff_step (hd : JumpDiffData μ 𝓕 Z s t Vbv Vc A Md Mc σV K Cσ CK)
+    (hZ : IsPreBrownianReal Z μ) (hZm : ∀ t, Measurable (Z t)) (h𝓕 : BMFiltration μ Z 𝓕)
+    (hs : 0 ≤ s) (hst : s < t)
+    (hi_s : Integrable (fun ω => addProc A (addProc Md Mc) s ω * addProc Vbv Vc s ω) μ)
+    (hi_t : Integrable (fun ω => addProc A (addProc Md Mc) t ω * addProc Vbv Vc t ω) μ) :
+    JumpDiffValuation μ 𝓕 Z s t Vbv Vc A Md Mc σV K Cσ CK sp ↔
+      μ[fun ω => addProc A (addProc Md Mc) t ω * addProc Vbv Vc t ω -
+          addProc A (addProc Md Mc) s ω * addProc Vbv Vc s ω | 𝓕 s] =ᵐ[μ]
+        μ[fun ω => -∫ u in s..t, addProc A (addProc Md Mc) u ω * sp u ω | 𝓕 s] :=
+  ⟨fun hm => hm.step hZ hZm h𝓕 hs hst, fun h =>
+    { data := hd
+      pricing := (a15_step hd hZ hZm h𝓕 hs hst).symm.trans h
+      int_s := hi_s
+      int_t := hi_t }⟩
+
+/-- Cochrane (2023), A1.5, p. 566: in a `JumpDiffValuation`, `Λ_sV_s` is `𝓕_s`-measurable
+(`A`, `M_d`, `V_bv` are adapted by the jump-step data, `M_c`, `V_c` by the Itô data). -/
+theorem stronglyMeasurable_lamV_s (hm : JumpDiffValuation μ 𝓕 Z s t Vbv Vc A Md Mc σV K Cσ CK sp)
+    (hst : s ≤ t) :
+    StronglyMeasurable[𝓕 s]
+      (fun ω => addProc A (addProc Md Mc) s ω * addProc Vbv Vc s ω) := by
+  have hs : s ∈ Set.Icc s t := ⟨le_rfl, hst⟩
+  have hA := hm.data.cA.B_adapted s hs
+  have hMd := hm.data.cM.B_adapted s hs
+  have hMc := hm.data.Mc_ito.adapted s hs
+  have hVb := hm.data.bv.B_adapted s hs
+  have hVc := hm.data.Bc_ito.adapted s hs
+  exact (hA.add (hMd.add hMc)).mul (hVb.add hVc)
+
+/-- **Cochrane (2023), A1.5, p. 566, (1.28)-type valuation on `[s, t]` with jumps and
+diffusion.** In a `JumpDiffValuation`, a.s.
+`Λ_sV_s = E_s[Λ_tV_t] + E_s∫_s^t Λ_us_u du`: the finite-horizon form of
+`V_tΛ_t = ∫_t^∞ Λ_τs_τ dτ` (`TidyR7ItoDiscountFactor.rec_of_incr`). -/
+theorem valuation (hm : JumpDiffValuation μ 𝓕 Z s t Vbv Vc A Md Mc σV K Cσ CK sp)
+    (hZ : IsPreBrownianReal Z μ) (hZm : ∀ t, Measurable (Z t)) (h𝓕 : BMFiltration μ Z 𝓕)
+    (hs : 0 ≤ s) (hst : s < t) :
+    (fun ω => addProc A (addProc Md Mc) s ω * addProc Vbv Vc s ω) =ᵐ[μ]
+      μ[fun ω => addProc A (addProc Md Mc) t ω * addProc Vbv Vc t ω | 𝓕 s]
+        + μ[fun ω => ∫ u in s..t, addProc A (addProc Md Mc) u ω * sp u ω | 𝓕 s] := by
+  have : IsProbabilityMeasure μ := hZ.isGaussianProcess.isProbabilityMeasure
+  exact rec_of_incr (Y := fun u ω => addProc A (addProc Md Mc) u ω * addProc Vbv Vc u ω)
+    (F := fun ω => ∫ u in s..t, addProc A (addProc Md Mc) u ω * sp u ω)
+    (hm.step hZ hZm h𝓕 hs hst) (hm.stronglyMeasurable_lamV_s hst.le) hm.int_s hm.int_t
+
+/-- **Cochrane (2023), A1.5, p. 566: with no surplus (`V = W`, the cumulative return), the
+model prices `ΛW` over `[s, t]`.** In a `JumpDiffValuation` with `s = 0`, a.s.
+`Λ_sW_s = E_s[Λ_tW_t]`. -/
+theorem valuation_return
+    (hm : JumpDiffValuation μ 𝓕 Z s t Vbv Vc A Md Mc σV K Cσ CK (fun _ _ => 0))
+    (hZ : IsPreBrownianReal Z μ) (hZm : ∀ t, Measurable (Z t)) (h𝓕 : BMFiltration μ Z 𝓕)
+    (hs : 0 ≤ s) (hst : s < t) :
+    (fun ω => addProc A (addProc Md Mc) s ω * addProc Vbv Vc s ω) =ᵐ[μ]
+      μ[fun ω => addProc A (addProc Md Mc) t ω * addProc Vbv Vc t ω | 𝓕 s] := by
+  have h := hm.valuation hZ hZm h𝓕 hs hst
+  have e : (fun ω => ∫ u in s..t, addProc A (addProc Md Mc) u ω * (fun _ _ => (0 : ℝ)) u ω) =
+      (0 : Ω → ℝ) := funext fun ω => by simp
+  rw [e, condExp_zero, add_zero] at h
+  exact h
+
+/-- **Cochrane (2023), A1.5, p. 566: in the model, the bracket-free pricing condition holds iff
+the full covariation has conditional mean zero.** In a `JumpDiffValuation`,
+`E_s∫Λ_− dV_bv + E_s∫V_− dA = −E_s∫_s^tΛs` a.s. (the book's
+`E_t[dΛ/Λ + dV/V] = −(s/V)dt`, dropping `dΛdV/(ΛV)`) iff
+`E_s[∫σ_VK du + ΣΔΛΔV] = 0` a.s. -/
+theorem bookForm_iff (hm : JumpDiffValuation μ 𝓕 Z s t Vbv Vc A Md Mc σV K Cσ CK sp) :
+    (μ[intLeft s t (addProc A (addProc Md Mc)) Vbv | 𝓕 s]
+        + μ[intLeft s t (addProc Vbv Vc) A | 𝓕 s] =ᵐ[μ]
+      μ[fun ω => -∫ u in s..t, addProc A (addProc Md Mc) u ω * sp u ω | 𝓕 s]) ↔
+      μ[fullCov s t σV K (addProc A (addProc Md Mc)) (addProc Vbv Vc) | 𝓕 s] =ᵐ[μ] 0 := by
+  constructor
+  · intro h0
+    filter_upwards [hm.pricing, h0] with ω h1 h2
+    simp only [Pi.add_apply, Pi.zero_apply] at h1 h2 ⊢
+    linarith
+  · intro h0
+    filter_upwards [hm.pricing, h0] with ω h1 h2
+    simp only [Pi.add_apply, Pi.zero_apply] at h1 h2 ⊢
+    linarith
+
+end JumpDiffValuation
+
+end Cochrane.Generality.TidyR11A15JumpDiff
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# A Brownian motion and an independent coin revealed at time 1
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Online Appendix A1, §1.6, "Money in
+continuous time", pp. 567–568, eqs. (1.31)–(1.34). Infrastructure for the jump-diffusion product
+step of (1.32) (`TidyR11JumpDiffStep`): a probability space carrying BOTH a Brownian motion and a
+jump martingale. On the Brownian filtration alone every martingale is continuous, so a
+martingale jump at a fixed date needs extra information: here a fair coin, independent of `W`,
+revealed at time `1`.
+
+## Main definitions
+
+* `cbMeasure = gaussSeq ⊗ coinMeasure` on `(ℕ → ℝ) × Bool`; `cbW t ω = bmPath t ω.1`.
+* `cbF u = σ(W_r, r ≤ u) ⊔ σ(coin revealed at 1)` (`coinFiltration` pulled back by the second
+  projection).
+* `cbJ e u ω = e·ξ(ω)·1{u ≥ 1}`, `ξ = ±1`: the jump martingale.
+
+## Main results
+
+* `isBrownianReal_cbW`, `cbF_isBM`: `W` is a Brownian motion (every path continuous) and `cbF`
+  is admissible for it (`TidyR7BrownianQV.BMFiltration`): the coin does not disturb the
+  independence of Brownian increments (`TidyR10TwoBMExist.indep_sup_sup`).
+* `martingale_cbJ`: `e·ξ·1{u ≥ 1}` is a martingale for `cbF` (the coin is independent of
+  `σ(W_r, r ≤ u)` for `u < 1`).
+* `itoProcess_const_mul_bm`: `c·W` is a driftless Itô process with diffusion `c`.
+* `cb_integrable_pathSup_mul_pathVar`: the domination conditions of
+  `TidyR7ProductStepJump.JumpStepData` for processes bounded by `a + b|W|` against
+  bounded-variation factors with bounded measurable variation.
+-/
+
+namespace Cochrane.Generality.TidyR11JumpDiffCoinBM
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.Generality.TidyR7StieltjesIntegral Cochrane.Generality.TidyR7StieltjesSums
+  Cochrane.Generality.TidyR7CondDominated Cochrane.Generality.TidyR7ProductStep
+  Cochrane.Generality.TidyR7BrownianTools Cochrane.Generality.TidyR7BrownianQV
+  Cochrane.Generality.TidyR7BrownianSchauder Cochrane.Generality.TidyR7BrownianExist
+  Cochrane.Generality.TidyR7ItoIntegral Cochrane.Generality.TidyR7ItoProcess
+  Cochrane.Generality.TidyR7ProductStepCoin Cochrane.Generality.TidyR7ProductStepJumpCoin
+  Cochrane.Generality.TidyR10TwoBMExist Cochrane.Generality.TidyR10DoobIto
+  Cochrane.Generality.TidyR10DoobContinuous Cochrane.Generality.TidyR10DoobProductStep
+open scoped NNReal
+
+/-! ## The space -/
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the product of the Gaussian sequence space and the
+fair coin, `gaussSeq ⊗ coinMeasure`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.cbMeasure). -/
+noncomputable def cbMeasure : Measure ((ℕ → ℝ) × Bool) := gaussSeq.prod coinMeasure
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: `cbMeasure` is a probability measure.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.isProbabilityMeasure_cbMeasure). -/
+theorem isProbabilityMeasure_cbMeasure : IsProbabilityMeasure cbMeasure := by
+  have := isProbabilityMeasure_gaussSeq
+  unfold cbMeasure
+  infer_instance
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the Brownian motion `W_t(ω) = bmPath t ω.1`.
+Restated from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR11JumpDiffCoinBM.cbW). -/
+noncomputable def cbW (t : ℝ≥0) (ω : (ℕ → ℝ) × Bool) : ℝ := bmPath t ω.1
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: each `W_t` is measurable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.measurable_cbW). -/
+theorem measurable_cbW (t : ℝ≥0) : Measurable (cbW t) :=
+  (measurable_bmPath t).comp measurable_fst
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: every path of `W` is continuous.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.continuous_cbW). -/
+theorem continuous_cbW (ω : (ℕ → ℝ) × Bool) : Continuous fun t => cbW t ω :=
+  continuous_bmPath ω.1
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: **`W` is a Brownian motion** on the product space
+(the first projection carries `cbMeasure` to `gaussSeq`).
+Transports `TidyR7BrownianExist.isBrownianReal_bmPath` along the first projection.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.isBrownianReal_cbW). -/
+theorem isBrownianReal_cbW : IsBrownianReal cbW cbMeasure := by
+  have := isProbabilityMeasure_gaussSeq
+  have hfst : HasLaw Prod.fst gaussSeq cbMeasure := measurePreserving_fst.hasLaw
+  exact ⟨⟨fun I => (isBrownianReal_bmPath.hasLaw I).comp hfst⟩,
+    Eventually.of_forall fun ω => continuous_bmPath ω.1⟩
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: `W` is pre-Brownian.
+Transports `TidyR7BrownianExist.isPreBrownianReal_bmPath` along the first projection.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.isPreBrownianReal_cbW). -/
+theorem isPreBrownianReal_cbW : IsPreBrownianReal cbW cbMeasure :=
+  isBrownianReal_cbW.toIsPreBrownianReal
+
+/-! ## The filtration -/
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568 (the information `E_t` of (1.32) with a coin):
+`cbF u = σ(W_r, r ≤ u) ⊔ σ(coin, if u ≥ 1)`.
+Restated from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR11JumpDiffCoinBM.cbF). -/
+noncomputable def cbF : Filtration ℝ (inferInstance : MeasurableSpace ((ℕ → ℝ) × Bool)) where
+  seq u := MeasurableSpace.comap Prod.fst (bmFiltrationReal bmPath measurable_bmPath u) ⊔
+    MeasurableSpace.comap Prod.snd (coinFiltration u)
+  mono' _ _ h := sup_le_sup
+    (MeasurableSpace.comap_mono ((bmFiltrationReal bmPath measurable_bmPath).mono h))
+    (MeasurableSpace.comap_mono (coinFiltration.mono h))
+  le' u := sup_le
+    ((MeasurableSpace.comap_mono ((bmFiltrationReal bmPath measurable_bmPath).le u)).trans
+      measurable_fst.comap_le)
+    ((MeasurableSpace.comap_mono (coinFiltration.le u)).trans measurable_snd.comap_le)
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the definition of `cbF`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.cbF_apply). -/
+theorem cbF_apply (u : ℝ) : cbF u = MeasurableSpace.comap Prod.fst
+    (bmFiltrationReal bmPath measurable_bmPath u) ⊔ MeasurableSpace.comap Prod.snd
+      (coinFiltration u) := rfl
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: before time `1`, `cbF u` is the Brownian past.
+Restated from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR11JumpDiffCoinBM.cbF_lt). -/
+theorem cbF_lt {u : ℝ} (hu : u < 1) :
+    cbF u = MeasurableSpace.comap Prod.fst (bmFiltrationReal bmPath measurable_bmPath u) := by
+  rw [cbF_apply, coinFiltration_lt hu, MeasurableSpace.comap_bot, sup_bot_eq]
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the two coordinates are independent under
+`cbMeasure` (Mathlib `ProbabilityTheory.indepFun_prod`).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.cb_indep_fst_snd). -/
+theorem cb_indep_fst_snd :
+    Indep (MeasurableSpace.comap (Prod.fst : (ℕ → ℝ) × Bool → ℕ → ℝ) inferInstance)
+      (MeasurableSpace.comap (Prod.snd : (ℕ → ℝ) × Bool → Bool) inferInstance) cbMeasure := by
+  have := isProbabilityMeasure_gaussSeq
+  exact (IndepFun_iff_Indep _ _ _).1
+    (indepFun_prod (μ := gaussSeq) (ν := coinMeasure) (X := id) (Y := id) measurable_id
+      measurable_id)
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: the independence of a Brownian increment from the
+Brownian past on `gaussSeq` transports to the first coordinate of `cbMeasure`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.indep_comap_fst_incr). -/
+theorem indep_comap_fst_incr {u v : ℝ} (huv : u ≤ v) :
+    Indep (MeasurableSpace.comap Prod.fst (MeasurableSpace.comap (incr bmPath u v) inferInstance))
+      (MeasurableSpace.comap Prod.fst (bmFiltrationReal bmPath measurable_bmPath u)) cbMeasure := by
+  have := isProbabilityMeasure_gaussSeq
+  have hmp : MeasurePreserving (Prod.fst : (ℕ → ℝ) × Bool → ℕ → ℝ) cbMeasure gaussSeq :=
+    measurePreserving_fst
+  have hinc : Measurable (incr bmPath u v) := (measurable_bmPath _).sub (measurable_bmPath _)
+  have h := (bmFiltrationReal_isBM isPreBrownianReal_bmPath measurable_bmPath).indep u v huv
+  rw [Indep_iff]
+  rintro _ _ ⟨a, ha, rfl⟩ ⟨b, hb, rfl⟩
+  have ha' : MeasurableSet a := hinc.comap_le _ ha
+  have hb' : MeasurableSet b := (bmFiltrationReal bmPath measurable_bmPath).le u _ hb
+  rw [← Set.preimage_inter, hmp.measure_preimage (ha'.inter hb').nullMeasurableSet,
+    hmp.measure_preimage ha'.nullMeasurableSet, hmp.measure_preimage hb'.nullMeasurableSet]
+  exact (Indep_iff _ _ _).1 h _ _ ha hb
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: the filtration with the coin is admissible for
+`W`**: `W_u` is `cbF u`-measurable and the increment `W_v − W_u` is independent of `cbF u`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.cbF_isBM). -/
+theorem cbF_isBM : BMFiltration cbMeasure cbW cbF where
+  adapted u := ((bmFiltrationReal_isBM isPreBrownianReal_bmPath measurable_bmPath).adapted
+    u).comp_measurable (comap_measurable Prod.fst) |>.mono le_sup_left
+  indep u v huv := by
+    have := isProbabilityMeasure_gaussSeq
+    have := isProbabilityMeasure_cbMeasure
+    have hinc : Measurable (incr bmPath u v) :=
+      (measurable_bmPath _).sub (measurable_bmPath _)
+    have e : MeasurableSpace.comap (incr cbW u v) inferInstance = MeasurableSpace.comap
+        Prod.fst (MeasurableSpace.comap (incr bmPath u v) inferInstance) := by
+      rw [MeasurableSpace.comap_comp]
+      rfl
+    have h₁ := indep_comap_fst_incr huv
+    have h := indep_sup_sup h₁ (indep_bot_left (MeasurableSpace.comap Prod.snd (coinFiltration u)))
+      cb_indep_fst_snd
+      (MeasurableSpace.comap_mono ((bmFiltrationReal bmPath measurable_bmPath).le u))
+      (MeasurableSpace.comap_mono hinc.comap_le) (MeasurableSpace.comap_mono (coinFiltration.le u))
+      bot_le measurable_fst.comap_le measurable_snd.comap_le
+    rw [sup_bot_eq] at h
+    rw [e, cbF_apply]
+    exact h
+
+/-! ## The jump martingale -/
+
+/-- Cochrane (2023), A1 §1.6, p. 567: the jump martingale `e·ξ·1{u ≥ 1}`, `ξ = ±1` the coin.
+Restated from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR11JumpDiffCoinBM.cbJ). -/
+noncomputable def cbJ (e : ℝ) (u : ℝ) (ω : (ℕ → ℝ) × Bool) : ℝ := e * coinXi ω.2 * stepAt 1 u
+
+/-- Cochrane (2023), A1 §1.6, p. 567: the paths of `cbJ e` are affine steps
+`0 + (eξ)·1{u ≥ 1}`.
+Mirrors `TidyR7ProductStepJumpCoin.coinM_path`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.cbJ_path). -/
+theorem cbJ_path (e : ℝ) (ω : (ℕ → ℝ) × Bool) :
+    (fun u => cbJ e u ω) = fun u => 0 + e * coinXi ω.2 * stepAt 1 u :=
+  funext fun u => by simp [cbJ]
+
+/-- Cochrane (2023), A1 §1.6, p. 567: `|e·ξ·1{u ≥ 1}| ≤ |e|`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.abs_cbJ_le). -/
+theorem abs_cbJ_le (e u : ℝ) (ω : (ℕ → ℝ) × Bool) : |cbJ e u ω| ≤ |e| := by
+  simp only [cbJ, abs_mul, abs_coinXi, mul_one]
+  have : |stepAt 1 u| ≤ 1 := by
+    simp only [stepAt]
+    split_ifs <;> norm_num
+  calc |e| * |stepAt 1 u| ≤ |e| * 1 := mul_le_mul_of_nonneg_left this (abs_nonneg e)
+    _ = |e| := mul_one _
+
+/-- Cochrane (2023), A1 §1.6, p. 567: before time `1`, `cbJ e u = 0`.
+Mirrors `TidyR7ProductStepCoin.coinM_lt` on the product space.
+Restated from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR11JumpDiffCoinBM.cbJ_lt). -/
+theorem cbJ_lt (e : ℝ) {u : ℝ} (hu : u < 1) : cbJ e u = fun _ => 0 :=
+  funext fun ω => by simp [cbJ, stepAt, not_le.2 hu]
+
+/-- Cochrane (2023), A1 §1.6, p. 567: from time `1` on, `cbJ e u = e·ξ`.
+Mirrors `TidyR7ProductStepCoin.coinM_ge` on the product space.
+Restated from the Cochrane Monetarism project (Cochrane.Monetarism.TidyR11JumpDiffCoinBM.cbJ_ge). -/
+theorem cbJ_ge (e : ℝ) {u : ℝ} (hu : 1 ≤ u) : cbJ e u = fun ω => e * coinXi ω.2 :=
+  funext fun ω => by simp [cbJ, stepAt, hu]
+
+/-- Cochrane (2023), A1 §1.6, p. 567: the coin `e·ξ` is `cbF u`-measurable for `u ≥ 1`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.cb_stronglyMeasurable_coin). -/
+theorem cb_stronglyMeasurable_coin (e : ℝ) {u : ℝ} (hu : 1 ≤ u) :
+    StronglyMeasurable[cbF u] fun ω : (ℕ → ℝ) × Bool => e * coinXi ω.2 := by
+  have h : StronglyMeasurable[MeasurableSpace.comap Prod.snd (coinFiltration u)]
+      fun ω : (ℕ → ℝ) × Bool => e * coinXi ω.2 := by
+    rw [coinFiltration_ge hu]
+    exact (measurable_of_finite fun b => e * coinXi b).stronglyMeasurable.comp_measurable
+      (comap_measurable Prod.snd)
+  exact h.mono (by rw [cbF_apply]; exact le_sup_right)
+
+/-- Cochrane (2023), A1 §1.6, p. 567: `E[e·ξ] = 0` under `cbMeasure`.
+Lifts `TidyR7ProductStepCoin.integral_coinXi` to the product space.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.integral_cb_coin). -/
+theorem integral_cb_coin (e : ℝ) : ∫ ω, e * coinXi ω.2 ∂cbMeasure = 0 := by
+  have := isProbabilityMeasure_gaussSeq
+  have hmp : MeasurePreserving (Prod.snd : (ℕ → ℝ) × Bool → Bool) cbMeasure coinMeasure :=
+    measurePreserving_snd
+  have h := integral_map (μ := cbMeasure) measurable_snd.aemeasurable
+    (measurable_of_finite fun b : Bool => e * coinXi b).aestronglyMeasurable
+  rw [hmp.map_eq] at h
+  rw [← h, integral_const_mul, integral_coinXi, mul_zero]
+
+/-- **Cochrane (2023), A1 §1.6, p. 567: `e·ξ·1{u ≥ 1}` is a martingale for `cbF`**: before
+time `1` the coin is independent of the information `σ(W_r, r ≤ u)` and has mean `0`.
+Generalises `TidyR7ProductStepCoin.martingale_coinM`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.martingale_cbJ). -/
+theorem martingale_cbJ (e : ℝ) : Martingale (cbJ e) cbF cbMeasure := by
+  have := isProbabilityMeasure_cbMeasure
+  have hint : ∀ u, Integrable (cbJ e u) cbMeasure := fun u =>
+    Integrable.of_bound (measurable_of_finite (fun b : Bool => e * coinXi b) |>.comp
+      measurable_snd |>.mul measurable_const).aestronglyMeasurable |e|
+      (Eventually.of_forall fun ω => by rw [Real.norm_eq_abs]; exact abs_cbJ_le e u ω)
+  have had : ∀ u, StronglyMeasurable[cbF u] (cbJ e u) := fun u => by
+    by_cases hu : u < 1
+    · rw [cbJ_lt e hu]
+      exact stronglyMeasurable_const
+    · rw [cbJ_ge e (not_lt.1 hu)]
+      exact cb_stronglyMeasurable_coin e (not_lt.1 hu)
+  refine ⟨had, fun i j hij => ?_⟩
+  by_cases hj : j < 1
+  · rw [cbJ_lt e hj, cbJ_lt e (lt_of_le_of_lt hij hj)]
+    exact (condExp_const (cbF.le i) (0 : ℝ)).le.eventuallyLE.antisymm
+      (condExp_const (cbF.le i) (0 : ℝ)).ge.eventuallyLE
+  by_cases hi : 1 ≤ i
+  · have e1 : cbJ e j = cbJ e i := by
+      rw [cbJ_ge e (not_lt.1 hj), cbJ_ge e hi]
+    rw [e1]
+    exact (condExp_of_stronglyMeasurable (cbF.le i) (had i) (hint i)).eventuallyEq
+  · have hi' : i < 1 := not_le.1 hi
+    rw [cbJ_ge e (not_lt.1 hj), cbJ_lt e hi']
+    have hle : cbF i ≤ MeasurableSpace.comap (Prod.fst : (ℕ → ℝ) × Bool → ℕ → ℝ)
+        inferInstance := by
+      rw [cbF_lt hi']
+      exact MeasurableSpace.comap_mono ((bmFiltrationReal bmPath measurable_bmPath).le i)
+    have hind := indep_of_indep_of_le_right cb_indep_fst_snd.symm hle
+    have hsm : StronglyMeasurable[MeasurableSpace.comap
+        (Prod.snd : (ℕ → ℝ) × Bool → Bool) inferInstance]
+        fun ω : (ℕ → ℝ) × Bool => e * coinXi ω.2 :=
+      (measurable_of_finite fun b => e * coinXi b).stronglyMeasurable.comp_measurable
+        (comap_measurable Prod.snd)
+    have h := condExp_indep_eq measurable_snd.comap_le (cbF.le i) hsm hind
+    rw [integral_cb_coin] at h
+    exact h
+
+/-! ## Scaled Brownian motion as an Itô process -/
+
+/-- **Cochrane (2023), A1 §1.6, pp. 567–568: `c·W` is a driftless Itô process with diffusion
+`c`** (`TidyR7ItoIntegral.itoInt_const`).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.itoProcess_const_mul_bm). -/
+theorem itoProcess_const_mul_bm {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
+    {𝓕 : Filtration ℝ mΩ} {W : ℝ≥0 → Ω → ℝ} {s t : ℝ} (hB : IsPreBrownianReal W P)
+    (hW : ∀ t, Measurable (W t)) (h𝓕 : BMFiltration P W 𝓕) (hs : 0 ≤ s) (c : ℝ) :
+    ItoProcess P 𝓕 W (fun u ω => c * bmReal W u ω) (fun _ _ => 0) (fun _ _ => c) s t 0 |c| where
+  adapted u _ := (h𝓕.adapted u).const_mul c
+  init := ((hB.isGaussianProcess.hasGaussianLaw_eval _).memLp_two).const_mul c
+  drift := itoIntegrand_const stronglyMeasurable_const (fun _ => by simp)
+  diff := itoIntegrand_const (c := fun _ => c) stronglyMeasurable_const (fun _ => le_rfl)
+  eq u hu := by
+    filter_upwards [itoInt_const hB hW h𝓕 hs hu.1 (c := fun _ => c) (C := |c|)
+      stronglyMeasurable_const (fun _ => le_rfl)] with ω hω
+    rw [hω]
+    simp only [incr, intervalIntegral.integral_zero]
+    ring
+
+/-- Cochrane (2023), A1 §1.6, pp. 567–568: `c·W` is a martingale for every admissible
+filtration (`TidyR10DoobProductStep.martingale_bmReal_of_bmFiltration`).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.martingale_const_mul_bm). -/
+theorem martingale_const_mul_bm {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
+    {𝓕 : Filtration ℝ mΩ} {W : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal W P)
+    (hW : ∀ t, Measurable (W t)) (h𝓕 : BMFiltration P W 𝓕) (c : ℝ) :
+    Martingale (fun u ω => c * bmReal W u ω) 𝓕 P :=
+  (martingale_bmReal_of_bmFiltration hB hW h𝓕).smul c
+
+/-! ## Domination -/
+
+/-- **Cochrane (2023), A1 §1.6, p. 567: the domination conditions of the jump step for
+processes dominated by `a + b|W|`.** If `|Y_u| ≤ a + b|W_u|` on `[s, t]` (`a, b ≥ 0`), the
+values of `Y` are measurable, and `Var_{[s,t]}(Z)` is measurable and `≤ V`, then
+`sup_{[s,t]}|Y| · Var_{[s,t]}(Z)` is integrable (Doob, `TidyR10DoobIto.doob_sq_bm`).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBM.cb_integrable_pathSup_mul_pathVar). -/
+theorem cb_integrable_pathSup_mul_pathVar {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
+    {𝓕 : Filtration ℝ mΩ} {W : ℝ≥0 → Ω → ℝ} (hB : IsPreBrownianReal W P)
+    (hW : ∀ t, Measurable (W t)) (h𝓕 : BMFiltration P W 𝓕) (hcont : ∀ ω, Continuous fun t => W t ω)
+    {s t a b V : ℝ} (hst : s < t) (ha : 0 ≤ a) (hb : 0 ≤ b) {Y Z : ℝ → Ω → ℝ}
+    (hYm : ∀ u ∈ Set.Icc s t, Measurable (Y u))
+    (hY : ∀ u ∈ Set.Icc s t, ∀ ω, |Y u ω| ≤ a + b * |bmReal W u ω|)
+    (hZm : Measurable (pathVar s t Z)) (hZ : ∀ ω, pathVar s t Z ω ≤ V) :
+    Integrable (fun ω => pathSup s t Y ω * pathVar s t Z ω) P := by
+  have : IsProbabilityMeasure P := hB.isGaussianProcess.isProbabilityMeasure
+  have hm : Measurable (pathSup s t (bmReal W)) := measurable_pathSup fun _ _ => hW _
+  have hsq := (doob_sq_bm hB hW h𝓕 (ae_of_all _ hcont) hst).1
+  have hWs : Integrable (pathSup s t (bmReal W)) P :=
+    ((memLp_two_iff_integrable_sq hm.aestronglyMeasurable).2 hsq).integrable one_le_two
+  have hbd : ∀ ω, pathSup s t Y ω ≤ a + b * pathSup s t (bmReal W) ω := fun ω =>
+    pathSup_le_of_forall_abs_le hst.le fun u hu => (hY u hu ω).trans
+      (add_le_add_right (mul_le_mul_of_nonneg_left (abs_le_pathSup_of_continuousOn
+        (continuous_bmReal (hcont ω)).continuousOn hu) hb) a)
+  have hR : Integrable (fun ω => (a + b * pathSup s t (bmReal W) ω) * V) P :=
+    ((integrable_const a).add (hWs.const_mul b)).mul_const V
+  refine hR.mono' ((measurable_pathSup hYm).mul hZm).aestronglyMeasurable
+    (Eventually.of_forall fun ω => ?_)
+  have hpv : 0 ≤ pathVar s t Z ω := ENNReal.toReal_nonneg
+  rw [Real.norm_eq_abs, abs_mul, abs_of_nonneg (pathSup_nonneg s t Y ω), abs_of_nonneg hpv]
+  exact mul_le_mul (hbd ω) (hZ ω) hpv (add_nonneg ha (mul_nonneg hb (pathSup_nonneg s t _ ω)))
+
+end Cochrane.Generality.TidyR11JumpDiffCoinBM
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# The jump-diffusion product step of (1.32) on a Brownian motion with a coin
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Online Appendix A1, §1.6, "Money in
+continuous time", pp. 567–568, eq. (1.32). A realisation of
+`TidyR11JumpDiffStep.JumpDiffData` in which BOTH parts of the covariation of bonds and `Λ/P` are
+present, on the space of `TidyR11JumpDiffCoinBM` (Brownian motion `W`, independent coin `ξ = ±1`
+revealed at time `1`), on `[0, 2]`.
+
+## The realisation (parameters `c d e : ℝ`)
+
+* `Λ/P = X = A + M_d + M_c` with `A = 0`, `M_d = e·ξ·1{u ≥ 1}` (`TidyR11JumpDiffCoinBM.cbJ`),
+  `M_c = d·W` (`K = d`);
+* bonds `B = B_bv + B_c` with `B_bv = e·ξ·1{u ≥ 1}` (a lump bond issue at the news date, moving
+  with `Λ/P`) and `B_c = c·W` (`σ_B = c`).
+
+## Results
+
+* `jdcbData`: the hypotheses of the jump-diffusion step hold for all `c d e`.
+* `jdcb_contCov`, `jdcb_jumpCov`, `jdcb_fullCov`: path by path the continuous covariation is
+  `∫_0^2 σ_BK du = 2cd`, the jump covariation `ΔB_1ΔX_1 = e²ξ² = e²`, the full covariation
+  `2cd + e²`.
+* `jdcb_step`: the unified step, `E_0[B_2X_2 − B_0X_0] = E_0[∫X_− dB_bv] + 2cd + e²` a.s.
+* `jdcb_book_iff`: the book's two-term step holds iff `2cd + e² = 0`.
+* `jdcb_book_fails`: for `c = d = e = 1` both parts are nonzero and the book's step fails.
+* `jdcb_cancel`: for `c = −1/2`, `d = e = 1` the continuous part (`−1`) and the jump part (`1`)
+  are both nonzero and CANCEL: the book's step holds although bonds covary with `Λ/P` both
+  continuously and at the jump.
+* `jdcb_recovers_jump_step` (`c = d = 0`) and `jdcb_recovers_bond_step` (`e = 0`): the reductions
+  `TidyR11JumpDiffStep.JumpDiffData.jd_recovers_jump_step` and
+  `TidyR11JumpDiffStep.JumpDiffData.jd_recovers_bond_step` are not vacuous.
+-/
+
+namespace Cochrane.Generality.TidyR11JumpDiffCoinBMStep
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.Generality.TidyR7StieltjesIntegral Cochrane.Generality.TidyR7StieltjesSums
+  Cochrane.Generality.TidyR7CondDominated Cochrane.Generality.TidyR7ProductStep
+  Cochrane.Generality.TidyR7JumpSums Cochrane.Generality.TidyR7ProductStepJump
+  Cochrane.Generality.TidyR7BrownianTools Cochrane.Generality.TidyR7BrownianQV
+  Cochrane.Generality.TidyR7ProductStepCoin Cochrane.Generality.TidyR7ProductStepJumpCoin
+  Cochrane.Generality.TidyR10DoobProductStep Cochrane.Generality.TidyR11JumpDiffStep
+  Cochrane.Generality.TidyR11JumpDiffCoinBM
+open scoped NNReal
+
+/-- Cochrane (2023), A1 §1.6, p. 567: the diffusive bond component `B_c = c·W`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdBc). -/
+noncomputable def jdBc (c : ℝ) (u : ℝ) (ω : (ℕ → ℝ) × Bool) : ℝ := c * bmReal cbW u ω
+
+/-- Cochrane (2023), A1 §1.6, p. 567: the diffusive part of `Λ/P`, `M_c = d·W`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdMc). -/
+noncomputable def jdMc (d : ℝ) (u : ℝ) (ω : (ℕ → ℝ) × Bool) : ℝ := d * bmReal cbW u ω
+
+/-- Cochrane (2023), A1 §1.6, p. 567: the paths of `c·W` are continuous.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.continuous_jdBc). -/
+theorem continuous_jdBc (c : ℝ) (ω : (ℕ → ℝ) × Bool) : Continuous fun u => jdBc c u ω :=
+  continuous_const.mul (continuous_bmReal (continuous_cbW ω))
+
+/-- Cochrane (2023), A1 §1.6, p. 567: the values of `c·W` are measurable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.measurable_jdBc). -/
+theorem measurable_jdBc (c u : ℝ) : Measurable (jdBc c u) :=
+  measurable_const.mul (measurable_cbW _)
+
+/-- Cochrane (2023), A1 §1.6, p. 567: the paths of `e·ξ·1{u ≥ 1}` are càdlàg.
+An instance of `TidyR7ProductStepJumpCoin.isCadlag_affine`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.cadlag_cbJ). -/
+theorem cadlag_cbJ (e : ℝ) (ω : (ℕ → ℝ) × Bool) : IsCadlag fun u => cbJ e u ω := by
+  rw [cbJ_path]
+  exact isCadlag_affine 0 _ 1
+
+/-- Cochrane (2023), A1 §1.6, p. 567: the paths of `e·ξ·1{u ≥ 1}` have bounded variation.
+An instance of `TidyR7ProductStepJumpCoin.bv_affine`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.bv_cbJ). -/
+theorem bv_cbJ (e : ℝ) (ω : (ℕ → ℝ) × Bool) :
+    BoundedVariationOn (fun u => cbJ e u ω) (Set.Icc 0 2) := by
+  rw [cbJ_path]
+  exact bv_affine 0 _ 1 0 2
+
+/-- Cochrane (2023), A1 §1.6, p. 567: the values of `e·ξ·1{u ≥ 1}` are measurable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.measurable_cbJ). -/
+theorem measurable_cbJ (e u : ℝ) : Measurable (cbJ e u) :=
+  ((measurable_of_finite fun b : Bool => e * coinXi b).comp measurable_snd).mul measurable_const
+
+/-- Cochrane (2023), A1 §1.6, p. 567: the variation of `e·ξ·1{u ≥ 1}` on `[0, 2]` as a function
+of the coin.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.varJ). -/
+noncomputable def varJ (e : ℝ) (b : Bool) : ℝ :=
+  (eVariationOn (fun u => e * coinXi b * stepAt 1 u) (Set.Icc 0 2)).toReal
+
+/-- Cochrane (2023), A1 §1.6, p. 567: `Var_{[0,2]}(e·ξ·1{u ≥ 1})` depends on the coin only.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.pathVar_cbJ). -/
+theorem pathVar_cbJ (e : ℝ) : pathVar 0 2 (cbJ e) = fun ω => varJ e ω.2 := rfl
+
+/-- Cochrane (2023), A1 §1.6, p. 567: `Var_{[0,2]}(e·ξ·1{u ≥ 1})` is measurable.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.measurable_pathVar_cbJ). -/
+theorem measurable_pathVar_cbJ (e : ℝ) : Measurable (pathVar 0 2 (cbJ e)) := by
+  rw [pathVar_cbJ]
+  exact (measurable_of_finite (varJ e)).comp measurable_snd
+
+/-- Cochrane (2023), A1 §1.6, p. 567: `Var_{[0,2]}(e·ξ·1{u ≥ 1})` is bounded (two values).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.pathVar_cbJ_le). -/
+theorem pathVar_cbJ_le (e : ℝ) (ω : (ℕ → ℝ) × Bool) :
+    pathVar 0 2 (cbJ e) ω ≤ varJ e true + varJ e false := by
+  rw [pathVar_cbJ]
+  have h1 : 0 ≤ varJ e true := ENNReal.toReal_nonneg
+  have h2 : 0 ≤ varJ e false := ENNReal.toReal_nonneg
+  obtain ⟨x, b⟩ := ω
+  cases b
+  · change varJ e false ≤ _
+    linarith
+  · change varJ e true ≤ _
+    linarith
+
+/-- Cochrane (2023), A1 §1.6, p. 567: the zero path has bounded variation.
+Mathlib `eVariationOn.constant_on`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdcb_bv_const_path). -/
+theorem jdcb_bv_const_path (a b : ℝ) : BoundedVariationOn (fun _ : ℝ => (0 : ℝ)) (Set.Icc a b) := by
+  rw [BoundedVariationOn, eVariationOn.constant_on
+    (Set.subsingleton_of_forall_eq (0 : ℝ) fun _ ⟨_, _, hy⟩ => hy.symm)]
+  exact ENNReal.zero_ne_top
+
+/-- Cochrane (2023), A1 §1.6, p. 567: `sup|Y| · Var(0) = 0` is integrable.
+Uses `TidyR10DoobProductStep.pathVar_zero`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdcb_integrable_pathSup_mul_zero). -/
+theorem jdcb_integrable_pathSup_mul_zero (Y : ℝ → (ℕ → ℝ) × Bool → ℝ) :
+    Integrable (fun ω => pathSup 0 2 Y ω * pathVar 0 2 (fun _ _ => (0 : ℝ)) ω) cbMeasure := by
+  simp only [pathVar_zero, mul_zero]
+  exact integrable_zero _ _ _
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: the realisation satisfies the hypotheses of the
+jump-diffusion product step** on `[0, 2]`, for all `c d e`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdcbData). -/
+theorem jdcbData (c d e : ℝ) :
+    JumpDiffData cbMeasure cbF cbW 0 2 (cbJ e) (jdBc c) (fun _ _ => 0) (cbJ e) (jdMc d)
+      (fun _ _ => c) (fun _ _ => d) |c| |d| := by
+  have := isProbabilityMeasure_cbMeasure
+  have hB := isPreBrownianReal_cbW
+  have hW := measurable_cbW
+  have h𝓕 := cbF_isBM
+  have mBc := martingale_const_mul_bm hB hW h𝓕 c
+  have mMc := martingale_const_mul_bm hB hW h𝓕 d
+  have mJ := martingale_cbJ e
+  have h02 : (0 : ℝ) < 2 := by norm_num
+  have hV := pathVar_cbJ_le e
+  have hX : Martingale (addProc (cbJ e) (jdMc d)) cbF cbMeasure := mJ.add mMc
+  exact {
+    bv := {
+      le := h02.le
+      B_adapted := fun u _ => mJ.1 u
+      B_cadlag := cadlag_cbJ e
+      B_bv := bv_cbJ e
+      A_meas := fun _ _ => measurable_const
+      A_cadlag := fun _ => IsCadlag.const
+      A_bv := fun _ => jdcb_bv_const_path 0 2
+      M_mart := hX
+      M_cadlag := fun ω => (cadlag_cbJ e ω).fun_add (continuous_jdBc d ω).isCadlag
+      int_XB := cb_integrable_pathSup_mul_pathVar hB hW h𝓕 continuous_cbW h02 (abs_nonneg e)
+        (abs_nonneg d) (fun u _ => measurable_const.add ((measurable_cbJ e u).add
+          (measurable_jdBc d u)))
+        (fun u _ ω => by
+          simp only [addProc, zero_add]
+          refine (abs_add_le _ _).trans (add_le_add (abs_cbJ_le e u ω) ?_)
+          change |d * bmReal cbW u ω| ≤ |d| * |bmReal cbW u ω|
+          rw [abs_mul])
+        (measurable_pathVar_cbJ e) hV
+      int_BA := jdcb_integrable_pathSup_mul_zero _
+      int_BM := integrable_mul_incr_of_bound (fun u _ ω => abs_cbJ_le e u ω)
+        (fun u _ => measurable_cbJ e u) hX.integrable }
+    cA := {
+      le := h02.le
+      B_adapted := fun _ _ => stronglyMeasurable_const
+      B_cadlag := fun _ => IsCadlag.const
+      B_bv := fun _ => jdcb_bv_const_path 0 2
+      A_meas := fun _ _ => measurable_const
+      A_cadlag := fun _ => IsCadlag.const
+      A_bv := fun _ => jdcb_bv_const_path 0 2
+      M_mart := mBc
+      M_cadlag := fun ω => (continuous_jdBc c ω).isCadlag
+      int_XB := jdcb_integrable_pathSup_mul_zero _
+      int_BA := jdcb_integrable_pathSup_mul_zero _
+      int_BM := fun _ _ _ _ _ => by
+        simp only [zero_mul]
+        exact integrable_zero _ _ _ }
+    cM := {
+      le := h02.le
+      B_adapted := fun u _ => mJ.1 u
+      B_cadlag := cadlag_cbJ e
+      B_bv := bv_cbJ e
+      A_meas := fun _ _ => measurable_const
+      A_cadlag := fun _ => IsCadlag.const
+      A_bv := fun _ => jdcb_bv_const_path 0 2
+      M_mart := mBc
+      M_cadlag := fun ω => (continuous_jdBc c ω).isCadlag
+      int_XB := cb_integrable_pathSup_mul_pathVar hB hW h𝓕 continuous_cbW h02 le_rfl
+        (abs_nonneg c) (fun u _ => measurable_const.add (measurable_jdBc c u))
+        (fun u _ ω => by
+          simp only [addProc, zero_add]
+          change |c * bmReal cbW u ω| ≤ |c| * |bmReal cbW u ω|
+          rw [abs_mul])
+        (measurable_pathVar_cbJ e) hV
+      int_BA := jdcb_integrable_pathSup_mul_zero _
+      int_BM := integrable_mul_incr_of_bound (fun u _ ω => abs_cbJ_le e u ω)
+        (fun u _ => measurable_cbJ e u) mBc.integrable }
+    Md_mart := mJ
+    int_cM := fun u v _ _ _ => by
+      refine ((mBc.integrable u).norm.mul_const (2 * |e|)).mono'
+        ((measurable_jdBc c u).mul ((measurable_cbJ e v).sub
+          (measurable_cbJ e u))).aestronglyMeasurable (Eventually.of_forall fun ω => ?_)
+      rw [Real.norm_eq_abs, abs_mul, Real.norm_eq_abs]
+      refine mul_le_mul_of_nonneg_left ?_ (abs_nonneg _)
+      calc |cbJ e v ω - cbJ e u ω| ≤ |cbJ e v ω| + |cbJ e u ω| := abs_sub _ _
+        _ ≤ |e| + |e| := add_le_add (abs_cbJ_le e v ω) (abs_cbJ_le e u ω)
+        _ = 2 * |e| := by ring
+    Bc_cont := continuous_jdBc c
+    Mc_cont := continuous_jdBc d
+    Bc_ito := itoProcess_const_mul_bm hB hW h𝓕 le_rfl c
+    Mc_ito := itoProcess_const_mul_bm hB hW h𝓕 le_rfl d }
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: the continuous covariation** of the
+realisation: `∫_0^2 σ_BK du = 2cd` path by path.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdcb_contCov). -/
+theorem jdcb_contCov (c d : ℝ) :
+    (fun ω : (ℕ → ℝ) × Bool => ∫ u in (0 : ℝ)..2, (fun _ _ => c) u ω * (fun _ _ => d) u ω) =
+      fun _ => 2 * (c * d) := by
+  funext ω
+  simp only [intervalIntegral.integral_const, smul_eq_mul]
+  ring
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: the jump covariation** of the realisation:
+`Σ_{0<u≤2} ΔB_uΔX_u = (eξ)² = e²` path by path.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdcb_jumpCov). -/
+theorem jdcb_jumpCov (c d e : ℝ) (ω : (ℕ → ℝ) × Bool) :
+    jumpCov 0 2 (addProc (fun _ _ => 0) (addProc (cbJ e) (jdMc d)))
+      (addProc (cbJ e) (jdBc c)) ω = e ^ 2 := by
+  rw [(jdcbData c d e).jumpCov_eq_bv ω]
+  set m := e * coinXi ω.2 with hm
+  have hf : (fun u => addProc (fun _ _ => (0 : ℝ)) (cbJ e) u ω) =
+      fun u => 0 + m * stepAt 1 u := funext fun u => by simp [addProc, cbJ, hm]
+  have hg : (fun u => cbJ e u ω) = fun u => 0 + m * stepAt 1 u := cbJ_path e ω
+  simp only [jumpCov]
+  rw [hf, hg, jumpSum_eq (by norm_num) (isCadlag_affine 0 m 1) (bv_affine 0 m 1 0 2)
+    (isCadlag_affine 0 m 1), rsInt_affine _ 0 m (by norm_num) (by norm_num),
+    rsInt_affine _ 0 m (by norm_num) (by norm_num), leftLim_affine]
+  have h2 : m * m = e ^ 2 := by
+    rw [hm]
+    have := coinXi_mul_self ω.2
+    calc e * coinXi ω.2 * (e * coinXi ω.2) = e ^ 2 * (coinXi ω.2 * coinXi ω.2) := by ring
+      _ = e ^ 2 := by rw [this, mul_one]
+  simp only [stepAt, le_refl, ↓reduceIte, lt_irrefl, mul_one, zero_add, zero_mul, sub_zero]
+  exact h2
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: the full covariation** of the realisation:
+`[B, X]_2 − [B, X]_0 = 2cd + e²` path by path.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdcb_fullCov). -/
+theorem jdcb_fullCov (c d e : ℝ) :
+    fullCov 0 2 (fun _ _ => c) (fun _ _ => d)
+      (addProc (fun _ _ => 0) (addProc (cbJ e) (jdMc d))) (addProc (cbJ e) (jdBc c)) =
+      fun _ => 2 * (c * d) + e ^ 2 := by
+  funext ω
+  have h := congrFun (jdcb_contCov c d) ω
+  simp only [fullCov] at h ⊢
+  rw [h, jdcb_jumpCov]
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: the unified step on the realisation.** Almost
+surely `E_0[B_2X_2 − B_0X_0] = E_0[∫_{(0,2]} X_− dB_bv] + 2cd + e²`: continuous covariation `2cd`,
+jump covariation `e²`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdcb_step). -/
+theorem jdcb_step (c d e : ℝ) :
+    cbMeasure[fun ω => addProc (cbJ e) (jdBc c) 2 ω *
+        addProc (fun _ _ => 0) (addProc (cbJ e) (jdMc d)) 2 ω -
+        addProc (cbJ e) (jdBc c) 0 ω * addProc (fun _ _ => 0) (addProc (cbJ e) (jdMc d)) 0 ω
+        | cbF 0] =ᵐ[cbMeasure]
+      cbMeasure[intLeft 0 2 (addProc (fun _ _ => 0) (addProc (cbJ e) (jdMc d))) (cbJ e)
+        | cbF 0] + fun _ => 2 * (c * d) + e ^ 2 := by
+  have := isProbabilityMeasure_cbMeasure
+  have h := (jdcbData c d e).jump_diff_step_fullCov isPreBrownianReal_cbW measurable_cbW cbF_isBM
+    le_rfl (by norm_num)
+  have e0 : intLeft 0 2 (addProc (cbJ e) (jdBc c)) (fun _ _ => (0 : ℝ)) = 0 :=
+    funext fun ω => rsInt_const_right (by norm_num) _ 0
+  rw [jdcb_fullCov, e0, condExp_zero, condExp_const (cbF.le 0), add_zero] at h
+  exact h
+
+/-- Cochrane (2023), A1 §1.6, p. 567: on the probability space a constant function is a.e. `0`
+iff the constant is `0`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdcb_const_ae_zero_iff). -/
+theorem jdcb_const_ae_zero_iff (k : ℝ) :
+    (fun _ : (ℕ → ℝ) × Bool => k) =ᵐ[cbMeasure] 0 ↔ k = 0 := by
+  have := isProbabilityMeasure_cbMeasure
+  constructor
+  · intro h
+    obtain ⟨ω, hω⟩ := h.exists
+    exact hω
+  · intro h
+    exact Eventually.of_forall fun _ => h
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: on the realisation the book's two-term step
+holds iff `2cd + e² = 0`**, i.e. iff the continuous and jump covariations cancel.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdcb_book_iff). -/
+theorem jdcb_book_iff (c d e : ℝ) :
+    (cbMeasure[fun ω => addProc (cbJ e) (jdBc c) 2 ω *
+        addProc (fun _ _ => 0) (addProc (cbJ e) (jdMc d)) 2 ω -
+        addProc (cbJ e) (jdBc c) 0 ω * addProc (fun _ _ => 0) (addProc (cbJ e) (jdMc d)) 0 ω
+        | cbF 0] =ᵐ[cbMeasure]
+      cbMeasure[intLeft 0 2 (addProc (fun _ _ => 0) (addProc (cbJ e) (jdMc d))) (cbJ e) | cbF 0]
+        + cbMeasure[intLeft 0 2 (addProc (cbJ e) (jdBc c)) (fun _ _ => 0) | cbF 0]) ↔
+      2 * (c * d) + e ^ 2 = 0 := by
+  have := isProbabilityMeasure_cbMeasure
+  rw [(jdcbData c d e).jd_book_iff isPreBrownianReal_cbW measurable_cbW cbF_isBM le_rfl
+    (by norm_num), jdcb_fullCov, condExp_const (cbF.le 0)]
+  exact jdcb_const_ae_zero_iff _
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: the book's step fails when bonds covary with
+`Λ/P` both continuously and at the jump** (`c = d = e = 1`: continuous part `2`, jump part `1`,
+both nonzero; `2 + 1 ≠ 0`).
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdcb_book_fails). -/
+theorem jdcb_book_fails :
+    (fun ω : (ℕ → ℝ) × Bool => ∫ u in (0 : ℝ)..2, (fun _ _ => (1 : ℝ)) u ω *
+        (fun _ _ => (1 : ℝ)) u ω) = (fun _ => 2) ∧
+      (∀ ω, jumpCov 0 2 (addProc (fun _ _ => 0) (addProc (cbJ 1) (jdMc 1)))
+        (addProc (cbJ 1) (jdBc 1)) ω = 1) ∧
+      ¬ (cbMeasure[fun ω => addProc (cbJ 1) (jdBc 1) 2 ω *
+          addProc (fun _ _ => 0) (addProc (cbJ 1) (jdMc 1)) 2 ω -
+          addProc (cbJ 1) (jdBc 1) 0 ω * addProc (fun _ _ => 0) (addProc (cbJ 1) (jdMc 1)) 0 ω
+          | cbF 0] =ᵐ[cbMeasure]
+        cbMeasure[intLeft 0 2 (addProc (fun _ _ => 0) (addProc (cbJ 1) (jdMc 1))) (cbJ 1) | cbF 0]
+          + cbMeasure[intLeft 0 2 (addProc (cbJ 1) (jdBc 1)) (fun _ _ => 0) | cbF 0]) := by
+  refine ⟨by rw [jdcb_contCov]; norm_num, fun ω => by rw [jdcb_jumpCov]; norm_num, ?_⟩
+  rw [jdcb_book_iff]
+  norm_num
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: the continuous and jump covariations can cancel**
+(`c = −1/2`, `d = e = 1`): the continuous covariation is `−1 ≠ 0`, the jump covariation is
+`1 ≠ 0`, and the book's two-term step HOLDS. So the book's step is not "no diffusive bonds and
+no common jumps": the exact condition is `E_s[[B, Λ/P]_t − [B, Λ/P]_s] = 0`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdcb_cancel). -/
+theorem jdcb_cancel :
+    (fun ω : (ℕ → ℝ) × Bool => ∫ u in (0 : ℝ)..2, (fun _ _ => (-1 / 2 : ℝ)) u ω *
+        (fun _ _ => (1 : ℝ)) u ω) = (fun _ => -1) ∧
+      (∀ ω, jumpCov 0 2 (addProc (fun _ _ => 0) (addProc (cbJ 1) (jdMc 1)))
+        (addProc (cbJ 1) (jdBc (-1 / 2))) ω = 1) ∧
+      (cbMeasure[fun ω => addProc (cbJ 1) (jdBc (-1 / 2)) 2 ω *
+          addProc (fun _ _ => 0) (addProc (cbJ 1) (jdMc 1)) 2 ω -
+          addProc (cbJ 1) (jdBc (-1 / 2)) 0 ω *
+            addProc (fun _ _ => 0) (addProc (cbJ 1) (jdMc 1)) 0 ω
+          | cbF 0] =ᵐ[cbMeasure]
+        cbMeasure[intLeft 0 2 (addProc (fun _ _ => 0) (addProc (cbJ 1) (jdMc 1))) (cbJ 1) | cbF 0]
+          + cbMeasure[intLeft 0 2 (addProc (cbJ 1) (jdBc (-1 / 2))) (fun _ _ => 0) | cbF 0]) := by
+  refine ⟨by rw [jdcb_contCov]; norm_num, fun ω => by rw [jdcb_jumpCov]; norm_num, ?_⟩
+  rw [jdcb_book_iff]
+  norm_num
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: non-vacuity of the jump-only reduction**
+(`c = d = 0`): `TidyR11JumpDiffStep.JumpDiffData.jd_recovers_jump_step` applies to the realisation
+and gives I4's three-term step for `B = X = e·ξ·1{u ≥ 1}`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdcb_recovers_jump_step). -/
+theorem jdcb_recovers_jump_step (e : ℝ) :
+    cbMeasure[fun ω => cbJ e 2 ω * addProc (fun _ _ => 0) (cbJ e) 2 ω -
+        cbJ e 0 ω * addProc (fun _ _ => 0) (cbJ e) 0 ω | cbF 0] =ᵐ[cbMeasure]
+      cbMeasure[intLeft 0 2 (addProc (fun _ _ => 0) (cbJ e)) (cbJ e) | cbF 0]
+        + cbMeasure[intLeft 0 2 (cbJ e) (fun _ _ => 0) | cbF 0]
+        + cbMeasure[jumpCov 0 2 (addProc (fun _ _ => 0) (cbJ e)) (cbJ e) | cbF 0] := by
+  have := isProbabilityMeasure_cbMeasure
+  exact (jdcbData 0 0 e).jd_recovers_jump_step isPreBrownianReal_cbW measurable_cbW cbF_isBM le_rfl
+    (by norm_num) (fun _ _ => rfl) (fun _ _ => zero_mul _) (fun _ _ => zero_mul _)
+
+/-- **Cochrane (2023), A1 §1.6, (1.32), p. 567: non-vacuity of the no-jump reduction**
+(`e = 0`): `TidyR11JumpDiffStep.JumpDiffData.jd_recovers_bond_step` applies (`β = ν = 0`) and gives
+I5e's form `E_0[B_2X_2 − B_0X_0] = E_0[∫Xβ] + E_0[∫Bν] + E_0[∫σ_BK du]`, here with
+`E_0[∫σ_BK du] = 2cd`.
+Restated from the Cochrane Monetarism project
+(Cochrane.Monetarism.TidyR11JumpDiffCoinBMStep.jdcb_recovers_bond_step). -/
+theorem jdcb_recovers_bond_step (c d : ℝ) :
+    cbMeasure[fun ω => addProc (cbJ 0) (jdBc c) 2 ω *
+        addProc (fun _ _ => 0) (addProc (cbJ 0) (jdMc d)) 2 ω -
+        addProc (cbJ 0) (jdBc c) 0 ω * addProc (fun _ _ => 0) (addProc (cbJ 0) (jdMc d)) 0 ω
+        | cbF 0] =ᵐ[cbMeasure]
+      cbMeasure[fun ω => ∫ u in (0 : ℝ)..2,
+          addProc (fun _ _ => 0) (addProc (cbJ 0) (jdMc d)) u ω * (fun _ _ => (0 : ℝ)) u ω
+          | cbF 0]
+        + cbMeasure[fun ω => ∫ u in (0 : ℝ)..2,
+          addProc (cbJ 0) (jdBc c) u ω * (fun _ _ => (0 : ℝ)) u ω | cbF 0]
+        + fun _ => 2 * (c * d) := by
+  have := isProbabilityMeasure_cbMeasure
+  have hJ : ∀ ω, (fun u => cbJ 0 u ω) = fun _ => 0 := fun ω => funext fun u => by simp [cbJ]
+  have h := (jdcbData c d 0).jd_recovers_bond_step isPreBrownianReal_cbW measurable_cbW cbF_isBM
+    le_rfl (by norm_num) (β := fun _ _ => 0) (ν := fun _ _ => 0)
+    (fun ω x => by rw [hJ ω]; exact hasDerivAt_const x 0) (fun _ => continuous_const)
+    (fun _ x => hasDerivAt_const x 0) (fun _ => continuous_const)
+    (fun ω => by rw [hJ ω]; exact continuousOn_const)
+  rw [jdcb_contCov, condExp_const (cbF.le 0)] at h
+  exact h
+
+end Cochrane.Generality.TidyR11JumpDiffCoinBMStep
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# A1.5 with jumps and diffusion: a coin × Brownian-motion economy
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Online Appendix A1.5, pp. 565–566
+(`E_t[d(Λ_tW_t)] = 0`, its expanded form with `dΛdW/(ΛW)`, and `V_tΛ_t = ∫_t^∞ Λ_τs_τ dτ`), and
+Chapter 3, §3.6.3, (3.44)–(3.45), pp. 76–77 (`dz` a compensated jump or a diffusion).
+
+The space is that of `TidyR11JumpDiffCoinBM`: a Brownian motion `Z` (`cbW`) and an independent
+fair coin `ξ = ±1` revealed at time `1`, filtration `cbF`. On `[0, 2]`, for parameters
+`l v c d e : ℝ`:
+* the discount factor `Λ_u = l + e·ξ·1{u ≥ 1} + d·Z_u` (`A = l`, `M_d = e·ξ·1{u ≥ 1}`,
+  `M_c = d·Z`);
+* the value of debt / cumulative return `V_u = v + e·ξ·1{u ≥ 1} + c·Z_u` (`V_bv = v + eξ1{u ≥ 1}`,
+  `jdvVbv`, `V_c = c·Z`): it jumps with `Λ` at the news date and diffuses with it.
+
+## Results
+
+* `jdvData`: the hypotheses of `TidyR11JumpDiffStep.JumpDiffData` hold for all `l v c d e`.
+* `jdv_jumpCov`, `jdv_fullCov`: the jump covariation is `e²` and the full covariation
+  `2cd + e²`, path by path.
+* `jdv_condExp_intLeft`: **`E_0∫Λ_− dV_bv = 0`** (the first term of the step, which the Monetarism
+  project left unevaluated): `∫Λ_− dV_bv = (l + dZ_1)eξ` splits into a martingale increment and
+  `∫ dZ d(eξ1{u≥1})`, both of conditional mean zero.
+* `jdv_expIncr`: **`E_0[Λ_2V_2 − Λ_0V_0] = 2cd + e²`** a.s.
+* `jdv_model_iff`: the economy is a `TidyR11A15JumpDiff.JumpDiffValuation` with no surplus (so
+  `V = W`, a cumulative return priced by `Λ` over `[0, 2]`) **iff `2cd + e² = 0`**.
+* `jdv_cancel` (**the instance asked for**, `c = −1/2`, `d = e = 1`): the model holds, so
+  `E_0[Λ_2W_2 − Λ_0W_0] = 0` and `Λ_0W_0 = lv = E_0[Λ_2W_2]` (the valuation identity on
+  `[0, 2]`), while the jump covariation `ΣΔΛΔW` is `1` on every path and the diffusive
+  covariation `∫σ_Wσ_Λ du` is `−1`: the two cancel in the full covariation. `jdv_fails`
+  (`c = d = e = 1`): the model fails.
+* `jdv_not_local`, `jdv_cancel_not_local`: the cancellation is over `[0, 2]` only: for `0 < t < 1`,
+  `E_0[Λ_tW_t − Λ_0W_0] = cdt`, which is `−t/2 ≠ 0` in the cancelling economy — so it prices `ΛW`
+  over `[0, 2]` but does not satisfy `E_t[d(ΛW)] = 0` at every date (a priced instance at every
+  date, pure jump and positive, is `TidyR11A15JumpPriced.pj_headline`).
+
+`Λ` here is not positive (`Z` is unbounded): see the module `TidyR11A15JumpDiff` and the report
+for what positivity would need.
+-/
+
+namespace Cochrane.Generality.TidyR11A15JumpDiffCoinBM
+
+open MeasureTheory ProbabilityTheory Filter Topology
+open Cochrane.Generality.TidyR7StieltjesIntegral Cochrane.Generality.TidyR7StieltjesSums
+  Cochrane.Generality.TidyR7CondDominated Cochrane.Generality.TidyR7ProductStep
+  Cochrane.Generality.TidyR7JumpSums Cochrane.Generality.TidyR7ProductStepJump
+  Cochrane.Generality.TidyR7BrownianTools Cochrane.Generality.TidyR7BrownianQV
+  Cochrane.Generality.TidyR7BrownianExist Cochrane.Generality.TidyR7ItoProcess
+  Cochrane.Generality.TidyR7ItoProducts Cochrane.Generality.TidyR7ItoProductRule
+  Cochrane.Generality.TidyR7ProductStepCoin Cochrane.Generality.TidyR7ProductStepJumpCoin
+  Cochrane.Generality.TidyR10DoobProductStep Cochrane.Generality.TidyR11JumpDiffStep
+  Cochrane.Generality.TidyR11JumpDiffCoinBM Cochrane.Generality.TidyR11JumpDiffCoinBMStep
+  Cochrane.Generality.TidyR11A15JumpDiff
+open scoped NNReal
+
+/-- Cochrane (2023), A1.5, p. 566: the bounded-variation part of the value of debt,
+`V_bv = v + e·ξ·1{u ≥ 1}`. -/
+noncomputable def jdvVbv (v e : ℝ) (u : ℝ) (ω : (ℕ → ℝ) × Bool) : ℝ := v + cbJ e u ω
+
+/-- Cochrane (2023), A1.5, p. 566: a constant path has bounded variation. -/
+theorem bv_const_path (l a b : ℝ) : BoundedVariationOn (fun _ : ℝ => l) (Set.Icc a b) := by
+  rw [BoundedVariationOn, eVariationOn.constant_on
+    (Set.subsingleton_of_forall_eq l fun _ ⟨_, _, hy⟩ => hy.symm)]
+  exact ENNReal.zero_ne_top
+
+/-- Cochrane (2023), A1.5, p. 566: a constant process has path variation `0`. -/
+theorem pathVar_const (s t l : ℝ) (ω : (ℕ → ℝ) × Bool) :
+    pathVar s t (fun _ _ => l) ω = 0 := by
+  simp only [pathVar]
+  rw [eVariationOn.constant_on (Set.subsingleton_of_forall_eq l fun _ ⟨_, _, hy⟩ => hy.symm)]
+  rfl
+
+/-- Cochrane (2023), A1.5, p. 566: the paths of `V_bv` are `v + (eξ)·1{u ≥ 1}`. -/
+theorem jdvVbv_path (v e : ℝ) (ω : (ℕ → ℝ) × Bool) :
+    (fun u => jdvVbv v e u ω) = fun u => v + e * coinXi ω.2 * stepAt 1 u :=
+  funext fun u => by simp [jdvVbv, cbJ]
+
+/-- Cochrane (2023), A1.5, p. 566: the variation of `v + e·ξ·1{u ≥ 1}` on `[0, 2]` as a
+function of the coin. -/
+noncomputable def varV (v e : ℝ) (b : Bool) : ℝ :=
+  (eVariationOn (fun u => v + e * coinXi b * stepAt 1 u) (Set.Icc 0 2)).toReal
+
+/-- Cochrane (2023), A1.5, p. 566: `Var_{[0,2]}(V_bv)` depends on the coin only. -/
+theorem pathVar_jdvVbv (v e : ℝ) : pathVar 0 2 (jdvVbv v e) = fun ω => varV v e ω.2 := rfl
+
+/-- Cochrane (2023), A1.5, p. 566: `|V_bv| ≤ |v| + |e|`. -/
+theorem abs_jdvVbv_le (v e u : ℝ) (ω : (ℕ → ℝ) × Bool) : |jdvVbv v e u ω| ≤ |v| + |e| :=
+  (abs_add_le _ _).trans (add_le_add le_rfl (abs_cbJ_le e u ω))
+
+/-- Cochrane (2023), A1.5, p. 566: the values of `V_bv` are measurable. -/
+theorem measurable_jdvVbv (v e u : ℝ) : Measurable (jdvVbv v e u) :=
+  measurable_const.add (measurable_cbJ e u)
+
+/-- **Cochrane (2023), A1.5, pp. 565–566: the coin × Brownian-motion economy satisfies the
+hypotheses of the jump-diffusion step** (`TidyR11JumpDiffStep.JumpDiffData`) on `[0, 2]`, for all
+`l v c d e`: `Λ = l + eξ1{u ≥ 1} + dZ`, `V = v + eξ1{u ≥ 1} + cZ`. -/
+theorem jdvData (l v c d e : ℝ) :
+    JumpDiffData cbMeasure cbF cbW 0 2 (jdvVbv v e) (jdBc c) (fun _ _ => l) (cbJ e) (jdMc d)
+      (fun _ _ => c) (fun _ _ => d) |c| |d| := by
+  have := isProbabilityMeasure_cbMeasure
+  have hB := isPreBrownianReal_cbW
+  have hW := measurable_cbW
+  have h𝓕 := cbF_isBM
+  have mBc := martingale_const_mul_bm hB hW h𝓕 c
+  have mJ := martingale_cbJ e
+  have h02 : (0 : ℝ) < 2 := by norm_num
+  have hX : Martingale (addProc (cbJ e) (jdMc d)) cbF cbMeasure :=
+    mJ.add (martingale_const_mul_bm hB hW h𝓕 d)
+  have hVm : Measurable (pathVar 0 2 (jdvVbv v e)) := by
+    rw [pathVar_jdvVbv]
+    exact (measurable_of_finite (varV v e)).comp measurable_snd
+  have hVle : ∀ ω, pathVar 0 2 (jdvVbv v e) ω ≤ varV v e true + varV v e false := by
+    intro ω
+    rw [pathVar_jdvVbv]
+    have h1 : 0 ≤ varV v e true := ENNReal.toReal_nonneg
+    have h2 : 0 ≤ varV v e false := ENNReal.toReal_nonneg
+    obtain ⟨x, b⟩ := ω
+    cases b
+    · change varV v e false ≤ _
+      linarith
+    · change varV v e true ≤ _
+      linarith
+  have hconst : ∀ (Y : ℝ → (ℕ → ℝ) × Bool → ℝ),
+      Integrable (fun ω => pathSup 0 2 Y ω * pathVar 0 2 (fun _ _ => l) ω) cbMeasure := by
+    intro Y
+    simp only [pathVar_const, mul_zero]
+    exact integrable_zero _ _ _
+  exact { jdcbData c d e with
+    bv := {
+      le := h02.le
+      B_adapted := fun u _ => stronglyMeasurable_const.add (mJ.1 u)
+      B_cadlag := fun ω => by rw [jdvVbv_path]; exact isCadlag_affine v _ 1
+      B_bv := fun ω => by rw [jdvVbv_path]; exact bv_affine v _ 1 0 2
+      A_meas := fun _ _ => measurable_const
+      A_cadlag := fun _ => IsCadlag.const
+      A_bv := fun _ => bv_const_path l 0 2
+      M_mart := hX
+      M_cadlag := fun ω => (cadlag_cbJ e ω).fun_add (continuous_jdBc d ω).isCadlag
+      int_XB := cb_integrable_pathSup_mul_pathVar hB hW h𝓕 continuous_cbW h02
+        (add_nonneg (abs_nonneg l) (abs_nonneg e)) (abs_nonneg d)
+        (fun u _ => measurable_const.add ((measurable_cbJ e u).add (measurable_jdBc d u)))
+        (fun u _ ω => by
+          simp only [addProc]
+          refine (abs_add_le _ _).trans ?_
+          refine (add_le_add le_rfl (abs_add_le _ _)).trans ?_
+          have h1 := abs_cbJ_le e u ω
+          have h2 : |jdMc d u ω| = |d| * |bmReal cbW u ω| := abs_mul _ _
+          linarith)
+        hVm hVle
+      int_BA := hconst _
+      int_BM := integrable_mul_incr_of_bound (fun u _ ω => abs_jdvVbv_le v e u ω)
+        (fun u _ => measurable_jdvVbv v e u) hX.integrable }
+    cA := {
+      le := h02.le
+      B_adapted := fun _ _ => stronglyMeasurable_const
+      B_cadlag := fun _ => IsCadlag.const
+      B_bv := fun _ => bv_const_path l 0 2
+      A_meas := fun _ _ => measurable_const
+      A_cadlag := fun _ => IsCadlag.const
+      A_bv := fun _ => jdcb_bv_const_path 0 2
+      M_mart := mBc
+      M_cadlag := fun ω => (continuous_jdBc c ω).isCadlag
+      int_XB := hconst _
+      int_BA := jdcb_integrable_pathSup_mul_zero _
+      int_BM := fun u w _ _ _ => ((mBc.integrable w).sub (mBc.integrable u)).const_mul l } }
+
+/-- Cochrane (2023), A1.5, p. 566: **the jump covariation** of the economy:
+`Σ_{0<u≤2} ΔΛ_uΔV_u = (eξ)² = e²` path by path. -/
+theorem jdv_jumpCov (l v c d e : ℝ) (ω : (ℕ → ℝ) × Bool) :
+    jumpCov 0 2 (addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d)))
+      (addProc (jdvVbv v e) (jdBc c)) ω = e ^ 2 := by
+  rw [(jdvData l v c d e).jumpCov_eq_bv ω]
+  set m := e * coinXi ω.2 with hm
+  have hf : (fun u => addProc (fun _ _ => l) (cbJ e) u ω) = fun u => l + m * stepAt 1 u :=
+    funext fun u => by simp [addProc, cbJ, hm]
+  have hg : (fun u => jdvVbv v e u ω) = fun u => v + m * stepAt 1 u := jdvVbv_path v e ω
+  simp only [jumpCov]
+  rw [hf, hg, jumpSum_eq (by norm_num) (isCadlag_affine l m 1) (bv_affine v m 1 0 2)
+    (isCadlag_affine v m 1), rsInt_affine _ v m (by norm_num) (by norm_num),
+    rsInt_affine _ v m (by norm_num) (by norm_num), leftLim_affine]
+  have h2 : m * m = e ^ 2 := by
+    rw [hm]
+    have := coinXi_mul_self ω.2
+    calc e * coinXi ω.2 * (e * coinXi ω.2) = e ^ 2 * (coinXi ω.2 * coinXi ω.2) := by ring
+      _ = e ^ 2 := by rw [this, mul_one]
+  simp only [stepAt, le_refl, ↓reduceIte, lt_irrefl, mul_one]
+  linarith
+
+/-- Cochrane (2023), A1.5, p. 566: **the full covariation** of the economy:
+`[Λ, V]_2 − [Λ, V]_0 = ∫_0^2 cd du + e² = 2cd + e²` path by path. -/
+theorem jdv_fullCov (l v c d e : ℝ) :
+    fullCov 0 2 (fun _ _ => c) (fun _ _ => d)
+      (addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d))) (addProc (jdvVbv v e) (jdBc c)) =
+      fun _ => 2 * (c * d) + e ^ 2 := by
+  funext ω
+  have h := congrFun (jdcb_contCov c d) ω
+  simp only [fullCov] at h ⊢
+  rw [h, jdv_jumpCov]
+
+/-- Cochrane (2023), A1.5, p. 566: the left limit of a continuous path is its value. -/
+theorem leftLim_of_continuous {g : ℝ → ℝ} (hg : Continuous g) (x : ℝ) :
+    Function.leftLim g x = g x :=
+  leftLim_eq_of_tendsto ((hg.tendsto x).mono_left nhdsWithin_le_nhds)
+
+/-- Cochrane (2023), A1.5, p. 566: path by path,
+`∫_{(0,2]} Λ_− dV_bv = Λ(1−)·eξ = l·(eξ) + (dZ_1)(eξ)`, i.e.
+`l·(M_d(2) − M_d(0)) + ∫_{(0,2]} (dZ)_− dM_d`. -/
+theorem jdv_intLeft (l v d e : ℝ) (ω : (ℕ → ℝ) × Bool) :
+    intLeft 0 2 (addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d))) (jdvVbv v e) ω =
+      l * cbJ e 2 ω + intLeft 0 2 (jdBc d) (cbJ e) ω := by
+  simp only [intLeft]
+  rw [jdvVbv_path, rsInt_affine _ v _ (by norm_num) (by norm_num), cbJ_path,
+    rsInt_affine _ 0 _ (by norm_num) (by norm_num),
+    leftLim_of_continuous (continuous_jdBc d ω)]
+  have e1 : (fun u => addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d)) u ω) =
+      fun u => (l + e * coinXi ω.2 * stepAt 1 u) + jdMc d u ω :=
+    funext fun u => by simp only [addProc, cbJ]; ring
+  have hcad : IsCadlag fun u => l + e * coinXi ω.2 * stepAt 1 u := isCadlag_affine l _ 1
+  rw [e1, jd_leftLim_add_continuous (g := fun u => jdMc d u ω) hcad (continuous_jdBc d ω),
+    leftLim_affine]
+  simp only [lt_irrefl, ↓reduceIte, cbJ, stepAt, one_le_two, jdMc, jdBc]
+  ring
+
+/-- **Cochrane (2023), A1.5, p. 566: the first term of the step has conditional mean zero**,
+`E_0∫_{(0,2]} Λ_− dV_bv = 0` a.s.: `l·E_0[M_d(2)] = l·M_d(0) = 0` (`M_d` a martingale) and
+`E_0∫(dZ)_− dM_d = 0` (`TidyR11JumpDiffStep.JumpDiffData.condExp_intLeft_Bc_Md_zero`). -/
+theorem jdv_condExp_intLeft (l v d e : ℝ) :
+    cbMeasure[intLeft 0 2 (addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d))) (jdvVbv v e)
+      | cbF 0] =ᵐ[cbMeasure] 0 := by
+  have := isProbabilityMeasure_cbMeasure
+  have hd := jdcbData d d e
+  have h0 := hd.condExp_intLeft_Bc_Md_zero
+  have iI : Integrable (intLeft 0 2 (jdBc d) (cbJ e)) cbMeasure := by
+    have h := hd.cM.integrable_intLeftXB
+    rwa [jd_addProc_zero_left] at h
+  have iJ : Integrable (fun ω => l * cbJ e 2 ω) cbMeasure :=
+    ((martingale_cbJ e).integrable 2).const_mul l
+  have e1 : intLeft 0 2 (addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d))) (jdvVbv v e) =
+      (fun ω => l * cbJ e 2 ω) + intLeft 0 2 (jdBc d) (cbJ e) :=
+    funext fun ω => jdv_intLeft l v d e ω
+  have hm : cbMeasure[cbJ e 2 | cbF 0] =ᵐ[cbMeasure] cbJ e 0 :=
+    (martingale_cbJ e).condExp_ae_eq (by norm_num)
+  have hsm : cbMeasure[fun ω => l * cbJ e 2 ω | cbF 0] =ᵐ[cbMeasure]
+      fun ω => l * cbMeasure[cbJ e 2 | cbF 0] ω := by
+    have es : (fun ω => l * cbJ e 2 ω) = l • cbJ e 2 := rfl
+    rw [es]
+    filter_upwards [condExp_smul (μ := cbMeasure) (m := cbF 0) l (cbJ e 2)] with ω hω
+    rw [hω]
+    rfl
+  rw [e1]
+  filter_upwards [condExp_add iJ iI (cbF 0), hsm, hm, h0] with ω h1 h2 h3 h4
+  rw [h1, Pi.add_apply, h2, h3, h4, cbJ_lt e (by norm_num : (0 : ℝ) < 1)]
+  simp
+
+/-- **Cochrane (2023), A1.5, p. 566: `E_0[Λ_2V_2 − Λ_0V_0] = 2cd + e²`** a.s. on the economy:
+the drift terms have conditional mean zero (`jdv_condExp_intLeft`; `A = l` is constant), so the
+whole expected increment is the full covariation (`jdv_fullCov`). -/
+theorem jdv_expIncr (l v c d e : ℝ) :
+    cbMeasure[fun ω => addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d)) 2 ω *
+        addProc (jdvVbv v e) (jdBc c) 2 ω -
+        addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d)) 0 ω *
+          addProc (jdvVbv v e) (jdBc c) 0 ω | cbF 0] =ᵐ[cbMeasure]
+      fun _ => 2 * (c * d) + e ^ 2 := by
+  have := isProbabilityMeasure_cbMeasure
+  have h := a15_step (jdvData l v c d e) isPreBrownianReal_cbW measurable_cbW cbF_isBM le_rfl
+    (by norm_num)
+  have e0 : intLeft 0 2 (addProc (jdvVbv v e) (jdBc c)) (fun _ _ => l) = 0 :=
+    funext fun ω => rsInt_const_right (by norm_num) _ l
+  rw [jdv_fullCov, e0, condExp_zero, condExp_const (cbF.le 0), add_zero] at h
+  filter_upwards [h, jdv_condExp_intLeft l v d e] with ω h1 h2
+  rw [h1, Pi.add_apply, h2]
+  simp
+
+/-- Cochrane (2023), A1.5, p. 566: at time `0`, `Λ_0V_0 = lv` (`Z_0 = 0`, no jump yet). -/
+theorem jdv_lamV_zero (l v c d e : ℝ) (ω : (ℕ → ℝ) × Bool) :
+    addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d)) 0 ω * addProc (jdvVbv v e) (jdBc c) 0 ω =
+      l * v := by
+  have hz : bmReal cbW 0 ω = 0 := by simp [bmReal, cbW, bmPath_zero]
+  simp [addProc, jdvVbv, jdMc, jdBc, hz, cbJ_lt e (by norm_num : (0 : ℝ) < 1)]
+
+/-- Cochrane (2023), A1.5, p. 566: `Λ_uV_u` is integrable (both factors are in `L²`). -/
+theorem jdv_integrable_lamV (l v c d e u : ℝ) :
+    Integrable (fun ω => addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d)) u ω *
+      addProc (jdvVbv v e) (jdBc c) u ω) cbMeasure := by
+  have := isProbabilityMeasure_cbMeasure
+  have hB := isPreBrownianReal_cbW
+  have hZ : MemLp (bmReal cbW u) 2 cbMeasure :=
+    (hB.isGaussianProcess.hasGaussianLaw_eval _).memLp_two
+  have hJ : MemLp (cbJ e u) 2 cbMeasure :=
+    MemLp.of_bound (measurable_cbJ e u).aestronglyMeasurable |e|
+      (Eventually.of_forall fun ω => by rw [Real.norm_eq_abs]; exact abs_cbJ_le e u ω)
+  have h1 : MemLp (addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d)) u) 2 cbMeasure :=
+    (memLp_const l).add (hJ.add (hZ.const_mul d))
+  have h2 : MemLp (addProc (jdvVbv v e) (jdBc c) u) 2 cbMeasure :=
+    ((memLp_const v).add hJ).add (hZ.const_mul c)
+  exact h1.integrable_mul h2
+
+/-- **Cochrane (2023), A1.5, pp. 565–566: the economy is a jump-diffusion model of A1.5 with no
+surplus (so `V = W` is a cumulative return priced over `[0, 2]`) iff `2cd + e² = 0`**, i.e. iff
+the diffusive covariation `2cd` and the jump covariation `e²` cancel. -/
+theorem jdv_model_iff (l v c d e : ℝ) :
+    JumpDiffValuation cbMeasure cbF cbW 0 2 (jdvVbv v e) (jdBc c) (fun _ _ => l) (cbJ e)
+      (jdMc d) (fun _ _ => c) (fun _ _ => d) |c| |d| (fun _ _ => 0) ↔
+      2 * (c * d) + e ^ 2 = 0 := by
+  have := isProbabilityMeasure_cbMeasure
+  rw [JumpDiffValuation.iff_step (jdvData l v c d e) isPreBrownianReal_cbW measurable_cbW
+    cbF_isBM le_rfl (by norm_num) (jdv_integrable_lamV l v c d e 0)
+    (jdv_integrable_lamV l v c d e 2)]
+  have ez : (fun ω => -∫ u in (0 : ℝ)..2,
+      addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d)) u ω * (fun _ _ => (0 : ℝ)) u ω) =
+      (0 : (ℕ → ℝ) × Bool → ℝ) := funext fun ω => by simp
+  rw [ez, condExp_zero]
+  constructor
+  · intro h
+    exact (jdcb_const_ae_zero_iff _).1 ((jdv_expIncr l v c d e).symm.trans h)
+  · intro h
+    exact (jdv_expIncr l v c d e).trans ((jdcb_const_ae_zero_iff _).2 h)
+
+/-- **Cochrane (2023), A1.5, p. 566, with jumps and diffusion: a priced return with a nonzero
+jump covariation whose effect is cancelled by the diffusive covariation** (`c = −1/2`,
+`d = e = 1`, any `l v`). The economy is a `TidyR11A15JumpDiff.JumpDiffValuation` with no surplus;
+`E_0[Λ_2W_2 − Λ_0W_0] = 0` and `lv = Λ_0W_0 = E_0[Λ_2W_2]` a.s. (the valuation identity on
+`[0, 2]`); the jump covariation `ΣΔΛΔW` is `1` on every path and the diffusive covariation
+`∫_0^2 σ_Wσ_Λ du` is `−1`. -/
+theorem jdv_cancel (l v : ℝ) :
+    JumpDiffValuation cbMeasure cbF cbW 0 2 (jdvVbv v 1) (jdBc (-1 / 2)) (fun _ _ => l) (cbJ 1)
+      (jdMc 1) (fun _ _ => -1 / 2) (fun _ _ => 1) |(-1 / 2 : ℝ)| |(1 : ℝ)| (fun _ _ => 0) ∧
+    cbMeasure[fun ω => addProc (fun _ _ => l) (addProc (cbJ 1) (jdMc 1)) 2 ω *
+        addProc (jdvVbv v 1) (jdBc (-1 / 2)) 2 ω -
+        addProc (fun _ _ => l) (addProc (cbJ 1) (jdMc 1)) 0 ω *
+          addProc (jdvVbv v 1) (jdBc (-1 / 2)) 0 ω | cbF 0] =ᵐ[cbMeasure] 0 ∧
+    (fun _ => l * v) =ᵐ[cbMeasure]
+      cbMeasure[fun ω => addProc (fun _ _ => l) (addProc (cbJ 1) (jdMc 1)) 2 ω *
+        addProc (jdvVbv v 1) (jdBc (-1 / 2)) 2 ω | cbF 0] ∧
+    (∀ ω, jumpCov 0 2 (addProc (fun _ _ => l) (addProc (cbJ 1) (jdMc 1)))
+      (addProc (jdvVbv v 1) (jdBc (-1 / 2))) ω = 1) ∧
+    (fun ω : (ℕ → ℝ) × Bool => ∫ u in (0 : ℝ)..2, (fun _ _ => (-1 / 2 : ℝ)) u ω *
+      (fun _ _ => (1 : ℝ)) u ω) = (fun _ => -1) := by
+  have hm := (jdv_model_iff l v (-1 / 2) 1 1).2 (by norm_num)
+  refine ⟨hm, ?_, ?_, fun ω => by rw [jdv_jumpCov]; norm_num, by rw [jdcb_contCov]; norm_num⟩
+  · refine (jdv_expIncr l v (-1 / 2) 1 1).trans (Eventually.of_forall fun _ => ?_)
+    norm_num
+  · have h := hm.valuation_return isPreBrownianReal_cbW measurable_cbW cbF_isBM le_rfl
+      (by norm_num)
+    have e : (fun ω => addProc (fun _ _ => l) (addProc (cbJ 1) (jdMc 1)) 0 ω *
+        addProc (jdvVbv v 1) (jdBc (-1 / 2)) 0 ω) = fun _ => l * v :=
+      funext (jdv_lamV_zero l v (-1 / 2) 1 1)
+    rw [e] at h
+    exact h
+
+/-- **Cochrane (2023), A1.5, p. 566: when both covariations are present and do not cancel the
+model fails** (`c = d = e = 1`: `2 + 1 ≠ 0`): `ΛW` is not priced over `[0, 2]`. -/
+theorem jdv_fails (l v : ℝ) :
+    ¬ JumpDiffValuation cbMeasure cbF cbW 0 2 (jdvVbv v 1) (jdBc 1) (fun _ _ => l) (cbJ 1)
+      (jdMc 1) (fun _ _ => 1) (fun _ _ => 1) |(1 : ℝ)| |(1 : ℝ)| (fun _ _ => 0) := by
+  rw [jdv_model_iff]
+  norm_num
+
+/-- **Cochrane (2023), A1.5, p. 566: the cancellation is over `[0, 2]` only.** Before the news
+date the economy is purely diffusive: for `0 < t < 1`, `E_0[Λ_tV_t − Λ_0V_0] = cdt` a.s. (I5d's
+product rule for `cZ·dZ`, the linear terms are martingale increments). In the cancelling economy
+of `jdv_cancel` (`c = −1/2`, `d = 1`) this is `−t/2 ≠ 0`: `ΛW` is priced over `[0, 2]` but
+`E_t[d(ΛW)] = 0` fails on `[0, t]`. -/
+theorem jdv_not_local (l v c d e : ℝ) {t : ℝ} (ht0 : 0 < t) (ht1 : t < 1) :
+    cbMeasure[fun ω => addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d)) t ω *
+        addProc (jdvVbv v e) (jdBc c) t ω -
+        addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d)) 0 ω *
+          addProc (jdvVbv v e) (jdBc c) 0 ω | cbF 0] =ᵐ[cbMeasure] fun _ => c * d * t := by
+  have := isProbabilityMeasure_cbMeasure
+  have hB := isPreBrownianReal_cbW
+  have hW := measurable_cbW
+  have h𝓕 := cbF_isBM
+  have mX := martingale_const_mul_bm hB hW h𝓕 c
+  have mY := martingale_const_mul_bm hB hW h𝓕 d
+  have hz : ∀ ω, bmReal cbW 0 ω = 0 := fun ω => by simp [bmReal, cbW, bmPath_zero]
+  have hZ : MemLp (bmReal cbW t) 2 cbMeasure :=
+    (hB.isGaussianProcess.hasGaussianLaw_eval _).memLp_two
+  have hXt : cbMeasure[jdBc c t | cbF 0] =ᵐ[cbMeasure] 0 := by
+    refine (mX.condExp_ae_eq ht0.le).trans (Eventually.of_forall fun ω => ?_)
+    simp [hz]
+  have hYt : cbMeasure[jdMc d t | cbF 0] =ᵐ[cbMeasure] 0 := by
+    refine (mY.condExp_ae_eq ht0.le).trans (Eventually.of_forall fun ω => ?_)
+    simp [hz]
+  have hp : cbMeasure[fun ω => jdBc c t ω * jdMc d t ω - jdBc c 0 ω * jdMc d 0 ω | cbF 0]
+      =ᵐ[cbMeasure] fun _ => c * d * t := by
+    have h := condExp_product_rule hB hW h𝓕 le_rfl ht0
+      (itoProcess_const_mul_bm (t := t) hB hW h𝓕 le_rfl c)
+      (itoProcess_const_mul_bm (t := t) hB hW h𝓕 le_rfl d)
+    refine h.trans ((condExp_congr_ae ?_).trans
+      (Eventually.of_forall fun ω => congrFun (condExp_const (cbF.le 0) (c * d * t)) ω))
+    have z1 := dtInt_of_eq_zero (P := cbMeasure) (𝓕 := cbF) (s := 0) (t := t)
+      (G := fun u ω => c * bmReal cbW u ω * 0) fun _ _ _ => mul_zero _
+    have z2 := dtInt_of_eq_zero (P := cbMeasure) (𝓕 := cbF) (s := 0) (t := t)
+      (G := fun u ω => d * bmReal cbW u ω * 0) fun _ _ _ => mul_zero _
+    filter_upwards [z1, z2] with ω h1 h2
+    simp only [Pi.zero_apply] at h1 h2
+    rw [h1, h2]
+    simp only [intervalIntegral.integral_const, smul_eq_mul, sub_zero]
+    ring
+  have iX : Integrable (l • jdBc c t) cbMeasure := (mX.integrable t).smul l
+  have iY : Integrable (v • jdMc d t) cbMeasure := (mY.integrable t).smul v
+  have iP : Integrable (fun ω => jdBc c t ω * jdMc d t ω - jdBc c 0 ω * jdMc d 0 ω)
+      cbMeasure := by
+    have e0 : (fun ω => jdBc c t ω * jdMc d t ω - jdBc c 0 ω * jdMc d 0 ω) =
+        fun ω => jdBc c t ω * jdMc d t ω := funext fun ω => by simp [jdBc, jdMc, hz]
+    rw [e0]
+    exact (hZ.const_mul c).integrable_mul (hZ.const_mul d)
+  have epath : (fun ω => addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d)) t ω *
+        addProc (jdvVbv v e) (jdBc c) t ω -
+        addProc (fun _ _ => l) (addProc (cbJ e) (jdMc d)) 0 ω *
+          addProc (jdvVbv v e) (jdBc c) 0 ω) =
+      (l • jdBc c t + v • jdMc d t) +
+        fun ω => jdBc c t ω * jdMc d t ω - jdBc c 0 ω * jdMc d 0 ω := by
+    funext ω
+    simp only [addProc, jdvVbv, jdMc, jdBc, Pi.add_apply, Pi.smul_apply, smul_eq_mul,
+      cbJ_lt e ht1, cbJ_lt e (show (0 : ℝ) < 1 by norm_num), hz]
+    ring
+  rw [epath]
+  filter_upwards [condExp_add (iX.add iY) iP (cbF 0), condExp_add iX iY (cbF 0),
+    condExp_smul (μ := cbMeasure) (m := cbF 0) l (jdBc c t),
+    condExp_smul (μ := cbMeasure) (m := cbF 0) v (jdMc d t), hXt, hYt, hp]
+    with ω h1 h2 h3 h4 h5 h6 h7
+  rw [h1, Pi.add_apply, h2, Pi.add_apply, h3, h4, Pi.smul_apply, Pi.smul_apply, h5, h6, h7]
+  simp
+
+/-- **Cochrane (2023), A1.5, p. 566: in the cancelling economy `E_t[d(ΛW)] = 0` fails before the
+news date**: `E_0[Λ_{1/2}W_{1/2} − Λ_0W_0] = −1/4 ≠ 0` a.s. (`c = −1/2`, `d = e = 1`). -/
+theorem jdv_cancel_not_local (l v : ℝ) :
+    cbMeasure[fun ω => addProc (fun _ _ => l) (addProc (cbJ 1) (jdMc 1)) (1 / 2) ω *
+        addProc (jdvVbv v 1) (jdBc (-1 / 2)) (1 / 2) ω -
+        addProc (fun _ _ => l) (addProc (cbJ 1) (jdMc 1)) 0 ω *
+          addProc (jdvVbv v 1) (jdBc (-1 / 2)) 0 ω | cbF 0] =ᵐ[cbMeasure] fun _ => -1 / 4 := by
+  refine (jdv_not_local l v (-1 / 2) 1 1 (by norm_num) (by norm_num)).trans
+    (Eventually.of_forall fun _ => ?_)
+  norm_num
+
+end Cochrane.Generality.TidyR11A15JumpDiffCoinBM
+
+/-
+Copyright (c) 2026 Robert Kirkby. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Robert Kirkby
+-/
+
+/-!
+# A1.5 with jumps: a priced return with a nonzero jump covariation
+
+Cochrane (2023), *The Fiscal Theory of the Price Level*, Online Appendix A1.5, p. 566 (the basic
+pricing relation `E_t[d(Λ_tW_t)] = 0` and its expanded form
+`E_t[dΛ/Λ + dW/W + dΛdW/(ΛW)] = 0`), and Chapter 3, §3.6.3, (3.44)–(3.45), pp. 76–77 (`dz` a
+compensated jump).
+
+`TidyR7JumpDiscountFactor.coin_jump_step` has a return that jumps with `Λ` but is NOT priced
+(`E_0[d(ΛW)] = 1`). Here is a priced one: on the fair coin `ξ = ±1` revealed at time `1`
+(`TidyR7ProductStepCoin.coinMeasure`, `TidyR7ProductStepCoin.coinFiltration`),
+* the discount factor `Λ_u = 1 + (ξ/2)·1{u ≥ 1}` (`pjLam`, a martingale, values `1`, `1/2`, `3/2`);
+* the cumulative return `W_u = 1 + (ξ/2 − 1/4)·1{u ≥ 1}` (`pjW`, values `1`, `1/4`, `5/4`): it
+  jumps with `Λ` and has expected jump `−1/4`.
+
+## Results
+
+* `pj_pos`: `Λ > 0` and `W > 0` at every date and in every state.
+* `pj_lamW`: `Λ_uW_u = 1 + (7/8)ξ·1{u ≥ 1}`; `pj_priced`: **`E_s[Λ_tW_t − Λ_sW_s] = 0` for
+  every `s ≤ t`**, exactly (not only a.s.): `E_t[d(ΛW)] = 0` at every date.
+* `pj_jumpCov`, `pj_jumpCov_ge`: **the jump covariation is `ΔΛ_1ΔW_1 = 1/4 − ξ/8 ≥ 1/8 > 0` on
+  every path**; `pj_condExp_terms`: `E_0∫Λ_− dW = −1/4`, `E_0∫W_− dA = 0`,
+  `E_0[ΣΔΛΔW] = 1/4`.
+* `pj_pricing_decomp`: the hypotheses of `TidyR7JumpDiscountFactor.jump_pricing_iff` hold
+  (`pjData`), and the decomposition `−1/4 + 0 + 1/4 = 0` is the pricing relation: the jump
+  covariation exactly offsets the low expected return (a jump risk premium).
+* `pj_bookForm_fails`: **dropping `dΛ dW`** (the book's `E_t[dΛ/Λ + dW/W] = 0`, as
+  `E_0∫Λ_− dW + E_0∫W_− dA = 0`) **is false here**: it gives `−1/4 ≠ 0`.
+* `pj_headline`: all of the above in one statement.
+-/
+
+namespace Cochrane.Generality.TidyR11A15JumpPriced
+
+open MeasureTheory Filter Topology
+open Cochrane.Generality.TidyR7StieltjesIntegral Cochrane.Generality.TidyR7StieltjesSums
+  Cochrane.Generality.TidyR7ProductStep Cochrane.Generality.TidyR7ProductStepCoin
+  Cochrane.Generality.TidyR7ProductStepJump Cochrane.Generality.TidyR7JumpSums
+  Cochrane.Generality.TidyR7ProductStepJumpCoin Cochrane.Generality.TidyR7JumpDiscountFactor
+
+/-- Cochrane (2023), A1.5, p. 566: **the discount factor** `Λ_u = 1 + (ξ/2)·1{u ≥ 1}` on the
+coin. -/
+noncomputable def pjLam (u : ℝ) (ω : Bool) : ℝ := 1 + coinXi ω / 2 * stepAt 1 u
+
+/-- Cochrane (2023), A1.5, p. 566: **the cumulative return** `W_u = 1 + (ξ/2 − 1/4)·1{u ≥ 1}` on
+the coin. -/
+noncomputable def pjW (u : ℝ) (ω : Bool) : ℝ := 1 + (coinXi ω / 2 - 1 / 4) * stepAt 1 u
+
+/-- Cochrane (2023), A1.5, p. 566: the step `1{u ≥ 1}` is `0` or `1`. -/
+theorem stepAt_cases (u : ℝ) : stepAt 1 u = 0 ∨ stepAt 1 u = 1 := by
+  unfold stepAt
+  split_ifs
+  · exact Or.inr rfl
+  · exact Or.inl rfl
+
+/-- Cochrane (2023), A1.5, p. 566: **`Λ` and `W` are positive** at every date and in every
+state (`Λ ∈ {1, 1/2, 3/2}`, `W ∈ {1, 1/4, 5/4}`). -/
+theorem pj_pos (u : ℝ) (ω : Bool) : 0 < pjLam u ω ∧ 0 < pjW u ω := by
+  unfold pjLam pjW
+  rcases stepAt_cases u with h | h <;> rw [h] <;> cases ω <;> norm_num [coinXi]
+
+/-- Cochrane (2023), A1.5, p. 566: before time `1`, `Λ = 1`. -/
+theorem pjLam_lt {u : ℝ} (hu : u < 1) : pjLam u = fun _ => 1 :=
+  funext fun ω => by simp [pjLam, stepAt, not_le.2 hu]
+
+/-- Cochrane (2023), A1.5, p. 566: from time `1` on, `Λ = 1 + ξ/2`. -/
+theorem pjLam_ge {u : ℝ} (hu : 1 ≤ u) : pjLam u = fun ω => 1 + coinXi ω / 2 :=
+  funext fun ω => by simp [pjLam, stepAt, hu]
+
+/-- Cochrane (2023), A1.5, p. 566, (3.44)–(3.45) (`dz` a compensated jump): **`Λ` is a
+martingale** for the coin filtration. -/
+theorem martingale_pjLam : Martingale pjLam coinFiltration coinMeasure := by
+  refine ⟨fun u => ?_, fun i j hij => ?_⟩
+  · by_cases hu : u < 1
+    · rw [pjLam_lt hu]
+      exact stronglyMeasurable_const
+    · rw [coinFiltration_ge (not_lt.1 hu)]
+      exact (measurable_of_finite _).stronglyMeasurable
+  · by_cases hi : i < 1
+    · rw [condExp_coin_lt hi, pjLam_lt hi]
+      refine Eventually.of_forall fun ω => ?_
+      by_cases hj : j < 1
+      · simp [pjLam, stepAt, not_le.2 hj]
+      · simp only [pjLam, stepAt, not_lt.1 hj, ↓reduceIte, coinXi, Bool.false_eq_true]
+        norm_num
+    · have hj : 1 ≤ j := (not_lt.1 hi).trans hij
+      rw [condExp_coin_ge (not_lt.1 hi), pjLam_ge hj, pjLam_ge (not_lt.1 hi)]
+
+/-- Cochrane (2023), A1.5, p. 566: `W` is adapted to the coin filtration (deterministic before
+time `1`). -/
+theorem pjW_adapted (u : ℝ) : StronglyMeasurable[coinFiltration u] (pjW u) := by
+  by_cases hu : u < 1
+  · have e : pjW u = fun _ => 1 := funext fun ω => by simp [pjW, stepAt, not_le.2 hu]
+    rw [e]
+    exact stronglyMeasurable_const
+  · rw [coinFiltration_ge (not_lt.1 hu)]
+    exact (measurable_of_finite _).stronglyMeasurable
+
+/-- Cochrane (2023), A1.5, p. 566: the paths of `Λ = A + M` (`A = 0`, `M = pjLam`) in the form
+`1 + (ξ/2)·1{u ≥ 1}`. -/
+theorem pjX_path (ω : Bool) :
+    (fun u => addProc coinA pjLam u ω) = fun u => 1 + coinXi ω / 2 * stepAt 1 u :=
+  funext fun u => by simp [addProc, coinA, pjLam]
+
+/-- **Cochrane (2023), A1.5, p. 566: the economy satisfies the hypotheses of the jump step**
+(`TidyR7ProductStepJump.JumpStepData`) on `[0, 2]`, with `B = W` (`pjW`), `A = 0`,
+`M = Λ` (`pjLam`). -/
+theorem pjData : JumpStepData coinMeasure coinFiltration 0 2 pjW coinA pjLam where
+  le := by norm_num
+  B_adapted u _ := pjW_adapted u
+  B_cadlag ω := isCadlag_affine 1 (coinXi ω / 2 - 1 / 4) 1
+  B_bv ω := bv_affine 1 (coinXi ω / 2 - 1 / 4) 1 0 2
+  A_meas := coinData.A_meas
+  A_cadlag := coinData.A_cadlag
+  A_bv := coinData.A_bv
+  M_mart := martingale_pjLam
+  M_cadlag ω := isCadlag_affine 1 (coinXi ω / 2) 1
+  int_XB := Integrable.of_finite
+  int_BA := Integrable.of_finite
+  int_BM _ _ _ _ _ := Integrable.of_finite
+
+/-- Cochrane (2023), A1.5, p. 566: **`Λ_uW_u = 1 + (7/8)ξ·1{u ≥ 1}`** (using `ξ² = 1`). -/
+theorem pj_lamW (u : ℝ) (ω : Bool) :
+    pjW u ω * addProc coinA pjLam u ω = 1 + 7 / 8 * coinXi ω * stepAt 1 u := by
+  simp only [addProc, coinA, pjLam, pjW, zero_add]
+  rcases stepAt_cases u with h | h <;> rw [h] <;> cases ω <;> norm_num [coinXi]
+
+/-- **Cochrane (2023), A1.5, p. 566: `E_t[d(Λ_tW_t)] = 0` at every date.** For every `s ≤ t`,
+`E_s[Λ_tW_t − Λ_sW_s] = 0` exactly (`ΛW = 1 + (7/8)ξ·1{u ≥ 1}` is a martingale). -/
+theorem pj_priced {s t : ℝ} (hst : s ≤ t) :
+    coinMeasure[fun ω => pjW t ω * addProc coinA pjLam t ω -
+      pjW s ω * addProc coinA pjLam s ω | coinFiltration s] = 0 := by
+  simp only [pj_lamW]
+  by_cases hs : s < 1
+  · rw [condExp_coin_lt hs]
+    funext ω
+    simp only [stepAt, not_le.2 hs, ↓reduceIte, coinXi, Bool.false_eq_true, Pi.zero_apply]
+    split_ifs <;> norm_num
+  · have ht : 1 ≤ t := (not_lt.1 hs).trans hst
+    rw [condExp_coin_ge (not_lt.1 hs)]
+    funext ω
+    simp [stepAt, ht, not_lt.1 hs]
+
+/-- Cochrane (2023), A1.5, p. 566: path by path `∫_{(0,2]} Λ_− dW = Λ(1−)·ΔW_1 = ξ/2 − 1/4`. -/
+theorem pj_intLeft (ω : Bool) : intLeft 0 2 (addProc coinA pjLam) pjW ω = coinXi ω / 2 - 1 / 4 := by
+  simp only [intLeft, pjW]
+  rw [rsInt_affine _ 1 (coinXi ω / 2 - 1 / 4) (by norm_num) (by norm_num), pjX_path,
+    leftLim_affine]
+  simp
+
+/-- Cochrane (2023), A1.5, p. 566: path by path `∫_{(0,2]} W_− dA = 0` (`A = 0`). -/
+theorem pj_intBA (ω : Bool) : intLeft 0 2 pjW coinA ω = 0 :=
+  rsInt_const_right (by norm_num) _ 0
+
+/-- **Cochrane (2023), A1.5, p. 566: the jump covariation** on `[0, 2]`:
+`Σ ΔΛΔW = ΔΛ_1ΔW_1 = (ξ/2)(ξ/2 − 1/4) = 1/4 − ξ/8`, path by path. -/
+theorem pj_jumpCov (ω : Bool) :
+    jumpCov 0 2 (addProc coinA pjLam) pjW ω = 1 / 4 - coinXi ω / 8 := by
+  simp only [jumpCov, pjW]
+  rw [pjX_path, jumpSum_eq (by norm_num) (isCadlag_affine 1 (coinXi ω / 2) 1)
+    (bv_affine 1 (coinXi ω / 2 - 1 / 4) 1 0 2) (isCadlag_affine 1 (coinXi ω / 2 - 1 / 4) 1),
+    rsInt_affine _ 1 _ (by norm_num) (by norm_num), rsInt_affine _ 1 _ (by norm_num)
+      (by norm_num), leftLim_affine]
+  simp only [stepAt, le_refl, ↓reduceIte, lt_irrefl, mul_one]
+  cases ω <;> norm_num [coinXi]
+
+/-- **Cochrane (2023), A1.5, p. 566: the jump covariation is nonzero on every path**:
+`ΣΔΛΔW ≥ 1/8` (it is `1/8` or `3/8`). -/
+theorem pj_jumpCov_ge (ω : Bool) : 1 / 8 ≤ jumpCov 0 2 (addProc coinA pjLam) pjW ω := by
+  rw [pj_jumpCov]
+  cases ω <;> norm_num [coinXi]
+
+/-- **Cochrane (2023), A1.5, p. 566: the three terms of the corrected step at time `0`.**
+`E_0∫Λ_− dW = −1/4`, `E_0∫W_− dA = 0`, `E_0[ΣΔΛΔW] = 1/4`, exactly. -/
+theorem pj_condExp_terms :
+    coinMeasure[intLeft 0 2 (addProc coinA pjLam) pjW | coinFiltration 0] = (fun _ => -1 / 4) ∧
+      coinMeasure[intLeft 0 2 pjW coinA | coinFiltration 0] = 0 ∧
+      coinMeasure[jumpCov 0 2 (addProc coinA pjLam) pjW | coinFiltration 0] =
+        (fun _ => 1 / 4) := by
+  have e1 : intLeft 0 2 (addProc coinA pjLam) pjW = fun ω => coinXi ω / 2 - 1 / 4 :=
+    funext pj_intLeft
+  have e2 : intLeft 0 2 pjW coinA = 0 := funext pj_intBA
+  have e3 : jumpCov 0 2 (addProc coinA pjLam) pjW = fun ω => 1 / 4 - coinXi ω / 8 :=
+    funext pj_jumpCov
+  refine ⟨?_, ?_, ?_⟩
+  · rw [e1, condExp_coin_lt (by norm_num)]
+    funext _
+    norm_num [coinXi]
+  · rw [e2, condExp_zero]
+  · rw [e3, condExp_coin_lt (by norm_num)]
+    funext _
+    norm_num [coinXi]
+
+/-- **Cochrane (2023), A1.5, p. 566: the corrected pricing relation on the economy.** The
+hypotheses of `TidyR7JumpDiscountFactor.jump_pricing_iff` hold (`pjData`), `ΛW` is priced over
+`[0, 2]`, and so `E_0∫Λ_− dW + E_0∫W_− dA + E_0[ΣΔΛΔW] = 0` a.s. — here `−1/4 + 0 + 1/4`. -/
+theorem pj_pricing_decomp :
+    coinMeasure[intLeft 0 2 (addProc coinA pjLam) pjW | coinFiltration 0]
+      + coinMeasure[intLeft 0 2 pjW coinA | coinFiltration 0]
+      + coinMeasure[jumpCov 0 2 (addProc coinA pjLam) pjW | coinFiltration 0] =ᵐ[coinMeasure]
+      0 :=
+  (jump_pricing_iff pjData).1 (by rw [pj_priced (by norm_num)])
+
+/-- **Cochrane (2023), A1.5, p. 566: dropping `dΛ dW` fails on the economy.** `ΛW` is priced
+(`E_0[Λ_2W_2 − Λ_0W_0] = 0`) but the bracket-free form of the pricing relation,
+`E_0∫Λ_− dW + E_0∫W_− dA = 0` (the book's `E_t[dΛ/Λ + dW/W] = 0` without
+`dΛdW/(ΛW)`), is false: the left side is `−1/4`. -/
+theorem pj_bookForm_fails :
+    coinMeasure[fun ω => pjW 2 ω * addProc coinA pjLam 2 ω -
+        pjW 0 ω * addProc coinA pjLam 0 ω | coinFiltration 0] = 0 ∧
+      coinMeasure[intLeft 0 2 (addProc coinA pjLam) pjW | coinFiltration 0]
+        + coinMeasure[intLeft 0 2 pjW coinA | coinFiltration 0] = (fun _ => -1 / 4) := by
+  obtain ⟨h1, h2, _⟩ := pj_condExp_terms
+  refine ⟨pj_priced (by norm_num), ?_⟩
+  rw [h1, h2, add_zero]
+
+/-- **Cochrane (2023), A1.5, p. 566, with jumps: an instance with `E_t[d(ΛW)] = 0` and a nonzero
+jump covariation.** `Λ` and `W` are positive; `E_s[Λ_tW_t − Λ_sW_s] = 0` for all `s ≤ t`; the
+jump covariation `ΣΔΛΔW` over `(0, 2]` is at least `1/8` on every path, with `E_0[ΣΔΛΔW] = 1/4`;
+and the bracket-free pricing terms sum to `−1/4 ≠ 0`. -/
+theorem pj_headline :
+    (∀ u ω, 0 < pjLam u ω ∧ 0 < pjW u ω) ∧
+      (∀ s t : ℝ, s ≤ t → coinMeasure[fun ω => pjW t ω * addProc coinA pjLam t ω -
+        pjW s ω * addProc coinA pjLam s ω | coinFiltration s] = 0) ∧
+      (∀ ω, 1 / 8 ≤ jumpCov 0 2 (addProc coinA pjLam) pjW ω) ∧
+      coinMeasure[jumpCov 0 2 (addProc coinA pjLam) pjW | coinFiltration 0] = (fun _ => 1 / 4) ∧
+      coinMeasure[intLeft 0 2 (addProc coinA pjLam) pjW | coinFiltration 0]
+        + coinMeasure[intLeft 0 2 pjW coinA | coinFiltration 0] = (fun _ => -1 / 4) :=
+  ⟨pj_pos, fun _ _ h => pj_priced h, pj_jumpCov_ge, pj_condExp_terms.2.2,
+    pj_bookForm_fails.2⟩
+
+end Cochrane.Generality.TidyR11A15JumpPriced
+
 set_option linter.style.longLine false
 #print axioms Cochrane.Generality.SchurStable
 #print axioms Cochrane.Generality.discQ
@@ -46460,3 +49492,185 @@ set_option linter.style.longLine false
 #print axioms Cochrane.Generality.TidyR10PositiveGBMRealForm.integral_gbmΛ_div
 #print axioms Cochrane.Generality.TidyR10PositiveGBMRealForm.realForm_gbm
 #print axioms Cochrane.Generality.TidyR10PositiveGBMRealForm.realForm_gbm_headline
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.incrPair
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.mk
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.bm1
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.bm2
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.indep
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.incr_indep
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.interSets
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.isPiSystem_interSets
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.generateFrom_interSets
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.indep_sup_sup
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.pathSigma
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.pathSigma_le
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.bmFiltration_le_pathSigma
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.measurable_incr_pathSigma
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.twoBMFiltration
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.twoBMFiltration_isTwoBM
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.twoGauss
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.isProbabilityMeasure_twoGauss
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.bmPath₁
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.bmPath₂
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.measurable_bmPath₁
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.measurable_bmPath₂
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.isBrownianReal_bmPath₁
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.isBrownianReal_bmPath₂
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.indepFun_bmPath₁₂
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.twoBMF
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.twoBMFiltration_bmPath_isTwoBM
+#print axioms Cochrane.Generality.TidyR10TwoBMExist.exists_two_independent_bm
+#print axioms Cochrane.Generality.TidyR7ProductStepCases.product_step_deterministic
+#print axioms Cochrane.Generality.TidyR7ProductStepCases.addProc_zero
+#print axioms Cochrane.Generality.TidyR7ProductStepCases.product_step_fv
+#print axioms Cochrane.Generality.TidyR7ProductStepCases.integration_by_parts_of_product_step
+#print axioms Cochrane.Generality.TidyR7ProductStepCases.bv_of_hasDerivAt
+#print axioms Cochrane.Generality.TidyR7ProductStepCases.rsInt_eq_integral_mul_deriv
+#print axioms Cochrane.Generality.TidyR7ProductStepCases.continuous_of_hasDerivAt
+#print axioms Cochrane.Generality.TidyR7ProductStepCases.productStepData_C1
+#print axioms Cochrane.Generality.TidyR7ProductStepCases.product_step_C1
+#print axioms Cochrane.Generality.TidyR7ProductStepCases.product_step_1_32_C1
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.condExp_sumRS_martingale_zero
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.jd_addProc_zero_left
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.jd_addProc_zero_right
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.jd_leftLim_add_continuous
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.jd_jump_add_continuous
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.jumpCov_add_continuous_right
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.jumpCov_add_continuous_left
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.fullCov
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.mk
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.bv
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.cA
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.cM
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Md_mart
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.int_cM
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Bc_cont
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Mc_cont
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Bc_ito
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Mc_ito
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jumpCov_eq_bv
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_intLeft_B_A
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_intLeft_Bc_A
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.integrable_intRS_Bc_A
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.condExp_intLeft_Bc_Md_zero
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.condExp_incr_A_Bc
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.condExp_incr_Md_Bc
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.condExp_incr_Bc_Mc
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_integrable_contCov
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jump_diff_step
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jump_diff_step_fullCov
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_book_iff
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_recovers_jump_step
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_continuous_step
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_recovers_bond_step
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_recovers_product_step
+#print axioms Cochrane.Generality.TidyR11JumpDiffStep.jump_diff_step_1_32
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.lamV_comm
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.a15_step
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.a15_pricing_iff
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.a15_bookForm_iff
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.a15_pricing_bookForm_iff
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.mk
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.data
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.pricing
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.int_s
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.int_t
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.step
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.iff_step
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.stronglyMeasurable_lamV_s
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.valuation
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.valuation_return
+#print axioms Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.bookForm_iff
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.cbMeasure
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.isProbabilityMeasure_cbMeasure
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.cbW
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.measurable_cbW
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.continuous_cbW
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.isBrownianReal_cbW
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.isPreBrownianReal_cbW
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.cbF
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.cbF_apply
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.cbF_lt
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.cb_indep_fst_snd
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.indep_comap_fst_incr
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.cbF_isBM
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.cbJ
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.cbJ_path
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.abs_cbJ_le
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.cbJ_lt
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.cbJ_ge
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.cb_stronglyMeasurable_coin
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.integral_cb_coin
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.martingale_cbJ
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.itoProcess_const_mul_bm
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.martingale_const_mul_bm
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBM.cb_integrable_pathSup_mul_pathVar
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdBc
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdMc
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.continuous_jdBc
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.measurable_jdBc
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.cadlag_cbJ
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.bv_cbJ
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.measurable_cbJ
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.varJ
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.pathVar_cbJ
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.measurable_pathVar_cbJ
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.pathVar_cbJ_le
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_bv_const_path
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_integrable_pathSup_mul_zero
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcbData
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_contCov
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_jumpCov
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_fullCov
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_step
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_const_ae_zero_iff
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_book_iff
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_book_fails
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_cancel
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_recovers_jump_step
+#print axioms Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_recovers_bond_step
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdvVbv
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.bv_const_path
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.pathVar_const
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdvVbv_path
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.varV
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.pathVar_jdvVbv
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.abs_jdvVbv_le
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.measurable_jdvVbv
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdvData
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_jumpCov
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_fullCov
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.leftLim_of_continuous
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_intLeft
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_condExp_intLeft
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_expIncr
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_lamV_zero
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_integrable_lamV
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_model_iff
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_cancel
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_fails
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_not_local
+#print axioms Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_cancel_not_local
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pjLam
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pjW
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.stepAt_cases
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pj_pos
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pjLam_lt
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pjLam_ge
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.martingale_pjLam
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pjW_adapted
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pjX_path
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pjData
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pj_lamW
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pj_priced
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pj_intLeft
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pj_intBA
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pj_jumpCov
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pj_jumpCov_ge
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pj_condExp_terms
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pj_pricing_decomp
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pj_bookForm_fails
+#print axioms Cochrane.Generality.TidyR11A15JumpPriced.pj_headline

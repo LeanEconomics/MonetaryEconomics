@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-08T00:50:49.829474+00:00",
-  "theorems": 1966,
+  "checked_at_utc": "2026-12-08T02:41:10.252892+00:00",
+  "theorems": 2105,
   "module_theorems": {
     "Generality/Determinacy.lean": 23,
     "Generality/Expectations.lean": 20,
@@ -89,9 +89,17 @@
     "Generality/TidyR10DriftVersion.lean": 10,
     "Generality/TidyR12SDEGBM.lean": 24,
     "Generality/TidyR10PositiveGBM.lean": 23,
-    "Generality/TidyR10PositiveGBMRealForm.lean": 5
+    "Generality/TidyR10PositiveGBMRealForm.lean": 5,
+    "Generality/TidyR10TwoBMExist.lean": 15,
+    "Generality/TidyR7ProductStepCases.lean": 10,
+    "Generality/TidyR11JumpDiffStep.lean": 24,
+    "Generality/TidyR11A15JumpDiff.lean": 11,
+    "Generality/TidyR11JumpDiffCoinBM.lean": 20,
+    "Generality/TidyR11JumpDiffCoinBMStep.lean": 21,
+    "Generality/TidyR11A15JumpDiffCoinBM.lean": 20,
+    "Generality/TidyR11A15JumpPriced.lean": 18
   },
-  "audited_declarations": 2452,
+  "audited_declarations": 2634,
   "declarations": [
     {
       "name": "Cochrane.Generality.SchurStable",
@@ -12352,6 +12360,916 @@
       "name": "Cochrane.Generality.TidyR10PositiveGBMRealForm.realForm_gbm_headline",
       "kind": "theorem",
       "module": "Generality/TidyR10PositiveGBMRealForm.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.incrPair",
+      "kind": "def",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration",
+      "kind": "structure",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.mk",
+      "kind": "constructor",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.bm1",
+      "kind": "projection",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.bm2",
+      "kind": "projection",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.indep",
+      "kind": "projection",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.incr_indep",
+      "kind": "projection",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.interSets",
+      "kind": "def",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.isPiSystem_interSets",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.generateFrom_interSets",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.indep_sup_sup",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.pathSigma",
+      "kind": "abbrev",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.pathSigma_le",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.bmFiltration_le_pathSigma",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.measurable_incr_pathSigma",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.twoBMFiltration",
+      "kind": "def",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.twoBMFiltration_isTwoBM",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.twoGauss",
+      "kind": "def",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.isProbabilityMeasure_twoGauss",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.bmPath\u2081",
+      "kind": "def",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.bmPath\u2082",
+      "kind": "def",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.measurable_bmPath\u2081",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.measurable_bmPath\u2082",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.isBrownianReal_bmPath\u2081",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.isBrownianReal_bmPath\u2082",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.indepFun_bmPath\u2081\u2082",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.twoBMF",
+      "kind": "def",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.twoBMFiltration_bmPath_isTwoBM",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR10TwoBMExist.exists_two_independent_bm",
+      "kind": "theorem",
+      "module": "Generality/TidyR10TwoBMExist.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR7ProductStepCases.product_step_deterministic",
+      "kind": "theorem",
+      "module": "Generality/TidyR7ProductStepCases.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR7ProductStepCases.addProc_zero",
+      "kind": "theorem",
+      "module": "Generality/TidyR7ProductStepCases.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR7ProductStepCases.product_step_fv",
+      "kind": "theorem",
+      "module": "Generality/TidyR7ProductStepCases.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR7ProductStepCases.integration_by_parts_of_product_step",
+      "kind": "theorem",
+      "module": "Generality/TidyR7ProductStepCases.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR7ProductStepCases.bv_of_hasDerivAt",
+      "kind": "theorem",
+      "module": "Generality/TidyR7ProductStepCases.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR7ProductStepCases.rsInt_eq_integral_mul_deriv",
+      "kind": "theorem",
+      "module": "Generality/TidyR7ProductStepCases.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR7ProductStepCases.continuous_of_hasDerivAt",
+      "kind": "theorem",
+      "module": "Generality/TidyR7ProductStepCases.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR7ProductStepCases.productStepData_C1",
+      "kind": "theorem",
+      "module": "Generality/TidyR7ProductStepCases.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR7ProductStepCases.product_step_C1",
+      "kind": "theorem",
+      "module": "Generality/TidyR7ProductStepCases.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR7ProductStepCases.product_step_1_32_C1",
+      "kind": "theorem",
+      "module": "Generality/TidyR7ProductStepCases.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.condExp_sumRS_martingale_zero",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.jd_addProc_zero_left",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.jd_addProc_zero_right",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.jd_leftLim_add_continuous",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.jd_jump_add_continuous",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.jumpCov_add_continuous_right",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.jumpCov_add_continuous_left",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.fullCov",
+      "kind": "def",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData",
+      "kind": "structure",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.mk",
+      "kind": "constructor",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.bv",
+      "kind": "projection",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.cA",
+      "kind": "projection",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.cM",
+      "kind": "projection",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Md_mart",
+      "kind": "projection",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.int_cM",
+      "kind": "projection",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Bc_cont",
+      "kind": "projection",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Mc_cont",
+      "kind": "projection",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Bc_ito",
+      "kind": "projection",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Mc_ito",
+      "kind": "projection",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jumpCov_eq_bv",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_intLeft_B_A",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_intLeft_Bc_A",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.integrable_intRS_Bc_A",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.condExp_intLeft_Bc_Md_zero",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.condExp_incr_A_Bc",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.condExp_incr_Md_Bc",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.condExp_incr_Bc_Mc",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_integrable_contCov",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jump_diff_step",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jump_diff_step_fullCov",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_book_iff",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_recovers_jump_step",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_continuous_step",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_recovers_bond_step",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_recovers_product_step",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffStep.jump_diff_step_1_32",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.lamV_comm",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.a15_step",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.a15_pricing_iff",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.a15_bookForm_iff",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.a15_pricing_bookForm_iff",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation",
+      "kind": "structure",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.mk",
+      "kind": "constructor",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.data",
+      "kind": "projection",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.pricing",
+      "kind": "projection",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.int_s",
+      "kind": "projection",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.int_t",
+      "kind": "projection",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.step",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.iff_step",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.stronglyMeasurable_lamV_s",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.valuation",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.valuation_return",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.bookForm_iff",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiff.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbMeasure",
+      "kind": "def",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.isProbabilityMeasure_cbMeasure",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbW",
+      "kind": "def",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.measurable_cbW",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.continuous_cbW",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.isBrownianReal_cbW",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.isPreBrownianReal_cbW",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbF",
+      "kind": "def",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbF_apply",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbF_lt",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.cb_indep_fst_snd",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.indep_comap_fst_incr",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbF_isBM",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbJ",
+      "kind": "def",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbJ_path",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.abs_cbJ_le",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbJ_lt",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbJ_ge",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.cb_stronglyMeasurable_coin",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.integral_cb_coin",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.martingale_cbJ",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.itoProcess_const_mul_bm",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.martingale_const_mul_bm",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBM.cb_integrable_pathSup_mul_pathVar",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdBc",
+      "kind": "def",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdMc",
+      "kind": "def",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.continuous_jdBc",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.measurable_jdBc",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.cadlag_cbJ",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.bv_cbJ",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.measurable_cbJ",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.varJ",
+      "kind": "def",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.pathVar_cbJ",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.measurable_pathVar_cbJ",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.pathVar_cbJ_le",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_bv_const_path",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_integrable_pathSup_mul_zero",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcbData",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_contCov",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_jumpCov",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_fullCov",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_step",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_const_ae_zero_iff",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_book_iff",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_book_fails",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_cancel",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_recovers_jump_step",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_recovers_bond_step",
+      "kind": "theorem",
+      "module": "Generality/TidyR11JumpDiffCoinBMStep.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdvVbv",
+      "kind": "def",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.bv_const_path",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.pathVar_const",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdvVbv_path",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.varV",
+      "kind": "def",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.pathVar_jdvVbv",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.abs_jdvVbv_le",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.measurable_jdvVbv",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdvData",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_jumpCov",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_fullCov",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.leftLim_of_continuous",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_intLeft",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_condExp_intLeft",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_expIncr",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_lamV_zero",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_integrable_lamV",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_model_iff",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_cancel",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_fails",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_not_local",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_cancel_not_local",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpDiffCoinBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pjLam",
+      "kind": "def",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pjW",
+      "kind": "def",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.stepAt_cases",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pj_pos",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pjLam_lt",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pjLam_ge",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.martingale_pjLam",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pjW_adapted",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pjX_path",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pjData",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pj_lamW",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pj_priced",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pj_intLeft",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pj_intBA",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pj_jumpCov",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pj_jumpCov_ge",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pj_condExp_terms",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pj_pricing_decomp",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pj_bookForm_fails",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR11A15JumpPriced.pj_headline",
+      "kind": "theorem",
+      "module": "Generality/TidyR11A15JumpPriced.lean"
     }
   ],
   "full_build": "passed",
@@ -24603,6 +25521,912 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.incrPair": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.bm1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.bm2": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.indep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.TwoBMFiltration.incr_indep": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.interSets": [],
+    "Cochrane.Generality.TidyR10TwoBMExist.isPiSystem_interSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.generateFrom_interSets": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.indep_sup_sup": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.pathSigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.pathSigma_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.bmFiltration_le_pathSigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.measurable_incr_pathSigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.twoBMFiltration": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.twoBMFiltration_isTwoBM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.twoGauss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.isProbabilityMeasure_twoGauss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.bmPath\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.bmPath\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.measurable_bmPath\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.measurable_bmPath\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.isBrownianReal_bmPath\u2081": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.isBrownianReal_bmPath\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.indepFun_bmPath\u2081\u2082": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.twoBMF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.twoBMFiltration_bmPath_isTwoBM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR10TwoBMExist.exists_two_independent_bm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR7ProductStepCases.product_step_deterministic": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR7ProductStepCases.addProc_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR7ProductStepCases.product_step_fv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR7ProductStepCases.integration_by_parts_of_product_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR7ProductStepCases.bv_of_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR7ProductStepCases.rsInt_eq_integral_mul_deriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR7ProductStepCases.continuous_of_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR7ProductStepCases.productStepData_C1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR7ProductStepCases.product_step_C1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR7ProductStepCases.product_step_1_32_C1": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.condExp_sumRS_martingale_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.jd_addProc_zero_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.jd_addProc_zero_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.jd_leftLim_add_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.jd_jump_add_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.jumpCov_add_continuous_right": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.jumpCov_add_continuous_left": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.fullCov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.bv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.cA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.cM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Md_mart": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.int_cM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Bc_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Mc_cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Bc_ito": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.Mc_ito": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jumpCov_eq_bv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_intLeft_B_A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_intLeft_Bc_A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.integrable_intRS_Bc_A": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.condExp_intLeft_Bc_Md_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.condExp_incr_A_Bc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.condExp_incr_Md_Bc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.condExp_incr_Bc_Mc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_integrable_contCov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jump_diff_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jump_diff_step_fullCov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_book_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_recovers_jump_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_continuous_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_recovers_bond_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.JumpDiffData.jd_recovers_product_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffStep.jump_diff_step_1_32": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.lamV_comm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.a15_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.a15_pricing_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.a15_bookForm_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.a15_pricing_bookForm_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.data": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.pricing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.int_s": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.int_t": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.iff_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.stronglyMeasurable_lamV_s": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.valuation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.valuation_return": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiff.JumpDiffValuation.bookForm_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.isProbabilityMeasure_cbMeasure": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.measurable_cbW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.continuous_cbW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.isBrownianReal_cbW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.isPreBrownianReal_cbW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbF_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbF_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.cb_indep_fst_snd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.indep_comap_fst_incr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbF_isBM": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbJ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbJ_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.abs_cbJ_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbJ_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.cbJ_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.cb_stronglyMeasurable_coin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.integral_cb_coin": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.martingale_cbJ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.itoProcess_const_mul_bm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.martingale_const_mul_bm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBM.cb_integrable_pathSup_mul_pathVar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdBc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdMc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.continuous_jdBc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.measurable_jdBc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.cadlag_cbJ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.bv_cbJ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.measurable_cbJ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.varJ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.pathVar_cbJ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.measurable_pathVar_cbJ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.pathVar_cbJ_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_bv_const_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_integrable_pathSup_mul_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcbData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_contCov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_jumpCov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_fullCov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_const_ae_zero_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_book_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_book_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_cancel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_recovers_jump_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11JumpDiffCoinBMStep.jdcb_recovers_bond_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdvVbv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.bv_const_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.pathVar_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdvVbv_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.varV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.pathVar_jdvVbv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.abs_jdvVbv_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.measurable_jdvVbv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdvData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_jumpCov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_fullCov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.leftLim_of_continuous": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_intLeft": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_condExp_intLeft": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_expIncr": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_lamV_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_integrable_lamV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_model_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_cancel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_not_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpDiffCoinBM.jdv_cancel_not_local": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pjLam": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pjW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.stepAt_cases": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pj_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pjLam_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pjLam_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.martingale_pjLam": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pjW_adapted": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pjX_path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pjData": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pj_lamW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pj_priced": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pj_intLeft": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pj_intBA": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pj_jumpCov": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pj_jumpCov_ge": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pj_condExp_terms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pj_pricing_decomp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pj_bookForm_fails": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR11A15JumpPriced.pj_headline": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -24694,15 +26518,23 @@
     "Generality/TidyR12SDEGBM.lean": "e6f4ee1176d33dc30ce5be833017fac1bcb7cb4e9bcc090f149fb3071750bdc2",
     "Generality/TidyR10PositiveGBM.lean": "d95cbf188eefefaa502ed93ed4f0e388f9c6f750389bada842f8960bea292b0d",
     "Generality/TidyR10PositiveGBMRealForm.lean": "54dd81addf6e672a2b2ffb1d012258818b179cec1a6a081b0eed74837980118d",
-    "Generality.lean": "f7c208f7a46afbee1095a6fbf34dc9509305b695a4da214da9119ed54f9f6683",
+    "Generality/TidyR10TwoBMExist.lean": "230ae745cf39ec2aee51250946b5f2dbeaaf80c2e0b9a361a05dec5606015a02",
+    "Generality/TidyR7ProductStepCases.lean": "97e9683fac5d6e8029d2251f5745e7bf6915ada92e5b0ea327801fb542ea7cdf",
+    "Generality/TidyR11JumpDiffStep.lean": "b34e696ac80baf5a38c822cd6707cad24263b2f65bc8ff9d94123fa1883c76d9",
+    "Generality/TidyR11A15JumpDiff.lean": "b2504a6b5c2b3f7d8632a01f230e7c067673393bde8c0030e217b6e5ab65cb6b",
+    "Generality/TidyR11JumpDiffCoinBM.lean": "795432426b904478d498c1164adaf323ec9ae14aaf906013ec44a701c3f6ded4",
+    "Generality/TidyR11JumpDiffCoinBMStep.lean": "8252b4899c8797c3917ee0c7416354764769e8534e34d58df40022eb54832fed",
+    "Generality/TidyR11A15JumpDiffCoinBM.lean": "3b84a90369ba634040f0ae6e2875c4d05067e1d546953c8069907dc9002f0456",
+    "Generality/TidyR11A15JumpPriced.lean": "68e56de7bc506083a97b3cc773a828f47cf8f1b90b7ba8397aca3e5108e3025e",
+    "Generality.lean": "9caeca74cd8363d569972b297e48b3ebddba958cdfc2293ef7623d64825adb5c",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "3dc7ec493361b7b0b8d9f2caf735020fe498c721d7afbc5be6c3b37393920325",
     "lake-manifest.json": "0de844cbb3765f75be5af6b0599f90772090bce532f7b74df153cf6645d4cc5b",
-    "proof-manifest.json": "90c138885bcd2407f1d91175ed95a330bd102479c5253d559b12373f37d1d9cc",
+    "proof-manifest.json": "bf545bccaf165575320dc0703e15ebad53311e5c3597721a414bc53bffbdd962",
     "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "ee4de084fa0cead91e37c337c7a1f49f14b9c51b2498e6c72bac6f956264cb68",
+  "fresh_audit_sha256": "ce4201d3879907e08525ccad1b5933a30dabce9b9f68107c505a5c1e5e61a1c7",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Cochrane, The Fiscal Theory of the Price Level, Chapter 3 (with Online Appendix A1.2-A1.6, A1.9.1): A bit of generality. Long-term debt with finite and geometric maturity structures (flow plus transversality equivalent to the present value), price jumps and forward guidance; ratios to GDP; stochastic discount factors, inverse returns and ex-post present values (which converge on every finite event tree); money and the three present-value forms with their transversality conditions; the log-linear identities as exact derivatives (rho = e^{-(r-g)}, bond-return weight omega/(1+i)), the unexpected-inflation and weighted-inflation identities, Figure 3.1 reconciled; the MSV solution; continuous time with short, long and general maturity densities, linear identities and money; links between discrete and continuous weights and valuations. Printed errors corrected with Lean counterexamples.",
   "source": "John H. Cochrane, The Fiscal Theory of the Price Level, Princeton University Press, Chapter 3, pp. 52-80, and Online Appendix A1.2-A1.6 and A1.9.1."
