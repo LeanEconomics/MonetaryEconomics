@@ -1,0 +1,21 @@
+{
+  "library": "NRAssetPrices",
+  "scope": "Liquidity, Monetary Policy, and Asset Prices (Ch 11, with the appendix): a Lucas tree as means of payment and its liquidity premium; monetary policy and asset prices; risk and liquidity; the liquidity structure of yields with several assets; endogenous recognizability and multiple monetary equilibria",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 11, pp. 285-316",
+  "modules": [
+    "NRAssetPrices/LucasTree.lean",
+    "NRAssetPrices/MonetaryPolicy.lean",
+    "NRAssetPrices/RiskLiquidity.lean",
+    "NRAssetPrices/YieldStructure.lean",
+    "NRAssetPrices/ProportionalSurplus.lean",
+    "NRAssetPrices/Recognizability.lean"
+  ],
+  "theorem_counts": {
+    "NRAssetPrices/LucasTree.lean": 77,
+    "NRAssetPrices/MonetaryPolicy.lean": 59,
+    "NRAssetPrices/RiskLiquidity.lean": 54,
+    "NRAssetPrices/YieldStructure.lean": 38,
+    "NRAssetPrices/ProportionalSurplus.lean": 63,
+    "NRAssetPrices/Recognizability.lean": 52
+  }
+}
