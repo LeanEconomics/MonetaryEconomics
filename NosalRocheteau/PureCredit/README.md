@@ -6,8 +6,8 @@ Run the commands below from this directory. [Return to the library index](../../
 
 A checked formalisation of Ed Nosal and Guillaume Rocheteau, *Money, Payments, and Liquidity*
 (MIT Press, 2011), Chapter 2, "Pure Credit Economies" (pp. 21–46, with the appendix). The library
-contains **214 theorems** and depends on Mathlib and on the two Nosal–Rocheteau core projects,
-`NREnvironment` (`../Environment`) and `NRMoneyInEquilibrium` (`../MoneyInEquilibrium`).
+contains **214 theorems** and depends on Mathlib and on the Nosal–Rocheteau core project
+`NREnvironment` (`../Environment`).
 Following the book, incentive feasibility is defined by its one-shot-deviation inequalities; there
 is no subgame-perfect equilibrium of a random-matching game.
 

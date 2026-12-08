@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-08T21:57:38.501461+00:00",
+  "checked_at_utc": "2026-12-08T22:49:45.800580+00:00",
   "theorems": 136,
   "module_theorems": {
     "NRSettlement/Frictionless.lean": 46,
@@ -2155,8 +2155,8 @@
     "NRSettlement/Policy.lean": "876424870c7d943f4758ec9f0dea0f229e544ed0151fedb9135f8b771afd39cd",
     "NRSettlement.lean": "bf1674ca63e4c2795e67563d790aa22444f5ee92308ce7953835a812e6cacf78",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
-    "lakefile.toml": "f0e383679d2f382deecf3f602c7e20a2820fbb63d45c57e092c5cb8d5e837442",
-    "lake-manifest.json": "99e59257c28407ac08f7ea41fe7144c8060b735e2004318a8c3ab1e49c4a91d4",
+    "lakefile.toml": "ea17c1363183c2b75ab9c6ff82dcf4c57781afd545ed76e7ee3aa13eb2dcb89f",
+    "lake-manifest.json": "aa3ba62d8797549a745937a35180c90c62aea1b3d5bb3f216169cf6a82267bbd",
     "proof-manifest.json": "ae7dfbe8f2e3f1339076db9081b313f8fa6ed839f54659e32efacd71131593ca",
     "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"

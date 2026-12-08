@@ -20,9 +20,5 @@ rev = "v4.34.0"
 name = "NREnvironment"
 path = "../Environment"
 
-[[require]]
-name = "NRMoneyInEquilibrium"
-path = "../MoneyInEquilibrium"
-
 [[lean_lib]]
 name = "NRSettlement"

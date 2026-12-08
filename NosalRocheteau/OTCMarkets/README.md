@@ -7,8 +7,8 @@ Run the commands below from this directory. [Return to the library index](../../
 A checked formalisation of Ed Nosal and Guillaume Rocheteau, *Money, Payments, and Liquidity*
 (MIT Press, 2011), Chapter 12, "Liquidity and Trading Frictions" (pp. 317–338): the
 Lagos–Rocheteau over-the-counter market. The library contains **202 theorems** and depends on
-Mathlib and on the Nosal–Rocheteau core projects (only the Nash split of a transferable surplus is
-used from them).
+Mathlib and on the Nosal–Rocheteau core project `NREnvironment` (`../Environment`), of which only
+the Nash split of a transferable surplus is used.
 
 Headline results, in the namespace `NosalRocheteau.OTCMarkets`:
 * **Valuation.** The Nash solution chooses the competitive holding and a fee equal to `θ` times

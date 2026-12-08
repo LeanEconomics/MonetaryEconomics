@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-08T22:46:36.530435+00:00",
+  "checked_at_utc": "2026-12-08T22:50:30.481372+00:00",
   "theorems": 202,
   "module_theorems": {
     "NROTCMarkets/Valuation.lean": 46,
@@ -2867,8 +2867,8 @@
     "NROTCMarkets/FreeEntry.lean": "ea4e6270d70a05642ad6eadab0f419d961490ed5bf20c156a41cf01a7918fd4b",
     "NROTCMarkets.lean": "cf4d61821ea59d61ba62cd141d117ffa35fce9fc1de87c666e5a0df5f3a34391",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
-    "lakefile.toml": "636f20fed501974099eedc4f981993413ad1a8a2121846868a9677fd3d848dbc",
-    "lake-manifest.json": "e5f20e38542348ff9af55cac5c63a2ea0fc87d6f6909bc5bebe0167c5fd6332c",
+    "lakefile.toml": "e0db8b6bc389a3252d87a0a4e71cbf0cc5479ff02960cfb54d612e3d38a822bd",
+    "lake-manifest.json": "da2ed470e7dcafde531fd9e2ceac6ba852812737851f53f57323c85d4260745e",
     "proof-manifest.json": "8b7ff53f0f1dc9fd31cf06106f13945b4d1f152010f0938e5f52f247a186707d",
     "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"

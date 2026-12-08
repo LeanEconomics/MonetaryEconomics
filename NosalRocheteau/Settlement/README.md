@@ -7,8 +7,8 @@ Run the commands below from this directory. [Return to the library index](../../
 A checked formalisation of Ed Nosal and Guillaume Rocheteau, *Money, Payments, and Liquidity*
 (MIT Press, 2011), Chapter 9, "Money, Negotiable Debt, and Settlement" (pp. 229–250, with the
 appendix). The library contains **136 theorems** and depends on Mathlib and on the Nosal–Rocheteau
-core project `NREnvironment` (its lakefile also lists `NRMoneyInEquilibrium`, which is not used:
-buyers live one period and spend all their money).
+core project `NREnvironment` (`../Environment`); the Chapter 4 money core is not needed, since buyers
+live one period and spend all their money.
 
 Headline results, in the namespace `NosalRocheteau.Settlement`:
 * **Frictionless settlement.** The efficient allocation is an equilibrium; it is the unique one for

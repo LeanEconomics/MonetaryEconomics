@@ -1,5 +1,5 @@
 {
-  "checked_at_utc": "2026-12-08T19:26:37.217010+00:00",
+  "checked_at_utc": "2026-12-08T22:48:41.200206+00:00",
   "theorems": 214,
   "module_theorems": {
     "NRPureCredit/Commitment.lean": 28,
@@ -2579,8 +2579,8 @@
     "NRPureCredit/OptimalSigma.lean": "1ee4680304e4bff9cec5190116eaff54ecc5c0f31555743113cb5c460bb6c9ce",
     "NRPureCredit.lean": "078497273d3127e866d58d5d01716d4eb678cb6e2bb1ee9bed78a1cba36aa860",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
-    "lakefile.toml": "90a3c06276a05b4fd00b4652e65e9dbc7b1e6c0cfb17046a71ac27d941591bc4",
-    "lake-manifest.json": "32a34e04da7ac5fb7abd62d59b95c5f246227540d252cf02eb6acc9905d30ce9",
+    "lakefile.toml": "93baa5ab70bafbc9920dc2e5be553149442cd057d8799e884c9abf6eed010118",
+    "lake-manifest.json": "2f54655fb0bac5552dcd21e733f40c0bcc546d91480f1848fdd7d56474aa3ae1",
     "proof-manifest.json": "0f3a7652022eaebb56d5ca77b0d019c5ec886ba803c1089b9bff03eff58fb3d7",
     "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
