@@ -1,0 +1,17 @@
+{
+  "library": "NRSettlement",
+  "scope": "Money, Negotiable Debt, and Settlement (Ch 9, with the appendix): frictionless settlement and its efficient equilibrium; settlement frictions, the resale market for IOUs and liquidity shortages; idiosyncratic default and the invariance of the real allocation; central-bank intraday lending",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 9, pp. 229-250",
+  "modules": [
+    "NRSettlement/Frictionless.lean",
+    "NRSettlement/Frictions.lean",
+    "NRSettlement/Default.lean",
+    "NRSettlement/Policy.lean"
+  ],
+  "theorem_counts": {
+    "NRSettlement/Frictionless.lean": 46,
+    "NRSettlement/Frictions.lean": 48,
+    "NRSettlement/Default.lean": 27,
+    "NRSettlement/Policy.lean": 15
+  }
+}
