@@ -1,0 +1,19 @@
+{
+  "library": "NROTCMarkets",
+  "scope": "Liquidity and Trading Frictions (Ch 12): an over-the-counter market with Markov investor types, dealers and Nash bargaining; the closed-form value function, steady-state flow balances and the asset price; Cobb-Douglas, log and linear technologies; intermediation fees and bid-ask spreads; trading delays and free entry of dealers",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 12, pp. 317-338",
+  "modules": [
+    "NROTCMarkets/Valuation.lean",
+    "NROTCMarkets/SteadyState.lean",
+    "NROTCMarkets/AssetPrices.lean",
+    "NROTCMarkets/FeesSpreads.lean",
+    "NROTCMarkets/FreeEntry.lean"
+  ],
+  "theorem_counts": {
+    "NROTCMarkets/Valuation.lean": 46,
+    "NROTCMarkets/SteadyState.lean": 31,
+    "NROTCMarkets/AssetPrices.lean": 43,
+    "NROTCMarkets/FeesSpreads.lean": 42,
+    "NROTCMarkets/FreeEntry.lean": 40
+  }
+}

@@ -1,0 +1,2880 @@
+{
+  "checked_at_utc": "2026-12-08T22:46:36.530435+00:00",
+  "theorems": 202,
+  "module_theorems": {
+    "NROTCMarkets/Valuation.lean": 46,
+    "NROTCMarkets/SteadyState.lean": 31,
+    "NROTCMarkets/AssetPrices.lean": 43,
+    "NROTCMarkets/FeesSpreads.lean": 42,
+    "NROTCMarkets/FreeEntry.lean": 40
+  },
+  "audited_declarations": 284,
+  "declarations": [
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Econ",
+      "kind": "structure",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Econ.mk",
+      "kind": "constructor",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Econ.r",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Econ.\u03b4",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Econ.\u03c0",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Econ.r_pos",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Econ.\u03b4_pos",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Econ.\u03c0_pos",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Econ.\u03c0_sum",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Tech",
+      "kind": "structure",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Tech.mk",
+      "kind": "constructor",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Tech.f",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Tech.mono",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Tech.concave",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Tech.cont",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.uniformEcon",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.avg",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.fbar",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.avg_const",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.avg_add",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.avg_smul",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.avg_sub",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.avg_fbar",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.nashObj",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.NashFeasible",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.nash_isMax_iff",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Bellman121",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Bellman128",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.nashFee",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.bellman121_iff_bellman128",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.bellman128_iff_fee_zero",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.Sys129",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.omega",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.bellman128_iff_sys129",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.gam",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.closedV",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.sum_sys129",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.sys129_iff",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.closedV_sub_eq",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.closedV_isMaxOn_iff",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.value_unique",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.gamSol",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.value_exists",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.fee_eq_1214",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.isMaxOn_unique",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.strictConcaveOn_sub_linear",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.fbar_strictConcaveOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.fbar_strictMonoOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.fbar_continuousOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.fbar_argmax_unique",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.closedV_strictConcaveOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.tendsto_fbar",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.tendsto_fbar_sigma",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.not_tendsto_fbar_theta_one",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.IsMarginal",
+      "kind": "structure",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.IsMarginal.mk",
+      "kind": "constructor",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.IsMarginal.cont",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.IsMarginal.anti",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.IsMarginal.lim0",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.IsMarginal.limInf",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.margInv",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.IsMarginal.pos",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.IsMarginal.exists_eq",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.margInv_spec",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.margInv_eq_iff",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.margInv_apply",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.margInv_strictAntiOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.margInv_continuousOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.tendsto_margInv_zero",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.tendsto_margInv_atTop",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.tendsto_margInv_of_tendsto",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.marginal_argmax",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.SmoothTech",
+      "kind": "structure",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.SmoothTech.mk",
+      "kind": "constructor",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.SmoothTech.f'",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.SmoothTech.hasDeriv",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.SmoothTech.cont'",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.SmoothTech.inada0",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.SmoothTech.inadaInf",
+      "kind": "projection",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.SmoothTech.isMarginal",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.fbar_hasDerivAt",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.fbar_isMarginal",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.demand",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.demand_spec",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.demand_strict_max",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.demand_isMaxOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.demand_unique",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.demand_strictAntiOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.demand_continuousOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.cobbDouglas",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.Valuation.cobbDouglasSmooth",
+      "kind": "def",
+      "module": "NROTCMarkets/Valuation.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.FlowBalance",
+      "kind": "def",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.nss",
+      "kind": "def",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.rowSum",
+      "kind": "def",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.colSum",
+      "kind": "def",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.sum_erase_eq",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.flowBalance_iff_sums",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.sum_erase_pi",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.nss_row_sum",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.nss_symm",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.nss_col_sum",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.flowBalance_iff",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.hasDerivAt_nss_offdiag",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.hasDerivAt_nss_diag",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.deriv_nss_diag_pos_iff",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.pi_lt_one_of_ne",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.nss_diag_const_of_subsingleton",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.tendsto_nss_diag",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.tendsto_nss_offdiag",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.clearing_1219",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.aggDemand",
+      "kind": "def",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.aggDemand_strictAntiOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.aggDemand_continuousOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.tendsto_aggDemand_zero",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.tendsto_aggDemand_atTop",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.existsUnique_clearing",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.clearingPrice",
+      "kind": "def",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.clearingPrice_spec",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.tendsto_clearingPrice",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.steadyState_existsUnique",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.tendsto_demand_sigma",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.tendsto_price_sigma",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.tendsto_eqDemand_sigma",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.tendsto_fbar_comp",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.tendsto_fee_sigma",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.fee_theta_one_const",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.not_tendsto_fee_theta_one",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.dealerValue",
+      "kind": "def",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.SteadyState.dealerValue_nonneg",
+      "kind": "theorem",
+      "module": "NROTCMarkets/SteadyState.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.ab",
+      "kind": "def",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.wt",
+      "kind": "def",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.fbar_mul",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.ab_eq",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.wt_mem",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.wt_lt",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.avg_pos",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.ab_pos",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.avg_ab",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.ab_lt_iff",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.ab_gt_iff",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.rpow_beta_alpha_sub_one",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.rpow_beta_one_sub",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.rpow_one_sub_beta",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.demand_cd",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.demand_cd_powerMean",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.demand_cd_lt_iff",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.demand_cd_gt_iff",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.demand_theta_one",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.cd_theta_one_counterex",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.priceCD",
+      "kind": "def",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.sumCD_pos",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.priceCD_eq_1222",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.priceCD_pos",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.aggDemand_priceCD",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.clearingPrice_cd",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.avg_bracket",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.convex_spread_le",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.strictConvex_spread_lt",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.strictConvexOn_scaled_rpow",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.sumCD_eq_spread",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.priceCD_mono",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.priceCD_strictMono",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.log_isMaxOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.log_foc",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.fbar_log",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.price_log_1224",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.price_log_exists",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.LinEq",
+      "kind": "def",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.ab_lt_of_lt",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.linear_equilibrium_iff",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.linPrice",
+      "kind": "def",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.linear_price_1225",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.avg_lt_top",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.hasDerivAt_linPrice_sigma",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.linPrice_sigma_deriv_pos_iff",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.hasDerivAt_linPrice_theta",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.AssetPrices.hasDerivAt_linPrice_delta",
+      "kind": "theorem",
+      "module": "NROTCMarkets/AssetPrices.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.cd_strict_max",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.abW",
+      "kind": "def",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.Mw",
+      "kind": "def",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.kW",
+      "kind": "def",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.rpW",
+      "kind": "def",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.bracketW",
+      "kind": "def",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.wtR",
+      "kind": "def",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.feeW",
+      "kind": "def",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.abW_pos",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.Mw_pos",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.kW_pos",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.rpW_pos",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.kW_eq",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.bracketW_nonneg",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.bracketW_le",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.kW_ne",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.fee_1226",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.rp_cd_eq",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.demand_cd_eq_kW",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.fee_cd_eq_feeW",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.wtR_mem",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.feeW_nonneg",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.feeW_pos",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.feeW_le",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_bracketW",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_feeW_sigma_atTop",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_feeW_patient",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_feeW_sigma_zero",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.not_tendsto_feeW_sigma_zero",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_beta",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_ratio_pow",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.Dnorm",
+      "kind": "def",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.kW_eq_ratio",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_Dnorm",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_kW_alpha_one_off",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_kW_alpha_one_top",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_rpW_alpha_one",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_bracketW_alpha_one",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_feeW_alpha_one_zero",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_feeW_alpha_one_1227",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.linFee",
+      "kind": "def",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.linFee_eq",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.linFee_eq_zero",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.linFee_1227",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.bid_eq",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.bid_lt",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.spread",
+      "kind": "def",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.hasDerivAt_spread_sigma",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.spread_theta_one",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.hasDerivAt_spread_delta",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.hasDerivAt_spread_theta",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FeesSpreads.spread_strictMono_gap",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FeesSpreads.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.nss_eq_add",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.sum_nss_mul",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.sum_nss_diff",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.avgFee_1229",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.FreeEntry1228",
+      "kind": "def",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.no_entry_theta_zero",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.Matching",
+      "kind": "structure",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.Matching.mk",
+      "kind": "constructor",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.Matching.zero",
+      "kind": "projection",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.Matching.mono",
+      "kind": "projection",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.Matching.ratio_anti",
+      "kind": "projection",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.Matching.cont",
+      "kind": "projection",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.Matching.lim_top",
+      "kind": "projection",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.Matching.ratio_lim",
+      "kind": "projection",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.profit",
+      "kind": "def",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.Matching.nonneg",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.Matching.pos",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.tendsto_profit_atTop",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.exists_entry_of_lt",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.exists_entry",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.tendsto_entry_kappa_zero",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.sigmaC",
+      "kind": "def",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.sigmaC_ratio",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.sigmaC_matching",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.sigmaC_hasDerivAt",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.sigmaC_ratio_lt_one",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.sigmaC_ratio_tendsto_one",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.no_entry_sigmaC",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.C1230",
+      "kind": "def",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.avgFee_theta_one",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.C1230_nonneg",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.lhs1230",
+      "kind": "def",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.lhs1230_strictAntiOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.entry_unique_1230",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.entry_kappa_anti_1230",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.entry_exists_1230",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.no_entry_1230_sigmaC",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.fee1231",
+      "kind": "def",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.avgFee_1231",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.lhs1231",
+      "kind": "def",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.fee1231_strictAntiOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.lhs1231_strictAntiOn",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.entry_unique_1231",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.entry_shift",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.entry_kappa_anti_1231",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.entry_theta_mono_1231",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.entry_K_mono_1231",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.fee1231_delta_sub",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.entry_delta_1231",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.sqrt_matching",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.sqrt_ratio_tendsto",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.entry_exists_1231",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.no_entry_1231_sigmaC",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.entry_delta_both_signs",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    },
+    {
+      "name": "NosalRocheteau.OTCMarkets.FreeEntry.linear_matching_profit",
+      "kind": "theorem",
+      "module": "NROTCMarkets/FreeEntry.lean"
+    }
+  ],
+  "full_build": "passed",
+  "fresh_source_compilation": "passed",
+  "fresh_source_lint_options": [
+    "-Dlinter.mathlibStandardSet=true",
+    "-Dlinter.style.header=false"
+  ],
+  "axioms": {
+    "NosalRocheteau.OTCMarkets.Valuation.Econ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Econ.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Econ.r": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Econ.\u03b4": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Econ.\u03c0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Econ.r_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Econ.\u03b4_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Econ.\u03c0_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Econ.\u03c0_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Tech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Tech.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Tech.f": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Tech.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Tech.concave": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Tech.cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.uniformEcon": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.avg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.fbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.avg_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.avg_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.avg_smul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.avg_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.avg_fbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.nashObj": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.NashFeasible": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.nash_isMax_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Bellman121": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Bellman128": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.nashFee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.bellman121_iff_bellman128": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.bellman128_iff_fee_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.Sys129": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.omega": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.bellman128_iff_sys129": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.gam": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.closedV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.sum_sys129": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.sys129_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.closedV_sub_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.closedV_isMaxOn_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.value_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.gamSol": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.value_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.fee_eq_1214": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.isMaxOn_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.strictConcaveOn_sub_linear": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.fbar_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.fbar_strictMonoOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.fbar_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.fbar_argmax_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.closedV_strictConcaveOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.tendsto_fbar": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.tendsto_fbar_sigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.not_tendsto_fbar_theta_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.IsMarginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.IsMarginal.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.IsMarginal.cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.IsMarginal.anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.IsMarginal.lim0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.IsMarginal.limInf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.margInv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.IsMarginal.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.IsMarginal.exists_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.margInv_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.margInv_eq_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.margInv_apply": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.margInv_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.margInv_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.tendsto_margInv_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.tendsto_margInv_atTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.tendsto_margInv_of_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.marginal_argmax": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.SmoothTech": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.SmoothTech.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.SmoothTech.f'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.SmoothTech.hasDeriv": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.SmoothTech.cont'": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.SmoothTech.inada0": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.SmoothTech.inadaInf": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.SmoothTech.isMarginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.fbar_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.fbar_isMarginal": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.demand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.demand_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.demand_strict_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.demand_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.demand_unique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.demand_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.demand_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.cobbDouglas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.Valuation.cobbDouglasSmooth": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.FlowBalance": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.nss": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.rowSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.colSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.sum_erase_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.flowBalance_iff_sums": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.sum_erase_pi": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.nss_row_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.nss_symm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.nss_col_sum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.flowBalance_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.hasDerivAt_nss_offdiag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.hasDerivAt_nss_diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.deriv_nss_diag_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.pi_lt_one_of_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.nss_diag_const_of_subsingleton": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.tendsto_nss_diag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.tendsto_nss_offdiag": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.clearing_1219": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.aggDemand": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.aggDemand_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.aggDemand_continuousOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.tendsto_aggDemand_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.tendsto_aggDemand_atTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.existsUnique_clearing": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.clearingPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.clearingPrice_spec": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.tendsto_clearingPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.steadyState_existsUnique": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.tendsto_demand_sigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.tendsto_price_sigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.tendsto_eqDemand_sigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.tendsto_fbar_comp": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.tendsto_fee_sigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.fee_theta_one_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.not_tendsto_fee_theta_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.dealerValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.SteadyState.dealerValue_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.ab": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.wt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.fbar_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.ab_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.wt_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.wt_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.avg_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.ab_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.avg_ab": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.ab_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.ab_gt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.rpow_beta_alpha_sub_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.rpow_beta_one_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.rpow_one_sub_beta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.demand_cd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.demand_cd_powerMean": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.demand_cd_lt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.demand_cd_gt_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.demand_theta_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.cd_theta_one_counterex": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.priceCD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.sumCD_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.priceCD_eq_1222": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.priceCD_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.aggDemand_priceCD": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.clearingPrice_cd": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.avg_bracket": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.convex_spread_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.strictConvex_spread_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.strictConvexOn_scaled_rpow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.sumCD_eq_spread": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.priceCD_mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.priceCD_strictMono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.log_isMaxOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.log_foc": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.fbar_log": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.price_log_1224": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.price_log_exists": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.LinEq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.ab_lt_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.linear_equilibrium_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.linPrice": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.linear_price_1225": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.avg_lt_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.hasDerivAt_linPrice_sigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.linPrice_sigma_deriv_pos_iff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.hasDerivAt_linPrice_theta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.AssetPrices.hasDerivAt_linPrice_delta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.cd_strict_max": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.abW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.Mw": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.kW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.rpW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.bracketW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.wtR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.feeW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.abW_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.Mw_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.kW_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.rpW_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.kW_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.bracketW_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.bracketW_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.kW_ne": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.fee_1226": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.rp_cd_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.demand_cd_eq_kW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.fee_cd_eq_feeW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.wtR_mem": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.feeW_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.feeW_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.feeW_le": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_bracketW": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_feeW_sigma_atTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_feeW_patient": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_feeW_sigma_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.not_tendsto_feeW_sigma_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_beta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_ratio_pow": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.Dnorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.kW_eq_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_Dnorm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_kW_alpha_one_off": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_kW_alpha_one_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_rpW_alpha_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_bracketW_alpha_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_feeW_alpha_one_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.tendsto_feeW_alpha_one_1227": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.linFee": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.linFee_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.linFee_eq_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.linFee_1227": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.bid_eq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.bid_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.spread": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.hasDerivAt_spread_sigma": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.spread_theta_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.hasDerivAt_spread_delta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.hasDerivAt_spread_theta": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FeesSpreads.spread_strictMono_gap": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.nss_eq_add": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.sum_nss_mul": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.sum_nss_diff": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.avgFee_1229": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.FreeEntry1228": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.no_entry_theta_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.Matching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.Matching.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.Matching.zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.Matching.mono": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.Matching.ratio_anti": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.Matching.cont": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.Matching.lim_top": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.Matching.ratio_lim": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.Matching.nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.Matching.pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.tendsto_profit_atTop": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.exists_entry_of_lt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.exists_entry": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.tendsto_entry_kappa_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.sigmaC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.sigmaC_ratio": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.sigmaC_matching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.sigmaC_hasDerivAt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.sigmaC_ratio_lt_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.sigmaC_ratio_tendsto_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.no_entry_sigmaC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.C1230": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.avgFee_theta_one": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.C1230_nonneg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.lhs1230": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.lhs1230_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.entry_unique_1230": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.entry_kappa_anti_1230": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.entry_exists_1230": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.no_entry_1230_sigmaC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.fee1231": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.avgFee_1231": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.lhs1231": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.fee1231_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.lhs1231_strictAntiOn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.entry_unique_1231": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.entry_shift": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.entry_kappa_anti_1231": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.entry_theta_mono_1231": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.entry_K_mono_1231": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.fee1231_delta_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.entry_delta_1231": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.sqrt_matching": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.sqrt_ratio_tendsto": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.entry_exists_1231": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.no_entry_1231_sigmaC": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.entry_delta_both_signs": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "NosalRocheteau.OTCMarkets.FreeEntry.linear_matching_profit": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "source_sha256": {
+    "NROTCMarkets/Valuation.lean": "db16059f4092728668bb7fb65c0d093a25e91367a8cd280e5caad1814bbf9d0c",
+    "NROTCMarkets/SteadyState.lean": "1143b1eabe67717de4de41418d9706c6ed33e1301a880ab6d2e55fdaf92c475c",
+    "NROTCMarkets/AssetPrices.lean": "cf199b878de69e26f22f481fb4b5336fa2235050dd4015c29344cddc9f667cae",
+    "NROTCMarkets/FeesSpreads.lean": "afbf13b3606f72274615b06f187f88247b79bf05719b900653e4937792f0a3ef",
+    "NROTCMarkets/FreeEntry.lean": "ea4e6270d70a05642ad6eadab0f419d961490ed5bf20c156a41cf01a7918fd4b",
+    "NROTCMarkets.lean": "cf4d61821ea59d61ba62cd141d117ffa35fce9fc1de87c666e5a0df5f3a34391",
+    "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
+    "lakefile.toml": "636f20fed501974099eedc4f981993413ad1a8a2121846868a9677fd3d848dbc",
+    "lake-manifest.json": "e5f20e38542348ff9af55cac5c63a2ea0fc87d6f6909bc5bebe0167c5fd6332c",
+    "proof-manifest.json": "8b7ff53f0f1dc9fd31cf06106f13945b4d1f152010f0938e5f52f247a186707d",
+    "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
+    "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "fresh_audit_sha256": "eff001b89d668c2c7ba9dc418ee84396e52e551f9e023ab9842feedac5e858e0",
+  "lean_toolchain": "leanprover/lean4:v4.34.0",
+  "scope": "Liquidity and Trading Frictions (Ch 12): an over-the-counter market with Markov investor types, dealers and Nash bargaining; the closed-form value function, steady-state flow balances and the asset price; Cobb-Douglas, log and linear technologies; intermediation fees and bid-ask spreads; trading delays and free entry of dealers",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 12, pp. 317-338"
+}
