@@ -1,0 +1,29 @@
+{
+  "library": "NRInformationInflation",
+  "scope": "Information, Monetary Policy, and the Inflation-Output Trade-Off (Ch 7, with the appendix): stochastic money growth with uninformed and informed agents; bargaining under asymmetric information as a signalling game refined by the intuitive criterion; equilibrium and the inflation-output trade-off; the alternative information structure with informed sellers (screening)",
+  "source": "Ed Nosal and Guillaume Rocheteau, Money, Payments, and Liquidity, MIT Press, 2011, Chapter 7, pp. 161-193",
+  "modules": [
+    "NRInformationInflation/Uninformed.lean",
+    "NRInformationInflation/SeparatingOffer.lean",
+    "NRInformationInflation/SignallingGame.lean",
+    "NRInformationInflation/NoPooling.lean",
+    "NRInformationInflation/SeparatingPBE.lean",
+    "NRInformationInflation/SignallingEquilibrium.lean",
+    "NRInformationInflation/TradeOff.lean",
+    "NRInformationInflation/Screening.lean",
+    "NRInformationInflation/ScreeningReduction.lean",
+    "NRInformationInflation/ScreeningEquilibrium.lean"
+  ],
+  "theorem_counts": {
+    "NRInformationInflation/Uninformed.lean": 30,
+    "NRInformationInflation/SeparatingOffer.lean": 52,
+    "NRInformationInflation/SignallingGame.lean": 28,
+    "NRInformationInflation/NoPooling.lean": 18,
+    "NRInformationInflation/SeparatingPBE.lean": 23,
+    "NRInformationInflation/SignallingEquilibrium.lean": 64,
+    "NRInformationInflation/TradeOff.lean": 39,
+    "NRInformationInflation/Screening.lean": 20,
+    "NRInformationInflation/ScreeningReduction.lean": 73,
+    "NRInformationInflation/ScreeningEquilibrium.lean": 43
+  }
+}
