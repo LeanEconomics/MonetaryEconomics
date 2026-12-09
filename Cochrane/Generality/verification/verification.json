@@ -1,6 +1,6 @@
 {
-  "checked_at_utc": "2026-12-08T02:41:10.252892+00:00",
-  "theorems": 2105,
+  "checked_at_utc": "2026-12-09T00:18:48.128705+00:00",
+  "theorems": 2138,
   "module_theorems": {
     "Generality/Determinacy.lean": 23,
     "Generality/Expectations.lean": 20,
@@ -97,9 +97,13 @@
     "Generality/TidyR11JumpDiffCoinBM.lean": 20,
     "Generality/TidyR11JumpDiffCoinBMStep.lean": 21,
     "Generality/TidyR11A15JumpDiffCoinBM.lean": 20,
-    "Generality/TidyR11A15JumpPriced.lean": 18
+    "Generality/TidyR11A15JumpPriced.lean": 18,
+    "Generality/TidyR13ItoForecast.lean": 10,
+    "Generality/TidyR13ItoLinearModel.lean": 8,
+    "Generality/TidyR13ItoLinearGBM.lean": 11,
+    "Generality/TidyR13ItoLinearAR1.lean": 4
   },
-  "audited_declarations": 2634,
+  "audited_declarations": 2699,
   "declarations": [
     {
       "name": "Cochrane.Generality.SchurStable",
@@ -13270,6 +13274,331 @@
       "name": "Cochrane.Generality.TidyR11A15JumpPriced.pj_headline",
       "kind": "theorem",
       "module": "Generality/TidyR11A15JumpPriced.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoForecast.linForecast",
+      "kind": "def",
+      "module": "Generality/TidyR13ItoForecast.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoForecast.linForecast_self",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoForecast.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoForecast.hasDerivAt_linForecast",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoForecast.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoForecast.exp_mul_linForecast",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoForecast.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoForecast.tendsto_linForecast_of_nat",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoForecast.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoForecast.integral_mul_exp_neg",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoForecast.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoForecast.condExp_dtSum",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoForecast.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoForecast.condExp_dtInt",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoForecast.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoForecast.itoIntegrand_det",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoForecast.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoForecast.itoProcess_det",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoForecast.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoForecast.condExp_linear_ito",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoForecast.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.version_sub_sub_sub",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.version_sub_const",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.forecastV",
+      "kind": "def",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.forecastQ",
+      "kind": "def",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.forecastB",
+      "kind": "def",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel",
+      "kind": "structure",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.mk",
+      "kind": "constructor",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.bm",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.wMeas",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.filt",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.itoV",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.itoQ",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.value",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.adV",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.adQ",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.adB",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intV",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intQ",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intB",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intRn",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intInfl",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intS",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.fcRn",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.fcInfl",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.fcS",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.contF",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intFS",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intFR",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intFN",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.tvcV",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.tvcQ",
+      "kind": "projection",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.forecast_v",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.forecast_q",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.forecast_b",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.path",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.toStochLinearEqm",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.revision_value",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearModel.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearGBM.debtValue",
+      "kind": "def",
+      "module": "Generality/TidyR13ItoLinearGBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearGBM.surplusForecast",
+      "kind": "def",
+      "module": "Generality/TidyR13ItoLinearGBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearGBM.debtValue_of_nonpos",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearGBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearGBM.adapted_debtValue",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearGBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearGBM.integrable_debtValue",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearGBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearGBM.condExp_debtValue",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearGBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearGBM.itoProcessMS_const",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearGBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearGBM.gbmModel",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearGBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearGBM.gbmEconomy_stochLinearEqm",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearGBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearGBM.gbm_diffusion_ne_zero",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearGBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearGBM.integral_gbm_revision_sq",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearGBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearGBM.bmPath_gbm_revision_pos",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearGBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearGBM.bmPath_gbmModel",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearGBM.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearAR1.fiscalInflation_itoModel",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearAR1.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearAR1.fiscalInflation_stochLinearEqm",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearAR1.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearAR1.forecastV_fiscalInflation",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearAR1.lean"
+    },
+    {
+      "name": "Cochrane.Generality.TidyR13ItoLinearAR1.bmPath_fiscalInflation_itoModel",
+      "kind": "theorem",
+      "module": "Generality/TidyR13ItoLinearAR1.lean"
     }
   ],
   "full_build": "passed",
@@ -26427,6 +26756,331 @@
       "propext",
       "Classical.choice",
       "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoForecast.linForecast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoForecast.linForecast_self": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoForecast.hasDerivAt_linForecast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoForecast.exp_mul_linForecast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoForecast.tendsto_linForecast_of_nat": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoForecast.integral_mul_exp_neg": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoForecast.condExp_dtSum": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoForecast.condExp_dtInt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoForecast.itoIntegrand_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoForecast.itoProcess_det": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoForecast.condExp_linear_ito": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.version_sub_sub_sub": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.version_sub_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.forecastV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.forecastQ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.forecastB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.mk": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.bm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.wMeas": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.filt": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.itoV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.itoQ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.adV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.adQ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.adB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intQ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intB": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intRn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intInfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.fcRn": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.fcInfl": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.fcS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.contF": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intFS": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intFR": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.intFN": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.tvcV": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.tvcQ": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.forecast_v": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.forecast_q": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.forecast_b": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.path": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.toStochLinearEqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearModel.ItoLinearModel.revision_value": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearGBM.debtValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearGBM.surplusForecast": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearGBM.debtValue_of_nonpos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearGBM.adapted_debtValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearGBM.integrable_debtValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearGBM.condExp_debtValue": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearGBM.itoProcessMS_const": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearGBM.gbmModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearGBM.gbmEconomy_stochLinearEqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearGBM.gbm_diffusion_ne_zero": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearGBM.integral_gbm_revision_sq": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearGBM.bmPath_gbm_revision_pos": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearGBM.bmPath_gbmModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearAR1.fiscalInflation_itoModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearAR1.fiscalInflation_stochLinearEqm": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearAR1.forecastV_fiscalInflation": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "Cochrane.Generality.TidyR13ItoLinearAR1.bmPath_fiscalInflation_itoModel": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
     ]
   },
   "source_sha256": {
@@ -26526,15 +27180,19 @@
     "Generality/TidyR11JumpDiffCoinBMStep.lean": "8252b4899c8797c3917ee0c7416354764769e8534e34d58df40022eb54832fed",
     "Generality/TidyR11A15JumpDiffCoinBM.lean": "3b84a90369ba634040f0ae6e2875c4d05067e1d546953c8069907dc9002f0456",
     "Generality/TidyR11A15JumpPriced.lean": "68e56de7bc506083a97b3cc773a828f47cf8f1b90b7ba8397aca3e5108e3025e",
-    "Generality.lean": "9caeca74cd8363d569972b297e48b3ebddba958cdfc2293ef7623d64825adb5c",
+    "Generality/TidyR13ItoForecast.lean": "d8f589561138940078243681019ce2a70eb668ac4400345f1096e48bbb2a94cc",
+    "Generality/TidyR13ItoLinearModel.lean": "a8de7401f09b275cce0b66887be4d9252734641421f1ffa840e9f6b79c0dcba0",
+    "Generality/TidyR13ItoLinearGBM.lean": "a03438b83a6a99ddf63c82f40f9914b0351c827ccc15c7b49214c9df1dde11c9",
+    "Generality/TidyR13ItoLinearAR1.lean": "f1d0be971c1744deb614e5ad41b350295f9209c9a6bcd8a89b99bbf3fae1454d",
+    "Generality.lean": "c207f63306202ace00d509b873c7f65f1a9f366476533429fe603fe97a087aab",
     "lean-toolchain": "8733782dc070a99b312039cda424f601b80f3be6f6f512627da5ba25adc27632",
     "lakefile.toml": "3dc7ec493361b7b0b8d9f2caf735020fe498c721d7afbc5be6c3b37393920325",
     "lake-manifest.json": "0de844cbb3765f75be5af6b0599f90772090bce532f7b74df153cf6645d4cc5b",
-    "proof-manifest.json": "bf545bccaf165575320dc0703e15ebad53311e5c3597721a414bc53bffbdd962",
+    "proof-manifest.json": "1b1a5396cc7ef680a26172ab67d9bc647e6c80240befcb36775157eb38617211",
     "scripts/verify.py": "11c83b7a68f40c1db2b14eafb53aa761aa8dd2f849c47664cdc803ddc78d75ff",
     "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
   },
-  "fresh_audit_sha256": "ce4201d3879907e08525ccad1b5933a30dabce9b9f68107c505a5c1e5e61a1c7",
+  "fresh_audit_sha256": "d09920379fb8f2abd727db40ecf062fc7c61372ddac542ad68b227d92204c82f",
   "lean_toolchain": "leanprover/lean4:v4.34.0",
   "scope": "Cochrane, The Fiscal Theory of the Price Level, Chapter 3 (with Online Appendix A1.2-A1.6, A1.9.1): A bit of generality. Long-term debt with finite and geometric maturity structures (flow plus transversality equivalent to the present value), price jumps and forward guidance; ratios to GDP; stochastic discount factors, inverse returns and ex-post present values (which converge on every finite event tree); money and the three present-value forms with their transversality conditions; the log-linear identities as exact derivatives (rho = e^{-(r-g)}, bond-return weight omega/(1+i)), the unexpected-inflation and weighted-inflation identities, Figure 3.1 reconciled; the MSV solution; continuous time with short, long and general maturity densities, linear identities and money; links between discrete and continuous weights and valuations. Printed errors corrected with Lean counterexamples.",
   "source": "John H. Cochrane, The Fiscal Theory of the Price Level, Princeton University Press, Chapter 3, pp. 52-80, and Online Appendix A1.2-A1.6 and A1.9.1."
