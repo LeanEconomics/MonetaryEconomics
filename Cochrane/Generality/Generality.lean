@@ -99,3 +99,7 @@ import Generality.TidyR11JumpDiffCoinBM
 import Generality.TidyR11JumpDiffCoinBMStep
 import Generality.TidyR11A15JumpDiffCoinBM
 import Generality.TidyR11A15JumpPriced
+import Generality.TidyR13ItoForecast
+import Generality.TidyR13ItoLinearModel
+import Generality.TidyR13ItoLinearGBM
+import Generality.TidyR13ItoLinearAR1

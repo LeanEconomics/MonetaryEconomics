@@ -19,7 +19,7 @@ by a Brownian motion and with càdlàg martingales; the Brownian, Itô, Itô-for
 modules are copied from the Monetarism project. The common thread is one theorem in many settings: **the flow
 condition plus the transversality condition at every date hold iff the real value of the debt
 equals the present value of surpluses at every date**, and then the valuation equation determines
-the price level. The library contains **2105 theorems**, including the shared core and 1033 in the
+the price level. The library contains **2138 theorems**, including the shared core and 1033 in the
 fifty-six copied Brownian, Itô, Itô-formula, jump, Doob, SDE and jump-diffusion modules; 852 of
 them are in the twenty-eight chapter modules.
 
@@ -129,9 +129,15 @@ Headline results, in the namespace `Cochrane.Generality`:
   (`TidyR8StochasticNews.StochLinearEqm.revision_weighted_inflation_predetermined`), and forward
   integrals of forecasts are conditional expectations of forward integrals of the actual
   processes (`TidyR8StochasticNews.forecast_pv_condExp`). That the forecast paths satisfy the
-  linear model is a field of `StochLinearEqm`, assumed in general and verified in the AR(1)
-  example `TidyR8StochasticNews.fiscalInflation`, a fiscal shock absorbed entirely by
-  expected inflation. With Itô's formula, for a return bounded below by a positive constant, the
+  linear model is a field of `StochLinearEqm`, and it is **derived** for every Itô linear model:
+  if the value of debt and the bond price are Itô processes with the drifts of (3.42) and (3.48)
+  (any diffusion), their conditional forecasts solve the linear model from every date
+  (`TidyR13ItoLinearModel.ItoLinearModel.toStochLinearEqm`, via the conditional Fubini
+  `TidyR13ItoForecast.condExp_dtInt` and `TidyR13ItoForecast.condExp_linear_ito`). Instances: a
+  diffusive value of debt with a revision of positive mean square
+  (`TidyR13ItoLinearGBM.bmPath_gbm_revision_pos`) and the AR(1) example
+  `TidyR8StochasticNews.fiscalInflation`, a fiscal shock absorbed entirely by expected inflation
+  (`TidyR13ItoLinearAR1.fiscalInflation_itoModel`). With Itô's formula, for a return bounded below by a positive constant, the
   book's quotient rule for `d(V/W)` holds verbatim with its bracket terms
   (`TidyR9ReturnRatio.quotient_rule`), which cancel under (1.27)
   (`TidyR9ReturnRatio.brackets_cancel_127`), so `d(V/W) = −(s/W)dt` holds pathwise
@@ -251,13 +257,16 @@ Not formalised:
   AR(1) path by a conditional Fubini theorem, for `r > 0` (`TidyR8ConditionalFubini`,
   `TidyR8OUPresentValue`); and the real form `B/P = E_t∫(Λ_τ/Λ_t)s_τdτ` of A1.4 under
   `Λ_t ≠ 0` a.s. and `G/Λ_t` integrable (`TidyR8ShortDebtRealForm`). (3.46)–(3.51) are revisions
-  of conditional expectations in a stochastic linearised equilibrium whose forecast paths
-  satisfy the linear model (`TidyR8StochasticNews`); that forecast-path property is assumed in
-  general and verified in the AR(1) example. The pathwise `d(V/W) = −(s/W)dt` and (1.28) with
+  of conditional expectations in a stochastic linearised equilibrium (`TidyR8StochasticNews`);
+  its forecast-path property is derived (`TidyR13ItoLinearModel.ItoLinearModel.toStochLinearEqm`)
+  whenever the value of debt and the bond price are Itô processes with the drifts of (3.42) and
+  (3.48) (mean-square continuous, possibly unbounded coefficients, any diffusion), given
+  forecasts of `R^n`, `π`, `s̃` with versions continuous in the horizon, the integrability
+  conditions of (3.43)/(3.49), and the transversality conditions in conditional-expectation form;
+  continuous-in-horizon versions of those exogenous forecasts are assumed, not constructed. The pathwise `d(V/W) = −(s/W)dt` and (1.28) with
   diffusions are proved for returns bounded below by a positive constant (`TidyR9ReturnRatio`;
   `1/W` for a return that can hit `0` needs stopping times). A martingale `ΛW` forces the
-  coefficient identity almost surely (`TidyR9MartingaleDrift`). Positive discount factors with a known constant rate are the geometric Brownian motion of `TidyR10PositiveGBM`, an Itô process with unbounded coefficients; its economy `W` is positive with bounded coefficients only on a finite horizon `[0, T]`, the conditional product rule covers only an unbounded factor times a bounded one, and the pathwise converse with versions is for bounded coefficients. With jumps and diffusion together, `E_t[d(ΛV)]` is the drift terms plus the full covariation `σ_Λσ_V dt + ΔΛΔV` (`TidyR11A15JumpDiff.a15_step`), and dropping `dΛ dV` is right iff that covariation has conditional mean zero (`TidyR11A15JumpDiff.a15_bookForm_iff`); a positive pure-jump `Λ`, `W` with `E_t[d(ΛW)] = 0` at every date and a jump covariation of at least `1/8` on every path is `TidyR11A15JumpPriced.pj_headline`; a jump-diffusion model of A1.5 on `[s, t]` with its valuation identity is `TidyR11A15JumpDiff.JumpDiffValuation`, which on a Brownian motion with an independent coin holds iff `2cd + e² = 0` (`TidyR11A15JumpDiffCoinBM.jdv_model_iff`), over `[0, 2]` only (`TidyR11A15JumpDiffCoinBM.jdv_not_local`). Remaining with jumps: a positive jump-diffusion discount factor, a jump-diffusion economy priced at every date, the infinite-horizon (1.28) for jump-diffusions, and a link from `TidyR7ItoDiscountFactor.ItoDiscountModel` to `TidyR11JumpDiffStep.JumpDiffData` (all need every-path-continuous adapted versions); a derivation of the forecast-path property from a
-  general Itô-process model; a theorem identifying the value revision in (3.46) with the
+  coefficient identity almost surely (`TidyR9MartingaleDrift`). Positive discount factors with a known constant rate are the geometric Brownian motion of `TidyR10PositiveGBM`, an Itô process with unbounded coefficients; its economy `W` is positive with bounded coefficients only on a finite horizon `[0, T]`, the conditional product rule covers only an unbounded factor times a bounded one, and the pathwise converse with versions is for bounded coefficients. With jumps and diffusion together, `E_t[d(ΛV)]` is the drift terms plus the full covariation `σ_Λσ_V dt + ΔΛΔV` (`TidyR11A15JumpDiff.a15_step`), and dropping `dΛ dV` is right iff that covariation has conditional mean zero (`TidyR11A15JumpDiff.a15_bookForm_iff`); a positive pure-jump `Λ`, `W` with `E_t[d(ΛW)] = 0` at every date and a jump covariation of at least `1/8` on every path is `TidyR11A15JumpPriced.pj_headline`; a jump-diffusion model of A1.5 on `[s, t]` with its valuation identity is `TidyR11A15JumpDiff.JumpDiffValuation`, which on a Brownian motion with an independent coin holds iff `2cd + e² = 0` (`TidyR11A15JumpDiffCoinBM.jdv_model_iff`), over `[0, 2]` only (`TidyR11A15JumpDiffCoinBM.jdv_not_local`). Remaining with jumps: a positive jump-diffusion discount factor, a jump-diffusion economy priced at every date, the infinite-horizon (1.28) for jump-diffusions, and a link from `TidyR7ItoDiscountFactor.ItoDiscountModel` to `TidyR11JumpDiffStep.JumpDiffData` (all need every-path-continuous adapted versions); a theorem identifying the value revision in (3.46) with the
   `dW`-part of the bond return; an instance with a nonzero bond-price innovation (`σ_R ≠ 0`);
   the literal fixed-start revision `E_t[PV_q] − E_q[PV_q]`; and a counterexample showing that
   the actual-path present value fails for `r ≤ 0`;
@@ -375,6 +384,10 @@ Stated limits of the results that are formalised:
 | [TidyR11A15JumpDiff](Generality/TidyR11A15JumpDiff.lean) | 11 | A1.5, p. 566, (1.28): the product step for `ΛV` with the full covariation; pricing and bracket-free iffs; the jump-diffusion valuation model `JumpDiffValuation` and its valuation identity |
 | [TidyR11A15JumpPriced](Generality/TidyR11A15JumpPriced.lean) | 18 | A1.5, p. 566: a positive pure-jump economy priced at every date with jump covariation `≥ 1/8`; the jump risk premium; the bracket-free form fails |
 | [TidyR11A15JumpDiffCoinBM](Generality/TidyR11A15JumpDiffCoinBM.lean) | 20 | A1.5, p. 566: the coin × Brownian jump-diffusion economy; model iff `2cd + e² = 0`; the cancelling instance; it holds over `[0, 2]` only |
+| [TidyR13ItoForecast](Generality/TidyR13ItoForecast.lean) | 10 | §3.6.3, pp. 76–78: the linear forecast ODE and its solution; conditional Fubini for the `dt`-integral without a jointly measurable version; the forecast of an Itô process with a linear drift |
+| [TidyR13ItoLinearModel](Generality/TidyR13ItoLinearModel.lean) | 8 | (3.42)–(3.49): `ItoLinearModel`; the forecast-path field of `StochLinearEqm` derived; (3.46) in the Itô model |
+| [TidyR13ItoLinearGBM](Generality/TidyR13ItoLinearGBM.lean) | 11 | non-vacuity: a geometric-Brownian value of debt on the constructed motion; a value revision of positive mean square |
+| [TidyR13ItoLinearAR1](Generality/TidyR13ItoLinearAR1.lean) | 4 | the AR(1) `fiscalInflation` economy as an Itô linear model, with the derived forecast `F^v = 1` |
 
 ## Modelling conventions
 
